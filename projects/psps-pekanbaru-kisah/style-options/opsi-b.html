@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi B · Bara Dwikora</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Figtree:wght@500;600&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF B — "Bara Dwikora" · Sinematik gelap × Grainy gradient
+   palet: navy malam #001848 (logo, sisi gelap), navy PSPS #003078 (logo), bara #F07A2A (turunan: api kebakaran 1972), emas #E0B040 (logo)
+   font: Syne 600/700 + Figtree 500/600
+   gerak latar §7c #2 gradien besar berpindah (cahaya api naik-turun) · permukaan §7d a+g glow horizon + grainy gradient
+   render objek §7e: siluet garis tebal (tribun kayu, tiang lampu) bercahaya dari belakang
+   tanda tangan: bentuk bergradien "menyala" dari bawah lalu padam · transisi: cahaya api menelan frame, adegan baru muncul saat padam
+   momen istimewa: tribun kayu terbakar → ilalang tumbuh → tribun baru berdiri (1972 → 1977) */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000B22}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(80% 38% at 50% 92%,rgba(240,122,42,.75),rgba(224,176,64,.18) 45%,transparent 72%),linear-gradient(180deg,#000B22 0%,#001848 55%,#2A1408 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px)}
+.grain{position:absolute;inset:-60px;filter:url(#grain);opacity:.26;mix-blend-mode:overlay}
+#stand{position:absolute;left:0;top:900px;width:1080px}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(0,11,34,.5);border:1.5px solid rgba(240,122,42,.4);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.yr{position:absolute;left:0;top:150px;font:700 250px/1 'Syne',sans-serif;color:transparent;background:linear-gradient(180deg,#FFE2A8,#F07A2A 70%,#A8320E);-webkit-background-clip:text;background-clip:text;letter-spacing:-.04em}
+.big{position:absolute;left:0;top:430px;width:780px;font:600 84px/1.05 'Figtree',sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.lbl{position:absolute;left:0;top:640px;font:600 38px 'Figtree',sans-serif;color:#E0B040;letter-spacing:.02em}
+#rama{position:absolute;left:30px;top:1440px;width:580px;height:580px;transform-origin:0 0;transform:scale(.68)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="blob" style="left:520px;top:1050px;width:700px;height:700px;background:radial-gradient(circle,rgba(240,122,42,.55),transparent 70%)"></div>
+  <div class="blob" style="left:-200px;top:300px;width:800px;height:800px;background:radial-gradient(circle,rgba(0,48,120,.8),transparent 70%)"></div>
+  <svg id="stand" viewBox="0 0 1080 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#0A0F1E" stroke-width="16">
+      <path d="M60 600 L1020 600"/><path d="M90 520 L990 520"/><path d="M120 440 L960 440"/><path d="M150 360 L930 360"/>
+      <path d="M150 360 L150 640 M330 360 L330 640 M540 360 L540 640 M750 360 L750 640 M930 360 L930 640"/>
+      <path d="M120 360 L540 230 L960 360"/>
+      <path d="M200 640 L150 360 M380 640 L330 360 M700 640 L750 360 M880 640 L930 360" stroke-width="8"/>
+    </g>
+    <g stroke="#F07A2A" stroke-width="3" opacity=".75"><path d="M120 360 L540 230 L960 360"/><path d="M60 600 L1020 600"/></g>
+    <path d="M0 640 L1080 640 L1080 900 L0 900 Z" fill="#120A08"/>
+    <g stroke="#E0B040" stroke-width="4" opacity=".55"><path d="M80 640 q10-70 4-120 M120 640 q-6-60 14-110 M300 640 q8-50 -4-90 M620 640 q12-80 2-130 M820 640 q-10-60 8-100 M990 640 q6-70 -8-120"/></g>
+  </svg>
+  <div class="grain"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="yr">1972</div>
+    <div class="big">Stadion kayunya terbakar</div>
+    <div class="lbl">Stadion Dwikora · Pekanbaru</div>
+  </div>
+  <div id="rama"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'shocked',fromPose:'shocked',k:1,look:.5});
+</script></body></html>

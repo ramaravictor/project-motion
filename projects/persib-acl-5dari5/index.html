@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persib 5 dari 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,800;75..125,900&family=Geologica:wght@500;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* Template v2 (AGENTS.md v2). Kerangka tetap: kanvas, safe zone, header ramping, Rama voxel, lip-sync, panel cek.
+   Dunia visual (#world) dan teks scene (#copy) adalah PLACEHOLDER: ganti sesuai style brief Bang Motion.
+   Dari folder part (projects/<seri>/part-1/), ubah semua "../_shared/" menjadi "../../_shared/". */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0B0E14}
+
+/* STYLE BRIEF — gabungan C → A → C (style-options/opsi-c, opsi-a; style B dihapus atas permintaan user)
+   dunia: (C) skor 3D raksasa jatuh di lapangan malam → (A) stadion GBLA 3D, bola tiap gol menghantam jaring → (A) cuplikan gol laga sebelumnya (César 5', Sekulić, penalti Peralta, Sekulić 90') → kembali ke (C): "15" jatuh, ditutup 6/6? kuning
+   palet: biru Persib #0D2D8B (jersey kandang 2026–27), biru terang #2E6BFF (turunan: lampu GBLA), malam #040A24, kuning aksen #FFD23F, merah FC Seoul #C8102E, putih
+   font: Anybody 900 (angka) + Geologica 500/700 (kalimat) · skor 3D: Helvetiker Bold diekstrusi
+   gerak latar §7c #7 konfeti/asap flare/kembang api + kamera berkeyframe per ketukan (orbit, push-in, sudut rendah, guncang saat benturan), penonton bergelombang · permukaan: langit gradien + kabut biru
+   render objek §7e glossy 3D (clearcoat) + pemain low-poly (Persib biru, Seoul merah, kiper): operan, tendangan, kiper melompat, selebrasi, bek tertunduk
+   tanda tangan gerak: angka 3D jatuh dari atas lalu memantul, bola menghantam jaring
+   transisi: C→A bola melewati lensa · A→C kamera mendongak ke lampu stadion, kilat cahaya, kembali ke lapangan
+   momen istimewa: "6/6?" kuning jatuh terakhir, menggemakan "5/5" di awal (loop putar ulang) */
+#world{position:absolute;inset:0;overflow:hidden;background:#040A24}
+#gl{position:absolute;inset:0}#gl canvas{display:block}
+#pocket{position:absolute;left:0;right:0;top:0;height:780px;background:linear-gradient(180deg,rgba(3,8,30,.9),rgba(3,8,30,.55) 58%,transparent)}
+#grainL{position:absolute;inset:-60px;filter:url(#grain);opacity:.12;mix-blend-mode:overlay;pointer-events:none}
+#copy .big,#copy .line,#copy .chip{position:absolute;left:0;width:870px;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+#copy .big{font:900 200px/.92 'Anybody',sans-serif;font-stretch:112%;letter-spacing:-.03em}
+#copy .line{font-family:'Geologica',sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.03em}
+#copy .line span,#copy .big span{display:inline-block}
+
+#copy .chip span{display:inline-block;font:700 40px 'Geologica',sans-serif;color:#0D2D8B;background:#FFD23F;padding:8px 22px;text-shadow:none;white-space:nowrap}
+#copy .red span{background:#C8102E;color:#fff}#copy .big.red{color:#FF6B7D}
+#copy .gold{color:#FFD23F}
+.handle{color:#fff!important;background:rgba(5,14,50,.55)!important;border-color:rgba(255,255,255,.28)!important}
+/* ===== akhir bagian EDIT ===== */
+
+/* safe zone: top 180, left 80, right 130, bottom 450 */
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+/* header: kiri & kanan sama-sama 80px dari tepi layar (x 80–1000), logo & pill sejajar tengah */
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+/* logo RSR menggantikan judul/topik video; boleh menonjol ke atas melewati batas header */
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle img{width:28px;height:28px;display:block}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+/* Rama voxel: kanvas 580px, diskalakan per scene */
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama canvas{display:block;width:580px;height:580px}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+/* preview: kontrol & panel cek (disembunyikan saat ?render=1) */
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- EDIT DI SINI: dunia/panggung sesuai style brief. Hapus atribut data-placeholder setelah diganti. -->
+  <svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+  <div id="world"><div id="gl"></div><div id="pocket"></div><div id="grainL"></div></div>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <!-- EDIT DI SINI: teks scene. Template mengisi #copy dari SCENES[].text sebagai contoh. -->
+    <div id="copy"></div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q);
+
+  /* ===================== EDIT DI SINI ===================== */
+  // t0/t1 = ESTIMASI Tahap 2 (2,5 kata/dtk + 0,4 dtk). Diganti titik tengah jeda VO di Tahap 3.
+  const DURATION = 45.5;
+  const SCENES = [
+    { id: 's01', t0: 0.0, t1: 2.59,  text: 'Hook 5/5', rama: { pos: 'kanan', size: 380, pose: 'thumbs', look: -0.5 } },
+    { id: 's02', t0: 2.59, t1: 6.91,  text: '3-1 FC Seoul', rama: { pos: 'kiri', size: 360, pose: 'point', look: 0.7 } },
+    { id: 's03', t0: 6.91, t1: 13.29, text: 'Gol 6, 37, 41', rama: { pos: 'kanan', size: 340, pose: 'point', look: -0.6 } },
+    { id: 's04', t0: 13.29, t1: 17.7, text: 'Gol 78 Beckham', rama: { pos: 'kiri', size: 360, pose: 'shocked', look: 0.6 } },
+    { id: 's05', t0: 17.7, t1: 24.26, text: 'Seoul jatuh dua kali', rama: { pos: 'sembunyi' } },
+    { id: 's06', t0: 24.26, t1: 31.06, text: 'Melbourne, Viettel, 9-2', rama: { pos: 'kanan', size: 340, pose: 'point', look: -0.6 } },
+    { id: 's07', t0: 31.06, t1: 36.5, text: '15 poin, juara grup', rama: { pos: 'kiri', size: 360, pose: 'shocked', look: 0.6 } },
+    { id: 's08', t0: 36.5, t1: 45.5, text: 'CTA 6/6?', rama: { pos: 'kiri', size: 440, pose: 'thumbs', look: 0.8 } },
+  ];
+  const ST = i => SCENES[i].t0;
+  // ketukan (detik) yang dipakai dunia 3D dan teks
+  const BEAT = { cesar5: 22.0, sek47: 25.6, pen45: 27.2, sek90: 28.9, goal6: 7.9, seoul37: 9.9, goal41: 11.7, goal78: 14.7, drop0: 18.2, drop4: 21.5, drop1: 24.8, drop2: 26.6, drop3: 28.4, six: 39.6, cta: 41.3 };
+  const TEXT = {
+    s01: { align: 'left', items: [{ t: 0.05, txt: 'Lima laga di Asia', cls: 'line', top: 150, size: 84 }, { t: 1.3, txt: 'Lima kali menang', cls: 'line gold', top: 250, size: 84, slot: 'b' }] },
+    s02: { align: 'right', items: [{ t: 3.0, txt: 'Malam ini korbannya FC Seoul', cls: 'line', top: 150, size: 76 }, { t: 5.6, txt: 'Persib 3–1 FC Seoul · GBLA', cls: 'chip', top: 360, slot: 'b' }] },
+    s03: { align: 'left', items: [{ t: 7.8, txt: "6'", cls: 'big', top: 150 }, { t: 8.3, txt: 'Peralta · 1–0', cls: 'chip', top: 380, slot: 'b' },
+      { t: 9.8, txt: "37'", cls: 'big red', top: 150 }, { t: 10.2, txt: 'Acevedo · 1–1', cls: 'chip red', top: 380, slot: 'b' },
+      { t: 11.6, txt: "41'", cls: 'big', top: 150 }, { t: 12.4, txt: 'Menalo · 2–1', cls: 'chip', top: 380, slot: 'b' }] },
+    s04: { align: 'right', items: [{ t: 13.8, txt: "78'", cls: 'big', top: 150 }, { t: 15.4, txt: 'Beckham Putra · 3–1', cls: 'chip', top: 380, slot: 'b' }] },
+    s05: { align: 'center', items: [{ t: 17.9, txt: 'Seoul jatuh dua kali', cls: 'line', top: 150, size: 84 }, { t: 18.6, txt: '16 Sep · di Seoul', cls: 'chip red', top: 290, slot: 'b' },
+      { t: 21.7, txt: "5'", cls: 'big', top: 150 }, { t: 22.2, txt: 'Júlio César · 0–1', cls: 'chip', top: 380, slot: 'b' }] },
+    s06: { align: 'left', items: [{ t: 24.4, txt: 'Melbourne dua kali kalah, Viettel juga', cls: 'line', top: 150, size: 66 },
+      { t: 25.8, txt: 'Sekulić · vs Melbourne', cls: 'chip', top: 330, slot: 'b' }, { t: 27.4, txt: 'Peralta (penalti) · vs Viettel', cls: 'chip', top: 330, slot: 'b' },
+      { t: 29.2, txt: '9 gol masuk · 2 kebobolan', cls: 'chip', top: 330, slot: 'b' }] },
+    s07: { align: 'right', items: [{ t: 31.2, txt: 'Lima belas poin', cls: 'line', top: 150, size: 84 }, { t: 32.7, txt: 'Sudah pasti juara Grup E', cls: 'chip', top: 270, slot: 'b' }] },
+    s08: { align: 'center', items: [{ t: 36.8, txt: 'Tinggal satu laga, di Vietnam', cls: 'line', top: 150, size: 74 }, { t: 37.6, txt: '2 Des · tandang ke Viettel', cls: 'chip', top: 350, slot: 'b' },
+      { t: 41.3, txt: 'Bisa, atau kepeleset? Tulis di komentar', cls: 'line gold', top: 350, size: 56, slot: 'b' }] },
+  };
+  const SFX = [
+    { t: 0.3, file: 'sfx_duk.wav', vol: 0.15 }, { t: 2.4, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: 2.85, file: 'sfx_crack.wav', vol: 0.15 },
+    { t: 6.6, file: 'sfx_whoosh.wav', vol: 0.15 },
+    { t: BEAT.goal6, file: 'sfx_duk.wav', vol: 0.15 }, { t: BEAT.goal6 + 0.8, file: 'sfx_success.wav', vol: 0.14 },
+    { t: BEAT.seoul37, file: 'sfx_glitch.wav', vol: 0.14 },
+    { t: BEAT.goal41, file: 'sfx_duk.wav', vol: 0.15 }, { t: BEAT.goal41 + 0.8, file: 'sfx_success.wav', vol: 0.14 },
+    { t: BEAT.goal78, file: 'sfx_duk.wav', vol: 0.15 }, { t: BEAT.goal78 + 0.8, file: 'sfx_success.wav', vol: 0.15 },
+    { t: 30.6, file: 'sfx_whoosh.wav', vol: 0.14 },
+    { t: 31.6, file: 'sfx_duk.wav', vol: 0.15 }, ...[BEAT.cesar5, BEAT.sek47, BEAT.pen45, BEAT.sek90].flatMap(t => [{ t: t + .8, file: 'sfx_duk.wav', vol: 0.14 }, { t: t + 1.0, file: 'sfx_success.wav', vol: 0.13 }]),
+    { t: BEAT.six, file: 'sfx_pop.wav', vol: 0.15 }, ...[BEAT.goal6, BEAT.seoul37, BEAT.goal41, BEAT.goal41 - .82, BEAT.goal78, BEAT.goal78 - 1.42, BEAT.cesar5, BEAT.cesar5 - .82, BEAT.sek47, BEAT.pen45, BEAT.sek90].map(t => ({ t, file: 'sfx_tap.wav', vol: 0.14 })), { t: 31.8, file: 'sfx_twinkle.wav', vol: 0.13 }, { t: BEAT.six + .3, file: 'sfx_twinkle.wav', vol: 0.13 }, { t: BEAT.cta, file: 'sfx_click.wav', vol: 0.14 },
+  ];
+  /* =================== akhir bagian EDIT =================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.002,0.003,0.006,0.201,0.413,0.554,0.531,0.595,0.652,0.451,0.464,0.383,0.35,0.436,0.385,0.243,0.147,0.304,0.354,0.228,0.132,0.229,0.174,0.175,0.223,0.135,0.108,0.126,0.088,0.216,0.278,0.214,0.143,0.069,0.042,0.028,0.013,0.001,0,0,0.006,0.156,0.466,0.561,0.481,0.555,0.664,0.523,0.471,0.159,0.331,0.535,0.403,0.473,0.45,0.365,0.335,0.343,0.279,0.26,0.235,0.148,0.056,0.018,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.011,0.047,0.136,0.459,0.625,0.578,0.487,0.523,0.541,0.603,0.458,0.417,0.53,0.312,0.353,0.359,0.362,0.293,0.359,0.473,0.585,0.499,0.356,0.197,0.023,0.003,0,0,0,0.054,0.212,0.471,0.354,0.355,0.184,0.352,0.479,0.401,0.386,0.364,0.347,0.131,0.027,0.163,0.318,0.264,0.046,0.041,0.028,0.175,0.383,0.309,0.327,0.342,0.368,0.427,0.492,0.35,0.205,0.086,0.164,0.325,0.341,0.228,0.073,0.093,0.137,0.119,0.239,0.286,0.146,0.189,0.192,0.134,0.362,0.39,0.323,0.236,0.152,0.1,0.083,0.039,0.014,0.009,0,0,0,0.001,0.306,0.472,0.237,0.173,0.545,0.457,0.319,0.127,0.181,0.168,0.432,0.496,0.495,0.217,0.029,0.012,0.139,0.186,0.083,0.02,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.003,0.141,0.198,0.503,0.583,0.552,0.482,0.338,0.096,0.094,0.525,0.438,0.211,0.234,0.461,0.325,0.063,0.063,0.378,0.485,0.386,0.197,0.191,0.166,0.028,0.089,0.442,0.557,0.395,0.368,0.401,0.482,0.496,0.506,0.528,0.444,0.123,0.013,0.014,0.063,0.264,0.353,0.366,0.358,0.207,0.087,0.075,0.061,0.012,0.001,0,0,0,0,0,0,0,0,0,0.001,0.03,0.081,0.148,0.22,0.496,0.54,0.544,0.587,0.672,0.675,0.419,0.174,0.157,0.418,0.382,0.153,0.544,0.291,0.027,0.36,0.492,0.501,0.484,0.499,0.46,0.455,0.477,0.474,0.328,0.086,0.015,0.042,0.209,0.159,0.103,0.064,0.072,0.05,0.011,0.01,0.001,0,0,0.004,0.197,0.379,0.174,0.037,0.415,0.494,0.574,0.659,0.541,0.481,0.494,0.55,0.419,0.379,0.461,0.428,0.187,0.153,0.484,0.481,0.483,0.404,0.367,0.37,0.288,0.126,0.025,0.007,0.002,0.002,0,0.002,0.053,0.11,0.097,0.185,0.113,0.112,0.234,0.265,0.313,0.212,0.202,0.199,0.113,0.008,0.182,0.384,0.411,0.324,0.501,0.439,0.505,0.46,0.518,0.631,0.555,0.566,0.453,0.264,0.138,0.095,0.082,0.032,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.01,0.099,0.317,0.403,0.444,0.497,0.551,0.631,0.703,0.638,0.379,0.029,0.008,0.004,0.002,0.28,0.494,0.266,0.18,0.403,0.455,0.172,0.034,0.279,0.453,0.422,0.153,0.145,0.401,0.514,0.471,0.122,0.02,0.099,0.252,0.137,0.076,0.072,0.034,0.009,0.001,0,0,0,0,0,0,0,0,0.09,0.172,0.159,0.132,0.545,0.799,0.515,0.055,0.039,0.264,0.59,0.45,0.389,0.3,0.075,0.007,0.254,0.615,0.574,0.127,0.017,0.037,0.335,0.428,0.499,0.444,0.444,0.416,0.315,0.36,0.449,0.414,0.453,0.456,0.478,0.53,0.548,0.498,0.382,0.234,0.048,0.15,0.303,0.324,0.037,0.054,0.328,0.418,0.418,0.361,0.292,0.388,0.333,0.19,0.181,0.159,0.123,0.07,0.055,0.017,0.01,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.005,0.167,0.357,0.513,0.677,0.673,0.128,0.076,0.456,0.252,0.527,0.635,0.667,0.657,0.356,0.056,0.182,0.521,0.46,0.339,0.387,0.411,0.447,0.578,0.581,0.457,0.363,0.23,0.184,0.151,0.336,0.359,0.372,0.367,0.339,0.235,0.122,0.206,0.415,0.438,0.364,0.114,0.019,0.063,0.212,0.13,0.082,0.038,0.025,0.019,0.009,0,0,0,0,0,0,0,0.002,0.015,0.263,0.437,0.471,0.244,0.41,0.768,0.522,0.07,0.479,0.352,0.203,0.023,0.288,0.697,0.565,0.466,0.376,0.41,0.556,0.536,0.365,0.244,0.468,0.473,0.235,0.188,0.182,0.247,0.47,0.458,0.432,0.468,0.441,0.303,0.064,0.01,0.348,0.34,0.328,0.168,0.165,0.164,0.23,0.408,0.105,0.019,0.028,0.28,0.362,0.381,0.424,0.452,0.462,0.501,0.492,0.401,0.366,0.3,0.27,0.202,0.112,0.075,0.109,0.082,0.282,0.399,0.284,0.025,0.012,0.137,0.554,0.487,0.4,0.453,0.508,0.557,0.557,0.505,0.396,0.375,0.342,0.325,0.258,0.239,0.259,0.511,0.518,0.494,0.422,0.425,0.503,0.475,0.462,0.457,0.487,0.547,0.574,0.524,0.386,0.045,0.071,0.29,0.449,0.545,0.568,0.517,0.591,0.413,0.255,0.111,0.059,0.03,0.024,0.009,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.028,0.203,0.345,0.552,0.625,0.499,0.477,0.41,0.214,0.214,0.348,0.668,0.744,0.676,0.392,0.412,0.392,0.213,0.072,0.237,0.511,0.206,0.023,0.009,0.004,0.259,0.452,0.275,0.465,0.522,0.399,0.302,0.24,0.29,0.501,0.472,0.489,0.414,0.34,0.061,0.071,0.285,0.352,0.251,0.276,0.152,0.01,0.065,0.274,0.3,0.32,0.292,0.248,0.263,0.172,0.076,0.053,0.03,0.018,0.005,0,0,0,0,0,0.001,0.013,0.032,0.071,0.32,0.451,0.541,0.357,0.037,0.016,0.122,0.467,0.46,0.477,0.496,0.238,0.28,0.394,0.249,0.272,0.36,0.252,0.072,0.052,0.283,0.383,0.404,0.326,0.288,0.294,0.188,0.078,0.063,0.027,0.014,0.003,0,0,0,0.01,0.091,0.162,0.381,0.617,0.617,0.409,0.838,0.663,0.62,0.612,0.557,0.522,0.62,0.542,0.287,0.427,0.805,0.606,0.544,0.429,0.455,0.604,0.514,0.387,0.508,0.598,0.358,0.187,0.17,0.271,0.427,0.177,0.014,0.07,0.388,0.499,0.432,0.402,0.372,0.125,0.042,0.181,0.468,0.468,0.499,0.536,0.521,0.419,0.425,0.219,0.355,0.466,0.515,0.537,0.39,0.068,0.057,0.253,0.18,0.26,0.363,0.292,0.149,0.264,0.421,0.467,0.437,0.362,0.386,0.217,0.104,0.081,0.082,0.053,0.006,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.004,0.142,0.398,0.483,0.364,0.518,0.478,0.35,0.18,0.359,0.392,0.416,0.168,0.129,0.048,0.004,0.043,0.359,0.461,0.477,0.381,0.322,0.206,0.1,0.077,0.067,0.04,0.012,0.003,0,0,0,0,0,0,0,0.272,0.751,0.778,0.327,0.322,0.172,0.147,0.364,0.365,0.042,0.067,0.125,0.107,0.466,0.568,0.53,0.259,0.533,0.579,0.41,0.068,0.06,0.594,0.535,0.323,0.189,0.144,0.02,0.031,0.442,0.591,0.293,0.108,0.104,0.333,0.474,0.44,0.492,0.307,0.473,0.368,0.194,0.112,0.096,0.232,0.3,0.57,0.551,0.258,0.022,0.009,0.003,0.001,0,0,0,0,0.001,0.387,0.561,0.361,0.237,0.33,0.433,0.472,0.419,0.314,0.431,0.466,0.271,0.15,0.14,0.2,0.243,0.141,0.167,0.134,0.204,0.172,0.151,0.166,0.291,0.346,0.185,0.152,0.097,0.298,0.298,0.043,0.043,0.195,0.234,0.241,0.28,0.378,0.362,0.32,0.194,0.148,0.149,0.291,0.207,0.062,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.004,0.262,0.829,0.701,0.461,0.472,0.51,0.582,0.663,0.559,0.399,0.178,0.169,0.222,0.39,0.451,0.296,0.024,0.011,0.263,0.458,0.451,0.391,0.371,0.438,0.315,0.151,0.197,0.28,0.275,0.216,0.251,0.243,0.204,0.121,0.06,0.052,0.068,0.069,0.043,0.015,0.01,0.007,0,0,0,0.001,0.089,0.143,0.342,0.271,0.072,0.065,0.259,0.39,0.44,0.301,0.032,0.012,0.142,0.292,0.35,0.311,0.218,0.136,0.094,0.074,0.06,0.016,0.01,0.003,0,0,0.001,0.092,0.372,0.384,0.393,0.482,0.391,0.415,0.469,0.434,0.395,0.452,0.568,0.592,0.424,0.275,0.238,0.201,0.146,0.14,0.146,0.147,0.319,0.263,0.113,0.304,0.28,0.143,0.206,0.295,0.317,0.386,0.248,0.283,0.296,0.21,0.253,0.213,0.174,0.22,0.121,0.104,0.249,0.352,0.391,0.443,0.406,0.327,0.174,0.123,0.089,0.042,0.005,0,0,0,0,0,0,0,0.054,0.422,0.334,0.217,0.217,0.2,0.618,0.397,0.143,0.185,0.362,0.553,0.502,0.29,0.221,0.208,0.142,0.626,0.634,0.498,0.437,0.343,0.238,0.104,0.058,0.041,0.016,0.002,0.001,0.001,0.005,0.124,0.487,0.126,0.132,0.645,0.217,0.101,0.327,0.122,0.013,0.239,0.544,0.51,0.693,0.577,0.313,0.234,0.2,0.541,0.231,0.096,0.192,0.531,0.529,0.535,0.682,0.572,0.245,0.383,0.534,0.324,0.027,0.329,0.257,0.572,0.537,0.325,0.203,0.15,0.31,0.538,0.477,0.305,0.278,0.127,0.113,0.013,0.006,0.001,0,0,0,0,0,0,0,0.07,0.616,0.92,0.516,0.677,0.563,0.224,0.193,0.105,0.531,0.4,0.07,0.334,0.485,0.456,0.515,0.452,0.354,0.285,0.152,0.05,0.351,0.238,0.132,0.026,0.005,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  // ================= dunia 3D (Three.js r128, satu renderer, tiga scene) =================
+  const W = 1080, H = 1920;
+  const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const R3 = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  R3.setSize(W, H); R3.setPixelRatio(1); R3.outputEncoding = THREE.sRGBEncoding;
+  R3.toneMapping = THREE.ACESFilmicToneMapping; R3.toneMappingExposure = 1.1;
+  R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.shadowMap.autoUpdate = true;
+  $('#gl').appendChild(R3.domElement);
+  const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return t; };
+  const glow = col => tex(256, 256, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+    r.addColorStop(0, col); r.addColorStop(.25, col.replace(/[\d.]+\)$/, '.45)')); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); });
+  const BALLTEX = tex(1024, 512, (g, w, h) => { g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); g.fillStyle = '#0D2D8B';
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 10; c++) { const cx = (c + (r % 2) * .5) * w / 10, cy = (r + .5) * h / 5, sz = 34 + 8 * Math.sin((r / 4) * Math.PI);
+      g.beginPath(); for (let k = 0; k < 5; k++) { const an = -Math.PI / 2 + k * 2 * Math.PI / 5; g.lineTo(cx + Math.cos(an) * sz * 1.6, cy + Math.sin(an) * sz); } g.closePath(); g.fill(); } });
+  const ballMat = () => new THREE.MeshPhysicalMaterial({ map: BALLTEX, roughness: .25, clearcoat: 1, clearcoatRoughness: .1 });
+  const grassStripes = (n, rep) => { const t = tex(512, 512, (g, w, h) => { for (let i = 0; i < n; i++) { g.fillStyle = i % 2 ? '#1E6631' : '#267B3D'; g.fillRect(0, i * h / n, w, h / n); } });
+    if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); } return t; };
+  const skyTex = (a, b, c) => tex(16, 512, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, a); l.addColorStop(.6, b); l.addColorStop(1, c); g.fillStyle = l; g.fillRect(0, 0, w, h); });
+  const fall = (t, t0, h0 = 16) => { const d = t - t0; if (d < 0) return { y: h0, sq: 1, hit: -1 }; if (d < .55) return { y: h0 * (1 - (d / .55) ** 2), sq: 1, hit: -1 };
+    const e = d - .55; return { y: .7 * Math.abs(Math.sin(e * 9)) * Math.exp(-e * 5), sq: 1 - .14 * Math.exp(-e * 10), hit: e }; };
+  const v3 = (a, b, k) => new THREE.Vector3(lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k));
+  const sparkT = glow('rgba(255,255,255,1)');
+  function makeBurst(scene, t0, pos, n, spd, cols, grav, life, size, hemi) {
+    const P = [];
+    for (let i = 0; i < n; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sparkT, color: cols[i % cols.length], transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      sp.visible = false; scene.add(sp);
+      const sd = t0 * 13.1 + i * 1.7, th = hash(sd) * Math.PI * 2, cz = hemi ? hash(sd + 3) : hash(sd + 3) * 2 - 1, r = Math.sqrt(1 - cz * cz), v = spd * (.45 + .55 * hash(sd + 5));
+      P.push({ sp, vx: r * Math.cos(th) * v, vy: cz * v, vz: r * Math.sin(th) * v }); }
+    return { t0, pos, P, grav, life, size };
+  }
+  function tickBurst(B, t) { const d = t - B.t0;
+    B.P.forEach(q => { const on = d >= 0 && d < B.life; q.sp.visible = on; if (!on) return;
+      q.sp.position.set(B.pos[0] + q.vx * d, B.pos[1] + q.vy * d - .5 * B.grav * d * d, B.pos[2] + q.vz * d);
+      const f = 1 - d / B.life; q.sp.material.opacity = f; q.sp.scale.setScalar(B.size * (.35 + .65 * f)); }); }
+
+  // ---------- pemain sepak bola low-poly (deterministik) ----------
+  const KITS = { persib: ['#0D2D8B', '#0A2470', '#0D2D8B'], seoul: ['#C8102E', '#141414', '#141414'], gkS: ['#F2C200', '#1A1A1A', '#F2C200'], gkP: ['#1FA34A', '#0E5A28', '#1FA34A'] };
+  const SKIN = new THREE.MeshStandardMaterial({ color: '#B98258', roughness: .7 }), HAIR = new THREE.MeshStandardMaterial({ color: '#141010', roughness: .9 });
+  const BOOT = new THREE.MeshStandardMaterial({ color: '#0B0B0B', roughness: .5 }), TRIM = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: .6 });
+  const BXM = (w, h, d, m, x, y, z, par) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.castShadow = true; par.add(o); return o; };
+  function makePlayer(scene, kit, seed) {
+    const [sh, pa, so] = kit.map(c => new THREE.MeshStandardMaterial({ color: c, roughness: .55 }));
+    const g = new THREE.Group(), b = new THREE.Group(); g.add(b); scene.add(g);
+    BXM(.5, .62, .28, sh, 0, 1.3, 0, b); BXM(.52, .06, .3, TRIM, 0, 1.6, 0, b); BXM(.52, .26, .3, pa, 0, .95, 0, b);
+    const head = new THREE.Group(); head.position.set(0, 1.64, 0); b.add(head);
+    const hm = new THREE.Mesh(new THREE.SphereGeometry(.17, 20, 14), SKIN); hm.position.y = .13; hm.castShadow = true; head.add(hm);
+    const hr = new THREE.Mesh(new THREE.SphereGeometry(.177, 20, 10, 0, Math.PI * 2, 0, Math.PI * .5), HAIR); hr.position.y = .15; head.add(hr);
+    const leg = sx => { const q = new THREE.Group(); q.position.set(sx * .13, .88, 0); b.add(q); BXM(.2, .5, .22, SKIN, 0, -.22, 0, q); BXM(.21, .34, .23, so, 0, -.62, 0, q); BXM(.22, .1, .32, BOOT, 0, -.83, -.05, q); return q; };
+    const arm = sx => { const q = new THREE.Group(); q.position.set(sx * .32, 1.56, 0); b.add(q); BXM(.16, .22, .18, sh, 0, -.1, 0, q); BXM(.12, .42, .13, SKIN, 0, -.4, 0, q); return q; };
+    return { g, b, head, lL: leg(-1), lR: leg(1), aL: arm(-1), aR: arm(1), seed, mats: [sh, pa, so] };
+  }
+  // s: { x, z, y, face, run, kick, up, roll, pitch(+ = condong ke depan), nod(+ = menunduk), vis }
+  function posePlayer(P, s, t) {
+    P.g.visible = s.vis !== false; if (!P.g.visible) return;
+    P.g.position.set(s.x, 0, s.z); P.g.rotation.y = s.face ?? Math.PI;
+    const r = s.run || 0, ph = t * 11 + P.seed * 2.1, sw = Math.sin(ph), up = s.up || 0, kk = s.kick || 0;
+    P.b.position.y = (s.y || 0) + r * .06 * Math.abs(Math.cos(ph));
+    P.b.rotation.set(-((s.pitch || 0) + r * .18), 0, s.roll || 0);
+    P.lL.rotation.x = sw * .9 * r; P.lR.rotation.x = -sw * .9 * r + kk;
+    P.aL.rotation.set(-sw * .7 * r, 0, -up * 2.7 - .12); P.aR.rotation.set(sw * .7 * r - kk * .4, 0, up * 2.7 + .12);
+    P.head.rotation.x = -(s.nod || 0);
+  }
+  const faceTo = (dx, dz) => Math.atan2(-dx, -dz);
+  const kickCurve = k => k < .55 ? -Math.sin(k / .55 * Math.PI / 2) : lerp(-1, 1.5, easeOut((k - .55) / .45));
+  const mv = (a, b, t0, t1, t) => { const k = clamp01((t - t0) / (t1 - t0)), e = ease3(k);
+    return { x: lerp(a[0], b[0], e), z: lerp(a[1], b[1], e), run: k > 0 && k < 1 ? Math.min(1, Math.sin(k * Math.PI) * 3) : 0, face: faceTo(b[0] - a[0], b[1] - a[1]) }; };
+
+  // ---------- C: skor raksasa ----------
+  const SC = new THREE.Scene(), camC = new THREE.PerspectiveCamera(38, W / H, .1, 400);
+  SC.add(new THREE.Mesh(new THREE.SphereGeometry(150, 32, 32), new THREE.MeshBasicMaterial({ map: skyTex('#02061C', '#0D2D8B', '#3C6FE0'), side: THREE.BackSide, fog: false })));
+  SC.fog = new THREE.Fog('#1A3A9A', 40, 120);
+  const groundC = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ map: grassStripes(8, 8), roughness: .95 }));
+  groundC.rotation.x = -Math.PI / 2; groundC.receiveShadow = true; SC.add(groundC);
+  const lineM = new THREE.MeshBasicMaterial({ color: '#E8F0FF' });
+  const circC = new THREE.Mesh(new THREE.RingGeometry(9, 9.25, 128), lineM); circC.rotation.x = -Math.PI / 2; circC.position.y = .02; SC.add(circC);
+  const halfC = new THREE.Mesh(new THREE.PlaneGeometry(200, .25), lineM); halfC.rotation.x = -Math.PI / 2; halfC.position.y = .02; SC.add(halfC);
+  SC.add(new THREE.HemisphereLight('#9DB7FF', '#0B2A16', .55));
+  const keyC = new THREE.SpotLight('#FFFFFF', 2.6, 120, .6, .5, 1); keyC.position.set(-14, 30, 22); keyC.castShadow = true; keyC.shadow.mapSize.set(2048, 2048); SC.add(keyC);
+  const rimC = new THREE.PointLight('#2E6BFF', 4, 40); rimC.position.set(10, 8, -8); SC.add(rimC);
+  const yelC = new THREE.PointLight('#FFD23F', 1.5, 30); yelC.position.set(-10, 4, 6); SC.add(yelC);
+  const shieldS = new THREE.Shape(); shieldS.moveTo(0, 2); shieldS.lineTo(1.6, 1.6); shieldS.lineTo(1.4, -.6); shieldS.quadraticCurveTo(0, -2, 0, -2); shieldS.quadraticCurveTo(0, -2, -1.4, -.6); shieldS.lineTo(-1.6, 1.6); shieldS.closePath();
+  const shield = new THREE.Mesh(new THREE.ExtrudeGeometry(shieldS, { depth: .35, bevelEnabled: true, bevelSize: .08, bevelThickness: .08, bevelSegments: 4 }), new THREE.MeshPhysicalMaterial({ color: '#C8102E', roughness: .35, clearcoat: 1 }));
+  shield.castShadow = true; shield.scale.setScalar(.7); SC.add(shield);
+  const CONF = [], CC = ['#FFFFFF', '#2E6BFF', '#FFD23F', '#0D2D8B'];
+  for (let i = 0; i < 160; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(.22, .36), new THREE.MeshStandardMaterial({ color: CC[i % 4], side: THREE.DoubleSide, roughness: .5, metalness: .2 }));
+    m.userData = { x: (hash(i) * 2 - 1) * 14, y: 1 + hash(i + 50) * 14, z: (hash(i + 90) * 2 - 1) * 10 - 2, s: hash(i + 7) * 6 }; SC.add(m); CONF.push(m); }
+  const ballC = new THREE.Mesh(new THREE.SphereGeometry(.5, 64, 48), ballMat()); ballC.castShadow = true; SC.add(ballC);
+  const dustT = glow('rgba(220,232,255,1)'), DUST = [];
+  for (let i = 0; i < 14; i++) { const d = new THREE.Sprite(new THREE.SpriteMaterial({ map: dustT, transparent: true, opacity: 0, depthWrite: false })); SC.add(d); DUST.push(d); }
+  const PC = [0, 1, 2, 3, 4].map(i => makePlayer(SC, KITS.persib, 30 + i)), SCP = [0, 1].map(i => makePlayer(SC, KITS.seoul, 40 + i));
+  const BACK = [-4, -2, 0, 2, 4].map((x, i) => [x, -8.5 - (i % 2) * .8]);
+  const ballC2 = new THREE.Mesh(new THREE.SphereGeometry(.22, 48, 32), ballMat()); ballC2.castShadow = true; SC.add(ballC2);
+  const FRONT = { 1: [-2.4, 4.2], 2: [0, 5.4], 3: [2.4, 4.2] }, SCAT = { 1: [-3.6, 6], 2: [3.4, 6.4], 3: [-3.4, 2.8] };
+  const PASSES = [[24.9, 1, 2], [25.5, 2, 3], [26.1, 3, 2]], VOLLEY = 26.8, JUG = [2.4, 5], JT = 41.6;
+  const footC = i => [FRONT[i][0], FRONT[i][1] + .3];
+  function ballC2At(t) {
+    if (t >= 24.7 && t < VOLLEY + .5) {
+      if (t >= VOLLEY) { const k = (t - VOLLEY) / .5, A = footC(2); return [A[0], .22 + 32 * k * k + 3 * k, A[1] - 2 * k]; }
+      let hold = footC(1);
+      for (const [t0, a, b] of PASSES) { if (t >= t0 && t < t0 + .5) { const k = (t - t0) / .5, A = footC(a), B = footC(b); return [lerp(A[0], B[0], k), .22 + .2 * Math.sin(k * Math.PI), lerp(A[1], B[1], k)]; } if (t >= t0 + .5) hold = footC(b); }
+      return [hold[0], .22, hold[1]];
+    }
+    if (t >= JT) { const ph = (t - JT) * 4.4; return [JUG[0] + .05 * Math.sin(ph * .5), .3 + 1.15 * Math.abs(Math.sin(ph)), JUG[1] + .35]; }
+    return null;
+  }
+  function tickPlayersC(t) {
+    const second = t >= ST(4), bc = second ? ballC2At(t) : null;
+    ballC2.visible = !!bc; if (bc) { ballC2.position.set(bc[0], bc[1], bc[2]); ballC2.rotation.set(t * 8, t * 3, 0); }
+    PC.forEach((P, i) => {
+      const H = BACK[i]; let s = { x: H[0] + Math.sin(t * 1.3 + i) * .12, z: H[1], face: Math.PI, run: 0 };
+      const jump = (t0, t1, amp) => { if (t >= t0 && t < t1) { s.y = Math.abs(Math.sin((t - t0) * 6.5 + i * .9)) * amp; s.up = .9; } };
+      if (!second) jump(.1, ST(2), .5);
+      else {
+        if (t >= ST(7) - .1 && t < BEAT.six) { s.nod = -.25; s.up = .3; }
+        jump(32.0, ST(7), .6);
+        if (!(i === 2 && t >= 41.0)) { jump(BEAT.six + .05, JT, .6); jump(JT, DURATION + 1, .25); }
+        if ([1, 2, 3].includes(i) && t >= ST(5) - .2 && t < ST(6) + 1.0) {
+          let m;
+          if (t < 24.7) m = mv(H, FRONT[i], ST(5) - .2, 24.7, t);
+          else if (t < 27.0) { const F = FRONT[i]; m = { x: F[0], z: F[1], run: 0, face: bc ? faceTo(bc[0] - F[0], bc[2] - F[1]) : Math.PI }; }
+          else if (t < ST(6)) m = mv(FRONT[i], SCAT[i], 27.0, 27.6, t);
+          else m = mv(SCAT[i], H, ST(6), ST(6) + .95, t);
+          s = { ...s, ...m, y: 0, up: 0 };
+          let kk = 0;
+          PASSES.forEach(([t0, a]) => { if (a === i && t > t0 - .22 && t < t0 + .2) kk = kickCurve(clamp01((t - t0 + .22) / .24)) * (t > t0 + .02 ? Math.max(0, 1 - (t - t0 - .02) / .18) : 1); });
+          if (i === 2 && t > VOLLEY - .25 && t < VOLLEY + .3) kk = 1.2 * kickCurve(clamp01((t - VOLLEY + .25) / .27)) * (t > VOLLEY + .02 ? Math.max(0, 1 - (t - VOLLEY - .02) / .28) : 1);
+          s.kick = kk;
+          if (t > 27.6 && t < ST(6)) { s.face = Math.PI; s.up = .5; s.nod = -.25; }
+        }
+        if (i === 2 && t >= 41.0) {
+          s = t < JT ? { ...mv(H, JUG, 40.0, JT, t) } : { x: JUG[0], z: JUG[1], face: Math.PI, run: 0 };
+          if (t >= JT) s.kick = .8 * Math.pow(Math.cos((t - JT) * 4.4), 8);
+        }
+      }
+      posePlayer(P, s, t);
+    });
+    SCP.forEach((P, j) => {
+      const vis = (t >= ST(1) - .6 && t < ST(2)) || (t >= ST(4) && t < ST(5));
+      if (!vis) { P.g.visible = false; return; }
+      const X = j ? 3.4 : -3.4, Z = -1.5; let s = { x: X, z: Z, face: Math.PI, run: 0, nod: .35 };
+      if (t < ST(2)) { Object.assign(s, mv([X * 1.9, Z], [X, Z], ST(1) - .6, ST(1) + .1, t)); if (t > ST(1) + .1) s.face = Math.PI; }
+      [ST(1) + .25, j ? BEAT.drop4 : BEAT.drop0].forEach(h => { const d = t - h;
+        if (d >= 0 && d < 1.6) { const ang = 1.45 * easeOut(clamp01(d / .3)) * (1 - ease3(clamp01((d - 1.0) / .55))); s.pitch = -ang; s.run = 0; s.up = .4 * ang; } });
+      posePlayer(P, s, t);
+    });
+  }
+  const SHOCK = new THREE.Mesh(new THREE.RingGeometry(.92, 1, 96), new THREE.MeshBasicMaterial({ color: '#BFD4FF', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  SHOCK.rotation.x = -Math.PI / 2; SHOCK.position.y = .04; SC.add(SHOCK);
+  const IMPACTS = [[.3, 0], [ST(1) + .25, 0], [BEAT.drop0, -2.3], [BEAT.drop4, 2.3], [27.3, 0], [31.6, 0], [BEAT.six, 0]];
+  const BURSTS_C = [
+    ...IMPACTS.map(([tt, x]) => makeBurst(SC, tt, [x, .2, .4], 28, 6, ['#FFFFFF', '#8FB4FF', '#FFD23F'], 10, .9, .45, true)),
+    makeBurst(SC, 31.8, [-4, 7, -8], 60, 6, ['#2E6BFF', '#FFFFFF', '#FFD23F'], 3, 1.7, 1.1, false),
+    makeBurst(SC, 32.2, [4, 7.5, -9], 60, 6, ['#FFFFFF', '#2E6BFF'], 3, 1.7, 1.1, false),
+    makeBurst(SC, BEAT.six + .2, [0, 8, -10], 70, 7, ['#FFD23F', '#FFFFFF', '#2E6BFF'], 3, 1.9, 1.2, false),
+    makeBurst(SC, BEAT.six + .7, [-5, 7, -8], 60, 6, ['#2E6BFF', '#FFD23F'], 3, 1.8, 1.1, false),
+    makeBurst(SC, BEAT.six + 1.2, [5, 7.5, -9], 60, 6, ['#FFFFFF', '#FFD23F'], 3, 1.8, 1.1, false),
+  ];
+  const scoreBlue = new THREE.MeshPhysicalMaterial({ color: '#1A47D6', roughness: .22, metalness: .15, clearcoat: 1, clearcoatRoughness: .08 });
+  const scoreSide = new THREE.MeshPhysicalMaterial({ color: '#0D2D8B', roughness: .35, metalness: .2, clearcoat: .6 });
+  const scoreYel = new THREE.MeshPhysicalMaterial({ color: '#FFD23F', roughness: .25, metalness: .2, clearcoat: 1 });
+  let m55 = null, m31 = null; const ITEMS = [];
+  function buildScores(font) {
+    const mk = (txt, mats) => { const g = new THREE.TextGeometry(txt, { font, size: 2.8, height: 1.1, curveSegments: 10, bevelEnabled: true, bevelThickness: .18, bevelSize: .1, bevelSegments: 6 });
+      g.computeBoundingBox(); g.translate(-(g.boundingBox.max.x + g.boundingBox.min.x) / 2, 0, -.55); const m = new THREE.Mesh(g, mats); m.castShadow = true; SC.add(m); return m; };
+    m55 = mk('5/5', [scoreBlue, scoreSide]); m31 = mk('3-1', [scoreBlue, scoreSide]);
+    const add = (txt, mats, x, sc, land, out) => { const m = mk(txt, mats); m.visible = false; ITEMS.push({ m, x, sc, land, out }); };
+    add('1-0', [scoreBlue, scoreSide], -2.3, .6, BEAT.drop0, ST(5) - .25);
+    add('3-1', [scoreBlue, scoreSide], 2.3, .6, BEAT.drop4, ST(5) - .25);
+    add('9-2', [scoreBlue, scoreSide], 0, 1, 27.3, ST(6) - .25);
+    add('15', [scoreBlue, scoreSide], 0, 1.2, 31.6, BEAT.six - .3);
+    add('6/6?', [scoreYel, scoreSide], 0, .9, BEAT.six, 1e9);
+  }
+  const CK = [
+    { t: 0, a: -.35, d: 26, x: 0, y: 2.3, h: 4.6 }, { t: 1.0, a: -.12, d: 21, x: 0, y: 2.1, h: 2.6 },
+    { t: ST(1) - .4, a: .28, d: 21, x: 0, y: 2.2, h: 3.4 }, { t: ST(1) + .7, a: .08, d: 17.5, x: .3, y: 1.8, h: 1.5 },
+    { t: ST(2) - .8, a: -.05, d: 16, x: .8, y: 1.6, h: 1.7 },
+    { t: ST(4) + .2, a: -.5, d: 22, x: -1, y: 2, h: 5.2 }, { t: BEAT.drop0 + .4, a: -.38, d: 15, x: -2.3, y: 1.5, h: 1.8 },
+    { t: BEAT.drop4 - .4, a: .05, d: 18, x: 0, y: 1.8, h: 2.6 }, { t: BEAT.drop4 + .4, a: .42, d: 15, x: 2.3, y: 1.5, h: 1.8 },
+    { t: ST(5) + .3, a: -.25, d: 23, x: 0, y: 2.4, h: 4.2 }, { t: 27.7, a: .18, d: 18.5, x: 0, y: 2.1, h: 1.7 },
+    { t: ST(6) + .3, a: -.32, d: 25, x: 0, y: 3, h: 6.2 }, { t: 32.0, a: .22, d: 18.5, x: 0, y: 2.6, h: 1.9 },
+    { t: BEAT.six - .5, a: -.12, d: 29, x: 0, y: 3, h: 7.2 }, { t: BEAT.six + .6, a: 0, d: 21, x: 0, y: 2.4, h: 2.2 },
+    { t: DURATION, a: .3, d: 22, x: 0, y: 2.6, h: 3 }];
+  const camAtC = t => { let A = CK[0], B = CK[0], e = 0;
+    for (let j = 1; j < CK.length; j++) if (t >= CK[j - 1].t) { A = CK[j - 1]; B = CK[j]; e = ease3(clamp01((t - A.t) / (B.t - A.t))); }
+    const k = {}; ['a', 'd', 'x', 'y', 'h'].forEach(n => k[n] = lerp(A[n], B[n], e));
+    camC.position.set(k.x + Math.sin(k.a) * k.d, k.h + Math.sin(t * .9) * .05, Math.cos(k.a) * k.d); camC.lookAt(k.x, k.y, 0);
+    keyC.position.x = -14 + Math.sin(t * .45) * 10; };
+  const spinOf = (t, land) => { const pre = land - t; return pre > 0 && pre < .6 ? (pre / .55) * Math.PI * 1.2 : 0; };
+  function tickC(t) {
+    camAtC(t); BURSTS_C.forEach(b => tickBurst(b, t)); tickPlayersC(t);
+    CONF.forEach(m => { const u = m.userData; m.position.set(u.x + Math.sin(t * .7 + u.s) * .4, u.y - ((t * .6 + u.s) % 3) * .2, u.z); m.rotation.set(t * 1.3 + u.s, t * .9 + u.s * 2, u.s); });
+    const exitT = ST(1) - .25, f55 = fall(t, -.25), f31 = fall(t, ST(1) - .3);
+    if (m55) { const e = Math.max(0, t - exitT); m55.position.set(e * 4, f55.y + 60 * (e / .6) ** 2, -e * 6); m55.rotation.set(-e * .8, -.32 + Math.sin(t * .4) * .03 + spinOf(t, .3), e * .5); m55.scale.set(1, f55.sq, 1); m55.visible = m55.position.y < 45; }
+    if (m31) { m31.position.set(0, f31.y, 0); m31.rotation.y = -.32 + Math.sin(t * .4) * .03 + spinOf(t, ST(1) + .25); m31.scale.set(1, f31.sq, 1); m31.visible = t > ST(1) - .35 && t < ST(2); }
+    const k = easeOut(clamp01(f31.hit / .55));
+    shield.visible = t > ST(1) - .3 && t < ST(2); shield.position.set(4.9, lerp(1.45, .35, k), 2.4); shield.rotation.set(lerp(0, -Math.PI / 2 + .12, k * k), 0, lerp(.1, .7, k));
+    const dustAt = (hit, i) => { if (hit < 0 || hit > 1.2) return null; const a = i / DUST.length * Math.PI * 2, r = 2 + hit * 6; return { x: Math.cos(a) * r * 1.4, z: Math.sin(a) * r * .6, s: 1.5 + hit * 4, o: .5 * (1 - hit / 1.2) }; };
+    const hits = [{ h: f55.hit, x: 0 }, { h: f31.hit, x: 0 }];
+    ITEMS.forEach((it, j) => { const f = fall(t, it.land - .55), e = Math.max(0, t - it.out);
+      it.m.position.set(it.x + e * 4, f.y + 60 * (e / .6) ** 2, -e * 6);
+      it.m.rotation.set(-e * .8, -.25 + Math.sin(t * .4 + j) * .04 + spinOf(t, it.land), e * .5);
+      it.m.scale.set(it.sc, it.sc * f.sq, it.sc);
+      it.m.visible = t >= ST(4) && t > it.land - .6 && it.m.position.y < 45;
+      if (t < it.out) hits.push({ h: f.hit, x: it.x }); });
+    const hb = hits.filter(o => o.h >= 0 && o.h <= 1.2).sort((a, b) => a.h - b.h)[0], hitNow = hb ? hb.h : -1, hitX = hb ? hb.x : 0;
+    SHOCK.visible = hitNow >= 0 && hitNow < .8;
+    if (SHOCK.visible) { SHOCK.position.x = hitX; SHOCK.scale.setScalar(1 + easeOut(hitNow / .8) * 13); SHOCK.material.opacity = .8 * (1 - hitNow / .8); }
+    const shC = hitNow >= 0 && hitNow < .7 ? Math.exp(-hitNow * 7) * .22 : 0;
+    camC.position.x += shC * Math.sin(t * 73); camC.position.y += shC * Math.cos(t * 59);
+    rimC.intensity = 4 + 8 * (hitNow >= 0 && hitNow < .6 ? 1 - hitNow / .6 : 0);
+    const kb = clamp01((t - (ST(2) - .75)) / .75), fwC = new THREE.Vector3(); camC.getWorldDirection(fwC);
+    ballC.visible = kb > 0 && t < ST(2); ballC.position.lerpVectors(new THREE.Vector3(1.2, .5, 3), camC.position.clone().addScaledVector(fwC, .75), kb * kb); ballC.rotation.set(-t * 9, t * 3, 0);
+    DUST.forEach((d, i) => { const D = dustAt(hitNow, i); d.material.opacity = D ? D.o : 0; if (D) { d.position.set(D.x + hitX, .6, D.z); d.scale.setScalar(D.s); } });
+  }
+
+  // ---------- A: stadion GBLA ----------
+  const SA = new THREE.Scene(), camA = new THREE.PerspectiveCamera(40, W / H, .1, 500);
+  SA.background = new THREE.Color('#040A24'); SA.fog = new THREE.FogExp2('#0B1C52', .0055);
+  const pitchT = tex(1024, 1536, (g, w, h) => { for (let i = 0; i < 18; i++) { g.fillStyle = i % 2 ? '#1E6631' : '#267B3D'; g.fillRect(0, i * h / 18, w, h / 18); }
+    g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 7; g.strokeRect(30, 30, w - 60, h - 60); g.beginPath(); g.moveTo(30, h / 2); g.lineTo(w - 30, h / 2); g.stroke();
+    g.beginPath(); g.arc(w / 2, h / 2, 130, 0, 7); g.stroke(); g.strokeRect(w / 2 - 240, 30, 480, 240); g.strokeRect(w / 2 - 110, 30, 220, 90);
+    g.beginPath(); g.arc(w / 2, 270, 90, .25 * Math.PI, .75 * Math.PI); g.stroke(); });
+  const pitch = new THREE.Mesh(new THREE.PlaneGeometry(70, 105), new THREE.MeshStandardMaterial({ map: pitchT, roughness: .92 })); pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; SA.add(pitch);
+  const outerA = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: '#123C22', roughness: 1 })); outerA.rotation.x = -Math.PI / 2; outerA.position.y = -.02; SA.add(outerA);
+  const whiteA = new THREE.MeshStandardMaterial({ color: '#F4F7FF', roughness: .35, metalness: .1 });
+  const goal = new THREE.Group(); goal.position.set(0, 0, -52.2); SA.add(goal);
+  [[-3.66, 1.22, 0, .12, 2.44, .12], [3.66, 1.22, 0, .12, 2.44, .12], [0, 2.44, 0, 7.44, .12, .12]].forEach(([x, y, z, a, b, c]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), whiteA); m.position.set(x, y, z); m.castShadow = true; goal.add(m); });
+  const net = new THREE.Mesh(new THREE.PlaneGeometry(7.3, 2.4, 30, 10), new THREE.MeshBasicMaterial({ color: '#DDE6FF', wireframe: true, transparent: true, opacity: .4 })); net.position.set(0, 1.2, -1.6); goal.add(net);
+  const netBase = net.geometry.attributes.position.array.slice();
+  const standM = new THREE.MeshStandardMaterial({ color: '#0A1440', roughness: .9 });
+  [[0, -100, 170, 0], [-82, 0, 190, Math.PI / 2], [82, 0, 190, -Math.PI / 2], [0, 100, 170, Math.PI]].forEach(([x, z, w, ry]) => { const st = new THREE.Mesh(new THREE.BoxGeometry(w, 30, 22), standM); st.position.set(x, 12, z); st.rotation.y = ry; SA.add(st); });
+  const NCR = 5200, cpos = new Float32Array(NCR * 3), ccol = new Float32Array(NCR * 3), CPAL = [[.55, .75, 1], [1, 1, 1], [.18, .42, 1], [1, .85, .3]];
+  for (let i = 0; i < NCR; i++) { const sd = i % 4, u = hash(i) * 2 - 1, v = hash(i + 9e3); let x, z; const y = 2 + v * 26, dp = 10 + v * 14;
+    if (sd === 0) { x = u * 72; z = -66 - dp; } else if (sd === 1) { x = -48 - dp; z = u * 80; } else if (sd === 2) { x = 48 + dp; z = u * 80; } else { x = u * 72; z = 66 + dp; }
+    cpos.set([x, y, z], i * 3); ccol.set(CPAL[hash(i + 77) < .62 ? 0 : hash(i + 5) < .5 ? 1 : hash(i + 3) < .85 ? 2 : 3], i * 3); }
+  const crowdG = new THREE.BufferGeometry(); crowdG.setAttribute('position', new THREE.BufferAttribute(cpos, 3)); crowdG.setAttribute('color', new THREE.BufferAttribute(ccol, 3));
+  const crowdM = new THREE.PointsMaterial({ size: .9, vertexColors: true, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false });
+  SA.add(new THREE.Points(crowdG, crowdM));
+  const smokeT = glow('rgba(60,110,255,1)'), SMOKE = [];
+  for (let i = 0; i < 26; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeT, transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending }));
+    sp.position.set((hash(i + 400) * 2 - 1) * 60, 14 + hash(i + 401) * 10, -70 - hash(i + 402) * 8); sp.scale.setScalar(16 + hash(i + 403) * 18); SA.add(sp); SMOKE.push(sp); }
+  const lampT = glow('rgba(234,243,255,1)'), SPOTS = [];
+  [[-44, -62], [44, -62], [-44, 62], [44, 62]].forEach(([x, z], k) => { const tw = new THREE.Mesh(new THREE.BoxGeometry(1.2, 44, 1.2), standM); tw.position.set(x, 22, z); SA.add(tw);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(9, 4, .6), new THREE.MeshBasicMaterial({ color: '#F2F7FF' })); head.position.set(x, 45, z); head.lookAt(0, 0, 0); SA.add(head);
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: lampT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.copy(head.position); sp.scale.setScalar(34); SA.add(sp);
+    const L = new THREE.SpotLight('#EAF3FF', 2.2, 220, .55, .6, 1.2); L.position.copy(head.position); L.target.position.set(0, 0, -40); L.castShadow = k < 2; L.shadow.mapSize.set(1024, 1024); SA.add(L, L.target); SPOTS.push(L); });
+  const hemiA = new THREE.HemisphereLight('#3A5BCC', '#0A1A12', .45); SA.add(hemiA);
+  const ballA = new THREE.Mesh(new THREE.SphereGeometry(.34, 64, 48), ballMat()); ballA.castShadow = true; ballA.scale.setScalar(.65); SA.add(ballA);
+  const rimA = new THREE.PointLight('#2E6BFF', 3, 6); SA.add(rimA);
+  // tiap gol: bola jatuh ke titik tendang, ditendang, masuk jaring. 37' = lampu merah (gol Seoul).
+  const KICKS = [{ t: BEAT.goal6, sx: -6, gx: 2.2, lead: .3, team: 'persib' }, { t: BEAT.seoul37, sx: 3, gx: -2.6, lead: .8, team: 'seoul' },
+    { t: BEAT.goal41, sx: 5, gx: -2.4, lead: 1.0, team: 'persib' }, { t: BEAT.goal78, sx: -1, gx: 2.6, lead: 1.6, team: 'persib' },
+    { t: BEAT.cesar5, sx: -4, gx: 2.5, lead: 1.0, team: 'persib' }, { t: BEAT.sek47, sx: 4, gx: -2.6, lead: .3, team: 'persib', opp: 'melb' },
+    { t: BEAT.pen45, sx: 0, gx: 2.7, lead: .3, team: 'persib', opp: 'viettel' }, { t: BEAT.sek90, sx: -3, gx: -2.4, lead: .3, team: 'persib', opp: 'melb' }];
+  const PA = { P: [0, 1, 2].map(i => makePlayer(SA, KITS.persib, i)), S: [0, 1, 2].map(i => makePlayer(SA, KITS.seoul, 10 + i)), gkS: makePlayer(SA, KITS.gkS, 20), gkP: makePlayer(SA, KITS.gkP, 21) };
+  const ALLA = [...PA.P, ...PA.S, PA.gkS, PA.gkP];
+  const OPPKIT = { seoul: KITS.seoul, melb: ['#0A1F44', '#FFFFFF', '#0A1F44'], viettel: ['#D52B1E', '#D52B1E', '#D52B1E'] };
+  const setKit = (P, kit) => P.mats.forEach((m, i) => m.color.set(kit[i]));
+  const KSEL = t => { let K = KICKS[0]; KICKS.forEach(k => { if (t >= k.t - k.lead) K = k; }); return K; };
+  const kgeo = K => { const sg = K.sx < 0 ? 1 : -1, pass = K.lead >= 1, L = Math.min(1, K.lead);
+    return { sg, pass, spot: [K.sx, -40], ps: [K.sx + 6 * sg, -46], ss: pass ? [K.sx - 3.5 * sg, -37.5] : [K.sx - 2.5 * sg * L, -40 + 2.2 * L], tp: -K.lead }; };
+  function stateA(K, d, t) {
+    const G = kgeo(K), sg = G.sg, atk = K.team === 'seoul' ? PA.S : PA.P, dfn = K.team === 'seoul' ? PA.P : PA.S, gk = K.team === 'seoul' ? PA.gkP : PA.gkS;
+    const st = new Map(), after = [G.spot[0] + (K.gx - G.spot[0]) * .1, -41.4], celeb = [K.sx - 4 * sg, -35.8];
+    const jumpY = (d0, ph) => d > d0 ? Math.abs(Math.sin((d - d0) * 6.2 + ph)) * .45 : 0;
+    let s0 = d < -.05 ? mv(G.ss, G.spot, G.tp, -.05, d) : d < .9 ? mv(G.spot, after, -.05, .6, d) : mv(after, celeb, .9, 2.0, d);
+    s0.kick = d > -.3 && d < .5 ? kickCurve(clamp01((d + .3) / .35)) * (d > .05 ? Math.max(0, 1 - (d - .05) / .45) : 1) : 0;
+    if (d > .9) { s0.up = .8; if (d > 2) { s0.y = jumpY(2, 0); s0.run = 0; s0.face = Math.PI; } }
+    st.set(atk[0], s0);
+    const pEnd = G.pass ? [G.ps[0] - 2 * sg, -44] : [K.sx + 2.5 * sg, -42];
+    let s1 = G.pass ? (d < G.tp + .2 ? { x: G.ps[0], z: G.ps[1], run: 0, face: faceTo(G.spot[0] - G.ps[0], G.spot[1] - G.ps[1]) } : mv(G.ps, pEnd, G.tp + .2, .8, d)) : mv([K.sx + 4 * sg, -44.5], pEnd, G.tp, .6, d);
+    if (G.pass && d < G.tp + .4) s1.kick = kickCurve(clamp01((d - G.tp) / .2)) * (d > G.tp + .2 ? Math.max(0, 1 - (d - G.tp - .2) / .2) : 1);
+    if (d > 1.0) { s1 = mv(pEnd, [celeb[0] + .9 * sg, celeb[1] - .4], 1.0, 2.1, d); s1.up = .9; if (d > 2.1) { s1.y = jumpY(2.1, 1); s1.run = 0; s1.face = Math.PI; } }
+    st.set(atk[1], s1);
+    const a2 = [K.sx + 7.5 * sg, -41]; let s2 = { x: a2[0] + Math.sin(t * 1.3) * .3, z: a2[1], run: .35, face: faceTo(-sg, -1) };
+    if (d > 1.1) { s2 = mv(a2, [celeb[0] - .9 * sg, celeb[1] + .2], 1.1, 2.3, d); s2.up = .9; if (d > 2.3) { s2.y = jumpY(2.3, 2); s2.run = 0; s2.face = Math.PI; } }
+    st.set(atk[2], s2);
+    [[[K.sx + 2.2 * sg, -45], [K.sx + .9 * sg, -41.6], G.tp], [[K.sx - .6 * sg, -47.5], [K.sx + .3 * sg, -43], G.tp + .1]].forEach(([a, b, t0], j) => {
+      const q = mv(a, b, t0, .3, d); if (d > .9) { q.up = .85; q.nod = .35; q.run = 0; q.face = faceTo(K.gx - b[0], -53 - b[1]); } st.set(dfn[j], q); });
+    const pst = [K.gx > 0 ? -2.9 : 2.9, -51.1];
+    st.set(dfn[2], { x: pst[0] + Math.sin(t * 2.3) * .15, z: pst[1], face: Math.PI, run: 0, up: d > .9 ? .85 : 0, nod: d > .9 ? .4 : 0 });
+    const e = easeOut(clamp01((d - .05) / .45));
+    st.set(gk, d < .05 ? { x: Math.sin(t * 4) * .3, z: -51.6, face: Math.PI, run: 0, up: .25, pitch: .2 }
+      : { x: K.gx * .85 * e, z: -51.6, face: Math.PI, run: 0, y: .55 * Math.sin(e * Math.PI * .9) + .08, roll: 1.35 * e * Math.sign(K.gx), up: .95 * e });
+    return st;
+  }
+  const CAMX = [{ t: ST(2), x: -7 }, { t: BEAT.seoul37 - .4, x: 0 }, { t: BEAT.goal41 - 1.1, x: 6 }, { t: BEAT.goal78 - 1.1, x: -1.5 }, { t: BEAT.cesar5 - 1.6, x: -4 }, { t: BEAT.sek47 - .9, x: 3 }, { t: BEAT.pen45 - .9, x: 0 }, { t: BEAT.sek90 - .9, x: -2.5 }];
+  const BLUE = new THREE.Color('#3A5BCC'), RED = new THREE.Color('#C8102E'), FLASH = new THREE.Color('#7FA4FF');
+  function ballAt(t) {
+    const K = KSEL(t), G = kgeo(K), d = t - K.t, R = .22; let p;
+    if (d < 0) {
+      if (G.pass) { const k = clamp01((d - (G.tp + .18)) / (-.15 - (G.tp + .18))), q = v3([G.ps[0], R, G.ps[1]], [G.spot[0], R, G.spot[1]], easeOut(k)); p = [q.x, R + .25 * Math.sin(k * Math.PI), q.z]; }
+      else { const e = ease3(clamp01((d - G.tp) / (-.05 - G.tp))); p = [lerp(G.ss[0], G.spot[0], e), R + .12 * Math.abs(Math.sin(d * 14)), lerp(G.ss[1], G.spot[1], e) - .45 * (1 - e)]; }
+    } else if (d < .8) { const k = d / .8, q = v3([G.spot[0], R, G.spot[1]], [K.gx, 1.1, -53.3], k); p = [q.x, q.y + Math.sin(k * Math.PI) * 1.4, q.z]; }
+    else { const e = d - .8; p = [K.gx, Math.max(R, 1.1 - e * 1.6), -53.3 + Math.min(.4, e)]; }
+    return { K, d, p };
+  }
+  const TRAIL = [], trailT = glow('rgba(150,190,255,1)');
+  for (let i = 0; i < 10; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: trailT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); SA.add(sp); TRAIL.push(sp); }
+  const crowdBase = cpos.slice();
+  const BURSTS_A = KICKS.filter(k => k.team !== 'seoul').flatMap((k, j) => [makeBurst(SA, k.t + .85, [k.gx, 1.2, -53], 40, 7, ['#FFFFFF', '#7FA4FF', '#FFD23F'], 9, 1.1, .5, true),
+    makeBurst(SA, k.t + 1.1, [-14 + j * 14, 12, -74], 60, 8, ['#2E6BFF', '#FFFFFF', '#FFD23F'], 4, 1.8, 2.4, false),
+    makeBurst(SA, k.t + 1.5, [14 - j * 10, 13, -76], 60, 8, ['#FFFFFF', '#2E6BFF'], 4, 1.8, 2.4, false)]);
+  function tickA(t) {
+    let cx = CAMX[0].x; for (let j = 1; j < CAMX.length; j++) cx = lerp(cx, CAMX[j].x, ease3(clamp01((t - CAMX[j].t) / .8)));
+    const up = ease3(clamp01((t - (ST(6) - .6)) / .6));
+    const B = ballAt(t), K = B.K, d = B.d, p = B.p;
+    const push = d < -.6 ? 0 : d < 1.2 ? ease3(clamp01((d + .6) / 1.8)) : 1 - ease3(clamp01((d - 1.8) / 1.2));
+    const imp = KICKS.map(k => t - k.t - .8).filter(x => x >= 0).pop();
+    const shake = imp != null && imp < 1 ? Math.exp(-imp * 6) * .18 : 0;
+    camA.position.set(lerp(cx, p[0] * .6, push) + shake * Math.sin(t * 71), 1.9 - .5 * push + Math.sin(t * .8) * .04 + shake * Math.cos(t * 57), -31 + 8 * push + Math.sin(t * .3) * .3);
+    camA.lookAt(lerp(lerp(cx * .3, K.gx, push), 40, up), lerp(lerp(2.4, 1.3, push), 44, up), lerp(-52, -62, up));
+    let q = p; const ka = clamp01((t - ST(2)) / .45);
+    if (ka < 1) { const fw = new THREE.Vector3(); camA.getWorldDirection(fw); q = v3(camA.position.clone().addScaledVector(fw, .9).toArray(), p, easeOut(ka)).toArray(); }
+    ballA.position.set(q[0], q[1], q[2]); ballA.rotation.set(-t * 6, .4, .2); rimA.position.set(q[0] - .6, q[1] + .8, q[2] + .8);
+    TRAIL.forEach((sp, i) => { const bt = ballAt(t - (i + 1) * .035), fly = ka >= 1 && bt.d >= 0 && bt.d < .9;
+      sp.visible = fly; if (fly) { sp.position.set(bt.p[0], bt.p[1], bt.p[2]); sp.scale.setScalar(.95 * (1 - i / 10)); sp.material.opacity = .6 * (1 - i / 10); } });
+    const bul = imp != null ? Math.exp(-imp * 3) * Math.sin(imp * 12 + 1.6) * .6 + Math.exp(-imp * 2) * .5 : 0;
+    const arr = net.geometry.attributes.position.array;
+    for (let i = 0; i < arr.length; i += 3) { const dx = netBase[i] - K.gx, dy = netBase[i + 1]; arr[i + 2] = netBase[i + 2] - bul * Math.exp(-(dx * dx + dy * dy) / 3); }
+    net.geometry.attributes.position.needsUpdate = true;
+    const impP = KICKS.filter(k => k.team !== 'seoul').map(k => t - k.t - .8).filter(x => x >= 0).pop(), fl = impP != null ? Math.exp(-impP * 2.2) : 0, rd = t >= BEAT.seoul37 ? Math.exp(-(t - BEAT.seoul37) * 1.4) : 0;
+    SPOTS.forEach((L, i) => { L.intensity = 2.2 + fl * 1.6 * (1 + Math.sin((imp ?? 0) * 18 + i) * .5) - rd * 1.2; });
+    hemiA.color.copy(BLUE).lerp(FLASH, fl * .8).lerp(RED, rd * .9); hemiA.intensity = .45 + fl * .5 + rd * .6;
+    crowdM.size = .9 + fl * .5;
+    const ca = crowdG.attributes.position.array, hype = .45 + fl * 1.4;
+    for (let i = 0; i < NCR; i++) { const x = crowdBase[i * 3], z = crowdBase[i * 3 + 2], ang = Math.atan2(z, x);
+      ca[i * 3 + 1] = crowdBase[i * 3 + 1] + hype * Math.max(0, Math.sin(ang * 3 - t * 3)) + fl * .9 * Math.abs(Math.sin(t * 12 + (i % 7))); }
+    crowdG.attributes.position.needsUpdate = true;
+    SMOKE.forEach((sp, i) => { sp.position.y = 14 + hash(i + 401) * 10 + Math.sin(t * .5 + i) * 1.5; sp.material.opacity = .35 + fl * .3; });
+    BURSTS_A.forEach(b => tickBurst(b, t));
+    PA.S.forEach(P => setKit(P, OPPKIT[K.opp || 'seoul']));
+    const sA = stateA(K, d, t), pK = KICKS[KICKS.indexOf(K) - 1], w = pK ? ease3(clamp01((d + K.lead) / .35)) : 1, sP = pK && w < 1 ? stateA(pK, t - pK.t, t) : null;
+    ALLA.forEach(P => { const c = sA.get(P); if (!c) { P.g.visible = false; return; } let st = c; const q = sP && sP.get(P);
+      if (q) st = { ...c, x: lerp(q.x, c.x, w), z: lerp(q.z, c.z, w), run: Math.max(c.run || 0, (1 - w) * .9) }; posePlayer(P, st, t); });
+  }
+
+  // ---------- pengatur dunia: C → A (bola melewati lensa) → B (dongak ke langit) ----------
+  const grainEl = $('#grainL');
+  function worldTick(t) {
+    let scene, cam;
+    if (t < ST(2)) { tickC(t); scene = SC; cam = camC; }
+    else if (t < ST(6)) { tickA(t); scene = SA; cam = camA; }
+    else { tickC(t); scene = SC; cam = camC; }
+    R3.toneMappingExposure = 1.1 + 2.2 * Math.exp(-Math.abs(t - ST(6)) * 6);
+    R3.render(scene, cam);
+    const g = Math.floor(t * 12); grainEl.style.transform = `translate(${g * 37 % 60 - 30}px,${g * 61 % 60 - 30}px)`;
+  }
+  window.READY3D = (async () => {
+    await Promise.all([document.fonts.load("900 120px 'Anybody'"), document.fonts.load("700 54px 'Geologica'")]);
+    const font = await new Promise((res, rej) => new THREE.FontLoader().load('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/fonts/helvetiker_bold.typeface.json', res, undefined, rej));
+    buildScores(font);
+    [[SC, camC], [SA, camA]].forEach(([sc, c]) => { R3.compile(sc, c); R3.render(sc, c); });
+  })();
+
+  // ---------- teks ----------
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.02);
+  const copy = $('#copy');
+  SCENES.forEach((s, i) => {
+    const T = TEXT[s.id], align = T.align, dir = i % 2 ? -1 : 1, last = i === SCENES.length - 1;
+    T.items.forEach((L, j) => { const el = document.createElement('div'); el.className = L.cls;
+      Object.assign(el.style, { top: L.top + 'px', textAlign: align }); if (L.size) el.style.fontSize = L.size + 'px';
+      const chip = /chip/.test(L.cls);
+      el.innerHTML = chip ? `<span>${L.txt}</span>` : L.txt.split(' ').map(w => `<span>${w}</span>`).join(' '); copy.appendChild(el);
+      const parts = el.querySelectorAll('span');
+      if (chip) tl.fromTo(parts, { x: (align === 'right' ? -160 : 160), opacity: 0, scaleX: .6, transformOrigin: align === 'right' ? '100% 50%' : '0% 50%' }, { x: 0, opacity: 1, scaleX: 1, duration: .45, ease: 'power4.out' }, L.t);
+      else if (/big/.test(L.cls)) tl.fromTo(parts, { y: -260, opacity: 0, scale: 1.3 }, { y: 0, opacity: 1, scale: 1, duration: .5, stagger: .04, ease: 'bounce.out' }, L.t);
+      else tl.fromTo(parts, { y: 50 * dir, opacity: 0, filter: 'blur(8px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .5, stagger: .05, ease: 'power3.out' }, L.t);
+      const next = T.items.slice(j + 1).find(n => (n.slot || 'a') === (L.slot || 'a'));
+      const out = next ? next.t - .25 : last ? null : s.t1 - .35;
+      if (out != null) tl.to(parts, { y: -36, opacity: 0, duration: .25, stagger: .02, ease: 'power2.in' }, out); });
+  });
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- Rama voxel ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const rv = RamaVoxel.create(580);
+  $('#rama-body').appendChild(rv.canvas);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
+    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    worldTick(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+  window.OPENER.ready = false;
+  window.READY3D.then(() => { window.OPENER.ready = true; seekTo(curT); });
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5; // header boleh x 80–1000, y mulai 120
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 61) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+
+    // header
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+
+    // teks di safe zone + Rama tidak menutupi teks, dicek di akhir & awal tiap scene
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+
+    // perpindahan Rama bergerak, bukan teleport
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+
+    // placeholder & struktur
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada (#world / #copy)` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene: pastikan adegan berganti karena dunia/kamera, bukan fade section` : 'tidak ada section yang di-toggle');
+
+    // tanpa CSS transition / keyframes
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+
+    // kode visual tanpa jam sistem
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+
+    // deterministik
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()),
+      ...[...stage.querySelectorAll('#world *, #copy *, .hdr')].map(e => e.style.transform + e.style.opacity)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+
+    // pose & lip-sync
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const vset = new Set();
+    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
+    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  Promise.all([document.fonts.ready, window.READY3D]).then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Poster E-book CapCut</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#0E0F13; --ink2:#1A1C24; --orange:#FF5500; --cream:#FFF4EA; --muted:#A7AAB8; --line:#2A2D38; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#555; font-family:'Plus Jakarta Sans',sans-serif; color:#fff; }
+  .poster { position:relative; overflow:hidden; background:var(--ink); margin:0 0 40px 0; }
+  .sq { width:1080px; height:1080px; }
+  .tall { width:1080px; height:1920px; }
+  .grid { position:absolute; inset:0; background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px); background-size:54px 54px; opacity:.45; }
+  .glow { position:absolute; border-radius:50%; filter:blur(90px); background:var(--orange); opacity:.5; }
+  .mono { font-family:'JetBrains Mono',monospace; }
+  .brand { position:absolute; display:flex; align-items:center; gap:14px; font-weight:800; font-size:26px; }
+  .brand img { height:54px; }
+  .vmark { width:58px; height:58px; border-radius:16px; background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:36px; letter-spacing:-1px; }
+  .brand small { display:block; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:19px; color:var(--muted); }
+  .tag { display:inline-block; background:var(--orange); color:#fff; font-weight:800; padding:10px 20px; border-radius:12px; font-size:26px; }
+  .chip { display:inline-block; border:2px solid #fff3; padding:8px 16px; border-radius:999px; font-size:22px; font-weight:700; color:#fff; margin:0 8px 10px 0; }
+  .title { font-weight:800; line-height:.98; letter-spacing:-2px; }
+  .title em { font-style:normal; color:var(--orange); }
+  .price { position:absolute; background:var(--cream); color:var(--ink); border-radius:28px; padding:22px 30px; transform:rotate(-4deg); box-shadow:0 18px 0 #00000055; }
+  .price s { font-size:30px; color:#8a8a8a; font-weight:700; }
+  .price b { display:block; font-size:84px; font-weight:800; letter-spacing:-2px; line-height:1; }
+  .price span { font-size:22px; font-weight:800; color:var(--orange); }
+  .book { position:absolute; border-radius:10px 22px 22px 10px; background:linear-gradient(135deg,#FF6A1F,#C93D00); box-shadow:-14px 0 0 #8A2A00 inset, 0 30px 60px #0009; padding:46px 40px 40px 52px; transform:rotate(6deg); }
+  .book h3 { font-size:54px; font-weight:800; line-height:1; letter-spacing:-1px; }
+  .book p { font-family:'JetBrains Mono',monospace; font-size:20px; margin-top:16px; opacity:.9; }
+  .book .ed { position:absolute; bottom:34px; left:52px; font-weight:800; font-size:22px; }
+  .rama { position:absolute; }
+  .list { list-style:none; }
+  .list li { display:flex; gap:22px; align-items:flex-start; padding:20px 0; border-bottom:2px solid var(--line); font-size:31px; font-weight:700; }
+  .list li .n { font-family:'JetBrains Mono',monospace; color:var(--orange); font-size:28px; min-width:56px; padding-top:3px; }
+  .list li span.d { display:block; font-size:22px; color:var(--muted); font-weight:500; margin-top:4px; }
+  .card { background:var(--ink2); border:2px solid var(--line); border-radius:24px; padding:30px; }
+  .card h4 { font-size:32px; font-weight:800; margin-bottom:8px; }
+  .card p { font-size:23px; color:var(--muted); line-height:1.35; }
+  .card .ic { font-family:'JetBrains Mono',monospace; color:var(--orange); font-size:24px; font-weight:700; margin-bottom:12px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Gambar utama listing 1:1 -->
+<section class="poster sq" id="p1">
+  <div class="grid"></div>
+  <div class="glow" style="width:620px;height:620px;right:-160px;top:-120px;"></div>
+  <div class="brand" style="left:60px;top:56px;"><div class="vmark">V</div><div>Vittore Premium<small>shopee · vittore_premium</small></div></div>
+  <div style="position:absolute;left:60px;top:190px;width:600px;">
+    <div class="tag mono">E-BOOK + FULL GARANSI</div>
+    <h1 class="title" style="font-size:104px;margin-top:28px;">CapCut<br>dari Nol<br>sampai <em>Cuan</em></h1>
+    <p style="font-size:30px;color:var(--muted);margin-top:26px;line-height:1.3;font-weight:500;">Belajar edit konten pendek yang ditonton,<br>bukan cuma diklik.</p>
+  </div>
+  <div class="book" style="right:90px;top:200px;width:330px;height:440px;">
+    <h3>CapCut<br>dari Nol<br>sampai Cuan</h3>
+    <p>edisi 2026</p>
+    <div class="ed">Vittore Premium</div>
+  </div>
+  <div style="position:absolute;left:60px;bottom:70px;width:560px;">
+    <span class="chip">HP &amp; Desktop</span><span class="chip">Bahasa Indonesia</span><span class="chip">Link instan</span>
+  </div>
+  <div class="price" style="right:70px;bottom:80px;"><s>Rp39.000</s><b>Rp17.900</b><span>HEMAT 54%</span></div>
+</section>
+
+<!-- 2. Isi e-book 1:1 -->
+<section class="poster sq" id="p2">
+  <div class="grid"></div>
+  <div class="glow" style="width:500px;height:500px;left:-200px;bottom:-200px;"></div>
+  <div style="position:absolute;left:70px;top:70px;right:70px;">
+    <div class="tag mono">ISI E-BOOK</div>
+    <h2 class="title" style="font-size:70px;margin-top:22px;">Checkout mudah,<br>langsung <em>praktik</em></h2>
+    <ul class="list" style="margin-top:26px;">
+      <li><span class="n">01</span><div>Kenalan sama timeline<span class="d">Potong, split, layer, keyframe</span></div></li>
+      <li><span class="n">02</span><div>Hook 3 detik pertama<span class="d">Biar penonton nggak langsung skip</span></div></li>
+      <li><span class="n">03</span><div>Caption otomatis yang rapi</div></li>
+      <li><span class="n">04</span><div>Transisi &amp; efek seperlunya</div></li>
+      <li><span class="n">05</span><div>Color grading dasar</div></li>
+      <li><span class="n">06–08</span><div>Audio, ekspor, &amp; cara jual jasa edit</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 3. Manfaat + bonus 1:1 -->
+<section class="poster sq" id="p3" style="background:var(--orange);">
+  <div class="grid" style="opacity:.18;"></div>
+  <div style="position:absolute;left:70px;top:70px;right:70px;">
+    <h2 class="title" style="font-size:76px;">Cocok buat<br>kamu yang…</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px;">
+      <div class="card"><div class="ic">// pemula</div><h4>Baru buka CapCut</h4><p>Dijelaskan dari tombol paling dasar.</p></div>
+      <div class="card"><div class="ic">// kreator</div><h4>Mau konten naik</h4><p>Pola hook &amp; tempo video pendek.</p></div>
+      <div class="card"><div class="ic">// freelance</div><h4>Mau jual jasa edit</h4><p>Cara pasang harga &amp; cari klien.</p></div>
+      <div class="card"><div class="ic">// bonus</div><h4>Full garansi</h4><p>Ada kendala? Dibantu sampai beres.</p></div>
+    </div>
+  </div>
+  <img class="rama" src="../../_shared/rama/rama_pose_thumbsup.png" alt="" style="right:-30px;bottom:-40px;height:330px;">
+  <div style="position:absolute;left:70px;bottom:70px;font-size:28px;font-weight:800;color:var(--ink);">Rp17.900 · <span style="text-decoration:line-through;opacity:.6;">Rp39.000</span></div>
+</section>
+
+<!-- 4. Poster promo 9:16 (teks dalam safe zone x80–950, y180–1470) -->
+<section class="poster tall" id="p4">
+  <div class="grid"></div>
+  <div class="glow" style="width:800px;height:800px;left:200px;top:300px;opacity:.45;"></div>
+  <div class="brand" style="left:80px;top:120px;"><div class="vmark">V</div><div>Vittore Premium<small>shopee · vittore_premium</small></div></div>
+  <div style="position:absolute;left:80px;top:300px;width:870px;">
+    <div class="tag mono">E-BOOK BARU DI SHOPEE</div>
+    <h1 class="title" style="font-size:132px;margin-top:34px;">CapCut<br>dari Nol<br>sampai <em>Cuan</em></h1>
+    <p style="font-size:38px;color:var(--muted);margin-top:30px;line-height:1.3;font-weight:500;">Checkout mudah, langsung praktik.<br>Full garansi, bisa di HP &amp; desktop.</p>
+  </div>
+  <div class="book" style="left:110px;top:1000px;width:300px;height:400px;transform:rotate(-7deg);">
+    <h3 style="font-size:48px;">CapCut<br>dari Nol<br>sampai Cuan</h3>
+    <p>edisi 2026</p>
+    <div class="ed">Vittore Premium</div>
+  </div>
+  <div class="price" style="left:500px;top:1060px;transform:rotate(4deg);"><s>Rp39.000</s><b>Rp17.900</b><span>HEMAT 54%</span></div>
+  <div class="mono" style="position:absolute;left:500px;top:1330px;font-size:28px;font-weight:700;color:#fff;">toko: vittore_premium</div>
+  <img class="rama" src="../../_shared/rama/rama_pose_point_up.png" alt="" style="right:-40px;bottom:120px;height:470px;">
+</section>
+
+</body>
+</html>

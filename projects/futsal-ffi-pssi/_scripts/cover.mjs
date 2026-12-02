@@ -1,0 +1,13 @@
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+const require = createRequire('/Users/ramaravictor/rvctr_remotion_demo/package.json');
+const puppeteer = require('puppeteer-core');
+const [html, out] = process.argv.slice(2);
+const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: 'new', args: ['--allow-file-access-from-files'], timeout: 90000 });
+const p = await b.newPage();
+await p.setViewport({ width: 1080, height: 1920 });
+await p.goto(pathToFileURL(resolve(html)).href, { waitUntil: 'networkidle0' });
+await p.waitForFunction(() => document.body.dataset.ready, { timeout: 30000 });
+await p.screenshot({ path: out });
+await b.close();

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Atap stadion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;800;900&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* atap-stadion · style opsi E (kartun garis ala referensi, disetujui user 27 Nov 2026) */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#85C664}
+
+#world{position:absolute;inset:0;overflow:hidden}
+#world svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;top:170px;width:870px;text-align:center;font:800 80px/1.06 'Rubik',sans-serif;color:#fff;letter-spacing:-.5px;-webkit-text-stroke:13px #111;paint-order:stroke fill}
+.cap span{display:inline-block;margin:0 .13em;opacity:0}
+.cap span.em{color:#EA5C41}
+.chap{position:absolute;left:0;top:160px;width:870px;text-align:center;font:900 128px/.94 'Rubik',sans-serif;color:#111;letter-spacing:-1px;-webkit-text-stroke:20px #fff;paint-order:stroke fill;opacity:0}
+.sign{position:absolute;left:40px;top:470px;padding:14px 28px 16px;border-radius:22px;background:#fff;border:5px solid #111;box-shadow:0 8px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:flex-start;gap:4px;opacity:0;white-space:nowrap}
+.sign b{font:800 58px/1 'Rubik',sans-serif;color:#111}
+.sign span{font:600 32px/1.1 'Rubik',sans-serif;color:#444}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(17,17,17,.4);border:1.5px solid rgba(255,255,255,.35)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama canvas{display:block;width:580px;height:580px}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"></div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy"><div class="sign" id="sign"><b>Maracanã</b><span>Rio de Janeiro, Brasil</span></div></div>
+  </div>
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+  /* ===================== SCENE (batas dari jeda VO) ===================== */
+  const DURATION = 83.3;
+  const SCENES = [
+    { id: 's01', t0: 0.00,  t1: 7.64,  text: 'lapangan + tribun rata',  rama: { pos: 'kanan', size: 360, pose: 'point' } },
+    { id: 's02', t0: 7.64,  t1: 15.17, text: 'tiap baris anak tangga',  rama: { pos: 'kiri', size: 340, pose: 'present' } },
+    { id: 's03', t0: 15.17, t1: 21.71, text: 'sudut kosong → oval',     rama: { pos: 'kanan', size: 340, pose: 'point' } },
+    { id: 's04', t0: 21.71, t1: 25.66, text: 'hujan, semua basah',      rama: { pos: 'kiri', size: 360, pose: 'shocked' } },
+    { id: 's05', t0: 25.66, t1: 31.74, text: 'atap bertiang',           rama: { pos: 'kanan', size: 360, pose: 'present' } },
+    { id: 's06', t0: 31.74, t1: 38.92, text: 'kantilever',              rama: { pos: 'kanan', size: 380, pose: 'point' } },
+    { id: 's07', t0: 38.92, t1: 47.81, text: 'makin panjang, ambruk',   rama: { pos: 'kanan', size: 400, pose: 'shocked' } },
+    { id: 's08', t0: 47.81, t1: 57.41, text: 'rewind → roda sepeda',    rama: { pos: 'kiri', size: 340, pose: 'present' } },
+    { id: 's09', t0: 57.41, t1: 65.52, text: 'tekan + tarik, menggantung', rama: { pos: 'kanan', size: 360, pose: 'point' } },
+    { id: 's10', t0: 65.52, t1: 80.11, text: 'Maracanã',                rama: { pos: 'kiri', size: 360, pose: 'present' } },
+    { id: 's11', t0: 80.11, t1: 83.30, text: 'share',                   rama: { pos: 'tengah', size: 500, pose: 'thumbs' } },
+  ];
+  // caption per kata: [mulai bicara, akhir tampil, teks (*kata = sorotan), waktu kata opsional]
+  const CAPS = [
+    [0.43, 1.95, 'bikin *lapangan'], [2.05, 3.6, 'tambah *tribun'], [3.85, 5.5, 'tribunnya *rata'], [5.60, 7.6, 'cuma baris depan *lihat'],
+    [8.15, 11.4, 'tiap baris *satu *anak *tangga'], [11.53, 13.85, 'lewat atas *kepala'],
+    [15.69, 18.5, 'sudutnya *kosong'], [18.65, 19.85, 'satuin semuanya'],
+    [22.25, 23.4, 'hujan *turun'], [23.48, 25.6, 'semua *basah *kuyup'],
+    [26.17, 27.8, 'pasang *tiang?'], [27.89, 31.6, 'cuma lihat *tiang'],
+    [32.29, 33.6, 'buang tiang depan'], [33.70, 37.1, 'tahan dari *belakang'],
+    [39.57, 43.5, 'harus nongol *jauh'], [43.62, 45.3, 'makin panjang, *makin *berat'], [45.39, 47.9, 'melengkung, retak, *ambruk!', [45.4, 46.0, 46.6]],
+    [48.32, 49.95, '⏪ *solusinya?'], [50.02, 52.2, 'roda sepeda *ditidurin'], [52.33, 53.7, 'cincin *baja di luar'], [53.78, 55.3, 'kabel = *jari-jari'], [55.39, 57.6, 'cincin kabel di *tengah'],
+    [57.89, 59.35, 'luar *ditekan'], [59.43, 60.55, 'kabel *ditarik'], [60.61, 62.45, 'saling *nahan'], [62.53, 63.95, 'nggak *ditopang'],
+    [66.00, 67.9, 'contohnya *Maracanã'], [67.96, 69.7, 'atap beton *dibongkar'], [69.79, 72.7, 'membran berlapis *teflon'], [72.76, 73.85, 'cahaya *masuk'], [73.91, 74.8, 'hujan *nggak'],
+    [74.88, 77.7, '*95% kursi tertutup'], [77.76, 80.05, 'tanpa *satu *tiang pun'], [80.63, 83.3, 'share ke *temanmu!'],
+  ];
+  const CHAPS = [[13.95, 15.15, 'TRIBUN', 140], [19.95, 21.65, 'STADION<br>OVAL', 128], [37.2, 38.85, 'KANTILEVER', 112], [64.05, 65.45, 'ATAP RODA<br>SEPEDA', 118]];
+  // sudut kamera: top = denah atas, side = potongan samping, pov = mata penonton, iso = isometrik dekat
+  const VIEWS = [{ v: 'top', t0: 0 }, { v: 'side', t0: 3.6 }, { v: 'top', t0: 15.17 }, { v: 'iso', t0: 19.6 }, { v: 'pov', t0: 23.48 },
+    { v: 'side', t0: 31.74 }, { v: 'top', t0: 50.0, z0: 2.2, d: 0.3 }, { v: 'side', t0: 62.53 }, { v: 'iso', t0: 65.52 }, { v: 'pov', t0: 77.76 }, { v: 'iso', t0: 80.11 }];
+  const SFX = [
+    { t: 0.45, file: 'sfx_pop.wav', vol: 0.15 }, { t: 2.1, file: 'sfx_click.wav', vol: 0.14 },
+    ...VIEWS.slice(1).map(v => ({ t: v.t0, file: 'sfx_whoosh.wav', vol: 0.14 })),
+    ...CHAPS.map(c => ({ t: c[0], file: 'sfx_pop.wav', vol: 0.16 })),
+    { t: 46.0, file: 'sfx_click.wav', vol: 0.16 }, { t: 48.32, file: 'sfx_glitch.wav', vol: 0.16 },
+    { t: 68.0, file: 'sfx_whoosh.wav', vol: 0.15 }, { t: 80.63, file: 'sfx_success.wav', vol: 0.15 },
+  ];
+  /* ====================================================================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.003,0.017,0.026,0.03,0.025,0.016,0.005,0,0,0.027,0.393,0.609,0.584,0.39,0.355,0.59,0.643,0.277,0.315,0.749,0.232,0.051,0.41,0.549,0.588,0.559,0.653,0.502,0.052,0.179,0.439,0.339,0.388,0.435,0.417,0.413,0.288,0.305,0.35,0.337,0.286,0.258,0.213,0.269,0.197,0.152,0.075,0.029,0.01,0.002,0,0,0,0,0,0,0,0,0.074,0.412,0.501,0.535,0.262,0.177,0.097,0.005,0.015,0.447,0.475,0.439,0.51,0.493,0.394,0.277,0.267,0.289,0.35,0.192,0.074,0.285,0.458,0.498,0.429,0.189,0.144,0.24,0.26,0.166,0.088,0.07,0.086,0.065,0.01,0.009,0.005,0,0,0,0.006,0.011,0.014,0.016,0.016,0.015,0.014,0.01,0.005,0.001,0,0,0,0,0.078,0.496,0.463,0.099,0.063,0.567,0.463,0.045,0.053,0.438,0.723,0.557,0.446,0.492,0.403,0.143,0.014,0.059,0.369,0.369,0.578,0.368,0.245,0.407,0.737,0.534,0.508,0.579,0.659,0.54,0.523,0.367,0.508,0.458,0.42,0.292,0.025,0.011,0.005,0.151,0.514,0.404,0.23,0.167,0.075,0.015,0.001,0,0,0,0,0,0.031,0.222,0.516,0.376,0.451,0.494,0.457,0.36,0.272,0.309,0.651,0.698,0.608,0.449,0.517,0.392,0.194,0.143,0.156,0.41,0.367,0.028,0.009,0.052,0.594,0.618,0.447,0.459,0.468,0.408,0.366,0.428,0.299,0.287,0.17,0.135,0.099,0.294,0.296,0.248,0.273,0.254,0.132,0.104,0.183,0.251,0.209,0.026,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.01,0.082,0.16,0.504,0.542,0.549,0.391,0.219,0.396,0.478,0.386,0.103,0.009,0.055,0.48,0.712,0.593,0.512,0.131,0.132,0.242,0.451,0.621,0.549,0.501,0.279,0.376,0.544,0.575,0.255,0.161,0.148,0.111,0.055,0.012,0.003,0,0,0.003,0.151,0.234,0.336,0.587,0.522,0.493,0.475,0.588,0.54,0.493,0.537,0.585,0.229,0.023,0.071,0.276,0.621,0.426,0.368,0.328,0.194,0.131,0.097,0.315,0.385,0.16,0.022,0.175,0.369,0.197,0.208,0.295,0.259,0.193,0.256,0.08,0.015,0.016,0.003,0.053,0.295,0.225,0.159,0.161,0.188,0.171,0.148,0.153,0.109,0.061,0.042,0.044,0.04,0.024,0.009,0.001,0,0,0,0,0,0,0,0.031,0.084,0.135,0.251,0.063,0.193,0.692,0.71,0.462,0.672,0.426,0.378,0.26,0.167,0.154,0.199,0.36,0.338,0.355,0.34,0.47,0.482,0.504,0.346,0.241,0.49,0.276,0.166,0.31,0.567,0.516,0.435,0.452,0.343,0.205,0.405,0.598,0.28,0.027,0.054,0.149,0.2,0.266,0.434,0.384,0.355,0.36,0.503,0.551,0.074,0.036,0.128,0.217,0.253,0.037,0.222,0.237,0.162,0.138,0.043,0.093,0.114,0.008,0.231,0.449,0.353,0.3,0.347,0.25,0.145,0.175,0.251,0.365,0.339,0.454,0.421,0.384,0.461,0.493,0.462,0.517,0.247,0.346,0.242,0.01,0.02,0.283,0.38,0.287,0.22,0.169,0.132,0.091,0.068,0.048,0.029,0.029,0.02,0.009,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.045,0.228,0.266,0.271,0.213,0.051,0.441,0.541,0.196,0.022,0.013,0.199,0.234,0.469,0.454,0.183,0.23,0.491,0.408,0.443,0.417,0.411,0.378,0.367,0.341,0.28,0.478,0.491,0.47,0.209,0.16,0.145,0.136,0.053,0.165,0.396,0.431,0.395,0.358,0.29,0.163,0.141,0.104,0.357,0.337,0.364,0.494,0.591,0.394,0.186,0.178,0.225,0.387,0.398,0.392,0.321,0.301,0.224,0.128,0.234,0.142,0.369,0.289,0.267,0.297,0.041,0.009,0.064,0.058,0.28,0.331,0.302,0.196,0.184,0.158,0.243,0.368,0.219,0.118,0.075,0.04,0.011,0.005,0,0,0,0,0,0.009,0.057,0.104,0.385,0.505,0.22,0.033,0.131,0.389,0.45,0.498,0.452,0.508,0.295,0.183,0.139,0.234,0.402,0.458,0.459,0.456,0.501,0.605,0.487,0.386,0.372,0.371,0.425,0.466,0.468,0.326,0.291,0.233,0.202,0.074,0.007,0.002,0.012,0.144,0.129,0.37,0.514,0.464,0.346,0.224,0.242,0.583,0.698,0.522,0.448,0.48,0.328,0.141,0.085,0.133,0.082,0.008,0.31,0.454,0.355,0.179,0.335,0.353,0.346,0.245,0.134,0.08,0.182,0.256,0.166,0.105,0.134,0.083,0.33,0.353,0.203,0.107,0.061,0.049,0.026,0.012,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.089,0.433,0.543,0.564,0.253,0.205,0.172,0.207,0.238,0.625,0.73,0.282,0.198,0.608,0.543,0.463,0.409,0.16,0.071,0.319,0.303,0.161,0.219,0.137,0.083,0.079,0.058,0.012,0.002,0,0,0,0,0,0,0,0.001,0.106,0.24,0.416,0.347,0.313,0.237,0.138,0.205,0.157,0.179,0.248,0.336,0.393,0.447,0.515,0.589,0.494,0.123,0.031,0.245,0.474,0.438,0.466,0.449,0.38,0.347,0.23,0.058,0.184,0.561,0.507,0.396,0.388,0.328,0.31,0.491,0.323,0.118,0.148,0.126,0.249,0.146,0.04,0.009,0.028,0.343,0.356,0.301,0.211,0.208,0.092,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.356,0.588,0.385,0.228,0.18,0.186,0.345,0.531,0.355,0.184,0.125,0.305,0.39,0.149,0.015,0.166,0.471,0.168,0.017,0.01,0.134,0.446,0.283,0.042,0.036,0.217,0.275,0.185,0.017,0.004,0.183,0.328,0.316,0.295,0.352,0.345,0.339,0.309,0.225,0.164,0.032,0.002,0,0,0,0,0,0,0,0,0.004,0.16,0.423,0.53,0.482,0.317,0.215,0.194,0.34,0.505,0.543,0.444,0.521,0.379,0.186,0.117,0.129,0.252,0.381,0.489,0.547,0.454,0.264,0.136,0.078,0.036,0.013,0.003,0,0,0,0,0.001,0.009,0.16,0.404,0.483,0.5,0.386,0.406,0.397,0.34,0.169,0.401,0.634,0.765,0.291,0.205,0.716,0.487,0.032,0.108,0.166,0.461,0.443,0.21,0.362,0.513,0.587,0.478,0.124,0.041,0.321,0.376,0.273,0.268,0.185,0.054,0.136,0.539,0.591,0.535,0.536,0.449,0.423,0.406,0.142,0.082,0.149,0.393,0.468,0.477,0.432,0.438,0.35,0.295,0.293,0.183,0.166,0.256,0.261,0.054,0.012,0.007,0.145,0.365,0.374,0.337,0.199,0.125,0.079,0.067,0.062,0.023,0.007,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.098,0.265,0.516,0.604,0.678,0.52,0.367,0.336,0.22,0.04,0.264,0.409,0.344,0.27,0.269,0.265,0.281,0.257,0.028,0.006,0.336,0.404,0.317,0.24,0.255,0.233,0.238,0.334,0.512,0.53,0.321,0.239,0.04,0.006,0,0,0,0,0,0,0,0,0.043,0.555,0.388,0.337,0.285,0.402,0.606,0.553,0.382,0.307,0.47,0.352,0.032,0.05,0.496,0.521,0.105,0.026,0.482,0.498,0.428,0.303,0.252,0.49,0.403,0.285,0.462,0.317,0.162,0.264,0.419,0.467,0.367,0.175,0.065,0.19,0.292,0.255,0.211,0.266,0.365,0.394,0.272,0.178,0.245,0.307,0.205,0.137,0.059,0.035,0.021,0.009,0.001,0,0,0,0,0,0,0.001,0.056,0.442,0.562,0.568,0.46,0.298,0.232,0.178,0.365,0.574,0.364,0.042,0.015,0.01,0.173,0.34,0.432,0.217,0.18,0.497,0.558,0.494,0.611,0.542,0.299,0.23,0.257,0.117,0.069,0.067,0.05,0.012,0.016,0.012,0.006,0,0,0,0,0,0,0,0,0,0,0.001,0.016,0.21,0.344,0.471,0.37,0.444,0.477,0.434,0.371,0.41,0.437,0.412,0.104,0.058,0.294,0.356,0.213,0.179,0.042,0.193,0.224,0.232,0.276,0.449,0.359,0.14,0.054,0.05,0.178,0.245,0.15,0.081,0.028,0.029,0.015,0.005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.004,0.015,0.019,0.02,0.019,0.018,0.015,0.004,0.001,0.022,0.435,0.592,0.098,0.049,0.424,0.455,0.297,0.328,0.506,0.79,0.511,0.203,0.364,0.54,0.565,0.163,0.02,0.427,0.42,0.067,0.056,0.528,0.527,0.354,0.242,0.192,0.256,0.34,0.426,0.498,0.494,0.325,0.04,0.026,0.075,0.325,0.236,0.166,0.132,0.164,0.16,0.143,0.42,0.521,0.358,0.203,0.065,0.005,0.003,0.025,0.257,0.347,0.211,0.021,0.012,0.448,0.539,0.15,0.025,0.26,0.395,0.449,0.411,0.275,0.263,0.353,0.441,0.48,0.413,0.423,0.429,0.351,0.171,0.143,0.264,0.495,0.511,0.398,0.371,0.439,0.401,0.199,0.12,0.362,0.332,0.27,0.178,0.165,0.139,0.175,0.392,0.556,0.466,0.34,0.29,0.228,0.227,0.181,0.033,0.008,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0.004,0.106,0.166,0.089,0.014,0.043,0.214,0.186,0.119,0.007,0.379,0.41,0.319,0.297,0.214,0.337,0.265,0.247,0.267,0.165,0.017,0.077,0.246,0.273,0.264,0.323,0.269,0.421,0.573,0.497,0.383,0.093,0.02,0.01,0.005,0.01,0.021,0.014,0.008,0.003,0,0,0,0,0,0.009,0.004,0.006,0.001,0,0,0,0,0.005,0.094,0.165,0.223,0.261,0.344,0.363,0.251,0.266,0.252,0.125,0.008,0.092,0.427,0.656,0.72,0.681,0.662,0.542,0.511,0.417,0.337,0.14,0.014,0.019,0.021,0.18,0.329,0.355,0.064,0.016,0.011,0.119,0.74,0.73,0.688,0.42,0.071,0.025,0.012,0.007,0.003,0.012,0.089,0.255,0.333,0.236,0.168,0.168,0.291,0.469,0.413,0.546,0.505,0.397,0.484,0.548,0.459,0.313,0.053,0.008,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.003,0.143,0.422,0.341,0.487,0.344,0.184,0.173,0.171,0.145,0.377,0.448,0.367,0.377,0.336,0.183,0.145,0.126,0.199,0.249,0.302,0.316,0.251,0.169,0.209,0.236,0.188,0.044,0.009,0.004,0.099,0.305,0.296,0.319,0.381,0.293,0.168,0.059,0.036,0.013,0.003,0,0,0,0,0,0,0,0,0,0,0.001,0.126,0.176,0.338,0.503,0.529,0.624,0.639,0.624,0.627,0.564,0.568,0.549,0.54,0.477,0.42,0.279,0.496,0.613,0.692,0.283,0.446,0.604,0.33,0.215,0.129,0.022,0.004,0.293,0.464,0.436,0.217,0.221,0.423,0.376,0.36,0.413,0.469,0.43,0.369,0.364,0.343,0.248,0.308,0.121,0.006,0.307,0.448,0.231,0.163,0.444,0.488,0.442,0.291,0.335,0.294,0.178,0.099,0.08,0.075,0.042,0.007,0.003,0,0,0,0,0,0,0,0.03,0.193,0.625,0.712,0.496,0.393,0.135,0.214,0.776,0.667,0.5,0.525,0.446,0.41,0.714,0.639,0.571,0.204,0.443,0.712,0.539,0.224,0.391,0.506,0.353,0.412,0.402,0.36,0.341,0.319,0.241,0.163,0.063,0.086,0.061,0.023,0.019,0.012,0.008,0.002,0,0,0,0,0.068,0.383,0.497,0.562,0.227,0.212,0.232,0.455,0.543,0.497,0.451,0.35,0.066,0.079,0.452,0.504,0.501,0.459,0.263,0.178,0.122,0.295,0.405,0.376,0.216,0.357,0.286,0.124,0.162,0.362,0.365,0.345,0.297,0.202,0.215,0.276,0.366,0.499,0.327,0.21,0.038,0.003,0,0,0,0,0,0.001,0.086,0.127,0.258,0.368,0.316,0.345,0.2,0.021,0.127,0.139,0.467,0.54,0.391,0.352,0.228,0.047,0.136,0.251,0.494,0.349,0.361,0.357,0.151,0.062,0.294,0.513,0.59,0.378,0.193,0.203,0.487,0.49,0.477,0.478,0.291,0.33,0.45,0.08,0.011,0.263,0.305,0.283,0.249,0.211,0.185,0.106,0.067,0.038,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.071,0.251,0.64,0.706,0.51,0.363,0.13,0.217,0.594,0.451,0.527,0.548,0.504,0.497,0.467,0.537,0.469,0.224,0.147,0.277,0.26,0.033,0.02,0.279,0.093,0.01,0.004,0.097,0.448,0.566,0.597,0.377,0.307,0.307,0.286,0.132,0.006,0,0,0,0,0,0,0,0,0,0.046,0.32,0.563,0.558,0.224,0.227,0.41,0.482,0.401,0.349,0.388,0.414,0.382,0.203,0.256,0.367,0.092,0.014,0.071,0.426,0.381,0.306,0.277,0.198,0.32,0.504,0.33,0.05,0.01,0.003,0,0.008,0.005,0,0,0.012,0.199,0.617,0.706,0.644,0.586,0.423,0.648,0.939,0.763,0.72,0.527,0.257,0.679,0.953,0.758,0.616,0.685,0.485,0.513,0.449,0.428,0.319,0.216,0.142,0.482,0.458,0.328,0.387,0.288,0.341,0.378,0.504,0.596,0.481,0.291,0.22,0.213,0.284,0.345,0.197,0.125,0.09,0.066,0.013,0.01,0.005,0.002,0,0,0,0,0,0,0,0,0,0.003,0.029,0.339,0.498,0.274,0.027,0.073,0.785,0.761,0.154,0.036,0.015,0.115,0.393,0.404,0.357,0.331,0.312,0.338,0.359,0.499,0.511,0.295,0.144,0.272,0.375,0.061,0.008,0.007,0.425,0.598,0.454,0.311,0.046,0.017,0.008,0.506,0.666,0.308,0.135,0.089,0.084,0.06,0.025,0.015,0.011,0.008,0.001,0,0,0,0.317,0.448,0.243,0.023,0.174,0.362,0.326,0.375,0.356,0.294,0.285,0.3,0.228,0.384,0.546,0.55,0.399,0.477,0.408,0.134,0.087,0.408,0.321,0.191,0.119,0.088,0.032,0.009,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.016,0.064,0.243,0.744,0.694,0.485,0.35,0.075,0.612,0.618,0.493,0.367,0.35,0.509,0.536,0.45,0.31,0.116,0.072,0.072,0.048,0.034,0.026,0.018,0.017,0.016,0.01,0.02,0.3,0.401,0.528,0.487,0.3,0.433,0.337,0.069,0.02,0.051,0.402,0.509,0.452,0.369,0.328,0.272,0.237,0.129,0.078,0.045,0.043,0.027,0.008,0,0,0,0,0,0,0,0.001,0.083,0.518,0.438,0.046,0.148,0.792,0.316,0.086,0.201,0.339,0.413,0.058,0.326,0.622,0.586,0.565,0.559,0.555,0.515,0.278,0.668,0.466,0.237,0.386,0.608,0.569,0.541,0.468,0.382,0.216,0.026,0.079,0.455,0.598,0.522,0.452,0.344,0.169,0.126,0.114,0.022,0.015,0.009,0.003,0,0,0,0,0,0,0,0,0,0,0,0.088,0.193,0.615,0.33,0.274,0.775,0.607,0.6,0.393,0.139,0.333,0.495,0.305,0.327,0.513,0.556,0.542,0.51,0.429,0.362,0.401,0.694,0.62,0.565,0.462,0.146,0.064,0.318,0.495,0.479,0.467,0.348,0.189,0.278,0.472,0.31,0.331,0.134,0.106,0.153,0.367,0.383,0.522,0.429,0.341,0.182,0.164,0.167,0.106,0.112,0.218,0.231,0.365,0.2,0.294,0.329,0.425,0.366,0.073,0.023,0.152,0.211,0.111,0.137,0.014,0.042,0.346,0.378,0.209,0.095,0.056,0.062,0.167,0.224,0.225,0.193,0.122,0.085,0.083,0.087,0.037,0.008,0.003,0,0,0,0,0,0.007,0.038,0.31,0.622,0.388,0.272,0.325,0.454,0.518,0.534,0.573,0.5,0.557,0.647,0.641,0.655,0.478,0.263,0.146,0.184,0.207,0.207,0.137,0.515,0.426,0.189,0.015,0.005,0.002,0,0,0,0,0.001,0.011,0.024,0.448,0.573,0.551,0.279,0.264,0.668,0.939,0.76,0.455,0.59,0.636,0.405,0.369,0.276,0.136,0.063,0.01,0.005,0,0,0,0,0,0,0,0,0,0,0.01,0.131,0.189,0.621,0.627,0.533,0.477,0.375,0.214,0.21,0.187,0.462,0.431,0.397,0.678,0.731,0.672,0.589,0.516,0.54,0.356,0.09,0.232,0.591,0.618,0.62,0.576,0.633,0.62,0.5,0.598,0.584,0.563,0.243,0.044,0.065,0.376,0.298,0.157,0.157,0.175,0.148,0.484,0.505,0.378,0.395,0.373,0.121,0.01,0.036,0.305,0.5,0.294,0.278,0.165,0.182,0.176,0.203,0.463,0.187,0.021,0.187,0.328,0.267,0.06,0.008,0.006,0.405,0.537,0.389,0.031,0.013,0.007,0.388,0.48,0.284,0.052,0.009,0.003,0.001,0,0,0,0,0,0,0,0.071,0.623,0.665,0.506,0.437,0.22,0.021,0.585,0.784,0.368,0.167,0.154,0.315,0.626,0.271,0.029,0.376,0.513,0.109,0.014,0.01,0.285,0.469,0.576,0.465,0.419,0.366,0.318,0.107,0.165,0.674,0.482,0.352,0.29,0.527,0.225,0.341,0.206,0.079,0.449,0.374,0.243,0.137,0.146,0.199,0.283,0.299,0.239,0.213,0.103,0.069,0.185,0.151,0.1,0.091,0.082,0.05,0.01,0.005,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.038,0.084,0.13,0.13,0.274,0.314,0.379,0.463,0.436,0.328,0.135,0.021,0.059,0.312,0.159,0.017,0.007,0.331,0.309,0.353,0.369,0.417,0.525,0.547,0.479,0.423,0.508,0.498,0.457,0.462,0.534,0.517,0.494,0.41,0.32,0.217,0.112,0.129,0.229,0.156,0.048,0.397,0.467,0.292,0.183,0.37,0.372,0.429,0.396,0.391,0.386,0.501,0.318,0.124,0.062,0.027,0.009,0.001,0,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- perkakas gambar ----------
+  const INK = '#111', CON = '#D5D0C8', CON2 = '#B8B4AC', CON3 = '#DEDAD3', CORAL = '#EA5C41', STEEL = '#8D969B';
+  const CROWD = ['#2F5FD0', '#1E2C5A', '#F2C230', '#EEEDE8', '#2F5FD0', '#F2C230'];
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const f1 = n => n.toFixed(1);
+  const pill = (x, y, c, s = 1, hair) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(3)})"><rect x="-7" y="-20" width="14" height="20" rx="7" fill="${c}" stroke="${INK}" stroke-width="2.2"/><circle cx="0" cy="-25" r="6.5" fill="${hair || (hash(x, y) > .5 ? '#E8C9A0' : '#3A2A22')}" stroke="${INK}" stroke-width="2.2"/></g>`;
+  const cloud = (x, y, s, fill = '#fff', st = INK) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-120 30 Q-140 -10 -95 -18 Q-90 -60 -40 -52 Q-15 -90 30 -62 Q80 -80 95 -30 Q140 -25 125 22 Q120 40 90 40 L-95 40 Q-120 42 -120 30 Z" fill="${fill}" stroke="${st}" stroke-width="5" stroke-linejoin="round"/>`;
+  const AR = 'M-14 -90 H14 V-30 H36 L0 12 L-36 -30 H-14 Z';
+  const arrow = (s = 1) => `<g transform="scale(${s})"><path d="${AR}" fill="${CORAL}" stroke="#fff" stroke-width="10" stroke-linejoin="round" paint-order="stroke"/><path d="${AR}" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>`;
+  const ht = id => `<pattern id="${id}" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.2" fill="#4E8F42"/></pattern>`;
+  const hills = (d1, d2, wet1 = '#6E7780', wet2 = '#5F6871') => `<path d="${d1}" fill="#9BC57A" stroke="${INK}" stroke-width="4"/><path class="wetH" d="${d1}" fill="${wet1}" stroke="#40464E" stroke-width="4" opacity="0"/>` +
+    (d2 ? `<path d="${d2}" fill="#8CBF67" stroke="${INK}" stroke-width="4"/><path class="wetH" d="${d2}" fill="${wet2}" stroke="#40464E" stroke-width="4" opacity="0"/>` : '');
+
+  // ---------- langit (bersama semua sudut) ----------
+  function buildSky() {
+    return `<defs><linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA9E6"/><stop offset="1" stop-color="#B4DEF6"/></linearGradient>
+      <linearGradient id="gWet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F7A86"/><stop offset="1" stop-color="#9BA4AE"/></linearGradient></defs>
+      <rect width="1080" height="1920" fill="url(#gSun)"/><rect id="skyWet" width="1080" height="1920" fill="url(#gWet)" opacity="0"/>
+      <g id="sun"><circle cx="880" cy="660" r="130" fill="#FFF3B0" opacity=".35"/><circle cx="880" cy="660" r="95" fill="#FFE57A" opacity=".5"/><circle cx="880" cy="660" r="62" fill="#FFD23F" stroke="${INK}" stroke-width="4"/></g>
+      <g id="cloudsDry">${cloud(290, 610, 1.3)}${cloud(790, 520, .9)}</g>
+      <g id="cloudsWet" opacity="0">${cloud(290, 610, 1.3, '#B5BCC4', '#4A5058')}${cloud(790, 520, .9, '#B5BCC4', '#4A5058')}${cloud(560, 450, 1.7, '#9AA2AC', '#4A5058')}</g>`;
+  }
+
+  // ---------- sudut 1: denah atas ----------
+  const SPL = [];
+  function buildTop() {
+    const cx = 540, cy = 1060; let s = `<rect width="1080" height="1920" fill="#85C664"/>`;
+    for (let i = 0; i < 14; i++) s += `<rect y="${i * 140}" width="1080" height="70" fill="#7BB95A" opacity=".55"/>`;
+    // oval (muncul di s03)
+    s += `<g id="tpOval"><ellipse cx="${cx}" cy="${cy + 8}" rx="408" ry="548" fill="#5E6B4E" opacity=".35"/><ellipse cx="${cx}" cy="${cy}" rx="400" ry="540" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    for (let k = 0; k < 5; k++) { const rx = 390 - k * 20; s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${f1(rx * 1.35)}" fill="${k % 2 ? CON : CON3}" stroke="${INK}" stroke-width="2"/>`; }
+    s += `<ellipse cx="${cx}" cy="${cy}" rx="300" ry="430" fill="#5FA846" stroke="${INK}" stroke-width="4"/>`;
+    for (let k = 0; k < 5; k++) { const rm = 380 - k * 20, n = Math.round(2 * Math.PI * rm / 21);
+      for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + k * .2;
+        s += `<circle cx="${f1(cx + rm * Math.cos(a))}" cy="${f1(cy + rm * 1.35 * Math.sin(a))}" r="7.5" fill="${CROWD[Math.floor(hash(k, i) * 6)]}" stroke="${INK}" stroke-width="2"/>`; } }
+    s += `</g>`;
+    // lapangan
+    s += `<g id="tpPitch">`;
+    for (let i = 0; i < 10; i++) s += `<rect x="340" y="${750 + i * 62}" width="400" height="62.5" fill="${i % 2 ? '#6FC04F' : '#5FB043'}"/>`;
+    s += `<rect x="340" y="750" width="400" height="620" fill="none" stroke="${INK}" stroke-width="6"/>
+      <g fill="none" stroke="#fff" stroke-width="5"><rect x="352" y="762" width="376" height="596"/><line x1="352" y1="1060" x2="728" y2="1060"/><circle cx="540" cy="1060" r="56"/><rect x="440" y="762" width="200" height="86"/><rect x="440" y="1272" width="200" height="86"/><rect x="492" y="762" width="96" height="34"/><rect x="492" y="1324" width="96" height="34"/></g>
+      <rect x="505" y="738" width="70" height="14" fill="#fff" stroke="${INK}" stroke-width="3"/><rect x="505" y="1368" width="70" height="14" fill="#fff" stroke="${INK}" stroke-width="3"/>`;
+    [[480, 900, '#2F5FD0'], [610, 980, '#EEEDE8'], [520, 1120, '#2F5FD0'], [650, 1210, '#EEEDE8'], [420, 1030, '#EEEDE8'], [560, 1290, '#2F5FD0']].forEach(([x, y, c]) =>
+      s += `<ellipse cx="${x}" cy="${y}" rx="14" ry="9" fill="${c}" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="6.5" fill="#3A2A22" stroke="${INK}" stroke-width="2"/>`);
+    s += `</g>`;
+    // empat tribun lurus
+    const stand = (x, y, w, h) => { let g = `<g class="tpS"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${CON}" stroke="${INK}" stroke-width="5"/>`, n = 0;
+      if (w > h) { for (let r = 0; r < 3; r++) for (let c = x + 14; c < x + w - 8; c += 22) g += `<circle cx="${c}" cy="${y + 15 + r * 25}" r="7.5" fill="${CROWD[Math.floor(hash(c, r + y) * 6)]}" stroke="${INK}" stroke-width="2"/>`; }
+      else { for (let r = 0; r < 3; r++) for (let c = y + 14; c < y + h - 8; c += 22) g += `<circle cx="${x + 15 + r * 25}" cy="${c}" r="7.5" fill="${CROWD[Math.floor(hash(c, r + x) * 6)]}" stroke="${INK}" stroke-width="2"/>`; }
+      return g + `</g>`; };
+    s += stand(340, 655, 400, 80) + stand(340, 1385, 400, 80) + stand(245, 750, 80, 620) + stand(755, 750, 80, 620);
+    s += `<g id="tpCorner" opacity="0">` + [[245, 655], [755, 655], [245, 1385], [755, 1385]].map(([x, y]) =>
+      `<rect x="${x}" y="${y}" width="80" height="80" fill="rgba(234,92,65,.3)" stroke="${CORAL}" stroke-width="6" stroke-dasharray="14 10"/>`).join('') + `</g>`;
+    // atap roda sepeda
+    s += `<g id="tpRoof"><ellipse id="tpGlow" cx="${cx}" cy="${cy}" rx="400" ry="540" fill="none" stroke="#FFE57A" stroke-width="56" opacity="0"/>`;
+    for (let i = 0; i < 24; i++) { const a = 2 * Math.PI * i / 24, x1 = cx + 400 * Math.cos(a), y1 = cy + 540 * Math.sin(a), x2 = cx + 150 * Math.cos(a), y2 = cy + 210 * Math.sin(a), L = Math.hypot(x1 - x2, y1 - y2);
+      SPL.push(L); s += `<line class="tpSp" x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${INK}" stroke-width="5" stroke-dasharray="${f1(L)}" stroke-dashoffset="${f1(L)}"/>`; }
+    s += `<g id="tpRingO" opacity="0"><ellipse cx="${cx}" cy="${cy}" rx="400" ry="540" fill="none" stroke="${INK}" stroke-width="32"/><ellipse cx="${cx}" cy="${cy}" rx="400" ry="540" fill="none" stroke="${STEEL}" stroke-width="22"/></g>
+      <g id="tpRingI" opacity="0"><ellipse cx="${cx}" cy="${cy}" rx="150" ry="210" fill="none" stroke="${INK}" stroke-width="17"/><ellipse cx="${cx}" cy="${cy}" rx="150" ry="210" fill="none" stroke="${CORAL}" stroke-width="10"/></g>`;
+    for (let i = 0; i < 8; i++) { const a = 2 * Math.PI * i / 8 + Math.PI / 8, px = cx + 470 * Math.cos(a), py = cy + 620 * Math.sin(a), r = Math.atan2(cy - py, cx - px) * 180 / Math.PI - 90;
+      s += `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r)})"><g class="tpF">${arrow(.75)}</g></g>`; }
+    for (let i = 0; i < 8; i++) { const a = 2 * Math.PI * i / 8, px = cx + 190 * Math.cos(a), py = cy + 262 * Math.sin(a), r = Math.atan2(py - cy, px - cx) * 180 / Math.PI - 90;
+      s += `<g transform="translate(${f1(px)} ${f1(py)}) rotate(${f1(r)})"><g class="tpT">${arrow(.5)}</g></g>`; }
+    s += `</g>`;
+    // lencana analogi roda sepeda
+    let wh = `<circle cx="840" cy="600" r="92" fill="none" stroke="#2B2B2B" stroke-width="16"/><circle cx="840" cy="600" r="100" fill="none" stroke="${INK}" stroke-width="3"/>`;
+    for (let i = 0; i < 18; i++) { const a = Math.PI * 2 * i / 18; wh += `<line x1="840" y1="600" x2="${f1(840 + 84 * Math.cos(a))}" y2="${f1(600 + 84 * Math.sin(a))}" stroke="#555" stroke-width="3"/>`; }
+    wh += `<circle cx="840" cy="600" r="13" fill="${STEEL}" stroke="${INK}" stroke-width="3"/>`;
+    s += `<g id="tpBadge"><circle cx="840" cy="606" r="130" fill="#000" opacity=".2"/><circle cx="840" cy="600" r="128" fill="#fff" stroke="${INK}" stroke-width="7"/><circle cx="840" cy="600" r="113" fill="#CFE8F7"/><g id="tpTilt"><g id="tpWheel">${wh}</g></g></g>`;
+    return s;
+  }
+
+  // ---------- sudut 2: potongan samping ----------
+  function buildSide() {
+    let s = `<defs>${ht('htS')}</defs>` + hills('M0 1180 Q160 1060 330 1130 Q470 1030 650 1110 Q810 1030 950 1100 Q1030 1070 1080 1090 V1410 H0 Z');
+    s += `<rect x="-20" y="1400" width="1120" height="540" fill="#74C766" stroke="${INK}" stroke-width="4"/><rect id="sdHt" x="160" y="1404" width="860" height="150" fill="url(#htS)" opacity="0"/>
+      <rect x="840" y="1403" width="260" height="7" fill="#fff"/>`;
+    s += `<rect id="sdCol" x="110" y="560" width="50" height="840" fill="${CON2}" stroke="${INK}" stroke-width="5" opacity="0"/>`;
+    s += `<path id="sdTrib" fill="${CON}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    s += `<g id="sdFront" opacity="0"><rect x="655" y="612" width="46" height="790" fill="${CON2}" stroke="${INK}" stroke-width="5"/><rect x="655" y="612" width="14" height="790" fill="#CFCAC1"/></g>`;
+    s += `<g id="sdPpl">` + ['#1E2C5A', '#2F5FD0', '#F2C230', '#2F5FD0', '#EEEDE8', '#1E2C5A'].map((c, i) => `<g class="sdP">${pill(0, 0, c, 2.2, i % 2 ? '#3A2A22' : '#E8C9A0')}</g>`).join('') + `</g>`;
+    s += `<g id="sdSL" opacity="0">` + [0, 1, 2, 3, 4, 5].map(() => `<line class="sdL" stroke-width="6" stroke-dasharray="16 10" stroke-linecap="round"/>`).join('') +
+      [0, 1, 2, 3, 4, 5].map(() => `<g class="sdX" opacity="0"><path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#fff" stroke-width="14" stroke-linecap="round"/><path d="M-15 -15 L15 15 M15 -15 L-15 15" stroke="#E2231A" stroke-width="7" stroke-linecap="round"/></g>`).join('') + `</g>`;
+    s += `<g id="sdDim" opacity="0" stroke="${CORAL}" stroke-width="6" stroke-linecap="round"><line id="sdDimL" x1="160" y1="540" x2="640" y2="540"/><line x1="160" y1="518" x2="160" y2="562"/><line id="sdDimB" x1="640" y1="518" x2="640" y2="562"/></g>`;
+    s += `<g id="sdBeamG" opacity="0"><path id="sdBrace" fill="${CORAL}" stroke="${INK}" stroke-width="4" stroke-linejoin="round" opacity="0"/><path id="sdBeam" fill="${CORAL}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <g id="sdCrack" opacity="0" stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M178 586 l14 16 l-10 12 l14 12"/><path d="M216 588 l-8 18 l14 10"/><path d="M164 612 l20 4"/></g>
+      <g id="sdLd1" opacity="0">${arrow(1)}</g><g id="sdLd2" opacity="0">${arrow(1)}</g></g>`;
+    s += `<g id="sdDust">` + [[420, 1290, 62], [560, 1250, 82], [700, 1290, 66], [840, 1320, 54], [320, 1320, 46]].map(([x, y, r]) => `<circle class="sdDu" cx="${x}" cy="${y}" r="${r}" fill="#D9D2C5" stroke="${INK}" stroke-width="3" opacity="0"/>`).join('') + `</g>`;
+    s += `<g id="sdBadge"><circle cx="830" cy="696" r="120" fill="#000" opacity=".2"/><circle cx="830" cy="690" r="118" fill="#fff" stroke="${INK}" stroke-width="7"/><circle cx="830" cy="690" r="104" fill="#F4EFE6"/>
+      <rect x="735" y="606" width="28" height="172" fill="${CON2}" stroke="${INK}" stroke-width="3"/><rect x="763" y="664" width="142" height="15" fill="${CORAL}" stroke="${INK}" stroke-width="3"/>
+      <polygon points="763,679 763,728 810,679" fill="${STEEL}" stroke="${INK}" stroke-width="3"/>
+      <rect x="788" y="622" width="17" height="42" fill="#2F5FD0" stroke="${INK}" stroke-width="3"/><rect x="808" y="630" width="15" height="34" fill="#F2C230" stroke="${INK}" stroke-width="3"/><rect x="826" y="618" width="19" height="46" fill="#1E2C5A" stroke="${INK}" stroke-width="3"/></g>`;
+    let hg = '';
+    for (let x = 250; x < 980; x += 90) { const u = (x - 168) / (990 - 168), yt = 480 + (650 - 480) * u + 60 * Math.sin(Math.PI * u) * .9, yb = 640 + (680 - 640) * u - 10 * Math.sin(Math.PI * u);
+      hg += `<line x1="${x}" y1="${f1(yt)}" x2="${x}" y2="${f1(yb)}" stroke="${INK}" stroke-width="3"/>`; }
+    s += `<g id="sdHang" opacity="0"><rect x="96" y="470" width="72" height="930" fill="${CON2}" stroke="${INK}" stroke-width="5"/><rect x="96" y="470" width="22" height="930" fill="#CFCAC1"/>
+      <g id="sdHangRoof"><path d="M168 480 Q600 640 990 650 L990 690 Q600 650 168 640 Z" fill="#F7F4EC" opacity=".9" stroke="${INK}" stroke-width="4"/>${hg}
+      <path d="M168 480 Q600 640 990 650" fill="none" stroke="${INK}" stroke-width="10"/><path d="M168 480 Q600 640 990 650" fill="none" stroke="${STEEL}" stroke-width="5"/>
+      <ellipse cx="992" cy="670" rx="16" ry="44" fill="none" stroke="${INK}" stroke-width="14"/><ellipse cx="992" cy="670" rx="16" ry="44" fill="none" stroke="${CORAL}" stroke-width="8"/></g>
+      <rect x="84" y="446" width="96" height="50" fill="${STEEL}" stroke="${INK}" stroke-width="5"/></g>`;
+    return s;
+  }
+
+  // ---------- sudut 3: mata penonton ----------
+  const DROP = [];
+  function buildPov() {
+    let s = hills('M0 720 Q200 650 420 700 Q640 640 860 690 Q980 660 1080 680 V890 H0 Z');
+    s += `<path d="M-20 885 L1100 885 L1100 760 Q540 716 -20 760 Z" fill="${CON}" stroke="${INK}" stroke-width="4"/>`;
+    for (let r = 0; r < 3; r++) for (let x = 10; x < 1080; x += 26) { const y = 772 + r * 34 - 24 * Math.sin(Math.PI * x / 1080) * (1 - r * .2);
+      s += `<circle cx="${x + (r % 2) * 13}" cy="${f1(y)}" r="7" fill="${CROWD[Math.floor(hash(x, r) * 6)]}" stroke="${INK}" stroke-width="1.8"/>`; }
+    s += `<path d="M120 880 L960 880 L1240 1330 L-160 1330 Z" fill="#5FB043" stroke="${INK}" stroke-width="5"/>`;
+    for (let i = 0; i < 9; i += 2) { const y0 = 880 + i * 50, y1 = y0 + 50, xl = y => 120 - 280 * (y - 880) / 450, xr = y => 960 + 280 * (y - 880) / 450;
+      s += `<path d="M${f1(xl(y0))} ${y0} L${f1(xr(y0))} ${y0} L${f1(xr(y1))} ${y1} L${f1(xl(y1))} ${y1} Z" fill="#6FC04F"/>`; }
+    s += `<g fill="none" stroke="#fff" stroke-width="5"><path d="M140 893 L940 893 L1205 1318 L-125 1318 Z"/><line x1="540" y1="893" x2="540" y2="1318"/><ellipse cx="540" cy="1090" rx="125" ry="46"/></g>`;
+    [[400, 990, '#2F5FD0'], [640, 1010, '#EEEDE8'], [520, 1160, '#2F5FD0'], [780, 1110, '#EEEDE8'], [290, 1190, '#2F5FD0']].forEach(([x, y, c]) => s += pill(x, y, c, 1.3 + (y - 980) / 400));
+    s += `<rect x="-10" y="1330" width="1100" height="70" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    s += `<g id="pvFans">`;
+    [[1560, 4.2, -20, 150, 9], [1790, 5.4, -80, 200, 7], [2040, 6.8, 20, 250, 5]].forEach(([y, sc, x0, dx, n], r) => {
+      for (let i = 0; i < n; i++) { const x = x0 + i * dx; s += pill(x, y, CROWD[Math.floor(hash(i, r + 3) * 6)], sc, hash(i, r) > .3 ? '#3A2A22' : '#5A3A22');
+        if (r < 2 && DROP.length < 16) DROP.push([x + (i % 2 ? -22 : 22) * sc / 4.2, y - 31 * sc]); } });
+    s += `</g><g id="pvDrops">` + DROP.map(() => `<path class="pvD" d="M0 -12 Q9 2 0 9 Q-9 2 0 -12 Z" fill="#7FC3F2" stroke="${INK}" stroke-width="2.5" opacity="0"/>`).join('') + `</g>`;
+    s += `<g id="pvCol"><rect x="390" y="560" width="150" height="845" fill="${CON2}" stroke="${INK}" stroke-width="6"/><rect x="390" y="560" width="46" height="845" fill="#CFCAC1"/><rect x="372" y="1370" width="186" height="34" fill="${CON}" stroke="${INK}" stroke-width="5"/></g>`;
+    s += `<g id="pvRoof"><path d="M-20 -20 H1100 V540 Q540 600 -20 620 Z" fill="#9C978F" stroke="${INK}" stroke-width="5"/>`;
+    for (let x = 60; x < 1080; x += 140) s += `<line x1="${x}" y1="-20" x2="${x - 30}" y2="${f1(620 - x * .07)}" stroke="#7E7A73" stroke-width="5"/>`;
+    s += `<path d="M-20 620 Q540 600 1100 540 L1100 498 Q540 556 -20 574 Z" fill="${CORAL}" stroke="${INK}" stroke-width="5"/></g>`;
+    s += `<g id="pvMem" opacity="0"><path d="M-20 -20 H1100 V520 Q540 600 -20 600 Z" fill="#F7F4EC" opacity=".88" stroke="${INK}" stroke-width="5"/>`;
+    for (let x = -20; x <= 1100; x += 110) s += `<line x1="540" y1="-260" x2="${x}" y2="${f1(600 - (x + 20) * .072)}" stroke="${INK}" stroke-width="3"/>`;
+    s += `<path d="M-20 600 Q540 600 1100 520 L1100 500 Q540 580 -20 582 Z" fill="${STEEL}" stroke="${INK}" stroke-width="4"/></g>`;
+    s += `<g id="pvCone"><polygon points="600,1540 395,1040 535,1040" fill="rgba(226,35,26,.32)" stroke="#E2231A" stroke-width="5" stroke-dasharray="16 10"/></g>
+      <g id="pvX"><path d="M440 1015 L490 1065 M490 1015 L440 1065" stroke="#fff" stroke-width="24" stroke-linecap="round"/><path d="M440 1015 L490 1065 M490 1015 L440 1065" stroke="#E2231A" stroke-width="12" stroke-linecap="round"/></g>
+      <g id="pvOk"><polygon points="600,1540 460,1095 660,1095" fill="rgba(31,163,74,.28)" stroke="#1FA34A" stroke-width="5" stroke-dasharray="16 10"/></g>
+      <g id="pvChk"><path d="M512 1048 l30 30 l56 -64" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/><path d="M512 1048 l30 30 l56 -64" fill="none" stroke="#1FA34A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    return s;
+  }
+
+  // ---------- sudut 4: isometrik dekat ----------
+  const ISL = [];
+  function buildIso() {
+    const cx = 540, cy = 1420; let s = hills('M0 800 Q180 710 380 790 Q560 730 760 790 Q930 720 1080 780 V960 H0 Z', 'M0 850 Q260 790 520 850 Q800 800 1080 840 V960 H0 Z');
+    s += `<rect y="940" width="1080" height="980" fill="#85C664"/><ellipse cx="${cx}" cy="${cy - 14}" rx="1100" ry="578" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    const N = 7, ring = k => ({ rx: 1080 - k * 55, ry: 560 - k * 30, dy: k * 18 });
+    for (let k = 0; k <= N; k++) { const r = ring(k); s += `<ellipse cx="${cx}" cy="${cy + r.dy}" rx="${r.rx}" ry="${r.ry}" fill="${k === N ? '#C9C4BB' : (k % 2 ? CON : CON3)}" stroke="${INK}" stroke-width="${k === 0 ? 4 : 2.5}"/>`; }
+    const ppl = [];
+    for (let k = 0; k < N; k++) { const r = ring(k), rm = r.rx - 27, rym = r.ry - 15, n = Math.round(2 * Math.PI * rm / 30);
+      for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + k * .17, x = cx + rm * Math.cos(a), y = cy + r.dy + rym * Math.sin(a) + 10;
+        if (x < -30 || x > 1110 || y > 1960) continue; ppl.push({ x, y, c: CROWD[Math.floor(hash(k, i) * 6)] }); } }
+    s += `<g id="isCrowd">` + ppl.sort((a, b) => a.y - b.y).map(p => pill(p.x, p.y, p.c, .95 + (p.y - 860) / 1000 * .7)).join('') + `</g>`;
+    s += `<g transform="translate(${cx} 1525) scale(1 .5) rotate(-28) scale(.92)">`;
+    for (let i = 0; i < 14; i++) s += `<rect x="${f1(-410 + i * 820 / 14)}" y="-280" width="${f1(820 / 14 + .5)}" height="560" fill="${i % 2 ? '#6FC04F' : '#5FB043'}"/>`;
+    s += `<rect x="-410" y="-280" width="820" height="560" fill="none" stroke="${INK}" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5"><rect x="-395" y="-265" width="790" height="530"/><line x1="0" y1="-265" x2="0" y2="265"/><circle r="70"/><rect x="-395" y="-130" width="110" height="260"/><rect x="285" y="-130" width="110" height="260"/><rect x="-395" y="-60" width="40" height="120"/><rect x="355" y="-60" width="40" height="120"/></g></g>`;
+    const goal = (x, y) => { let g = `<g transform="translate(${x - 12} ${y - 45})"><path d="M0 0 h24 v90 h-24 z" fill="rgba(255,255,255,.25)" stroke="${INK}" stroke-width="7"/><path d="M0 0 h24 v90 h-24 z" fill="none" stroke="#fff" stroke-width="3.5"/>`;
+      for (let j = 1; j < 6; j++) g += `<line x1="0" y1="${j * 15}" x2="24" y2="${j * 15}" stroke="#fff" stroke-width="1.5"/>`; return g + `<line x1="12" y1="0" x2="12" y2="90" stroke="#fff" stroke-width="1.5"/></g>`; };
+    s += goal(207, 1613) + goal(873, 1437);
+    [[360, 1500, '#2F5FD0'], [500, 1440, '#EEEDE8'], [620, 1560, '#2F5FD0'], [700, 1470, '#EEEDE8'], [810, 1540, '#2F5FD0'], [450, 1600, '#EEEDE8'], [880, 1500, '#F2C230']]
+      .forEach(([x, y, c]) => s += `<ellipse cx="${x}" cy="${y + 3}" rx="14" ry="5" fill="#2E6B2A" opacity=".5"/>` + pill(x, y, c, 1.5));
+    // atap beton lama (dibongkar di s10)
+    s += `<path id="isOld" opacity="0" fill-rule="evenodd" fill="#A9A49B" stroke="${INK}" stroke-width="5" d="M${cx - 1110} 1376 a1110 584 0 1 0 2220 0 a1110 584 0 1 0 -2220 0 Z M${cx - 960} 1384 a960 505 0 1 0 1920 0 a960 505 0 1 0 -1920 0 Z"/>`;
+    // atap kabel baru
+    const E = (rx, ry, c, a) => [cx + rx * Math.cos(a), c + ry * Math.sin(a)];
+    s += `<g id="isNew">`;
+    for (let i = 0; i < 24; i++) { const a0 = 2 * Math.PI * i / 24, a1 = 2 * Math.PI * (i + 1) / 24, p = [E(1110, 584, 1376, a0), E(1110, 584, 1376, a1), E(700, 368, 1394, a1), E(700, 368, 1394, a0)];
+      s += `<path class="isPan" d="M${p.map(q => f1(q[0]) + ' ' + f1(q[1])).join(' L')} Z" fill="#FBF8F1" stroke="${INK}" stroke-width="2" opacity="0"/>`; }
+    for (let i = 0; i < 24; i++) { const a = 2 * Math.PI * i / 24, o = E(1110, 584, 1376, a), n = E(700, 368, 1394, a), L = Math.hypot(o[0] - n[0], o[1] - n[1]); ISL.push(L);
+      s += `<line class="isSp" x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(n[0])}" y2="${f1(n[1])}" stroke="${INK}" stroke-width="5" stroke-dasharray="${f1(L)}" stroke-dashoffset="${f1(L)}"/>`; }
+    s += `<g id="isRing" opacity="0"><ellipse cx="${cx}" cy="1376" rx="1110" ry="584" fill="none" stroke="${INK}" stroke-width="34"/><ellipse cx="${cx}" cy="1376" rx="1110" ry="584" fill="none" stroke="${STEEL}" stroke-width="24"/></g>
+      <g id="isRingI" opacity="0"><ellipse cx="${cx}" cy="1394" rx="700" ry="368" fill="none" stroke="${INK}" stroke-width="16"/><ellipse cx="${cx}" cy="1394" rx="700" ry="368" fill="none" stroke="${CORAL}" stroke-width="9"/></g></g>`;
+    s += `<g id="isRays" opacity="0"><g id="isRaysIn">` + [[[620, -60], [760, -60], [520, 1700], [300, 1700]], [[860, -60], [960, -60], [860, 1700], [680, 1700]], [[400, -60], [470, -60], [160, 1500], [60, 1500]]]
+      .map(p => `<polygon points="${p.map(q => q.join(',')).join(' ')}" fill="#FFF6C8" opacity=".3"/>`).join('') + `</g></g>`;
+    return s;
+  }
+
+  const W = $('#world');
+  W.innerHTML = `<svg id="skyL" viewBox="0 0 1080 1920">${buildSky()}</svg>
+    <svg id="vTop" viewBox="0 0 1080 1920"><g class="cam">${buildTop()}</g></svg>
+    <svg id="vSide" viewBox="0 0 1080 1920"><g class="cam">${buildSide()}</g></svg>
+    <svg id="vPov" viewBox="0 0 1080 1920"><g class="cam">${buildPov()}</g></svg>
+    <svg id="vIso" viewBox="0 0 1080 1920"><g class="cam">${buildIso()}</g></svg>
+    <svg id="fx" viewBox="0 0 1080 1920"><g id="rainG" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0"></g><g id="vhsG" opacity="0"></g></svg>`;
+  const VEL = { top: $('#vTop'), side: $('#vSide'), pov: $('#vPov'), iso: $('#vIso') };
+  const CAMEL = {}; for (const k in VEL) CAMEL[k] = VEL[k].querySelector('.cam');
+  const NS = 'http://www.w3.org/2000/svg';
+  const drops = [], bars = [];
+  for (let i = 0; i < 100; i++) { const l = document.createElementNS(NS, 'line'); $('#rainG').appendChild(l); drops.push(l); }
+  for (let i = 0; i < 10; i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', -20); r.setAttribute('width', 1120); r.setAttribute('fill', i % 2 ? '#38d6ff' : '#ff3d6e'); $('#vhsG').appendChild(r); bars.push(r); }
+
+  // ---------- teks: caption per kata + judul bab ----------
+  const copy = $('#copy');
+  gsap.defaults({ lazy: false });
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  CAPS.forEach((c, ci) => {
+    const [a, b, txt, wt] = c, el = document.createElement('div'); el.className = 'cap';
+    el.innerHTML = txt.split(' ').map(w => w.startsWith('*') ? `<span class="em">${w.slice(1)}</span>` : `<span>${w}</span>`).join(' ');
+    copy.appendChild(el);
+    const ws = [...el.querySelectorAll('span')], n = ws.length, step = Math.min(0.32, (b - a) * 0.55 / n);
+    ws.forEach((w, i) => tl.fromTo(w, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .12, ease: 'back.out(3)' }, wt ? wt[i] : a + i * step));
+    if (b < DURATION - .01) ws.forEach((w, i) => tl.set(w, { opacity: 0 }, b - (n - i) * .035));
+  });
+  CHAPS.forEach(([a, b, html, size]) => {
+    const el = document.createElement('div'); el.className = 'chap'; el.innerHTML = html; el.style.fontSize = size + 'px'; copy.appendChild(el);
+    tl.fromTo(el, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, a).to(el, { opacity: 0, scale: .85, duration: .08 }, b - .08);
+  });
+
+  // ---------- proxy keadaan (dibaca tiap frame) ----------
+  // skala/rotasi SVG lewat proxy: titik pusat ditulis dalam koordinat lokal, tidak memakai getBBox/svgOrigin
+  // (svgOrigin di dalam grup kamera yang sempat display:none membuat lapangan bergeser keluar oval)
+  const XF = [];
+  function xf(sel, ox, oy) {
+    return $$(sel).map(el => { const o = typeof ox === 'function' ? ox(el) : [ox, oy];
+      const p = { el, ox: o[0], oy: o[1], s: 1, sx: 1, sy: 1, x: 0, y: 0, r: 0 }; XF.push(p); return p; });
+  }
+  function xfApply() { XF.forEach(p => p.el.setAttribute('transform',
+    `translate(${(p.x + p.ox).toFixed(2)} ${(p.y + p.oy).toFixed(2)}) rotate(${p.r.toFixed(3)}) scale(${(p.s * p.sx).toFixed(4)} ${(p.s * p.sy).toFixed(4)}) translate(${-p.ox} ${-p.oy})`)); }
+  const P = {
+    pitch: xf('#tpPitch', 540, 1060), oval: xf('#tpOval', 540, 1060),
+    corner: xf('#tpCorner rect', el => [+el.getAttribute('x') + 40, +el.getAttribute('y') + 40]),
+    badge: xf('#tpBadge', 840, 600), tilt: xf('#tpTilt', 840, 600),
+    ringO: xf('#tpRingO', 540, 1060), ringI: xf('#tpRingI', 540, 1060), tpF: xf('.tpF', 0, -30), tpT: xf('.tpT', 0, -20),
+    sdBadge: xf('#sdBadge', 830, 690), dust: xf('.sdDu', el => [+el.getAttribute('cx'), +el.getAttribute('cy')]),
+    cone: xf('#pvCone', 600, 1540), px: xf('#pvX', 465, 1040), ok: xf('#pvOk', 600, 1540), chk: xf('#pvChk', 555, 1050),
+    old: xf('#isOld', 540, 1380), ring: xf('#isRing', 540, 1376), ringIs: xf('#isRingI', 540, 1394),
+  };
+  const RAIN = { a: 0 };
+  const SIDE0 = { k: 0, sl: 0, L: 480, S: 0, F: 0, crack: 0, load: 0, dim: 0, front: 0, brace: 0, beam: 0, hang: 0 }, SIDE = { ...SIDE0 };
+  const CAMS = { top: { s: 1, x: 540, y: 960 }, side: { s: 1, x: 540, y: 960 }, pov: { s: 1, x: 540, y: 960 }, iso: { s: 1, x: 540, y: 960 } };
+  const C0 = { s: 1, x: 540, y: 960 };
+  tl.set(RAIN, { a: 0 }, 0).set(SIDE, SIDE0, 0).set('.sdDu', { opacity: 0 }, 0).set(P.dust, { s: .2 }, 0);
+  for (const k in CAMS) tl.set(CAMS[k], C0, 0);
+  tl.to(RAIN, { a: 1, duration: .45 }, 22.15).to(RAIN, { a: 0, duration: 1.8 }, 72.8);
+
+  // denah atas
+  tl.fromTo(P.pitch, { s: 0 }, { s: 1, duration: .5, ease: 'back.out(1.6)' }, .45)
+    .fromTo('.tpS', { opacity: 0, x: i => [0, 0, -220, 220][i], y: i => [-220, 220, 0, 0][i] }, { opacity: 1, x: 0, y: 0, duration: .42, stagger: .09, ease: 'back.out(1.5)' }, 2.1)
+    .to(CAMS.top, { s: 1.05, duration: 3.5, ease: 'sine.inOut' }, 0)
+    .set(CAMS.top, C0, 15.1)
+    .to(CAMS.top, { s: 1.05, duration: 4.3, ease: 'sine.inOut' }, 15.2)
+    .fromTo('#tpCorner', { opacity: 0 }, { opacity: 1, duration: .15 }, 15.75)
+    .to(P.corner, { s: 1.15, duration: .3, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 15.9)
+    .to('#tpCorner', { opacity: 0, duration: .15 }, 18.65)
+    .to('.tpS', { opacity: 0, duration: .3, stagger: .03 }, 18.75)
+    .fromTo('#tpOval', { opacity: 0 }, { opacity: 1, duration: .5 }, 18.8)
+    .fromTo(P.oval, { s: .9 }, { s: 1, duration: .5, ease: 'back.out(1.4)' }, 18.8)
+    // lapangan sedikit mengecil supaya sudutnya tidak menumpuk ring penonton terdalam
+    .to(P.pitch, { s: .88, duration: .5, ease: 'power2.out' }, 18.8)
+    .set(CAMS.top, C0, 49.9)
+    .to(CAMS.top, { s: 1.05, duration: 7, ease: 'sine.inOut' }, 50.3)
+    .fromTo(P.badge, { s: 0 }, { s: 1, duration: .4, ease: 'back.out(2)' }, 50.15)
+    .fromTo(P.tilt, { sy: 1 }, { sy: .42, duration: .55, ease: 'power2.inOut' }, 51.35)
+    .fromTo('#tpGlow', { opacity: 0 }, { opacity: .85, duration: .25 }, 52.35).to('#tpGlow', { opacity: 0, duration: .5 }, 53.5)
+    .fromTo('#tpRingO', { opacity: 0 }, { opacity: 1, duration: .4 }, 52.35)
+    .fromTo(P.ringO, { s: 1.06 }, { s: 1, duration: .4, ease: 'back.out(2)' }, 52.35)
+    .fromTo('.tpSp', { strokeDashoffset: i => SPL[i] }, { strokeDashoffset: 0, duration: .3, stagger: .035, ease: 'power2.out' }, 53.85)
+    .fromTo('#tpRingI', { opacity: 0 }, { opacity: 1, duration: .45 }, 55.45)
+    .fromTo(P.ringI, { s: .4 }, { s: 1, duration: .45, ease: 'back.out(2)' }, 55.45)
+    .to(P.badge, { s: 0, duration: .25, ease: 'power2.in' }, 57.2)
+    .fromTo(P.tpF, { s: 0 }, { s: 1, duration: .3, stagger: .04, ease: 'back.out(2.5)' }, 57.95)
+    .to(P.ringO, { s: .975, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 58.3)
+    .to('.tpSp', { attr: { stroke: CORAL }, duration: .3, stagger: .01 }, 59.45)
+    .fromTo(P.tpT, { s: 0 }, { s: 1, duration: .3, stagger: .04, ease: 'back.out(2.5)' }, 59.5)
+    .to([...P.ringO, ...P.ringI], { s: 1.02, duration: .3, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 60.65);
+
+  // potongan samping
+  tl.to(SIDE, { sl: 1, duration: .25 }, 5.65).to(SIDE, { sl: 0, duration: .15 }, 8.2)
+    .to(SIDE, { k: 1, duration: 2.4, ease: 'power2.inOut' }, 8.45)
+    .to(SIDE, { sl: 1, duration: .25 }, 11.6).to(SIDE, { sl: 0, duration: .1 }, 14.9)
+    .set(SIDE, { beam: 1, front: 1, L: 520 }, 31.7)
+    .to(SIDE, { front: 0, duration: .45, ease: 'power2.in' }, 32.4)
+    .to(SIDE, { brace: 1, duration: .35, ease: 'back.out(2)' }, 33.75)
+    .fromTo(P.sdBadge, { s: 0 }, { s: 1, duration: .4, ease: 'back.out(2)' }, 35.7)
+    .to(P.sdBadge, { s: 0, duration: .2, ease: 'power2.in' }, 38.8)
+    .to(SIDE, { dim: 1, duration: .2 }, 39.65)
+    .to(SIDE, { L: 860, duration: 2.8, ease: 'power1.inOut' }, 39.8)
+    .to(SIDE, { load: 1, duration: .25, ease: 'back.out(2)' }, 43.65)
+    .to(SIDE, { S: 55, duration: 1.6, ease: 'sine.inOut' }, 43.7)
+    .to(CAMS.side, { s: 1.04, y: 900, duration: 2, ease: 'sine.inOut' }, 43.6)
+    .to(SIDE, { dim: 0, duration: .2 }, 45.2)
+    .to(SIDE, { S: 120, duration: .45, ease: 'power2.in' }, 45.4)
+    .to(SIDE, { crack: 1, duration: .08 }, 46.0)
+    .to(SIDE, { F: 1, duration: .55, ease: 'power1.in' }, 46.55)
+    .set('.sdDu', { opacity: .95 }, 47.0).set(P.dust, { s: .2 }, 47.0)
+    .to('.sdDu', { opacity: 0, duration: .55, stagger: .025, ease: 'power2.out' }, 47.0)
+    .to(P.dust, { s: 1.7, duration: .55, stagger: .025, ease: 'power2.out' }, 47.0)
+    .to(SIDE, { F: 0, S: 0, duration: .45, ease: 'power1.inOut' }, 48.4)
+    .to(SIDE, { load: 0, duration: .2 }, 48.55)
+    .set(SIDE, { crack: 0 }, 48.85)
+    .to(CAMS.side, { s: 1, y: 960, duration: .4 }, 48.4)
+    .set(SIDE, { beam: 0, brace: 0, hang: 1 }, 62.5)
+    .fromTo('#sdHangRoof', { y: -260 }, { y: 0, duration: .7, ease: 'back.out(1.6)' }, 62.6);
+
+  // mata penonton
+  tl.set(CAMS.pov, { s: 1.1, x: 540, y: 1500 }, 23.45)
+    .set(CAMS.pov, C0, 25.6)
+    .fromTo('#pvRoof', { y: -760 }, { y: 0, duration: .55, ease: 'back.out(1.2)' }, 26.3)
+    .fromTo('#pvCol', { y: -1500 }, { y: 0, duration: .5, ease: 'back.out(1.1)' }, 26.45)
+    .to(CAMS.pov, { s: 1.28, x: 470, y: 1050, duration: .7, ease: 'power2.inOut' }, 28.98)
+    .fromTo(P.cone, { s: 0 }, { s: 1, duration: .35, ease: 'power2.out' }, 29.05)
+    .fromTo(P.px, { s: 0 }, { s: 1, duration: .3, ease: 'back.out(3)' }, 29.45)
+    .set(['#pvCone', '#pvX'], { opacity: 0 }, 31.7)
+    .set(CAMS.pov, C0, 77.7)
+    .set(['#pvRoof', '#pvCol'], { opacity: 0 }, 77.7)
+    .set('#pvMem', { opacity: 1 }, 77.7)
+    .fromTo(P.ok, { s: 0 }, { s: 1, duration: .35, ease: 'power2.out' }, 78.1)
+    .fromTo(P.chk, { s: 0 }, { s: 1, duration: .3, ease: 'back.out(3)' }, 78.45);
+
+  // isometrik dekat
+  tl.set(CAMS.iso, { s: 1.18, x: 540, y: 1250 }, 19.55)
+    .to(CAMS.iso, { s: 1, x: 540, y: 960, duration: 1.1, ease: 'power2.out' }, 19.6)
+    .to(CAMS.iso, { s: 1.12, x: 430, y: 1350, duration: 1.6, ease: 'sine.inOut' }, 21.8)
+    .set(CAMS.iso, C0, 65.45)
+    .set('#isOld', { opacity: 1 }, 65.45)
+    .fromTo('#sign', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 66.85)
+    .to('#isOld', { opacity: 0, duration: .75, ease: 'power2.in' }, 68.0)
+    .to(P.old, { y: -700, r: -5, duration: .75, ease: 'power2.in' }, 68.0)
+    .fromTo('#isRing', { opacity: 0 }, { opacity: 1, duration: .4 }, 69.85)
+    .fromTo(P.ring, { s: .92 }, { s: 1, duration: .4, ease: 'back.out(1.8)' }, 69.85)
+    .fromTo('.isSp', { strokeDashoffset: i => ISL[i] }, { strokeDashoffset: 0, duration: .3, stagger: .025, ease: 'power2.out' }, 70.15)
+    .fromTo('#isRingI', { opacity: 0 }, { opacity: 1, duration: .4 }, 70.6)
+    .fromTo(P.ringIs, { s: .6 }, { s: 1, duration: .4, ease: 'back.out(2)' }, 70.6)
+    .fromTo('.isPan', { opacity: 0 }, { opacity: .62, duration: .18, stagger: .045, ease: 'none' }, 71.0)
+    .to(CAMS.iso, { s: 1.06, y: 1060, duration: 5, ease: 'sine.inOut' }, 71.5)
+    .fromTo('#isRays', { opacity: 0 }, { opacity: 1, duration: .6 }, 72.8)
+    .to('.isPan', { opacity: .95, duration: .2, stagger: .025, yoyo: true, repeat: 1 }, 74.95)
+    .set('#sign', { opacity: 0 }, 77.7)
+    .set(CAMS.iso, C0, 80.05)
+    .to(CAMS.iso, { s: 1.06, y: 1100, duration: 3, ease: 'sine.inOut' }, 80.15);
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- render per frame (fungsi murni dari t) ----------
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const skyWet = $('#skyWet'), sun = $('#sun'), cDry = $('#cloudsDry'), cWet = $('#cloudsWet'), wetH = $$('.wetH'), rainG = $('#rainG'), vhsG = $('#vhsG');
+  function skyApply(t) {
+    const a = RAIN.a;
+    skyWet.setAttribute('opacity', a.toFixed(3)); sun.setAttribute('opacity', (1 - a).toFixed(3));
+    cDry.setAttribute('opacity', (1 - a).toFixed(3)); cWet.setAttribute('opacity', a.toFixed(3));
+    const dx = (Math.sin(t * .15) * 30).toFixed(1); cDry.setAttribute('transform', `translate(${dx} 0)`); cWet.setAttribute('transform', `translate(${dx} 0)`);
+    wetH.forEach(h => h.setAttribute('opacity', a.toFixed(3)));
+    rainG.setAttribute('opacity', (.6 * a).toFixed(3));
+    if (a > 0.001) drops.forEach((l, i) => { const x0 = hash(i, 1) * 1240 - 40, sp = 1500 + hash(i, 2) * 600, len = 40 + hash(i, 3) * 45;
+      const y = ((hash(i, 4) * 2100 + t * sp) % 2100) - 100, x = x0 - y * .2;
+      l.setAttribute('x1', f1(x)); l.setAttribute('y1', f1(y)); l.setAttribute('x2', f1(x - len * .2)); l.setAttribute('y2', f1(y + len)); });
+    const on = t >= 48.32 && t < 48.95, kf = Math.floor(t * 30);
+    vhsG.setAttribute('opacity', on ? .38 : 0);
+    if (on) bars.forEach((r, i) => { r.setAttribute('y', f1(hash(i, kf) * 1920)); r.setAttribute('height', f1(4 + hash(i + 20, kf) * 20)); });
+    W.style.transform = on ? `translateX(${((hash(99, kf) - .5) * 22).toFixed(1)}px)` : '';
+  }
+  function viewApply(t) {
+    let cur = VIEWS[0]; VIEWS.forEach(v => { if (t >= v.t0) cur = v; });
+    for (const k in VEL) VEL[k].style.display = k === cur.v ? '' : 'none';
+    const e = clamp01((t - cur.t0) / (cur.d || .22)), z0 = cur.z0 || 1.12, zoom = cur.t0 === 0 ? 1 : 1 + (z0 - 1) * (1 - easeOut(e));
+    // semua sudut dihitung tiap frame supaya sudut tersembunyi tidak menyimpan state lama
+    for (const k in CAMS) {
+      const c = CAMS[k], z = k === cur.v ? zoom : 1, S = c.s * z * (1.008 + .008 * Math.sin(t * .6));
+      const jx = k === 'side' && cur.v === 'side' && t >= 46.62 && t < 47.5 ? Math.sin(t * 95) * 14 * (1 - (t - 46.62) / .88) : 0;
+      CAMEL[k].setAttribute('transform', `translate(${(540 + jx).toFixed(2)} 960) scale(${S.toFixed(4)}) translate(${(-c.x).toFixed(3)} ${(-c.y).toFixed(3)})`);
+    }
+    return cur.v;
+  }
+  const sd = {}; ['sdTrib', 'sdCol', 'sdFront', 'sdBeamG', 'sdBeam', 'sdBrace', 'sdCrack', 'sdLd1', 'sdLd2', 'sdDim', 'sdDimL', 'sdDimB', 'sdHt', 'sdHang', 'sdSL'].forEach(id => sd[id] = document.getElementById(id));
+  const sdP = $$('.sdP'), sdL = $$('.sdL'), sdX = $$('.sdX');
+  function sideApply(t) {
+    const { k, sl, L, S, F, crack, load, dim, front, brace, beam, hang } = SIDE, X = i => 610 - i * 82, H = i => 14 + k * i * 72;
+    let d = 'M159 1400'; for (let i = 5; i >= 0; i--) d += ` V${f1(1400 - H(i))} H${X(i) + 41}`; sd.sdTrib.setAttribute('d', d + ' V1400 Z');
+    sdP.forEach((p, i) => p.setAttribute('transform', `translate(${X(i)} ${f1(1400 - H(i))})`));
+    sd.sdSL.setAttribute('opacity', sl.toFixed(3));
+    if (sl > .001) for (let i = 0; i < 6; i++) {
+      const ex = X(i) + 6, ey = 1400 - H(i) - 56, tx = 920, ty = 1400; let end = [tx, ty], blk = false;
+      for (let j = i - 1; j >= 0; j--) { const xj = X(j) - 14, yAt = ey + (ty - ey) * (xj - ex) / (tx - ex), top = 1400 - H(j) - 72; if (yAt > top + 3) { end = [xj, yAt]; blk = true; break; } }
+      const l = sdL[i]; l.setAttribute('x1', ex); l.setAttribute('y1', f1(ey)); l.setAttribute('x2', f1(end[0])); l.setAttribute('y2', f1(end[1])); l.setAttribute('stroke', blk ? '#E2231A' : '#1FA34A');
+      sdX[i].setAttribute('transform', `translate(${f1(end[0])} ${f1(end[1])})`); sdX[i].setAttribute('opacity', blk ? 1 : 0); }
+    sd.sdCol.setAttribute('opacity', beam); sd.sdBeamG.setAttribute('opacity', beam);
+    if (beam > 0) {
+      const top = [], bot = []; for (let n = 0; n <= 14; n++) { const u = n / 14, x = 160 + u * L, y = 600 + S * u * u, th = 17 - 5 * u; top.push(`${f1(x)} ${f1(y - th)}`); bot.unshift(`${f1(x)} ${f1(y + th)}`); }
+      sd.sdBeam.setAttribute('d', 'M' + top.join(' L') + ' L' + bot.join(' L') + ' Z');
+      const bp = u => [160 + u * L, 600 + S * u * u + 13], a = bp(.3), b = bp(.4);
+      sd.sdBrace.setAttribute('d', `M160 760 L${f1(a[0])} ${f1(a[1])} L${f1(b[0])} ${f1(b[1])} L160 800 Z`); sd.sdBrace.setAttribute('opacity', brace);
+      sd.sdCrack.setAttribute('opacity', crack);
+      [[sd.sdLd1, .62], [sd.sdLd2, .92]].forEach(([g, u]) => { const x = 160 + u * L, y = 600 + S * u * u - 30; g.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${(.4 + .6 * load).toFixed(3)})`); g.setAttribute('opacity', load); });
+      const shake = t >= 46.0 && t < 46.55 ? Math.sin(t * 120) * 1.2 : 0;
+      sd.sdBeamG.setAttribute('transform', `translate(0 ${f1(F * 420)}) rotate(${(F * 18 + shake).toFixed(2)} 160 600)`);
+    }
+    sd.sdFront.setAttribute('transform', `translate(0 ${f1((1 - front) * 820)})`); sd.sdFront.setAttribute('opacity', front > .001 ? 1 : 0);
+    sd.sdDim.setAttribute('opacity', dim); sd.sdDimL.setAttribute('x2', f1(160 + L)); sd.sdDimB.setAttribute('x1', f1(160 + L)); sd.sdDimB.setAttribute('x2', f1(160 + L));
+    sd.sdHt.setAttribute('opacity', (beam * (1 - F) * .9).toFixed(3)); sd.sdHt.setAttribute('width', f1(L));
+    sd.sdHang.setAttribute('opacity', hang);
+  }
+  const tpWheel = $('#tpWheel'), pvD = $$('.pvD'), pvFans = $('#pvFans'), isCrowd = $('#isCrowd'), isRaysIn = $('#isRaysIn');
+  function detailApply(t, v) {
+    if (v === 'top') tpWheel.setAttribute('transform', `rotate(${f1(t * 40)} 840 600)`);
+    if (v === 'pov') { const wet = t >= 23.4 && t < 26.6;
+      pvD.forEach((d, i) => { const q = (t * 1.6 + hash(i, 9)) % 1; d.setAttribute('transform', `translate(${f1(DROP[i][0])} ${f1(DROP[i][1] + q * 70)})`); d.setAttribute('opacity', wet ? (1 - q).toFixed(2) : 0); });
+      pvFans.setAttribute('transform', wet ? `translate(${(Math.sin(t * 38) * 2).toFixed(2)} 0)` : 'translate(0 0)'); }
+    if (v === 'iso') { isCrowd.setAttribute('transform', RAIN.a > .5 && t < 30 ? `translate(${(Math.sin(t * 36) * 1.5).toFixed(2)} 0)` : 'translate(0 0)');
+      isRaysIn.setAttribute('transform', `rotate(${(Math.sin(t * .8) * 1.5).toFixed(2)} 800 0)`); }
+  }
+
+  // ---------- Rama voxel (kerangka v2) ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const rv = RamaVoxel.create(580);
+  $('#rama-body').appendChild(rv.canvas);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
+    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    xfApply();
+    skyApply(curT); const v = viewApply(curT); sideApply(curT); detailApply(curT, v);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) { const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s }; }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('#safe *')].filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 61) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+  // GSAP menempelkan _gsap (melingkar) ke objek yang di-tween, jadi ambil angka saja
+  const numSnap = o => Object.keys(o).filter(k => typeof o[k] === 'number').map(k => k + ':' + o[k].toFixed(4)).join(',');
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr')), hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    const probesT = SCENES.flatMap(s => [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]).concat(CAPS.map(c => (c[0] + c[1]) / 2), CHAPS.map(c => c[0] + .5));
+    probesT.forEach(t => { seekTo(t); const i = sceneIdx(t), R = RAMA[i], rb = ramaBox();
+      textEls().forEach(el => { const r = rectIn(el);
+        if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${SCENES[i].id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+        if (!R.hidden && hit(r, rb)) cover.push(`${SCENES[i].id} "${el.textContent.trim().slice(0, 22)}"`); }); });
+    RAMA.forEach((R, i) => { if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${SCENES[i].id}: ${R.size}px`); });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene` : 'tidak ada section yang di-toggle');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()), numSnap(SIDE), ...Object.keys(CAMS).map(k => numSnap(CAMS[k])), RAIN.a.toFixed(4),
+      ...[...stage.querySelectorAll('.cam, #copy *, .hdr, #tpPitch, #tpOval, .tpS, #isOld, #isRing, #pvRoof, #sdBeamG, #sdTrib')].map(e => (e.getAttribute('transform') || '') + e.style.transform + e.style.opacity + (e.getAttribute('d') || '').length)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2]), 46.9, 48.6, 70.5].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(DURATION); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const vset = new Set();
+    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
+    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

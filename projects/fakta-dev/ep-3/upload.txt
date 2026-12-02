@@ -1,0 +1,16 @@
+JUDUL
+Tahun 2038, komputer bakal ngira 1901 ⏰
+
+DESKRIPSI
+19 Januari 2038, banyak komputer lama bakal ngira sekarang tahun 1901.
+
+Komputer ngitung waktu pakai detik sejak 1 Januari 1970. Di sistem 32 bit, angkanya mentok di 2.147.483.647 detik, jatuh 03:14:07 UTC (10.14 WIB). Lewat sedetik, angkanya muter jadi minus dan tanggalnya loncat ke 13 Desember 1901. Yang paling rawan: perangkat yang jarang di-update, kayak router, kamera IP, sampai rem ABS mobil. Sistem 64 bit baru penuh 292 miliar tahun lagi.
+
+Sumber: Wikipedia, Year 2038 problem.
+
+Kirim ke temen yang masih pakai router lama, dan follow buat fakta dev berikutnya.
+
+#faktadev #2038 #programming #shorts
+
+TAG
+masalah tahun 2038, y2k38, unix time, bug 2038, 32 bit, fakta programming, fakta dev, edukasi teknologi

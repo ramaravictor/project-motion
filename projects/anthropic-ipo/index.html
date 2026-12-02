@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Anthropic IPO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* anthropic-ipo · gaya A Sinematik gelap: layar bursa neon, grafik harga menggambar sendiri, pita ticker */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070A;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#05070A}
+#world{position:absolute;inset:0;overflow:hidden}
+#bg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#tape{position:absolute;left:-110px;top:1340px;width:1300px;height:96px;transform:rotate(-4deg);transform-origin:50% 50%}
+#chart{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+#chart text{font-family:'JetBrains Mono',monospace;font-weight:800}
+
+#copy .blk{position:absolute;left:0;width:870px;color:#E8F0EA}
+.blk .h{font:700 96px/1.02 'Space Grotesk',sans-serif;letter-spacing:-1.5px}
+.blk .h em{font-style:normal;color:#3DFF9A}
+.blk .h em.dnc{color:#FF4D5E}
+.blk .mono{font-family:'JetBrains Mono',monospace;letter-spacing:-2px}
+.blk .up{color:#3DFF9A}.blk .dn{color:#FF4D5E}
+.blk .s{margin-top:18px;font:500 44px/1.2 'Space Grotesk',sans-serif;color:#9FB4A8}
+.blk .wd{display:inline-block;margin-right:.24em}
+.blk .s .wd{margin-right:.22em}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(17,17,17,.45);border:1.5px solid rgba(255,255,255,.3)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.6));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama canvas{display:block;width:580px;height:580px}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <canvas id="bg" width="1080" height="1920"></canvas>
+    <canvas id="tape" width="1300" height="96"></canvas>
+    <svg id="chart" viewBox="0 0 1080 1920">
+      <defs>
+        <linearGradient id="areaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DFF9A" stop-opacity=".32"/><stop offset="1" stop-color="#3DFF9A" stop-opacity="0"/></linearGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g id="cam">
+        <rect id="band" x="120" y="1138" width="840" height="112" fill="#3DFF9A" fill-opacity="0"/>
+        <rect id="redzone" x="120" y="1068" width="840" height="232" fill="#FF4D5E" fill-opacity="0"/>
+        <line id="ipoLine" x1="120" y1="1068" x2="120" y2="1068" stroke="#ffffff66" stroke-width="3" stroke-dasharray="12 10"/>
+        <text id="ipoLab" x="140" y="1110" font-size="30" fill="#ffffff99" opacity="0">IPO $83</text>
+        <path id="area" d="" fill="url(#areaG)"/>
+        <path id="line" d="" fill="none" stroke="#3DFF9A" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
+        <g id="coins"></g>
+        <g id="arrows" opacity="0">
+          <path id="arUp" d="M620 900 L620 760 L585 760 L650 680 L715 760 L680 760 L680 900 Z" fill="#3DFF9A" stroke="#05070A" stroke-width="4"/>
+          <path id="arDn" d="M760 680 L760 820 L725 820 L790 900 L855 820 L820 820 L820 680 Z" fill="#FF4D5E" stroke="#05070A" stroke-width="4"/>
+        </g>
+        <circle id="ring" cx="0" cy="0" r="40" fill="none" stroke="#3DFF9A" stroke-width="4" opacity="0"/>
+        <circle id="head" cx="0" cy="0" r="17" fill="#3DFF9A" opacity="0"/>
+        <text id="headLab" x="0" y="0" font-size="40" fill="#E8F0EA" opacity="0">$83,00</text>
+      </g>
+    </svg>
+  </div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy">
+      <div class="blk" data-s="0" style="top:470px;text-align:left"><div class="h" style="font-size:104px">Pembuat <em>Claude</em><br>masuk <em>bursa saham</em></div><div class="s">AI yang kupakai buat bikin video ini</div></div>
+      <div class="blk" data-s="1" style="top:300px;text-align:center"><div class="h mono up" style="font-size:300px;letter-spacing:12px"><span id="flap">ANT</span></div><div class="s">Nasdaq · Kamis, 19 November 2026</div></div>
+      <div class="blk" data-s="2" style="top:150px;text-align:right"><div class="h" style="font-size:88px">Harga IPO <em class="mono" id="n83">$83</em></div><div class="s">perkiraan awal cuma $70–78</div></div>
+      <div class="blk" data-s="3" style="top:150px;text-align:left"><div class="h mono up" style="font-size:190px"><span id="n34">+34%</span></div><div class="s">dibuka di $111,50</div></div>
+      <div class="blk" data-s="4" style="top:150px;text-align:left"><div class="h" style="font-size:82px">Dana <em class="mono" id="n813">$81,3 miliar</em></div><div class="s">valuasi di harga IPO ± $1,5 triliun</div></div>
+      <div class="blk" data-s="5" style="top:230px;text-align:right"><div class="h" style="font-size:92px">Tutup <em class="mono">$97,17</em></div><div class="s">naiknya tinggal +17%</div></div>
+      <div class="blk" data-s="6" style="top:150px;text-align:center"><div class="h mono dn" style="font-size:180px">$81,91</div><div class="s">24 November · di bawah harga IPO</div></div>
+      <div class="blk" data-s="7" style="top:170px;text-align:left"><div class="h" style="font-size:80px">Aksi jual saham<br><em class="dnc">teknologi &amp; AI</em></div><div class="s">investor ragu biaya AI yang raksasa</div></div>
+      <div class="blk" data-s="8" style="top:170px;text-align:center"><div class="h" style="font-size:100px">Naik lagi,<br>atau <em>nggak?</em></div><div class="s">share ke temanmu · follow</div></div>
+    </div>
+  </div>
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+  /* ===================== SCENE (desain 70 s → batas jeda VO 75,62 s lewat warp) ===================== */
+  const DUR_D = 70.0;   // waktu desain (timeline & dunia)
+  const DS = [
+    { id: 's01', t0: 0.00,  t1: 7.40,  text: 'pembuat Claude masuk bursa', rama: { pos: 'kanan', size: 380, pose: 'point' } },
+    { id: 's02', t0: 7.40,  t1: 12.20, text: 'Nasdaq, kode ANT',            rama: { pos: 'kiri', size: 360, pose: 'present' } },
+    { id: 's03', t0: 12.20, t1: 21.00, text: 'harga IPO $83 > $70–78',      rama: { pos: 'kanan', size: 360, pose: 'point' } },
+    { id: 's04', t0: 21.00, t1: 27.80, text: 'buka $111,50, +34%',          rama: { pos: 'kiri', size: 380, pose: 'shocked' } },
+    { id: 's05', t0: 27.80, t1: 38.60, text: 'dana $81,3 M, valuasi $1,5 T', rama: { pos: 'kanan', size: 360, pose: 'point' } },
+    { id: 's06', t0: 38.60, t1: 46.20, text: 'tutup $97,17, +17%',          rama: { pos: 'kiri', size: 360, pose: 'present' } },
+    { id: 's07', t0: 46.20, t1: 54.60, text: '24 Nov $81,91 < IPO',         rama: { pos: 'kanan', size: 380, pose: 'shocked' } },
+    { id: 's08', t0: 54.60, t1: 61.80, text: 'aksi jual saham teknologi & AI', rama: { pos: 'kiri', size: 360, pose: 'present' } },
+    { id: 's09', t0: 61.80, t1: 70.00, text: 'naik lagi? share + follow',   rama: { pos: 'tengah', size: 500, pose: 'thumbs' } },
+  ];
+  // batas scene nyata dari jeda VO (75,62 s); dunia dirancang di waktu desain DS lalu di-warp linear per scene
+  const REAL = [0, 8.36, 13.23, 22.81, 30.46, 43.24, 51.96, 59.26, 67.33, 76.30];
+  const DURATION = 76.30;
+  const SCENES = DS.map((x, i) => ({ ...x, t0: REAL[i], t1: REAL[i + 1] }));
+  const warp = t => { let i = 0; while (i < DS.length - 1 && t >= REAL[i + 1]) i++;
+    const k = Math.max(0, Math.min(1, (t - REAL[i]) / (REAL[i + 1] - REAL[i]))); return DS[i].t0 + k * (DS[i].t1 - DS[i].t0); };
+  const unwarp = d => { let i = 0; while (i < DS.length - 1 && d >= DS[i + 1].t0) i++;
+    const k = Math.max(0, Math.min(1, (d - DS[i].t0) / (DS[i].t1 - DS[i].t0))); return REAL[i] + k * (REAL[i + 1] - REAL[i]); };
+  const SFX = [
+    { t: 0.1, file: 'sfx_pop.wav', vol: 0.14 },
+    ...DS.slice(1).map(s => ({ t: s.t0, file: 'sfx_whoosh.wav', vol: 0.14 })),
+    { t: 7.75, file: 'sfx_click.wav', vol: 0.15 }, { t: 8.15, file: 'sfx_click.wav', vol: 0.15 }, { t: 8.55, file: 'sfx_click.wav', vol: 0.15 },
+    { t: 13.2, file: 'sfx_tap.wav', vol: 0.15 }, { t: 21.6, file: 'sfx_success.wav', vol: 0.15 },
+    { t: 28.2, file: 'sfx_twinkle.wav', vol: 0.14 }, { t: 50.4, file: 'sfx_glitch.wav', vol: 0.16 }, { t: 62.3, file: 'sfx_pop.wav', vol: 0.15 },
+  ].map(x => ({ ...x, t: +unwarp(x.t).toFixed(2) }));
+  /* ================================================================================================= */
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.002,0.003,0.127,0.267,0.532,0.506,0.263,0.189,0.167,0.331,0.452,0.496,0.546,0.233,0.242,0.42,0.42,0.38,0.438,0.462,0.39,0.363,0.382,0.261,0.323,0.286,0.031,0.048,0.337,0.355,0.369,0.148,0.124,0.308,0.378,0.367,0.235,0.072,0.107,0.371,0.454,0.328,0.332,0.537,0.403,0.37,0.3,0.195,0.038,0.031,0.308,0.104,0.006,0.07,0.446,0.434,0.298,0.129,0.015,0.023,0.066,0.421,0.437,0.332,0.356,0.377,0.176,0.169,0.223,0.462,0.413,0.35,0.099,0.015,0.146,0.222,0.313,0.062,0.075,0.254,0.266,0.231,0.078,0.047,0.134,0.288,0.173,0.099,0.242,0.289,0.284,0.343,0.318,0.187,0.185,0.223,0.224,0.198,0.208,0.232,0.313,0.464,0.665,0.489,0.452,0.222,0.007,0,0,0,0,0,0,0.01,0.332,0.55,0.473,0.391,0.479,0.287,0.183,0.158,0.486,0.491,0.542,0.541,0.573,0.488,0.267,0.142,0.167,0.183,0.348,0.048,0.009,0.004,0.015,0.048,0.198,0.312,0.581,0.583,0.323,0.237,0.182,0.142,0.418,0.424,0.261,0.159,0.16,0.233,0.397,0.344,0.198,0.147,0.189,0.349,0.29,0.154,0.094,0.067,0.037,0.009,0.002,0,0,0,0,0,0,0,0.003,0.131,0.322,0.537,0.608,0.462,0.489,0.645,0.793,0.64,0.52,0.457,0.536,0.575,0.334,0.096,0.031,0.231,0.489,0.4,0.456,0.291,0.052,0.242,0.408,0.648,0.57,0.244,0.045,0.019,0.007,0.345,0.304,0.117,0.012,0.004,0.002,0.001,0.01,0.001,0.048,0.234,0.256,0.331,0.372,0.293,0.254,0.558,0.574,0.62,0.28,0.032,0.042,0.021,0.047,0.112,0.319,0.372,0.327,0.178,0.058,0.008,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.009,0.106,0.127,0.281,0.378,0.353,0.453,0.445,0.351,0.402,0.362,0.335,0.297,0.238,0.339,0.433,0.17,0.133,0.088,0.103,0.314,0.317,0.131,0.056,0.289,0.389,0.317,0.305,0.332,0.254,0.28,0.546,0.548,0.319,0.218,0.135,0.16,0.171,0.267,0.432,0.231,0.156,0.174,0.384,0.372,0.245,0.153,0.146,0.109,0.28,0.369,0.319,0.27,0.34,0.445,0.325,0.149,0.141,0.064,0.098,0.211,0.329,0.144,0.029,0.008,0.003,0.001,0,0.073,0.439,0.563,0.23,0.429,0.409,0.176,0.172,0.184,0.337,0.236,0.259,0.226,0.237,0.42,0.098,0.019,0.311,0.395,0.504,0.436,0.382,0.248,0.1,0.056,0.036,0.023,0.009,0.002,0,0,0,0,0,0,0.11,0.328,0.297,0.202,0.319,0.384,0.308,0.283,0.167,0.024,0.187,0.407,0.23,0.109,0.051,0.033,0.023,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.088,0.111,0.244,0.507,0.345,0.415,0.199,0.186,0.499,0.544,0.529,0.497,0.555,0.428,0.453,0.325,0.357,0.633,0.12,0.025,0.384,0.577,0.507,0.09,0.018,0.009,0.449,0.594,0.27,0.03,0.022,0.083,0.197,0.186,0.391,0.419,0.493,0.514,0.154,0.025,0.297,0.512,0.395,0.305,0.106,0.101,0.335,0.391,0.307,0.116,0.118,0.035,0.009,0.005,0.003,0.06,0.275,0.276,0.234,0.181,0.162,0.17,0.173,0.523,0.537,0.446,0.431,0.387,0.228,0.223,0.245,0.528,0.517,0.441,0.414,0.399,0.46,0.547,0.427,0.238,0.073,0.092,0.062,0.041,0.023,0.002,0,0.041,0.282,0.175,0.206,0.272,0.292,0.397,0.439,0.503,0.517,0.363,0.404,0.478,0.266,0.184,0.102,0.093,0.043,0.021,0.012,0.003,0,0,0,0,0,0,0.008,0.272,0.605,0.315,0.035,0.079,0.519,0.459,0.262,0.289,0.739,0.357,0.248,0.347,0.425,0.326,0.031,0.012,0.062,0.422,0.454,0.291,0.195,0.175,0.076,0.007,0.128,0.424,0.282,0.07,0.011,0.079,0.112,0.342,0.277,0.276,0.317,0.309,0.161,0.069,0.18,0.279,0.229,0.235,0.173,0.025,0.013,0.124,0.282,0.375,0.359,0.349,0.381,0.336,0.422,0.343,0.227,0.122,0.077,0.053,0.019,0.007,0,0,0,0,0,0.001,0.267,0.751,0.692,0.263,0.199,0.449,0.681,0.325,0.061,0.013,0.223,0.522,0.663,0.687,0.703,0.606,0.595,0.51,0.344,0.103,0.139,0.164,0.147,0.409,0.536,0.483,0.357,0.28,0.176,0.029,0.07,0.513,0.495,0.486,0.437,0.425,0.099,0.009,0.005,0.23,0.51,0.323,0.143,0.202,0.49,0.222,0.023,0.063,0.277,0.394,0.42,0.338,0.132,0.061,0.023,0.102,0.177,0.318,0.374,0.398,0.476,0.382,0.054,0.02,0.286,0.363,0.259,0.259,0.21,0.265,0.436,0.47,0.466,0.404,0.413,0.293,0.133,0.03,0.005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.075,0.205,0.446,0.279,0.182,0.136,0.396,0.566,0.305,0.051,0.074,0.432,0.501,0.342,0.32,0.576,0.523,0.322,0.222,0.238,0.458,0.453,0.263,0.019,0.003,0.072,0.177,0.4,0.326,0.123,0.067,0.048,0.05,0.031,0.018,0.008,0.002,0,0,0,0,0,0.003,0.027,0.168,0.313,0.575,0.563,0.493,0.404,0.268,0.158,0.173,0.136,0.44,0.451,0.425,0.439,0.428,0.451,0.628,0.595,0.476,0.514,0.369,0.072,0.139,0.436,0.469,0.169,0.017,0.017,0.005,0.042,0.243,0.144,0.194,0.192,0.11,0.273,0.183,0.36,0.435,0.378,0.189,0.016,0.008,0.137,0.393,0.255,0.167,0.164,0.161,0.248,0.261,0.204,0.179,0.391,0.34,0.339,0.24,0.149,0.14,0.081,0.087,0.198,0.353,0.351,0.344,0.334,0.394,0.494,0.436,0.267,0.228,0.318,0.357,0.377,0.363,0.408,0.385,0.327,0.129,0.014,0.045,0.226,0.257,0.255,0.251,0.188,0.117,0.17,0.151,0.228,0.309,0.212,0.092,0.055,0.038,0.012,0.009,0.006,0.002,0,0,0,0,0,0,0,0,0.001,0.003,0.087,0.214,0.293,0.46,0.604,0.591,0.552,0.561,0.699,0.242,0.019,0.009,0.003,0,0,0,0,0.067,0.463,0.336,0.236,0.605,0.684,0.478,0.103,0.062,0.41,0.654,0.645,0.445,0.358,0.297,0.12,0.517,0.415,0.038,0.017,0.008,0.353,0.189,0.177,0.174,0.181,0.161,0.475,0.43,0.205,0.077,0.054,0.049,0.018,0.008,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.006,0.141,0.392,0.584,0.613,0.598,0.532,0.512,0.465,0.477,0.465,0.496,0.447,0.527,0.387,0.585,0.313,0.034,0.177,0.551,0.488,0.3,0.117,0.279,0.516,0.51,0.225,0.061,0.346,0.633,0.505,0.532,0.275,0.399,0.453,0.593,0.571,0.138,0.057,0.479,0.449,0.367,0.21,0.077,0.269,0.366,0.352,0.19,0.144,0.129,0.281,0.404,0.287,0.046,0.01,0.4,0.445,0.162,0.018,0.024,0.213,0.449,0.45,0.357,0.35,0.452,0.421,0.19,0.024,0.05,0.435,0.262,0.154,0.419,0.396,0.329,0.42,0.428,0.38,0.326,0.344,0.34,0.312,0.338,0.326,0.087,0.049,0.136,0.296,0.393,0.5,0.498,0.41,0.417,0.44,0.268,0.191,0.075,0.061,0.026,0.014,0.003,0,0,0,0,0,0.01,0.275,0.555,0.675,0.455,0.238,0.203,0.267,0.532,0.233,0.202,0.164,0.247,0.778,0.665,0.683,0.281,0.258,0.711,0.611,0.524,0.525,0.721,0.611,0.387,0.147,0.106,0.28,0.504,0.509,0.248,0.117,0.312,0.562,0.478,0.458,0.532,0.143,0.025,0.055,0.366,0.347,0.29,0.137,0.27,0.379,0.154,0.041,0.316,0.337,0.261,0.198,0.31,0.201,0.219,0.207,0.306,0.574,0.62,0.591,0.246,0.172,0.134,0.092,0.115,0.007,0.155,0.319,0.288,0.227,0.213,0.158,0.205,0.166,0.087,0.118,0.099,0.188,0.122,0.072,0.235,0.353,0.484,0.519,0.486,0.312,0.509,0.427,0.212,0.123,0.086,0.054,0.023,0.008,0,0,0,0,0,0,0,0,0.01,0.2,0.341,0.6,0.584,0.494,0.374,0.427,0.582,0.556,0.521,0.346,0.262,0.375,0.723,0.687,0.388,0.073,0.195,0.462,0.677,0.649,0.362,0.073,0.158,0.384,0.531,0.432,0.359,0.476,0.449,0.108,0.021,0.043,0.254,0.206,0.132,0.136,0.315,0.408,0.132,0.126,0.253,0.257,0.157,0.101,0.071,0.029,0.013,0.007,0.002,0,0,0,0,0,0.004,0.015,0.207,0.694,0.759,0.562,0.629,0.669,0.666,0.684,0.582,0.343,0.191,0.151,0.355,0.377,0.39,0.477,0.431,0.395,0.224,0.158,0.158,0.03,0.044,0.356,0.295,0.044,0.094,0.555,0.53,0.276,0.16,0.15,0.135,0.429,0.625,0.399,0.065,0.019,0.102,0.448,0.243,0.02,0.022,0.291,0.616,0.597,0.431,0.395,0.41,0.551,0.48,0.463,0.422,0.384,0.564,0.527,0.506,0.419,0.478,0.544,0.481,0.145,0.028,0.067,0.34,0.415,0.455,0.443,0.461,0.466,0.502,0.519,0.454,0.44,0.47,0.312,0.466,0.557,0.604,0.521,0.448,0.473,0.246,0.146,0.068,0.042,0.026,0.023,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.177,0.44,0.427,0.066,0.016,0.413,0.544,0.244,0.154,0.46,0.57,0.477,0.248,0.089,0.072,0.245,0.399,0.411,0.332,0.368,0.433,0.414,0.449,0.397,0.386,0.347,0.434,0.545,0.468,0.422,0.436,0.349,0.412,0.446,0.444,0.404,0.211,0.189,0.236,0.286,0.409,0.388,0.354,0.282,0.314,0.302,0.284,0.18,0.115,0.072,0.05,0.04,0.023,0.011,0.003,0,0,0,0,0.01,0.052,0.103,0.097,0.305,0.388,0.46,0.27,0.497,0.301,0.179,0.275,0.383,0.203,0.016,0.155,0.54,0.308,0.15,0.169,0.269,0.431,0.345,0.216,0.197,0.177,0.413,0.5,0.391,0.42,0.507,0.549,0.615,0.554,0.478,0.472,0.498,0.266,0.199,0.356,0.378,0.034,0.009,0.065,0.338,0.323,0.195,0.01,0.004,0.002,0.128,0.679,0.466,0.063,0.007,0.002,0.001,0.011,0.021,0.154,0.35,0.312,0.14,0.137,0.097,0.302,0.449,0.388,0.285,0.364,0.358,0.387,0.413,0.329,0.351,0.195,0.02,0.055,0.314,0.389,0.425,0.302,0.033,0.005,0.075,0.429,0.437,0.18,0.122,0.244,0.446,0.4,0.19,0.165,0.362,0.326,0.234,0.146,0.119,0.114,0.124,0.115,0.096,0.047,0.033,0.029,0.014,0.011,0.005,0,0,0,0,0,0.001,0.005,0.168,0.337,0.587,0.672,0.573,0.459,0.098,0.018,0.01,0.439,0.651,0.619,0.709,0.603,0.098,0.026,0.144,0.607,0.649,0.695,0.708,0.547,0.515,0.658,0.647,0.47,0.453,0.283,0.053,0.008,0.108,0.457,0.346,0.16,0.201,0.431,0.319,0.168,0.304,0.456,0.437,0.254,0.17,0.087,0.006,0.146,0.438,0.266,0.175,0.159,0.156,0.26,0.322,0.169,0.072,0.064,0.055,0.008,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.004,0.001,0.007,0.198,0.342,0.498,0.48,0.484,0.535,0.593,0.496,0.223,0.182,0.231,0.394,0.351,0.332,0.288,0.042,0.036,0.183,0.271,0.252,0.252,0.173,0.096,0.165,0.285,0.31,0.414,0.547,0.609,0.451,0.358,0.284,0.133,0.003,0,0,0,0,0,0,0,0.006,0.064,0.49,0.496,0.181,0.229,0.492,0.512,0.479,0.496,0.262,0.06,0.046,0.356,0.41,0.328,0.35,0.344,0.416,0.473,0.498,0.521,0.457,0.273,0.286,0.176,0.159,0.45,0.462,0.393,0.083,0.018,0.042,0.427,0.363,0.154,0.022,0.007,0.052,0.44,0.272,0.18,0.313,0.38,0.499,0.39,0.054,0.119,0.461,0.365,0.301,0.186,0.049,0.081,0.333,0.347,0.347,0.17,0.154,0.119,0.378,0.395,0.155,0.024,0.116,0.458,0.355,0.198,0.396,0.419,0.392,0.383,0.325,0.283,0.291,0.208,0.153,0.099,0.07,0.025,0.024,0.019,0.015,0.008,0,0,0,0,0,0,0.003,0.098,0.31,0.411,0.2,0.375,0.508,0.475,0.494,0.611,0.367,0.223,0.259,0.394,0.302,0.322,0.174,0.256,0.528,0.414,0.087,0.046,0.167,0.346,0.434,0.237,0.131,0.208,0.454,0.507,0.519,0.194,0.023,0.048,0.387,0.278,0.1,0.183,0.29,0.338,0.36,0.326,0.316,0.16,0.158,0.117,0.208,0.282,0.273,0.263,0.319,0.275,0.242,0.097,0.135,0.11,0.066,0.034,0.006,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.007,0.108,0.266,0.339,0.412,0.384,0.208,0.19,0.564,0.766,0.501,0.074,0.022,0.066,0.545,0.655,0.608,0.554,0.51,0.51,0.458,0.331,0.155,0.183,0.455,0.337,0.202,0.034,0.08,0.128,0.133,0.161,0.414,0.387,0.18,0.118,0.162,0.392,0.488,0.511,0.587,0.592,0.625,0.417,0.38,0.212,0.167,0.152,0.351,0.371,0.221,0.193,0.337,0.386,0.448,0.401,0.132,0.135,0.481,0.144,0.036,0.202,0.36,0.356,0.36,0.344,0.339,0.391,0.389,0.348,0.19,0.129,0.215,0.552,0.716,0.244,0.532,0.535,0.401,0.41,0.275,0.093,0.128,0.275,0.44,0.348,0.167,0.062,0.144,0.281,0.304,0.231,0.142,0.117,0.049,0.02,0.013,0.005,0,0,0,0,0,0,0,0,0.044,0.283,0.521,0.595,0.541,0.283,0.115,0.526,0.592,0.455,0.237,0.165,0.068,0.05,0.614,0.682,0.55,0.453,0.409,0.404,0.501,0.522,0.5,0.59,0.495,0.457,0.281,0.427,0.584,0.504,0.279,0.159,0.198,0.385,0.372,0.164,0.123,0.388,0.381,0.415,0.497,0.489,0.367,0.262,0.4,0.653,0.554,0.453,0.43,0.426,0.449,0.425,0.293,0.433,0.271,0.095,0.056,0.138,0.167,0.178,0.451,0.442,0.311,0.134,0.141,0.147,0.122,0.453,0.44,0.388,0.425,0.206,0.23,0.291,0.49,0.501,0.297,0.076,0.188,0.263,0.382,0.073,0.005,0.094,0.421,0.333,0.392,0.395,0.354,0.331,0.307,0.181,0.317,0.362,0.327,0.186,0.144,0.248,0.397,0.365,0.156,0.08,0.156,0.192,0.162,0.12,0.099,0.024,0.012,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.094,0.367,0.523,0.615,0.724,0.702,0.496,0.629,0.473,0.057,0.018,0.246,0.319,0.491,0.352,0.233,0.13,0.036,0.012,0.004,0,0,0,0.001,0.1,0.224,0.706,0.631,0.241,0.05,0.33,0.644,0.524,0.449,0.508,0.572,0.584,0.526,0.264,0.029,0.298,0.505,0.681,0.634,0.475,0.251,0.212,0.235,0.374,0.408,0.362,0.239,0.127,0.075,0.183,0.465,0.213,0.02,0.058,0.546,0.612,0.544,0.508,0.505,0.512,0.547,0.289,0.057,0.022,0.024,0.018,0.008,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.017,0.066,0.123,0.163,0.334,0.51,0.665,0.711,0.645,0.376,0.485,0.341,0.041,0.049,0.519,0.158,0.022,0.447,0.495,0.495,0.57,0.714,0.645,0.583,0.604,0.473,0.596,0.61,0.561,0.507,0.46,0.504,0.516,0.42,0.254,0.361,0.318,0.189,0.44,0.445,0.367,0.163,0.382,0.414,0.183,0.177,0.131,0.363,0.418,0.306,0.166,0.171,0.198,0.386,0.518,0.514,0.392,0.352,0.364,0.247,0.058,0.008,0.005,0.004,0.005,0.004,0.001,0,0,0,0,0,0.044,0.193,0.397,0.414,0.352,0.248,0.083,0.069,0.285,0.466,0.517,0.448,0.422,0.452,0.579,0.602,0.684,0.67,0.21,0.221,0.405,0.581,0.551,0.304,0.037,0.063,0.146,0.326,0.415,0.271,0.041,0.08,0.142,0.376,0.585,0.58,0.231,0.025,0.036,0.009,0.225,0.461,0.385,0.22,0.234,0.327,0.32,0.334,0.33,0.154,0.214,0.235,0.316,0.254,0.016,0.012,0.098,0.331,0.166,0.007,0.005,0.063,0.281,0.226,0.197,0.122,0.087,0.051,0.042,0.029,0.014,0.006,0.002,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- perkakas ----------
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const smooth = (a, b, t) => { const x = clamp01((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const mix = (c1, c2, k) => { const a = hex(c1), b = hex(c2); return '#' + a.map((v, i) => Math.round(lerp(v, b[i], k)).toString(16).padStart(2, '0')).join(''); };
+  const fmt = (v, d) => v.toFixed(d).replace('.', ',');
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const PY = p => 1250 - (p - 70) * 14;   // harga → y layar (70 → 1250, 83 → 1068, 111,5 → 669)
+
+  // ---------- data harga (urutan waktu timeline → titik grafik) ----------
+  const NODES = [
+    [13.0, 140, 83], [21.3, 220, 83], [21.6, 250, 92], [21.9, 280, 88], [22.3, 320, 104], [22.7, 350, 100], [23.2, 390, 111.5],
+    [39.2, 420, 111.5], [39.7, 450, 115.1], [40.4, 490, 106], [41.0, 530, 109], [41.8, 580, 101], [42.6, 620, 103], [43.6, 660, 97.17],
+    [46.8, 690, 97.17], [47.6, 720, 92], [48.4, 760, 94], [49.3, 800, 86], [50.1, 830, 88], [51.0, 870, 81.91],
+  ];
+  function chartAt(t) {
+    if (t < NODES[0][0]) return null;
+    const pts = [];
+    for (let i = 0; i < NODES.length; i++) {
+      const n = NODES[i];
+      if (t >= n[0]) { pts.push([n[1], PY(n[2]), n[2]]); continue; }
+      const p = NODES[i - 1], k = easeOut(clamp01((t - p[0]) / (n[0] - p[0])));
+      pts.push([lerp(p[1], n[1], k), PY(lerp(p[2], n[2], k)), lerp(p[2], n[2], k)]);
+      break;
+    }
+    return pts;
+  }
+
+  // ---------- koin (scene 5) ----------
+  const COINS = 12;
+  $('#coins').innerHTML = Array.from({ length: COINS }, (_, i) => {
+    const y = 1290 - i * 30;
+    return `<g class="coin"><ellipse cx="780" cy="${y + 10}" rx="92" ry="24" fill="#B8862B" stroke="#05070A" stroke-width="4"/>` +
+      `<rect x="688" y="${y - 6}" width="184" height="16" fill="#B8862B"/><ellipse cx="780" cy="${y - 6}" rx="92" ry="24" fill="#F2C230" stroke="#05070A" stroke-width="4"/>` +
+      `<ellipse cx="780" cy="${y - 6}" rx="54" ry="13" fill="none" stroke="#B8862B" stroke-width="4"/></g>`;
+  }).join('');
+
+  // ---------- teks: pecah per kata ----------
+  function splitWords(el) {
+    [...el.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const parts = n.textContent.split(/\s+/).filter(Boolean);
+        const frag = document.createDocumentFragment();
+        parts.forEach(w => { const s = document.createElement('span'); s.className = 'wd'; s.textContent = w; frag.appendChild(s); });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') n.classList.add('wd');
+    });
+  }
+  $$('#copy .blk .h, #copy .blk .s').forEach(splitWords);
+
+  // ---------- timeline GSAP ----------
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  const IN = [
+    { x: -120, y: 0, scale: 1 }, { x: 0, y: 0, scale: 1.6 }, { x: 140, y: 0, scale: 1 }, { x: 0, y: 160, scale: .6 }, { x: -140, y: 0, scale: 1 },
+    { x: 140, y: 0, scale: 1 }, { x: 0, y: -140, scale: 1.4 }, { x: -140, y: 0, scale: 1 }, { x: 0, y: 140, scale: .7 },
+  ];
+  $$('#copy .blk').forEach(b => {
+    const i = +b.dataset.s, s = DS[i], f = IN[i];
+    const hw = b.querySelectorAll('.h .wd'), sw = b.querySelectorAll('.s .wd');
+    tl.fromTo(hw, { opacity: 0, x: f.x, y: f.y, scale: f.scale, filter: 'blur(12px)' },
+      { opacity: 1, x: 0, y: 0, scale: 1, filter: 'blur(0px)', duration: .45, stagger: .07, ease: f.scale < 1 ? 'back.out(2.2)' : 'power3.out' }, s.t0 + .25);
+    tl.fromTo(sw, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35, stagger: .04, ease: 'power2.out' }, s.t0 + .75);
+    if (i < SCENES.length - 1) tl.to([...hw, ...sw], { opacity: 0, x: -f.x * .6, y: f.y ? -60 : 0, duration: .26, stagger: .015, ease: 'power2.in' }, s.t1 - .34);
+  });
+  // grafik muncul, koin jatuh, panah s09
+  tl.fromTo('#chart', { opacity: 0 }, { opacity: 1, duration: .5, ease: 'power2.out' }, 12.3);
+  tl.fromTo('.coin', { y: -700, opacity: 0 }, { y: 0, opacity: 1, duration: .45, stagger: .14, ease: 'bounce.out' }, 28.2);
+  tl.to('.coin', { y: 80, opacity: 0, duration: .3, stagger: .03, ease: 'power2.in' }, 38.4);
+  tl.fromTo('#arrows', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .5, ease: 'back.out(2)' }, 62.3);
+  // kamera grafik (proxy, diterapkan manual)
+  const CAM = { s: 1, ox: 540, oy: 950 };
+  tl.set(CAM, { s: 1.15, ox: 540, oy: 950 }, 0)
+    .to(CAM, { s: 1, duration: 1.2, ease: 'power3.out' }, 12.2)
+    .set(CAM, { ox: 300, oy: 880 }, 21.1)
+    .to(CAM, { s: 1.12, duration: .45, ease: 'power3.out' }, 21.2)
+    .to(CAM, { s: 1, duration: 1, ease: 'power2.inOut' }, 26.6)
+    .set(CAM, { ox: 800, oy: 1050 }, 46.3)
+    .to(CAM, { s: 1.08, duration: 3.5, ease: 'sine.inOut' }, 46.4)
+    .to(CAM, { s: 1, duration: 1, ease: 'power2.inOut' }, 54.4);
+  tl.to({}, { duration: 0.01 }, DUR_D);
+
+  // ---------- dunia yang dihitung tiap frame ----------
+  const bg = $('#bg'), g = bg.getContext('2d'), tape = $('#tape'), tg = tape.getContext('2d');
+  const GLYPHS = '0123456789$%▲▼';
+  const TAPE = [[0, 'ANT · NASDAQ', 0], [12.2, 'IPO $83', 0], [21.4, 'BUKA $111,50 ▲34%', 0], [28.0, 'DANA $81,3 M', 0],
+    [38.6, 'TUTUP $97,17 ▲17,1%', 0], [51.0, '24 NOV $81,91 < IPO', 1]];
+  const moodAt = t => Math.max(smooth(50.3, 51.2, t) - smooth(61.8, 62.8, t) * .6, 0);
+  function drawBg(t, mood, boost) {
+    g.fillStyle = '#05070A'; g.fillRect(0, 0, 1080, 1920);
+    const glow = (x, y, r, c, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(5,7,10,0)');
+      g.globalAlpha = a; g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920); g.globalAlpha = 1; };
+    glow(760 + Math.sin(t * .21) * 90, 560 + Math.cos(t * .17) * 70, 900, mix('#0E4A33', '#5A1018', mood), .9 + boost * .6);
+    glow(140 + Math.cos(t * .13) * 60, 1650, 760, mix('#3A0F14', '#2A0A0E', mood), .8);
+    // grid bergeser pelan
+    g.strokeStyle = 'rgba(255,255,255,.045)'; g.lineWidth = 1.5;
+    const off = (t * 14) % 60;
+    for (let x = 0; x <= 1080; x += 60) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); }
+    for (let y = -60 + off; y <= 1920; y += 60) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+    // angka melayang
+    g.textAlign = 'center';
+    for (let i = 0; i < 38; i++) {
+      const sz = 22 + hash(i, 3) * 26, sp = 22 + hash(i, 4) * 46;
+      const y = ((hash(i, 2) * 2100 - t * sp) % 2100 + 2100) % 2100 - 90, x = hash(i, 1) * 1080;
+      g.font = `700 ${sz.toFixed(0)}px 'JetBrains Mono'`;
+      g.fillStyle = mix('#3DFF9A', '#FF4D5E', mood); g.globalAlpha = .06 + hash(i, 5) * .12;
+      g.fillText(GLYPHS[Math.floor(hash(i, 6) * GLYPHS.length)], x, y);
+    }
+    // hujan panah merah (scene 8)
+    const rain = smooth(54.6, 55.2, t) * (1 - smooth(61.4, 62.0, t));
+    if (rain > 0) {
+      g.fillStyle = '#FF4D5E';
+      for (let i = 0; i < 46; i++) {
+        const sp = 380 + hash(i, 8) * 420, x = hash(i, 7) * 1080, y = ((hash(i, 9) * 2000 + (t - 54.6) * sp) % 2000) - 80;
+        g.globalAlpha = rain * (.18 + hash(i, 10) * .35); g.font = `800 ${(30 + hash(i, 11) * 40).toFixed(0)}px 'JetBrains Mono'`;
+        g.fillText('▼', x, y);
+      }
+    }
+    g.globalAlpha = 1;
+    // garis pindai di tiap pergantian scene
+    let i = 0; DS.forEach((x, j) => { if (t >= x.t0) i = j; }); const k = (t - DS[i].t0) / .42;
+    if (i > 0 && k >= 0 && k < 1) {
+      const y = easeOut(k) * 1920, c = mix('#3DFF9A', '#FF4D5E', mood);
+      const gr = g.createLinearGradient(0, y - 260, 0, y);
+      gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, c);
+      g.globalAlpha = .35 * (1 - k); g.fillStyle = gr; g.fillRect(0, y - 260, 1080, 260);
+      g.globalAlpha = .9 * (1 - k); g.fillStyle = c; g.fillRect(0, y - 4, 1080, 6); g.globalAlpha = 1;
+    }
+  }
+  function drawTape(t, mood) {
+    tg.clearRect(0, 0, 1300, 96);
+    tg.fillStyle = mix('#0B1A12', '#1E0A0D', mood); tg.fillRect(0, 0, 1300, 96);
+    tg.fillStyle = mix('#1F6B47', '#7A1F2A', mood); tg.fillRect(0, 0, 1300, 3); tg.fillRect(0, 93, 1300, 3);
+    tg.font = "800 44px 'JetBrains Mono'"; tg.textAlign = 'left'; tg.textBaseline = 'middle';
+    const items = TAPE.filter(it => t >= it[0]), gap = 70;
+    const widths = items.map(it => tg.measureText(it[1]).width + gap), total = widths.reduce((a, b) => a + b, 0);
+    const reps = Math.ceil(1300 / total) + 1;
+    let x = -((t * 120) % total);
+    for (let r = 0; r < reps; r++) items.forEach((it, j) => { tg.fillStyle = it[2] ? '#FF4D5E' : '#3DFF9A'; tg.fillText(it[1], x, 50); x += widths[j]; });
+  }
+  const line = $('#line'), area = $('#area'), head = $('#head'), ring = $('#ring'), headLab = $('#headLab'), camG = $('#cam');
+  function worldApply(t) {
+    const mood = moodAt(t), boost = smooth(21.3, 21.8, t) * (1 - smooth(23.6, 25.0, t));
+    drawBg(t, mood, boost); drawTape(t, mood);
+    // kamera + guncang saat loncat
+    const shake = (t > 21.3 && t < 23.8) ? Math.sin(t * 53) * 9 * (1 - clamp01((t - 21.3) / 2.5)) : 0;
+    camG.setAttribute('transform', `translate(${(CAM.ox + shake).toFixed(2)} ${CAM.oy.toFixed(2)}) scale(${CAM.s.toFixed(4)}) translate(${-CAM.ox} ${-CAM.oy})`);
+    // garis IPO + pita kisaran
+    const ipoK = easeOut(clamp01((t - 12.4) / 1.0));
+    $('#ipoLine').setAttribute('x2', (120 + 840 * ipoK).toFixed(1));
+    $('#ipoLab').setAttribute('opacity', smooth(13.0, 13.4, t).toFixed(3));
+    $('#band').setAttribute('fill-opacity', (.16 * smooth(14.5, 15.2, t) * (1 - smooth(20.6, 21.2, t))).toFixed(3));
+    $('#redzone').setAttribute('fill-opacity', (.16 * mood).toFixed(3));
+    // garis harga
+    const pts = chartAt(t), col = mix('#3DFF9A', '#FF4D5E', mood);
+    if (pts) {
+      const d = 'M' + pts.map(p => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' L');
+      const hp = pts[pts.length - 1];
+      line.setAttribute('d', d); line.setAttribute('stroke', col);
+      area.setAttribute('d', `${d} L${hp[0].toFixed(1)} 1300 L140 1300 Z`); area.setAttribute('opacity', (1 - mood * .7).toFixed(3));
+      const hc = hp[2] < 83 ? '#FF4D5E' : col, pulse = (t * 1.3) % 1;
+      head.setAttribute('cx', hp[0].toFixed(1)); head.setAttribute('cy', hp[1].toFixed(1)); head.setAttribute('fill', hc); head.setAttribute('opacity', '1');
+      ring.setAttribute('cx', hp[0].toFixed(1)); ring.setAttribute('cy', hp[1].toFixed(1)); ring.setAttribute('stroke', hc);
+      ring.setAttribute('r', (20 + pulse * 40).toFixed(1)); ring.setAttribute('opacity', (.6 * (1 - pulse)).toFixed(3));
+      const left = hp[0] < 600;
+      headLab.setAttribute('x', (hp[0] + (left ? 32 : -32)).toFixed(1)); headLab.setAttribute('y', (hp[1] - 34).toFixed(1));
+      headLab.setAttribute('text-anchor', left ? 'start' : 'end'); headLab.setAttribute('fill', hc);
+      headLab.setAttribute('opacity', smooth(13.2, 13.6, t).toFixed(3));
+      headLab.textContent = '$' + fmt(hp[2], 2);
+    } else {
+      line.setAttribute('d', ''); area.setAttribute('d', ''); head.setAttribute('opacity', '0'); ring.setAttribute('opacity', '0'); headLab.setAttribute('opacity', '0');
+    }
+    // panah s09 berdenyut bergantian
+    const a = .5 + .5 * Math.sin(t * 4);
+    $('#arUp').setAttribute('opacity', (.45 + .55 * a).toFixed(3)); $('#arDn').setAttribute('opacity', (1 - .55 * a).toFixed(3));
+    // papan huruf ANT (split-flap)
+    const s2 = DS[1].t0, L = 'ANT', AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    $('#flap').textContent = L.split('').map((c, i) => (t > s2 + .2 && t < s2 + .35 + i * .4) ? AZ[Math.floor(hash(i, Math.floor(t * 24)) * 26)] : c).join('');
+    // hitung naik
+    const cnt = (t0, d) => easeOut(clamp01((t - t0) / d));
+    $('#n83').textContent = '$' + Math.round(lerp(70, 83, cnt(12.6, 1.0)));
+    $('#n34').textContent = '+' + Math.round(lerp(0, 34, cnt(21.35, .9))) + '%';
+    $('#n813').textContent = '$' + fmt(lerp(0, 81.3, cnt(28.2, 1.3)), 1) + ' miliar';
+  }
+
+  // ---------- Rama voxel ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const rv = RamaVoxel.create(580);
+  $('#rama-body').appendChild(rv.canvas);
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
+    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    const dT = warp(curT);
+    tl.seek(dT, false);
+    worldApply(dT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) { const cs = getComputedStyle(e); o *= +cs.opacity; if (e.getAttribute && e.getAttribute('opacity') !== null) o *= +e.getAttribute('opacity'); } return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 61) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene` : 'tidak ada section yang di-fade');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()), hashStr(bg.toDataURL()), hashStr(tape.toDataURL()),
+      line.getAttribute('d'), camG.getAttribute('transform'), headLab.textContent,
+      ...[...stage.querySelectorAll('#copy *, .hdr, .coin, #arrows')].map(e => e.style.transform + e.style.opacity + e.textContent.length)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(DURATION); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const vset = new Set();
+    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
+    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+  seekTo(Number(Q.get('t')) || 0);
+  document.fonts.ready.then(() => seekTo(curT));
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

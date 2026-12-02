@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi C · Enam Jalur</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Instrument+Sans:wght@600&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF C — "Enam jalur jadi satu" · Poster color-block
+   palet: hijau PSMS #0A7A3E (warna klub), putih kaus #F4F1E8, emas tembakau #E2A72E (turunan bunga tembakau),
+          + 3 warna klub perintis turunan: hijau tua #123B2A, karat #B8532A, hijau muda #7FC79A
+   font: Unbounded 600/800 + Instrument Sans 600
+   gerak latar §7c #12 medan warna bergantian (snap di ketukan) + grain halus · permukaan §7d flat color-block + grain
+   render objek §7e: flat solid (lambang, bola, kaus) · tanda tangan: 6 pita warna menabrak lalu melebur jadi hijau
+   transisi: pita menyapu dari tepi, lalu snap ke medan baru · momen istimewa: 6 pita runtuh jadi satu medan hijau (21 April 1950) */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0A7A3E}
+#stage{position:absolute;inset:0;overflow:hidden;background:#0A7A3E}
+.bands{position:absolute;left:-200px;top:-200px;width:1480px;height:2320px;display:flex;transform:rotate(-12deg)}
+.bands i{flex:1}
+.grain{position:absolute;inset:-60px;filter:url(#grain);opacity:.14;mix-blend-mode:multiply}
+.pocket{position:absolute;left:60px;top:300px;width:930px;height:560px;background:#123B2A;border-radius:6px;transform:rotate(-3deg)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(18,59,42,.55);border:1.5px solid rgba(255,255,255,.3);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:20px;top:170px;width:840px;font:800 120px/1.02 'Unbounded',sans-serif;color:#F4F1E8;letter-spacing:-.04em}
+.big span{color:#E2A72E}
+.date{position:absolute;left:20px;top:560px;padding:14px 24px;background:#F4F1E8;color:#123B2A;font:600 46px 'Instrument Sans',sans-serif}
+.six{position:absolute;left:30px;top:760px;display:flex;gap:18px}
+.six b{width:118px;height:118px;border-radius:50%;border:8px solid #F4F1E8;display:block}
+#rama{position:absolute;left:300px;top:1420px;width:580px;height:580px;transform-origin:0 0;transform:scale(.8)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="bands"><i style="background:#123B2A"></i><i style="background:#B8532A"></i><i style="background:#E2A72E"></i><i style="background:#F4F1E8"></i><i style="background:#7FC79A"></i><i style="background:#0A7A3E"></i></div>
+  <div class="pocket"></div>
+  <div class="grain"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Enam klub<br>jadi <span>satu</span></div>
+    <div class="date">21 April 1950</div>
+    <div class="six"><b style="background:#123B2A"></b><b style="background:#B8532A"></b><b style="background:#E2A72E"></b><b style="background:#F4F1E8"></b><b style="background:#7FC79A"></b><b style="background:#0A7A3E"></b></div>
+  </div>
+  <div id="rama"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'thumbs',fromPose:'thumbs',k:1,look:0});
+</script></body></html>

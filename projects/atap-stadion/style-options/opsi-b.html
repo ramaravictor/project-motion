@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi B gambar teknik</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@500&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(60% 40% at 50% 45%,#FBF7EC,#EFE8D6 80%),#EFE8D6}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(31,42,68,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(31,42,68,.07) 2px,transparent 2px),linear-gradient(rgba(31,42,68,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(31,42,68,.035) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+svg.w{position:absolute;inset:0}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#1F2A44;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(31,42,68,.06);border:1.5px solid rgba(31,42,68,.25)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.ttl{position:absolute;left:0;top:170px;width:870px;font:400 112px/1 'Instrument Serif',serif;color:#1F2A44;letter-spacing:-1px}
+.ttl em{color:#FF5500}
+.lbl{position:absolute;font:500 34px 'DM Mono',monospace;color:#1F2A44}
+#rama{position:absolute;left:-60px;top:1290px;width:580px;height:580px;transform:scale(.68);transform-origin:0 0}
+</style></head><body>
+<div id="stage"><div id="grid"></div>
+<svg class="w" viewBox="0 0 1080 1920" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- tanah -->
+  <line x1="80" y1="1400" x2="1000" y2="1400" stroke="#1F2A44" stroke-width="5"/>
+  <g stroke="#1F2A44" stroke-width="3" opacity=".5"><line x1="100" y1="1400" x2="80" y2="1425"/><line x1="160" y1="1400" x2="140" y2="1425"/><line x1="220" y1="1400" x2="200" y2="1425"/><line x1="280" y1="1400" x2="260" y2="1425"/></g>
+  <!-- tribun potongan -->
+  <path d="M140 1400 V820 L640 1260 V1400" stroke="#1F2A44" stroke-width="5"/>
+  <path d="M200 873 h60 v52 h60 v52 h60 v52 h60 v52 h60 v52 h60 v52" stroke="#1F2A44" stroke-width="3" opacity=".7"/>
+  <!-- kantilever: posisi semula (putus-putus) dan melendut -->
+  <line x1="140" y1="760" x2="940" y2="760" stroke="#1F2A44" stroke-width="3" stroke-dasharray="14 12" opacity=".5"/>
+  <path d="M140 742 Q560 752 940 860" stroke="#1F2A44" stroke-width="10"/>
+  <rect x="112" y="700" width="56" height="700" stroke="#1F2A44" stroke-width="5" fill="#E7DFCB"/>
+  <!-- garis ukur panjang -->
+  <g stroke="#FF5500" stroke-width="4"><line x1="140" y1="640" x2="940" y2="640"/><line x1="140" y1="620" x2="140" y2="660"/><line x1="940" y1="620" x2="940" y2="660"/></g>
+  <!-- panah beban -->
+  <g stroke="#E2231A" stroke-width="6"><path d="M520 560 V700 M500 680 l20 24 l20 -24"/><path d="M700 580 V740 M680 720 l20 24 l20 -24"/><path d="M880 600 V800 M860 780 l20 24 l20 -24"/></g>
+  <!-- diagram momen -->
+  <path d="M140 1000 Q300 1060 940 1000 L140 1000 Z" stroke="#E2231A" stroke-width="3" stroke-dasharray="8 8" fill="rgba(226,35,26,.06)" transform="translate(0 -60)"/>
+  <!-- lendutan -->
+  <g stroke="#FF5500" stroke-width="3"><line x1="980" y1="760" x2="980" y2="860"/><line x1="964" y1="760" x2="996" y2="760"/><line x1="964" y1="860" x2="996" y2="860"/></g>
+</svg>
+<div id="safe">
+  <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+    <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+  <div class="ttl">makin jauh,<br>makin <em>berat</em></div>
+  <div class="lbl" style="left:330px;top:400px;color:#FF5500">panjang</div>
+  <div class="lbl" style="left:500px;top:740px;color:#E2231A">beban di ujung</div>
+  <div class="lbl" style="left:90px;top:1050px">tumpuan</div>
+</div>
+<div id="rama"><div id="rama-body"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+try { const rv = RamaVoxel.create(580); document.getElementById('rama-body').appendChild(rv.canvas);
+  rv.render({ t: .6, vol: .3, viseme: 'v3', blink: false, pose: 'point', fromPose: 'point', k: 1, look: .35 }); } catch (e) { console.error(e); }
+</script>
+</body></html>

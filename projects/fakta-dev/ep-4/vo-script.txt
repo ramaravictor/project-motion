@@ -1,0 +1,18 @@
+# Fakta dev ep 4 — Password: panjang menang
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav), sama dengan ep 1–3
+# Nada: Gen-Z Jakarta santai, sedikit nakut-nakutin di paragraf 1
+# Perkiraan durasi: ± 38 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: "R T X" dieja; "Hive Systems" = "haif sistems"; angka ditulis seperti diucapkan
+# Sumber fakta: ../sumber.md (Hive Systems, tabel password 2026)
+
+Password delapan huruf kecil semua? Bisa dijebol cuma dalam dua minggu.
+
+Itu hitungan haif sistems tahun dua ribu dua puluh enam, pakai enam belas kartu grafis R T X lima puluh sembilan puluh.
+
+Kalau delapan karakternya dicampur angka, huruf besar, huruf kecil, sama simbol, waktunya naik jadi sekitar seratus tiga puluh dua tahun.
+
+Tapi kata mereka, yang paling ngaruh itu panjangnya. Tiap nambah satu karakter, kombinasinya naik jauh lebih banyak daripada nambah jenis simbol.
+
+Jadi bikin password berupa kalimat panjang yang gampang kamu inget, dan jangan dipakai ulang di akun lain.
+
+Kirim ke temen kamu yang passwordnya masih tanggal lahir, terus follow buat fakta dev berikutnya.

@@ -1,0 +1,46 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Tangga Waktu</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Fraunces:ital,opsz,wght@0,9..144,800;1,9..144,500&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.rama{position:absolute;width:300px;height:380px;z-index:4;border-radius:40px 40px 0 0;display:flex;align-items:flex-end;justify-content:center;font:700 22px 'JetBrains Mono';color:#666;background:linear-gradient(#fff,#ddd);border:3px dashed #888}
+canvas.gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#stage{background:radial-gradient(70% 50% at 50% 30%,#FFE9C2,#F2B36B 45%,#B5533A 80%,#5A2230)}
+.handle{color:#2A1015;background:rgba(255,240,220,.55);border:1.5px solid rgba(42,16,21,.3)}
+.q{position:absolute;left:0;top:150px;width:860px;font:500 46px/1.15 'Fraunces';font-style:italic;color:#3A1820}
+.big{position:absolute;left:0;top:930px;width:870px;font:800 120px/0.95 'Fraunces';color:#fff;letter-spacing:-.03em;text-shadow:0 8px 30px rgba(90,34,48,.5)}
+.big span{color:#1E50A0;-webkit-text-stroke:3px #fff}
+.rama{left:700px;top:1360px}</style></head><body><div id="stage"><canvas class="gl" id="gl"></canvas>
+<div id="safe">    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div><div class="q">Seratus tahun lebih, belum pernah sekali pun turun kasta</div>
+<div class="big">Lima <span>bintang</span></div></div><div class="rama">Rama voxel</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const W=1080,H=1920,R=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.setPixelRatio(1);
+R.shadowMap.enabled=true;
+const S=new THREE.Scene();S.fog=new THREE.Fog(0xF2B36B,30,90);const C=new THREE.PerspectiveCamera(40,W/H,.1,300);
+S.add(new THREE.HemisphereLight(0xFFE9C2,0x5A2230,.7));const sun=new THREE.DirectionalLight(0xFFD7A0,1.4);sun.position.set(-12,20,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30});S.add(sun);
+const stone=new THREE.MeshStandardMaterial({color:0xE8D6BE,roughness:.9,flatShading:true});
+const yrs=['1934','1937','1961','1986','1990','1994','1995','2014','2024','2025','2026'];
+function lbl(t,gold){const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle=gold?'#1E50A0':'#E8D6BE';g.fillRect(0,0,512,256);g.font='800 150px Fraunces, Georgia';g.textAlign='center';g.textBaseline='middle';g.fillStyle=gold?'#FFE2A0':'#7A3B2E';g.fillText(t,256,140);return new THREE.CanvasTexture(c);}
+const steps=[];yrs.forEach((y,i)=>{const a=i*.62,r=9,h=i*2.1;const gold=i>=7;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(5,1.2,3.2),[stone,stone,stone,stone,new THREE.MeshStandardMaterial({map:lbl(y,gold),roughness:.7}),stone]);
+  m.position.set(Math.cos(a)*r,h,Math.sin(a)*r);m.rotation.y=-a+Math.PI/2;m.castShadow=m.receiveShadow=true;S.add(m);steps.push(m);});
+// bintang di puncak
+const sh=new THREE.Shape();for(let k=0;k<10;k++){const rr=k%2?0.45:1,a=k/10*Math.PI*2+Math.PI/2;k?sh.lineTo(Math.cos(a)*rr,Math.sin(a)*rr):sh.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+const sg=new THREE.ExtrudeGeometry(sh,{depth:.35,bevelEnabled:true,bevelSize:.08,bevelThickness:.08,bevelSegments:2});sg.center();
+const gm=new THREE.MeshStandardMaterial({color:0xFFD36A,metalness:.85,roughness:.25,emissive:0x5a3a00,emissiveIntensity:.4});
+const stars=[];for(let k=0;k<5;k++){const s=new THREE.Mesh(sg,gm);s.castShadow=true;S.add(s);stars.push(s);}
+const ground=new THREE.Mesh(new THREE.CircleGeometry(60,64),new THREE.MeshStandardMaterial({color:0xC9845A,roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-1;ground.receiveShadow=true;S.add(ground);
+window.seekTo=t=>{const top=steps[steps.length-1].position;
+  stars.forEach((s,k)=>{const a=k/5*Math.PI*2+t*.5;s.scale.setScalar(1.6);s.position.set(top.x+Math.cos(a)*4,top.y+3.5+Math.sin(t*1.5+k)*.3,top.z+Math.sin(a)*3.2);s.rotation.y=t*1.2+k;});
+  C.position.set(top.x-14,top.y+2,top.z+30);C.lookAt(top.x-2,top.y-3,top.z);R.render(S,C);};
+document.fonts.ready.then(()=>{seekTo(0);});seekTo(0);</script></body></html>

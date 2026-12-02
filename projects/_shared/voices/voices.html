@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Daftar Suara VO</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F4EFE8;color:#141619;font-family:'Plus Jakarta Sans',sans-serif;padding:40px 24px;max-width:980px;margin:0 auto}
+h1{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.sub{color:#555;margin:6px 0 28px;font-size:15px;line-height:1.5}
+.grp{background:#fff;border:1.5px solid #DFD8CE;border-radius:18px;padding:20px 22px;margin-bottom:18px}
+.grp h2{font-size:21px;font-weight:800;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font:700 12px 'JetBrains Mono',monospace;padding:4px 9px;border-radius:99px;background:#141619;color:#fff}
+.tag.o{background:#FF5500}.tag.g{background:#2E7D4F}.tag.r{background:#E2231A}
+.grp p{font-size:14px;color:#444;margin:6px 0 12px;line-height:1.45}
+.row{display:grid;grid-template-columns:1fr 320px;gap:14px;align-items:center;padding:8px 0;border-top:1px solid #EFE9E0}
+.row b{font:700 14px 'JetBrains Mono',monospace}
+.row small{display:block;font-size:12px;color:#888;margin-top:2px;word-break:break-all}
+.row .miss{color:#E2231A;font:700 12px 'JetBrains Mono',monospace}
+audio{width:100%;height:36px}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<h1>Daftar suara VO di repo</h1>
+<p class="sub">Klik ▶ untuk mendengar. Nama voice diambil dari catatan di <code>vo-script.txt</code> dan nama file mentah ElevenLabs. Yang ditandai <b>“kemungkinan”</b> belum pasti, karena catatannya saling bertentangan.</p>
+<div id="list"></div>
+<script>
+const G = [
+  { name: 'Putra · Smooth, Clear and Engaging', tag: ['ElevenLabs', 'o'], note: 'Tercatat di hampir semua vo-script konten dev. Laki-laki, nada santai.',
+    items: [['ai-anti-halu-context7', 'ai-anti-halu-context7/vo.mp3'], ['env-bocor-gitleaks', 'env-bocor-gitleaks/vo.mp3'], ['vibe-ui-antikaku', 'vibe-ui-antikaku/vo.mp3'],
+      ['backend-vibe-lemot', 'backend-vibe-lemot/vo.mp3'], ['ai-browser-otomatis', 'ai-browser-otomatis/vo.mp3'], ['remoteintech-motion (file mentah bernama Putra)', 'remoteintech-motion/assets/audio/master_audio.mp3']] },
+  { name: 'Dhani · Professional, Clear and Engaging', tag: ['ElevenLabs', 'o'], note: 'Futsal Part 2 tercatat Dhani. Part 1 kemungkinan Dhani juga (file mentahnya bernama Dhani), walau vo-script-nya menulis Putra.',
+    items: [['futsal-ffi-pssi · part 1 (kemungkinan)', 'futsal-ffi-pssi/vo.mp3'], ['futsal-ffi-pssi · part 2', 'futsal-ffi-pssi/part-2/vo.mp3'], ['futsal-ffi-pssi · part 3', 'futsal-ffi-pssi/part-3/vo.mp3']] },
+  { name: 'OmniVoice · clone suara A', tag: ['Voice clone', 'g'], note: 'Tercatat di futsal part 4, part 5, dan prequel: clone dari VO Part 3 Shorts.',
+    items: [['futsal-ffi-pssi · part 3 shorts (sumber clone)', 'futsal-ffi-pssi/part-3/shorts/vo.mp3'], ['futsal-ffi-pssi · prequel', 'futsal-ffi-pssi/prequel/vo.mp3'],
+      ['futsal-ffi-pssi · part 4', 'futsal-ffi-pssi/part-4/vo.mp3'], ['futsal-ffi-pssi · part 5', 'futsal-ffi-pssi/part-5/vo.mp3']] },
+  { name: 'Project terbaru (voice belum pasti)', tag: ['cek telinga', ''], note: 'vo-script menulis Putra, tapi belum saya cocokkan.',
+    items: [['nike-ucl-matchball', 'nike-ucl-matchball/vo.mp3'], ['arafs-sfc-jersey', 'arafs-sfc-jersey/vo.mp3']] },
+  { name: 'Project lama & demo', tag: ['voice tidak tercatat', ''], note: 'Tidak ada catatan voice. Demo template ikut tersalin ke tiap project baru.',
+    items: [['_template (VO demo)', '_template/vo.mp3'], ['claude-code-peta', 'claude-code-peta/vo.mp3'], ['tes-aturan', 'tes-aturan/vo.mp3'],
+      ['fullstack-explainer', 'fullstack-explainer/assets/audio/master_audio.mp3'], ['antigravity-motion-video', 'antigravity-motion-video/assets/audio/master_audio.mp3'],
+      ['explainer-penyadapan · vo1', 'explainer-penyadapan/assets/audio/vo1.mp3']] },
+];
+const src = p => '../../' + p.split('/').map(encodeURIComponent).join('/');
+document.getElementById('list').innerHTML = G.map(g => `<div class="grp"><h2>${g.name}<span class="tag ${g.tag[1]}">${g.tag[0]}</span></h2><p>${g.note}</p>
+  ${g.items.map(([t, p]) => `<div class="row"><div><b>${t}</b><small>projects/${p} · <span class="dur">…</span></small></div><audio controls preload="metadata" src="${src(p)}"></audio></div>`).join('')}</div>`).join('');
+document.querySelectorAll('audio').forEach(a => {
+  const d = a.closest('.row').querySelector('.dur');
+  a.addEventListener('loadedmetadata', () => { d.textContent = a.duration.toFixed(1) + ' detik'; });
+  a.addEventListener('error', () => { d.outerHTML = '<span class="miss">file tidak ditemukan</span>'; });
+  a.addEventListener('play', () => document.querySelectorAll('audio').forEach(o => { if (o !== a) o.pause(); }));
+});
+</script>
+</body>
+</html>

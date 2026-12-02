@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi B Katalog Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Mono:wght@500&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI B — Katalog lab putih (explainer gaya 3 + editorial terang). Jari & pena = ASET SEMENTARA. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F4F1E9}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#F4F1E9;
+  --pill-fg:#14171C;--pill-bg:rgba(20,23,28,.05);--pill-bd:rgba(20,23,28,.16)}
+.blob{position:absolute;border-radius:50%;filter:blur(30px)}
+#b1{left:560px;top:-160px;width:900px;height:900px;background:radial-gradient(circle,rgba(242,190,150,.55),rgba(242,190,150,0) 68%)}
+#b2{left:-320px;top:1100px;width:1000px;height:1000px;background:radial-gradient(circle,rgba(170,200,225,.5),rgba(170,200,225,0) 68%)}
+#grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(20,23,28,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(20,23,28,.06) 2px,transparent 2px);background-size:54px 54px;transform-origin:50% 55%}
+#sv{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;top:160px;width:870px;font:600 100px/1.06 'Fraunces',serif;letter-spacing:-.03em;color:#14171C;white-space:nowrap}
+.cap .u{position:relative;display:inline-block}
+.cap .u svg{position:absolute;left:-8px;bottom:-12px;width:calc(100% + 16px);height:30px;overflow:visible}
+.lab{position:absolute;font:500 34px 'DM Mono',monospace;color:#14171C;white-space:nowrap}
+.credit{position:absolute;left:0;top:1225px;font:500 30px 'DM Mono',monospace;color:rgba(20,23,28,.62)}
+</style></head><body>
+<div id="stage">
+  <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grid"></div>
+  <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <clipPath id="lens"><circle cx="500" cy="1060" r="300"/></clipPath>
+      <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c4733"/><stop offset=".2" stop-color="#cf8d6b"/><stop offset=".5" stop-color="#f1c3a3"/><stop offset=".78" stop-color="#dca07f"/><stop offset="1" stop-color="#8e563e"/></linearGradient>
+      <linearGradient id="nail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dccf"/><stop offset="1" stop-color="#e7ae9b"/></linearGradient>
+      <linearGradient id="penBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2030"/><stop offset=".4" stop-color="#4a5675"/><stop offset=".6" stop-color="#262d42"/><stop offset="1" stop-color="#11141d"/></linearGradient>
+      <linearGradient id="penTip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a606b"/><stop offset=".4" stop-color="#eef1f5"/><stop offset="1" stop-color="#4a505b"/></linearGradient>
+      <linearGradient id="lensBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFAF6"/><stop offset="1" stop-color="#E6ECF1"/></linearGradient>
+      <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A3A55"/><stop offset="1" stop-color="#C77A52"/></linearGradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#3b2a1a" flood-opacity=".22"/></filter>
+    </defs>
+    <!-- HP kecil: sumber perbesaran -->
+    <g filter="url(#soft)"><g id="phone" transform="translate(905 760) rotate(14)">
+      <rect x="-92" y="-165" width="184" height="330" rx="30" fill="#16181D"/>
+      <rect x="-83" y="-156" width="166" height="312" rx="23" fill="url(#screen)"/>
+      <rect x="-26" y="-146" width="52" height="15" rx="7.5" fill="#0B0C10"/>
+      <circle id="tp" cx="-18" cy="50" r="11" fill="#C2622D" stroke="#F4F1E9" stroke-width="4"/>
+    </g></g>
+    <g stroke="#14171C" stroke-width="2" fill="none" opacity=".55">
+      <line x1="875" y1="804" x2="730" y2="867"/><line x1="875" y1="804" x2="795" y2="1112"/>
+    </g>
+    <!-- isi lensa -->
+    <g clip-path="url(#lens)">
+      <rect x="190" y="750" width="620" height="620" fill="url(#lensBg)"/>
+      <rect x="190" y="1070" width="620" height="80" fill="rgba(150,195,230,.38)"/>
+      <line x1="190" y1="1070" x2="810" y2="1070" stroke="#14171C" stroke-width="3"/>
+      <line x1="190" y1="1150" x2="810" y2="1150" stroke="#14171C" stroke-width="1.5" opacity=".5"/>
+      <g id="elec"></g>
+      <g id="field" fill="none" stroke="#C2622D" stroke-linecap="round"></g>
+      <g id="pix"></g>
+      <g stroke="#14171C" stroke-width="2" opacity=".18" id="hatch"></g>
+      <g id="actors"></g>
+    </g>
+    <circle cx="500" cy="1060" r="300" fill="none" stroke="#14171C" stroke-width="8"/>
+    <circle id="ticks" cx="500" cy="1060" r="320" fill="none" stroke="#14171C" stroke-width="10" stroke-dasharray="2 22" opacity=".5"/>
+    <g stroke="#14171C" stroke-width="2" fill="#14171C">
+      <line x1="146" y1="1055" x2="146" y2="1084"/><line x1="146" y1="1084" x2="246" y2="1100"/><circle cx="246" cy="1100" r="6"/>
+      <line x1="640" y1="1392" x2="604" y2="1180"/><circle cx="604" cy="1180" r="6"/>
+    </g>
+  </svg>
+  <div id="safe">
+    <div class="cap">Pulpen nempel,<br>layar <span class="u">diam aja<svg viewBox="0 0 100 30" preserveAspectRatio="none"><path id="ul" d="M2 18 C 22 8, 48 26, 70 14 S 96 12, 98 16" fill="none" stroke="#C2622D" stroke-width="5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span></div>
+    <div class="lab" style="left:20px;top:830px">kaca</div>
+    <div class="lab" style="left:500px;top:1212px">elektroda</div>
+    <div class="credit">Ilustrasi diperbesar</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="frame-kit.js"></script>
+<script>
+(() => {
+  const rama = FrameKit.mount({ pos: 'kanan', size: 340, pose: 'point', look: -1 });
+  const $ = s => document.querySelector(s);
+  const GT = 1070, EY = 1172, FX = 610, PX = 380;
+  const lerp = (a, b, k) => a + (b - a) * k, cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3);
+  $('#elec').innerHTML = Array.from({ length: 7 }, (_, i) => `<rect x="${200 + i * 100 - 22}" y="${EY - 8}" width="44" height="16" rx="3" fill="#C2622D"/>`).join('');
+  const pc = ['#E8857F', '#86CFA0', '#8AA8E8'];
+  $('#pix').innerHTML = Array.from({ length: 56 }, (_, i) => `<rect x="${192 + i * 11}" y="1205" width="7" height="30" fill="${pc[i % 3]}"/>`).join('');
+  $('#hatch').innerHTML = Array.from({ length: 12 }, (_, i) => `<line x1="190" y1="${1255 + i * 10}" x2="810" y2="${1255 + i * 10}"/>`).join('');
+  const ang = (tx, ty, bx, by) => Math.atan2(ty - by, tx - bx) * 180 / Math.PI;
+  function finger(tx, ty, bx, by) { const w = 120, len = 900;
+    return `<g filter="url(#soft)"><g transform="translate(${tx} ${ty}) rotate(${ang(tx, ty, bx, by)})">
+      <rect x="${-len}" y="${-w / 2}" width="${len}" height="${w}" rx="${w / 2}" fill="url(#skin)"/>
+      <ellipse cx="${-w * .5}" cy="${w * .18}" rx="${w * .36}" ry="${w * .2}" fill="url(#nail)" stroke="rgba(140,80,60,.4)" stroke-width="2"/>
+      <path d="M${-w * 2.3} ${-w * .4} q${-w * .14} ${w * .4} 0 ${w * .8} M${-w * 2.46} ${-w * .38} q${-w * .14} ${w * .38} 0 ${w * .76}" fill="none" stroke="rgba(120,70,50,.35)" stroke-width="2.5"/></g></g>`; }
+  function pen(tx, ty, bx, by) {
+    return `<g filter="url(#soft)"><g transform="translate(${tx} ${ty}) rotate(${ang(tx, ty, bx, by)})">
+      <rect x="-1000" y="-30" width="900" height="60" fill="url(#penBody)"/><rect x="-112" y="-31" width="14" height="62" fill="#9aa3b2"/>
+      <path d="M-100 -29 L-12 -6 L-12 6 L-100 29Z" fill="url(#penTip)"/><circle cx="-7" cy="0" r="6" fill="#d4d8df"/></g></g>`; }
+  function seekTo(t) {
+    // gerak latar: grid bernapas + blob mengambang (§7c #8 + #3)
+    $('#grid').style.transform = `scale(${(1 + .02 * Math.sin(t * .8)).toFixed(4)})`;
+    $('#b1').style.transform = `translate(${(Math.sin(t * .5) * 50).toFixed(1)}px,${(Math.cos(t * .4) * 40).toFixed(1)}px)`;
+    $('#b2').style.transform = `translate(${(Math.cos(t * .45) * 55).toFixed(1)}px,${(Math.sin(t * .35) * 45).toFixed(1)}px)`;
+    const tipY = GT - 4 - 50 * (1 - eo(cl(t / 1.4))), touch = cl(1 - (tipY - (GT - 4)) / -50);
+    let f = '';
+    for (let a = 200; a < 800; a += 100) { const mid = a + 50;
+      for (const [h, w] of [[50, 3.5], [90, 2.5], [130, 1.6]]) {
+        const pull = Math.exp(-(((mid - FX) / 120) ** 2)) * touch;
+        const cx = lerp(mid, FX, pull * .8), cy = lerp(EY - 2 * h, tipY + 16, pull * (h / 130));
+        f += `<path d="M${a + 18} ${EY - 8} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${a + 82} ${EY - 8}" stroke-width="${w}" stroke-dasharray="14 9" stroke-dashoffset="${(-t * 30).toFixed(1)}"/>`; } }
+    f += `<circle cx="${FX}" cy="${tipY + 4}" r="${(26 + 6 * Math.sin(t * 4)).toFixed(1)}" stroke-width="3" opacity="${(.8 * touch).toFixed(2)}"/>`;
+    $('#field').innerHTML = f;
+    $('#actors').innerHTML = pen(PX, GT - 2 + Math.sin(t * 1.3) * 2, 150, 620) + finger(FX, tipY, 900, 560);
+    $('#ticks').setAttribute('transform', `rotate(${(t * 6).toFixed(2)} 500 1060)`);
+    const ul = $('#ul'); ul.style.strokeDasharray = '200'; ul.style.strokeDashoffset = (200 * (1 - eo(cl((t - .4) / .9)))).toFixed(1);
+    $('#tp').setAttribute('r', (11 + 2 * Math.sin(t * 5)).toFixed(2));
+    rama(t);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 4, FPS: 30, WIDTH: 1080, HEIGHT: 1920, seek: seekTo };
+  document.fonts.ready.then(() => seekTo(2));
+})();
+</script>
+</body></html>

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bug Ngengat 1947 · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Fragment+Mono&family=Caveat:wght@600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Seri "fakta dev" ep 2 — Cetak biru (style brief: ../style-options/brief.md, opsi C).
+   Fakta: ../sumber.md (NHHC NH 96566-KN). Satu gambar teknik panjang yang disusuri kamera ke bawah. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#071634;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:linear-gradient(165deg,#163E86 0%,#0F2E66 55%,#0B2350 100%)}
+#world{position:absolute;inset:0}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 55%,rgba(5,16,40,.55) 100%)}
+#sv{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;width:870px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.035em;color:#F4F7FF;text-shadow:0 4px 18px rgba(5,16,40,.55)}
+.cap .w{display:inline-block;white-space:nowrap}
+.cap .k{color:#FFD447}
+.lab{position:absolute;left:0;top:0;font:400 34px 'Fragment Mono',monospace;color:#DCE6FF;white-space:nowrap;opacity:0;padding:4px 10px;background:rgba(15,46,102,.82)}
+.hand{position:absolute;left:0;top:0;font:600 54px/1.05 'Caveat',cursive;color:#0F2E66;white-space:nowrap;opacity:0;text-align:center}
+.big{position:absolute;font-family:'Familjen Grotesk',sans-serif;font-weight:600;color:#FFD447;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0}
+#date{left:0;top:380px;font-size:120px;min-width:620px}
+#years{right:0;top:390px;font-size:130px}
+#credit{position:absolute;left:0;top:1250px;font:400 30px 'Fragment Mono',monospace;color:rgba(220,230,255,.66);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="grid"></div>
+    <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs><clipPath id="dc"><circle cx="720" cy="2080" r="300"/></clipPath></defs>
+      <g id="cam"></g>
+      <g id="lead"></g>
+    </svg>
+    <div id="vig"></div>
+  </div>
+  <div id="safe">
+    <div id="copy"></div>
+    <div class="big" id="date"></div>
+    <div class="big" id="years"></div>
+    <div class="lab" id="l-mark">Harvard Mark II</div>
+    <div class="lab" id="l-panel">panel F</div>
+    <div class="lab" id="l-relay">rilei #70</div>
+    <div class="lab" id="l-moth">ngengat</div>
+    <div class="lab" id="l-log">buku log</div>
+    <div class="lab" id="l-edison">zaman Edison</div>
+    <div class="lab" id="l-t0">Edison</div>
+    <div class="lab" id="l-t1">1947</div>
+    <div class="lab" id="l-t2">sekarang</div>
+    <div class="hand" id="logtxt">First actual case<br>of bug being found.</div>
+    <div id="credit">Ilustrasi, tidak berskala</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="../kerangka/kerangka.js"></script>
+<script>
+(() => {
+  /* ===================== timing (estimasi Tahap 2, ±2,5 kata/dtk + jeda 0,4) ===================== */
+  const DURATION = 38.8;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 4.44,  text: 'Error itu namanya bug',        rama: { pos: 'kiri', size: 320, pose: 'point', look: 1 } },
+    { id: 's02', t0: 4.44, t1: 11.13, text: 'Harvard Mark II, 1947',        rama: { pos: 'kanan', size: 340, pose: 'present', look: -1 } },
+    { id: 's03', t0: 11.13, t1: 15.35, text: 'Ngengat di rilei 70',          rama: { pos: 'sembunyi' } },
+    { id: 's04', t0: 15.35, t1: 25.58, text: 'Bug beneran pertama + Edison', rama: { pos: 'kiri', size: 360, pose: 'shocked', look: 1 } },
+    { id: 's05', t0: 25.58, t1: 32.57, text: 'Lelucon 79 tahun',             rama: { pos: 'kanan', size: 340, pose: 'point', look: -1 } },
+    { id: 's06', t0: 32.57, t1: 38.80, text: 'Kirim ke temen + follow',      rama: { pos: 'tengah', size: 500, pose: 'thumbs', look: 0 } },
+  ];
+  const [S1, S2, S3, S4, S5, S6] = SCENES.map(s => s.t0);
+  const T4B = S4 + 5.75;   // beat kedua s04: plot twist Edison
+  const SFX = [
+    { t: S1 + 0.4, file: 'sfx_glitch.wav', vol: 0.14 }, { t: S1 + 2.6, file: 'sfx_squeak.wav', vol: 0.14 },
+    { t: S2, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S2 + 1.2, file: 'sfx_click.wav', vol: 0.15 },
+    { t: S3, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S3 + 1.3, file: 'sfx_pop.wav', vol: 0.15 },
+    { t: S4, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S4 + 1.4, file: 'sfx_tap.wav', vol: 0.15 },
+    { t: T4B, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: T4B + 1.2, file: 'sfx_twinkle.wav', vol: 0.15 },
+    { t: S5, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S5 + 2.4, file: 'sfx_success.wav', vol: 0.15 },
+    { t: S6, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S6 + 0.5, file: 'sfx_pop.wav', vol: 0.15 }];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.001,0.006,0.376,0.612,0.825,0.362,0.272,0.552,0.72,0.876,0.685,0.586,0.654,0.644,0.569,0.58,0.678,0.401,0.331,0.399,0.648,0.155,0.024,0.104,0.504,0.73,0.582,0.584,0.715,0.653,0.2,0.123,0.374,0.495,0.036,0.008,0.21,0.491,0.572,0.401,0.306,0.179,0.236,0.688,0.424,0.037,0.008,0.005,0.063,0.038,0.009,0.001,0,0,0,0,0,0,0.002,0.128,0.682,0.925,0.691,0.694,0.586,0.95,1,0.915,0.787,0.915,0.761,0.733,0.176,0.019,0.007,0.001,0.001,0.001,0.067,0.326,0.797,0.827,0.066,0.015,0.021,0.52,0.702,0.641,0.57,0.533,0.808,0.506,0.622,0.593,0.779,0.453,0.5,0.704,0.856,0.572,0.542,0.269,0.132,0.431,0.507,0.753,0.585,0.37,0.371,0.275,0.669,0.858,0.657,0.193,0.025,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.044,0.145,0.202,0.538,0.477,0.487,0.486,0.884,0.708,0.835,0.972,0.559,0.488,0.175,0.23,0.251,0.722,0.349,0.018,0.006,0.003,0.011,0.726,0.698,0.5,0.548,0.537,0.507,0.845,0.508,0.214,0.133,0.165,0.477,0.471,0.512,0.613,0.508,0.389,0.298,0.072,0.691,0.662,0.148,0.014,0.004,0.074,0.34,0.447,0.38,0.05,0.047,0.358,0.566,0.456,0.243,0.168,0.343,0.695,0.69,0.272,0.02,0.01,0.296,0.869,0.526,0.413,0.287,0.041,0.131,0.408,0.453,0.078,0.014,0.005,0.1,0.811,0.874,0.407,0.34,0.349,0.268,0.166,0.032,0.006,0.001,0.001,0,0,0,0,0,0,0,0.001,0.002,0.114,0.529,0.553,0.071,0.043,0.064,0.1,0.307,0.675,0.551,0.151,0.109,0.161,0.2,0.142,0.552,0.667,0.697,0.693,0.705,0.728,0.689,0.232,0.057,0.085,0.12,0.136,0.142,0.643,0.519,0.472,0.221,0.121,0.22,0.687,0.677,0.056,0.011,0.023,0.175,0.277,0.59,0.612,0.267,0.05,0.01,0.006,0.002,0.002,0.346,0.659,0.67,0.688,0.795,0.532,0.211,0.255,0.413,0.242,0.508,0.503,0.069,0.011,0.044,0.678,0.626,0.261,0.058,0.111,0.163,0.179,0.177,0.158,0.13,0.081,0.013,0.001,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.021,0.55,0.128,0.035,0.508,0.749,0.771,0.509,0.042,0.013,0.75,0.814,0.39,0.452,0.447,0.587,0.676,0.657,0.642,0.549,0.572,0.725,0.631,0.671,0.762,0.782,0.788,0.703,0.66,0.528,0.384,0.133,0.057,0.09,0.255,0.417,0.473,0.508,0.529,0.813,0.25,0.019,0.02,0.233,0.519,0.636,0.512,0.385,0.108,0.087,0.52,0.504,0.038,0.012,0.182,0.298,0.657,0.736,0.881,0.752,0.442,0.375,0.667,0.683,0.602,0.565,0.659,0.75,0.761,0.778,0.749,0.77,0.766,0.642,0.378,0.127,0.043,0.116,0.256,0.347,0.245,0.289,0.462,0.167,0.118,0.026,0.246,0.295,0.22,0.306,0.28,0.079,0.017,0.128,0.22,0.223,0.206,0.071,0.01,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.023,0.233,0.342,0.39,0.427,0.658,0.589,0.045,0.018,0.357,0.605,0.46,0.366,0.631,0.095,0.059,0.748,0.552,0.415,0.167,0.65,0.783,0.688,0.498,0.813,0.434,0.401,0.576,0.318,0.025,0.061,0.51,0.8,0.771,0.775,0.843,0.261,0.02,0.004,0.001,0.042,0.029,0.02,0.002,0,0,0,0,0,0,0.001,0.091,0.406,0.673,0.505,0.535,0.664,0.627,0.48,0.11,0.267,0.683,0.523,0.045,0.625,0.691,0.107,0.013,0.679,0.728,0.386,0.231,0.188,0.119,0.039,0.004,0.001,0,0,0,0,0.001,0.001,0.001,0.057,0.328,0.771,0.399,0.143,0.197,0.813,0.368,0.258,0.08,0.397,0.59,0.95,0.854,0.107,0.021,0.004,0.001,0,0,0.001,0,0,0.004,0.278,0.659,0.737,0.583,0.5,0.496,0.753,0.779,0.584,0.459,0.124,0.515,0.396,0.181,0.019,0.667,0.804,0.563,0.494,0.728,0.747,0.674,0.628,0.43,0.346,0.3,0.499,0.196,0.02,0.42,0.358,0.378,0.489,0.29,0.022,0.191,0.482,0.724,0.453,0.224,0.165,0.1,0.025,0.002,0,0,0,0,0,0,0,0.001,0.001,0.001,0.031,0.025,0.003,0.004,0.369,0.761,0.848,0.105,0.017,0.005,0.369,0.694,0.828,0.755,0.259,0.215,0.118,0.031,0.336,0.601,0.73,0.774,0.725,0.631,0.356,0.049,0.01,0.002,0.001,0,0.001,0.001,0.001,0.096,0.595,0.451,0.034,0.056,0.995,0.768,0.499,0.532,0.866,0.63,0.067,0.048,0.65,0.608,0.71,0.89,0.419,0.759,0.505,0.03,0.435,0.885,0.119,0.095,0.577,0.853,0.55,0.35,0.465,0.738,0.408,0.054,0.119,0.388,0.699,0.478,0.386,0.347,0.445,0.835,0.76,0.418,0.388,0.4,0.352,0.106,0.145,0.15,0.645,0.479,0.488,0.202,0.142,0.083,0.167,0.367,0.586,0.087,0.014,0.043,0.244,0.597,0.446,0.344,0.489,0.235,0.12,0.21,0.406,0.364,0.232,0.485,0.212,0.157,0.172,0.378,0.664,0.465,0.219,0.163,0.08,0.031,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.037,0.213,0.764,0.884,0.566,0.367,0.748,0.985,0.96,0.705,0.298,0.124,0.013,0.002,0.001,0.001,0.001,0.002,0.174,0.576,0.838,0.895,0.484,0.022,0.01,0.168,0.379,0.759,0.724,0.584,0.56,0.49,0.071,0.138,0.406,0.724,0.764,0.421,0.5,0.523,0.621,0.534,0.576,0.882,0.535,0.463,0.747,0.953,0.717,0.345,0.24,0.219,0.315,0.218,0.19,0.148,0.068,0.022,0.004,0.001,0,0,0,0.001,0.001,0.002,0.111,0.534,0.742,0.408,0.562,0.689,0.75,0.837,0.931,0.488,0.39,0.342,0.424,0.428,0.579,0.73,0.725,0.558,0.483,0.344,0.875,0.663,0.04,0.046,0.737,0.622,0.462,0.439,0.499,0.681,0.72,0.698,0.646,0.939,0.744,0.113,0.019,0.155,0.595,0.766,0.631,0.151,0.128,0.097,0.033,0.005,0.001,0.001,0,0.001,0.164,0.404,0.516,0.301,0.194,0.249,0.373,0.526,0.493,0.585,0.698,0.817,0.574,0.46,0.152,0.164,0.213,0.646,0.493,0.382,0.245,0.023,0.093,0.744,0.631,0.371,0.168,0.23,0.364,0.588,0.765,0.756,0.153,0.012,0.587,0.766,0.197,0.19,0.092,0.016,0.069,0.322,0.428,0.439,0.309,0.02,0.033,0.706,0.408,0.131,0.252,0.4,0.275,0.245,0.38,0.692,0.715,0.69,0.438,0.389,0.354,0.326,0.206,0.062,0.011,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.007,0.037,0.667,0.88,0.645,0.88,0.639,0.587,0.504,0.153,0.203,0.608,0.078,0.041,0.645,0.485,0.583,0.638,0.443,0.398,0.14,0.367,0.694,0.722,0.587,0.416,0.491,0.477,0.64,0.633,0.634,0.57,0.474,0.658,0.733,0.631,0.365,0.373,0.538,0.748,0.681,0.331,0.301,0.505,0.419,0.035,0.01,0.044,0.35,0.567,0.245,0.214,0.215,0.244,0.175,0.614,0.436,0.533,0.56,0.566,0.442,0.42,0.775,0.326,0.457,0.49,0.631,0.412,0.519,0.602,0.383,0.384,0.414,0.335,0.567,0.85,0.589,0.082,0.008,0.002,0.001,0.001,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.002,0.348,0.48,0.946,0.792,0.192,0.238,0.089,0.033,0.029,0.831,0.978,0.948,0.829,0.864,0.986,1,1,0.915,0.464,0.268,0.349,0.514,0.872,0.733,0.117,0.029,0.027,0.02,0.611,0.193,0.027,0.01,0.024,0.629,0.563,0.289,0.67,0.7,0.165,0.029,0.042,0.21,0.461,0.486,0.294,0.025,0.131,0.328,0.057,0.012,0.063,0.187,0.319,0.297,0.081,0.026,0.003,0,0,0,0,0]/*ENV*/;
+
+  /* ===================== dunia ===================== */
+  const $ = s => document.querySelector(s);
+  const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const K = (t, a, b) => cl((t - a) / (b - a)), fr = x => x - Math.floor(x), f = n => (+n).toFixed(1), o = n => (+n).toFixed(3);
+  const W = '#F4F7FF', Y = '#FFD447', B = '#0F2E66', PAPER = '#EEF2FA', NAVY = '#0F2E66';
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+
+  // posisi dunia
+  const PF = { x: 720, y: 1150 };               // panel F di lemari Mark II
+  const DC = { x: 720, y: 2080, r: 300 };        // lingkaran detail rilei
+  const LOG = { x: 540, y: 2960 };               // halaman buku log
+  const BULB = { x: 540, y: 3640 };              // bohlam Edison
+  const TL = { y: 4330, x0: 140, x1: 940 };      // garis waktu
+  const TX = yr => lerp(TL.x0, TL.x1, (yr - 1878) / (2026 - 1878));
+  const TERM = { x: 540, y: 4980 };              // terminal CTA
+
+  // ---------- kamera ----------
+  const C = {
+    s1: { x: 540, y: 820, z: 1.06 }, s2a: { x: 540, y: 1150, z: .86 }, s2b: { x: 700, y: 1170, z: 1.25 },
+    s3: { x: 720, y: 2080, z: 1.15 }, s4a: { x: 540, y: 2960, z: .98 }, s4b: { x: 540, y: 3640, z: 1.08 },
+    s5: { x: 540, y: 4330, z: .95 }, s6: { x: 540, y: 4980, z: 1.0 } };
+  const mix = (a, b, e) => ({ x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) });
+  function camAt(t) {
+    if (t < S2) return C.s1;
+    if (t < S3) return mix(C.s2a, C.s2b, eio(K(t, S2 + 3.0, S2 + 4.4)));
+    if (t < S4) return C.s3;
+    if (t < S5) return mix(C.s4a, C.s4b, eio(K(t, T4B - .2, T4B + 1.0)));
+    if (t < S6) return C.s5;
+    return C.s6;
+  }
+  function cam(t) {
+    const i = sceneIdx(t);
+    let c = camAt(t);
+    if (i) { const t0 = SCENES[i].t0, e = eio(K(t, t0, t0 + 1.0)); if (e < 1) c = mix(camAt(t0 - .001), camAt(Math.max(t, t0)), e); }
+    const z = c.z * (1 + .012 * Math.sin(t * .9)) + (i === 0 ? .06 * K(t, 0, S2) : 0);
+    return { x: c.x, y: c.y, z };
+  }
+
+  // ---------- pemeran: ngengat garis ----------
+  function moth(x, y, s, flap, rot, stroke = W, fill = B) {
+    const k = 1 - .55 * flap;
+    return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${s})" stroke="${stroke}" stroke-width="${f(3 / s)}" stroke-linejoin="round" fill="${fill}">
+      <g transform="scale(1 ${o(k)})"><path d="M0 -6 C -40 -70, -96 -60, -92 -8 C -88 20, -30 14, 0 4Z"/><path d="M0 -6 C 40 -70, 96 -60, 92 -8 C 88 20, 30 14, 0 4Z"/>
+      <path d="M0 4 C -30 20, -70 52, -46 64 C -24 72, -6 40, 0 16Z"/><path d="M0 4 C 30 20, 70 52, 46 64 C 24 72, 6 40, 0 16Z"/></g>
+      <ellipse cx="0" cy="12" rx="9" ry="34" fill="${stroke}"/>
+      <path d="M-4 -20 Q -18 -52 -30 -58 M4 -20 Q 18 -52 30 -58" fill="none"/></g>`;
+  }
+  function relay(x, y, on) {
+    return `<g transform="translate(${x} ${y})"><rect x="-14" y="-18" width="28" height="36" rx="4" fill="${on > .5 ? Y : B}" stroke="${W}" stroke-width="2" opacity="${o(.55 + .45 * on)}"/></g>`;
+  }
+
+  function draw(t) {
+    let g = '';
+    // ---- s01: kurung kurawal kode + ngengat beterbangan + segitiga error
+    const fl = Math.abs(Math.sin(t * 9));
+    g += `<g stroke="${W}" stroke-width="9" fill="none" stroke-linecap="round">
+      <path d="M330 600 C 270 600, 300 700, 280 760 C 270 790, 240 800, 230 805 C 240 810, 270 820, 280 850 C 300 910, 270 1010, 330 1010"/>
+      <path d="M750 600 C 810 600, 780 700, 800 760 C 810 790, 840 800, 850 805 C 840 810, 810 820, 800 850 C 780 910, 810 1010, 750 1010"/></g>`;
+    for (let i = 0; i < 4; i++) g += `<rect x="380" y="${650 + i * 80}" width="${[260, 180, 300, 140][i]}" height="22" rx="11" fill="${W}" opacity=".35"/>`;
+    const er = K(t, .4, .7) * (1 - K(t, S2 - .3, S2));
+    if (er > 0) g += `<g opacity="${o(er)}" transform="translate(720 720)"><path d="M0 -46 L44 36 L-44 36Z" fill="${Y}" stroke="${B}" stroke-width="4"/><rect x="-4" y="-18" width="8" height="30" fill="${B}"/><circle cy="24" r="5" fill="${B}"/></g>`;
+    const mx = 540 + 150 * Math.sin(t * 1.1), my = 800 + 70 * Math.sin(t * 2.3);
+    if (t < S2 + .6) g += moth(mx, my, .9 + .15 * K(t, 2.4, 3.2), fl, 12 * Math.sin(t * 1.7));
+
+    // ---- s02: lemari Harvard Mark II, delapan panel
+    g += `<rect x="-260" y="880" width="1600" height="560" fill="#123572" stroke="${W}" stroke-width="4"/>
+      <line x1="-260" y1="1440" x2="1340" y2="1440" stroke="${W}" stroke-width="4"/>`;
+    for (let x = -260; x < 1340; x += 26) g += `<line x1="${x}" y1="1444" x2="${x - 20}" y2="1480" stroke="${W}" stroke-width="2" opacity=".35"/>`;
+    for (let p = 0; p < 13; p++) {
+      const px = -240 + p * 120, isF = p === 8, hl = isF ? K(t, S2 + 2.8, S2 + 3.3) : 0;
+      g += `<rect x="${px}" y="910" width="104" height="500" fill="${B}" stroke="${hl > 0 ? Y : W}" stroke-width="${f(3 + 4 * hl)}"/>`;
+      for (let r = 0; r < 8; r++) for (let c = 0; c < 2; c++) {
+        const i = p * 16 + r * 2 + c, on = .5 + .5 * Math.sin(t * (2 + (i % 5)) + i * 1.7);
+        g += relay(px + 30 + c * 44, 950 + r * 56, t > S2 + .4 ? on : 0);
+      }
+    }
+    // tanda tangan: panah dimensi kuning sepanjang lemari
+    const dk = K(t, S2 + 1.0, S2 + 2.2), da = 1 - K(t, S3 - .3, S3);
+    if (dk > 0 && da > 0) g += `<g stroke="${Y}" stroke-width="3" fill="${Y}" opacity="${o(da)}"><line x1="-120" y1="850" x2="${f(lerp(-120, 1200, dk))}" y2="850"/>
+      <line x1="-120" y1="830" x2="-120" y2="870"/>${dk > .98 ? '<line x1="1200" y1="830" x2="1200" y2="870"/>' : ''}</g>`;
+    // garis penunjuk panel F → lingkaran detail
+    g += `<circle cx="${PF.x}" cy="${PF.y + 120}" r="40" fill="none" stroke="${W}" stroke-width="3" stroke-dasharray="8 6"/>
+      <line x1="${PF.x}" y1="${PF.y + 160}" x2="${DC.x}" y2="${DC.y - DC.r}" stroke="${W}" stroke-width="3" stroke-dasharray="10 8"/>`;
+
+    // ---- s03: detail rilei #70 dengan ngengat terjepit
+    let sec = `<rect x="${DC.x - 320}" y="${DC.y - 320}" width="640" height="640" fill="#0D2A5E"/>`;
+    sec += `<rect x="${DC.x - 150}" y="${DC.y + 40}" width="300" height="150" rx="16" fill="#143A7C" stroke="${W}" stroke-width="4"/>`;
+    for (let i = 0; i < 9; i++) sec += `<line x1="${DC.x - 130 + i * 32}" y1="${DC.y + 50}" x2="${DC.x - 130 + i * 32}" y2="${DC.y + 180}" stroke="${W}" stroke-width="2" opacity=".4"/>`;
+    const chatter = t > S3 && t < S4 ? 4 * Math.sin(t * 40) * (1 - K(t, S3 + 1.2, S3 + 1.4)) : 0;
+    sec += `<rect x="${DC.x - 200}" y="${DC.y - 30}" width="180" height="20" fill="${W}"/><rect x="${DC.x + 20}" y="${f(DC.y - 30 + chatter)}" width="180" height="20" fill="${W}" transform="rotate(-6 ${DC.x + 20} ${DC.y - 20})"/>
+      <circle cx="${DC.x - 20}" cy="${DC.y - 20}" r="12" fill="${Y}"/><circle cx="${DC.x + 22}" cy="${DC.y - 26}" r="12" fill="${Y}"/>`;
+    const found = K(t, S3 + 1.2, S3 + 1.6);
+    sec += moth(DC.x, DC.y - 40, .95, .15 * Math.sin(t * 3), 4);
+    if (found > 0 && found < 1) sec += `<circle cx="${DC.x}" cy="${DC.y - 40}" r="${f(60 + 120 * found)}" fill="none" stroke="${Y}" stroke-width="5" opacity="${o(1 - found)}"/>`;
+    g += `<g clip-path="url(#dc)">${sec}</g><circle cx="${DC.x}" cy="${DC.y}" r="${DC.r}" fill="none" stroke="${W}" stroke-width="4"/>
+      <circle cx="${DC.x}" cy="${DC.y}" r="${DC.r + 22}" fill="none" stroke="${W}" stroke-width="8" stroke-dasharray="2 20" opacity=".5" transform="rotate(${f(t * 6)} ${DC.x} ${DC.y})"/>
+      <line x1="${DC.x}" y1="${DC.y + DC.r}" x2="${LOG.x}" y2="${LOG.y - 400}" stroke="${W}" stroke-width="3" stroke-dasharray="10 8"/>`;
+
+    // ---- s04a: halaman buku log, ngengat ditempel selotip
+    g += `<g transform="rotate(${f(-2 + .6 * Math.sin(t * .8))} ${LOG.x} ${LOG.y})"><rect x="${LOG.x - 330}" y="${LOG.y - 400}" width="660" height="800" fill="${PAPER}" stroke="${W}" stroke-width="4"/>`;
+    for (let i = 0; i < 15; i++) g += `<line x1="${LOG.x - 290}" y1="${LOG.y - 330 + i * 50}" x2="${LOG.x + 290}" y2="${LOG.y - 330 + i * 50}" stroke="#9FB4DA" stroke-width="2"/>`;
+    g += `<line x1="${LOG.x - 230}" y1="${LOG.y - 400}" x2="${LOG.x - 230}" y2="${LOG.y + 400}" stroke="#E4572E" stroke-width="2" opacity=".6"/>`;
+    for (let i = 0; i < 4; i++) g += `<rect x="${LOG.x - 210}" y="${LOG.y - 344 + i * 50}" width="${[300, 380, 240, 340][i]}" height="10" rx="5" fill="${NAVY}" opacity=".45"/>`;
+    const tape = eo(K(t, S4 + 1.0, S4 + 1.5)), mY = lerp(LOG.y - 700, LOG.y - 90, eo(K(t, S4 + .2, S4 + 1.2)));
+    if (t > S4 - .5) g += moth(LOG.x, mY, .85, 0, -8, NAVY, '#C9B99A');
+    if (tape > 0) g += `<rect x="${LOG.x - 120}" y="${LOG.y - 120}" width="${f(240 * tape)}" height="40" fill="${Y}" opacity=".55" transform="rotate(-14 ${LOG.x} ${LOG.y - 100})"/>`;
+    g += `</g>`;
+    g += `<line x1="${LOG.x}" y1="${LOG.y + 400}" x2="${BULB.x}" y2="${BULB.y - 200}" stroke="${W}" stroke-width="3" stroke-dasharray="10 8"/>`;
+
+    // ---- s04b: bohlam Edison, "bug" kecil merayap di kawat
+    const glow = K(t, T4B + .8, T4B + 1.4);
+    if (glow > 0) g += `<circle cx="${BULB.x}" cy="${BULB.y - 30}" r="${f(200 + 10 * Math.sin(t * 4))}" fill="${Y}" opacity="${o(.12 * glow)}"/>`;
+    g += `<g stroke="${W}" stroke-width="4" fill="#143A7C"><path d="M${BULB.x - 120} ${BULB.y - 40} C ${BULB.x - 120} ${BULB.y - 230}, ${BULB.x + 120} ${BULB.y - 230}, ${BULB.x + 120} ${BULB.y - 40} C ${BULB.x + 120} ${BULB.y + 30}, ${BULB.x + 60} ${BULB.y + 50}, ${BULB.x + 56} ${BULB.y + 100} L ${BULB.x - 56} ${BULB.y + 100} C ${BULB.x - 60} ${BULB.y + 50}, ${BULB.x - 120} ${BULB.y + 30}, ${BULB.x - 120} ${BULB.y - 40}Z"/>
+      <rect x="${BULB.x - 60}" y="${BULB.y + 100}" width="120" height="70" fill="${B}"/><line x1="${BULB.x - 60}" y1="${BULB.y + 124}" x2="${BULB.x + 60}" y2="${BULB.y + 124}"/><line x1="${BULB.x - 60}" y1="${BULB.y + 148}" x2="${BULB.x + 60}" y2="${BULB.y + 148}"/></g>
+      <path d="M${BULB.x - 30} ${BULB.y + 100} L${BULB.x - 30} ${BULB.y - 40} L${BULB.x - 15} ${BULB.y - 70} L${BULB.x} ${BULB.y - 40} L${BULB.x + 15} ${BULB.y - 70} L${BULB.x + 30} ${BULB.y - 40} L${BULB.x + 30} ${BULB.y + 100}" fill="none" stroke="${glow > 0 ? Y : W}" stroke-width="${f(4 + 3 * glow)}"/>`;
+    const crawl = fr(t * .25);
+    g += moth(BULB.x - 30 + 60 * crawl, BULB.y - 40 - 30 * Math.sin(crawl * Math.PI * 4), .28, Math.abs(Math.sin(t * 7)), 0, Y, B);
+
+    // ---- s05: garis waktu Edison → 1947 → sekarang
+    g += `<line x1="${TL.x0 - 40}" y1="${TL.y}" x2="${TL.x1 + 40}" y2="${TL.y}" stroke="${W}" stroke-width="5"/>`;
+    for (let yr = 1880; yr <= 2020; yr += 10) g += `<line x1="${f(TX(yr))}" y1="${TL.y - 10}" x2="${f(TX(yr))}" y2="${TL.y + 10}" stroke="${W}" stroke-width="2" opacity=".5"/>`;
+    for (const yr of [1878, 1947, 2026]) g += `<circle cx="${f(TX(yr))}" cy="${TL.y}" r="16" fill="${yr === 2026 ? Y : B}" stroke="${W}" stroke-width="4"/>`;
+    const arc = K(t, S5 + 1.0, S5 + 2.4), a0 = TX(1947), a1 = TX(2026);
+    if (t > S5 - .5) g += `<path d="M${f(a0)} ${TL.y - 24} Q ${f((a0 + a1) / 2)} ${TL.y - 260} ${f(a1)} ${TL.y - 24}" fill="none" stroke="${Y}" stroke-width="5" pathLength="1" stroke-dasharray="${o(arc)} 1"/>`;
+    if (arc > .98) g += `<path d="M${f(a1 - 18)} ${TL.y - 50} L${f(a1)} ${TL.y - 24} L${f(a1 + 6)} ${TL.y - 58}" fill="none" stroke="${Y}" stroke-width="5"/>`;
+    g += moth(TX(1947), TL.y + 110 + 6 * Math.sin(t * 2), .45, .1, 0);
+    g += `<line x1="${TL.x1 + 40}" y1="${TL.y}" x2="${TERM.x}" y2="${TERM.y - 240}" stroke="${W}" stroke-width="3" stroke-dasharray="10 8" opacity=".7"/>`;
+
+    // ---- s06: terminal, ngengat terbang keluar
+    g += `<rect x="${TERM.x - 360}" y="${TERM.y - 240}" width="720" height="480" rx="20" fill="#0B2350" stroke="${W}" stroke-width="4"/>
+      <line x1="${TERM.x - 360}" y1="${TERM.y - 186}" x2="${TERM.x + 360}" y2="${TERM.y - 186}" stroke="${W}" stroke-width="3"/>`;
+    for (let i = 0; i < 3; i++) g += `<circle cx="${TERM.x - 320 + i * 34}" cy="${TERM.y - 213}" r="9" fill="${i ? 'none' : Y}" stroke="${W}" stroke-width="2"/>`;
+    const typed = K(t, S6 + .3, S6 + 2.4);
+    [420, 300, 520, 260, 380].forEach((w, i) => { const k = cl(typed * 5 - i);
+      if (k > 0) g += `<rect x="${TERM.x - 310}" y="${TERM.y - 140 + i * 66}" width="${f(w * k)}" height="22" rx="11" fill="${i === 2 ? Y : W}" opacity="${i === 2 ? 1 : .45}"/>`; });
+    const fly = eo(K(t, S6 + 2.6, S6 + 4.4));
+    g += moth(lerp(TERM.x, TERM.x + 300, fly) + 20 * Math.sin(t * 3) * fly, lerp(TERM.y + 40, TERM.y - 420, fly), lerp(.5, .8, fly), Math.abs(Math.sin(t * 9)) * fly, 20 * fly);
+    return g;
+  }
+
+  // ---------- label dunia (di luar rig kamera) ----------
+  const L = id => document.getElementById(id);
+  function placeLab(el, cx, cy, op) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x = Math.max(0, Math.min(870 - w, cx - 80 - w / 2)), y = Math.max(0, Math.min(1290 - h, cy - 180 - h / 2));
+    el.style.transform = `translate(${f(x)}px,${f(y)}px)`; el.style.opacity = o(op);
+    return [x + 80 + w / 2, y + 180 + h / 2, h];
+  }
+  function world(t) {
+    $('#grid').style.transform = `translate(${f(-20 * Math.sin(t * .3))}px,${f(14 * Math.cos(t * .25))}px)`;
+    const c = cam(t);
+    $('#cam').setAttribute('transform', `translate(${f(540 - c.x * c.z)} ${f(1060 - c.y * c.z)}) scale(${c.z.toFixed(4)})`);
+    $('#cam').innerHTML = draw(t);
+    const P = (x, y) => [540 + (x - c.x) * c.z, 1060 + (y - c.y) * c.z];
+    const LABS = [
+      ['l-mark', P(540, 880), [0, -60], K(t, S2 + .6, S2 + 1.0) * (1 - K(t, S2 + 2.8, S2 + 3.2)), false],
+      ['l-panel', P(PF.x + 52, 910), [170, -40], K(t, S2 + 3.2, S2 + 3.6) * (1 - K(t, S3 - .3, S3)), true],
+      ['l-relay', P(DC.x + 120, DC.y - 20), [60, 200], K(t, S3 + .5, S3 + .9) * (1 - K(t, S4 - .3, S4)), true],
+      ['l-moth', P(DC.x - 60, DC.y - 80), [-170, -190], K(t, S3 + 1.5, S3 + 1.9) * (1 - K(t, S4 - .3, S4)), true],
+      ['l-log', P(LOG.x + 330, LOG.y - 400), [-90, -40], K(t, S4 + .6, S4 + 1.0) * (1 - K(t, T4B - .4, T4B)), false],
+      ['l-edison', P(BULB.x + 110, BULB.y - 140), [120, -150], K(t, T4B + 1.2, T4B + 1.6) * (1 - K(t, S5 - .3, S5)), true],
+      ['l-t0', P(TX(1878), TL.y), [0, 90], K(t, S5 + .4, S5 + .8) * (1 - K(t, S6 - .3, S6)), false],
+      ['l-t1', P(TX(1947), TL.y), [0, -90], K(t, S5 + .6, S5 + 1.0) * (1 - K(t, S6 - .3, S6)), false],
+      ['l-t2', P(TX(2026), TL.y), [-20, 90], K(t, S5 + 2.2, S5 + 2.6) * (1 - K(t, S6 - .3, S6)), false],
+    ];
+    let lead = '';
+    LABS.forEach(([id, a, off, op, line]) => {
+      const [lx, ly, lh] = placeLab(L(id), a[0] + off[0], a[1] + off[1], op);
+      if (op < .01 || !line) return;
+      const y0 = a[1] > ly ? ly + lh / 2 : ly - lh / 2;
+      lead += `<g opacity="${o(op)}"><line x1="${f(lx)}" y1="${f(y0)}" x2="${f(a[0])}" y2="${f(a[1])}" stroke="${W}" stroke-width="2"/><circle cx="${f(a[0])}" cy="${f(a[1])}" r="6" fill="${Y}"/></g>`;
+    });
+    $('#lead').innerHTML = lead;
+    // tulisan tangan di buku log (dokumen ≤ 3 baris = objek)
+    const lt = L('logtxt'), [hx, hy] = P(LOG.x, LOG.y + 150);
+    placeLab(lt, hx, hy, K(t, S4 + 1.8, S4 + 2.6) * (1 - K(t, T4B - .4, T4B)));
+    lt.style.transform += ` scale(${c.z.toFixed(3)}) rotate(-2deg)`;
+    // angka hidup
+    const dt = L('date'), dop = K(t, S2 + .9, S2 + 1.2) * (1 - K(t, S3 - .4, S3));
+    dt.textContent = '9 Sep ' + Math.round(lerp(1900, 1947, eo(K(t, S2 + 1.0, S2 + 2.4))));
+    dt.style.opacity = o(dop); dt.style.transform = `translateY(${f(40 * (1 - eo(K(t, S2 + .9, S2 + 1.5))))}px)`;
+    const yr = L('years'), yop = K(t, S5 + 1.0, S5 + 1.3) * (1 - K(t, S6 - .4, S6));
+    yr.textContent = Math.round(79 * eo(K(t, S5 + 1.0, S5 + 2.4))) + ' tahun';
+    yr.style.opacity = o(yop); yr.style.transform = `translateY(${f(40 * (1 - eo(K(t, S5 + 1.0, S5 + 1.6))))}px)`;
+    $('#credit').style.opacity = o(K(t, S2 + .6, S2 + 1.0) * (1 - K(t, S5, S5 + .4)));
+  }
+
+  function build({ tl, caption, say }) {
+    const C = [
+      ['Error di kode / namanya *bug*', { top: '150px', fontSize: '112px', textAlign: 'left' }, S1 + .2, S2, { dy: 60 }],
+      ['Harvard *Mark* *II* / lagi dites', { top: '150px', fontSize: '92px', textAlign: 'right' }, S2 + .3, S3, { dx: 90, dy: 0 }],
+      ['Ada *ngengat* / nyangkut', { top: '150px', fontSize: '108px', textAlign: 'center' }, S3 + .4, S4, { dy: -60 }],
+      ['Bug *beneran* / pertama', { top: '150px', fontSize: '104px', textAlign: 'left' }, S4 + .4, T4B, { dx: -80, dy: 0 }],
+      ['Padahal udah dipakai / sejak zaman *Edison*', { top: '150px', fontSize: '84px', textAlign: 'right' }, T4B + .3, S5, { dy: 60 }],
+      ['Kamu ngelanjutin / lelucon *lama*', { top: '150px', fontSize: '92px', textAlign: 'left' }, S5 + .3, S6, { dx: -80, dy: 0 }],
+      ['Kirim ke temen / yang lagi *debugging*', { top: '160px', fontSize: '96px', textAlign: 'center' }, S6 + .4, null, { dy: 80 }],
+    ];
+    C.forEach(([txt, css, t0, t1, o]) => say(tl, caption(txt, css), t0, t1, o));
+  }
+
+  Kerangka.start({ DURATION, SCENES, SFX, AUDIO_ENV, build, world });
+})();
+</script>
+</body>
+</html>

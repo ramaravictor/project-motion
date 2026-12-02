@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KLB FFI 11 Desember</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0}
+#bg,#scs{position:absolute;inset:0}
+.sc{position:absolute;inset:0;transform-origin:50% 40%;visibility:hidden}
+.x{position:absolute}
+.w{display:inline-block}
+[data-k=grow]{transform-origin:0 50%}[data-k=growY]{transform-origin:50% 0}
+.dr{fill:none;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round}
+.ph{position:absolute;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#grain{position:absolute;inset:-60px;pointer-events:none;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+#sub{position:absolute;left:80px;width:870px;top:1245px;z-index:20}
+#sub span{display:inline-block;transform-origin:50% 70%}
+#dbg{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;align-items:center;padding:10px 16px;background:rgba(0,0,0,.75);font:600 13px monospace;color:#ddd;z-index:99}
+#dbg input{flex:1}body.debug #dbg{display:flex}
+#stage{background:#FAF8F4;color:#141414;font-family:Inter}
+.kick{font:700 26px Inter;letter-spacing:.2em;color:#C8102E;white-space:nowrap}
+.rule{height:3px;background:#141414}
+.hd{font-family:Fraunces;font-weight:800;line-height:1.02;letter-spacing:-.02em;white-space:nowrap}
+.hd .hl{color:#C8102E}
+.sm{font:500 32px/1.35 Inter;color:#5f5f5f}
+.cr{font:600 20px Inter;color:#8a8a8a;letter-spacing:.04em;white-space:nowrap}
+.tag{background:#C8102E;color:#fff;font:700 28px Inter;letter-spacing:.08em;padding:10px 18px;white-space:nowrap}
+.box{border:3px solid #141414;padding:30px 34px;width:420px;height:230px;background:#FAF8F4}
+.col{position:absolute;top:0;width:2px;height:1920px;background:rgba(20,20,20,.045)}
+#ghost{position:absolute;left:-40px;top:1380px;font:800 620px/1 Fraunces;color:rgba(200,16,46,.045);white-space:nowrap;letter-spacing:-.04em}
+#subrule{position:absolute;left:80px;top:1215px;width:870px;height:2px;background:rgba(20,20,20,.18)}
+#wipe{position:absolute;left:0;top:0;width:1080px;height:2400px;z-index:15;transform:translateY(2100px);
+ background:linear-gradient(to bottom,#141414 0 18px,#C8102E 18px 2382px,#141414 2382px)}
+#sub{font:700 54px/1.25 Inter;color:#141414}#sub span.nx{opacity:.28}#sub span.now{color:#C8102E}
+.mono{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+#grain{opacity:0.1}</style></head><body>
+<div id="stage"><div id="bg"><div class="col" style="left:80px"></div><div class="col" style="left:370px"></div><div class="col" style="left:660px"></div><div class="col" style="left:950px"></div><div id="ghost">KLB FFI · 11 DES</div></div><div id="scs">
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="0.05" style="left:80px;top:200px">FUTSAL INDONESIA · ANALOGI PROGRAMMER</div>
+ <div class="x rule" data-k="grow" data-at="0.15" style="left:80px;top:256px;width:870px"></div>
+ <div class="x hd" data-k="words" data-at="0.4" data-st=".3" style="left:80px;top:300px;font-size:100px">Futsal Indonesia<br>itu satu *repo*</div>
+ <div class="x" data-k="rise" data-at="1.72" style="left:80px;top:560px;width:870px;height:380px;border:3px solid #141414;background:#fff"></div>
+ <div class="x mono" data-k="wipe" data-at="1.9" style="left:120px;top:600px;font-size:46px;font-weight:700">▸ futsal-indonesia/</div>
+ <div class="x mono" data-k="wipe" data-at="2.5" style="left:120px;top:700px;font-size:46px">├── PSSI/ <span style="color:#C8102E">← maintainer</span></div>
+ <div class="x mono" data-k="wipe" data-at="4.14" style="left:120px;top:800px;font-size:46px">└── FFI/&nbsp; <span style="color:#C8102E">← modul</span></div>
+ <div class="x cr" data-k="fade" data-at="4.6" style="left:80px;top:960px">ANALOGI, BUKAN STRUKTUR RESMI</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="5.65" style="left:80px;top:200px">12 NOVEMBER 2026</div>
+ <div class="x" data-k="rise" data-at="6.46" style="left:80px;top:260px;width:870px;height:200px;background:#141414;color:#FAF8F4;"></div>
+ <div class="x mono" data-k="wipe" data-at="7.08" style="left:120px;top:300px;font-size:46px;color:#FAF8F4">$ git push <b>--force</b></div>
+ <div class="x mono" data-k="wipe" data-at="7.6" style="left:120px;top:380px;font-size:34px;color:#ff6b6b">! forced update: ketum-ffi</div>
+ <div class="x ph" data-k="rise" data-at="8.22" style="left:80px;top:540px;width:320px;height:400px"><img src="../part-3/assets/face-michael.jpg" alt=""></div><div class="x cr" data-k="fade" data-at="8.42" style="left:80px;top:952px">Foto: Ramadhikaas · CC BY-SA 4.0</div>
+ <div class="x hd" data-k="words" data-at="9.08" data-st=".3" style="left:440px;top:560px;font-size:84px">Dicopot<br>lewat *SK*</div>
+ <div class="x hd" data-k="rise" data-at="10.6" style="left:440px;top:800px;font-size:72px;color:#9a9a9a">Kongres</div>
+ <div class="x" data-k="grow" data-at="10.96" style="left:430px;top:845px;width:320px;height:8px;background:#C8102E"></div>
+ <div class="x sm" data-k="rise" data-at="11.1" style="left:440px;top:900px;width:500px">tanpa review kongres</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="11.9" style="left:80px;top:200px">PLT KETUM FFI</div>
+ <div class="x hd" data-k="words" data-at="12.38" data-st=".3" style="left:80px;top:260px;font-size:104px">Vivin Cahyani</div>
+ <div class="x sm" data-k="rise" data-at="12.7" style="left:80px;top:400px">anggota Exco PSSI</div>
+ <div class="x rule" data-k="grow" data-at="13.2" style="left:80px;top:480px;width:870px;height:2px"></div>
+ <div class="x tag" data-k="pop" data-at="13.42" style="left:80px;top:520px">RILIS BARU</div>
+ <div class="x hd" data-k="wipe" data-at="14.26" style="left:80px;top:600px;font-size:110px">KLB FFI</div>
+ <div class="x hd" data-k="pop" data-at="15.1" style="left:70px;top:730px;font-size:230px;line-height:1;color:#C8102E;letter-spacing:-.04em">11 Des</div>
+ <div class="x sm" data-k="rise" data-at="15.6" style="left:80px;top:980px">2026 · pilih ketum &amp; pengurus baru</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="16.6" style="left:80px;top:200px">VERSI PSSI</div>
+ <div class="x hd" data-k="words" data-at="16.9" data-st=".35" style="left:80px;top:260px;font-size:96px">Voters udah<br>buka *tiket*</div>
+ <div class="x mono" data-k="slideL" data-at="18.3" style="left:80px;top:530px;width:870px;padding:24px 30px;border:3px solid #141414;background:#fff;font-size:38px"><span style="color:#C8102E">● Open</span>&nbsp; Minta KLB · voter klub</div>
+ <div class="x mono" data-k="slideL" data-at="18.64" style="left:80px;top:650px;width:870px;padding:24px 30px;border:3px solid #141414;background:#fff;font-size:38px"><span style="color:#C8102E">● Open</span>&nbsp; Minta KLB · voter asprov</div>
+ <div class="x mono" data-k="slideL" data-at="18.94" style="left:80px;top:770px;width:870px;padding:24px 30px;border:3px solid #141414;background:#fff;font-size:38px"><span style="color:#C8102E">● Open</span>&nbsp; Minta KLB · + puluhan lagi</div>
+ <div class="x sm" data-k="rise" data-at="19.54" style="left:80px;top:910px;width:870px">Surat voters diterima PSSI, 13 November 2026.</div>
+ <div class="x cr" data-k="fade" data-at="19.9" style="left:80px;top:975px">ILUSTRASI TIKET · JUMLAH VOTERS DI BERITA: 40–48</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="20.86" style="left:80px;top:200px">PLOT TWIST</div>
+ <div class="x hd" data-k="words" data-at="21.7" data-st=".3" style="left:80px;top:260px;font-size:96px">Michael boleh<br>*maju* *lagi*</div>
+ <div class="x mono" data-k="slideL" data-at="23.4" style="left:80px;top:540px;width:870px;padding:26px 30px;background:#141414;color:#FAF8F4;font-size:40px">akun &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:#ff6b6b">✕ di-kick</span></div>
+ <div class="x mono" data-k="slideL" data-at="25.22" style="left:80px;top:670px;width:870px;padding:26px 30px;background:#141414;color:#FAF8F4;font-size:40px">pull request <span style="color:#7be495">✓ masih dibuka</span></div>
+ <div class="x sm" data-k="rise" data-at="25.6" style="left:80px;top:830px;width:870px">Kata Plt Vivin: silakan maju lagi, asal penuhi syarat.</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="26.4" style="left:80px;top:200px">MENUJU KLB · 11 DESEMBER</div>
+ <div class="x box" data-k="rise" data-at="26.34" style="left:80px;top:290px"><div class="hd" style="font-size:66px">Merge<br>Michael</div></div>
+ <div class="x box" data-k="rise" data-at="27.64" style="left:530px;top:290px;border-color:#C8102E"><div class="hd" style="font-size:66px;color:#C8102E">Ketua<br>baru</div></div>
+ <div class="x hd" data-k="pop" data-at="27.38" style="left:438px;top:370px;font-size:40px;color:#9a9a9a">atau</div>
+ <div class="x" data-k="wipe" data-at="28.54" style="left:80px;top:600px;font:800 52px Inter;color:#C8102E;white-space:nowrap">Tulis di komentar ↓</div>
+</div></div></div><div id="subrule"></div><div id="wipe"></div><div id="grain"></div><div id="sub"></div></div>
+<div id="dbg"><button id="dbg-play">❚❚</button><input id="dbg-r" type="range" min="0" step="0.01"><span id="dbg-t"></span></div>
+<script>
+(async () => {
+'use strict';
+await Promise.all(['800 100px Fraunces', '700 40px Inter', '500 40px Inter', '800 40px Inter'].map(f => document.fonts.load(f))).catch(() => {});
+await document.fonts.load("700 40px 'JetBrains Mono'").catch(() => {}); await document.fonts.load("500 40px 'JetBrains Mono'").catch(() => {}); await document.fonts.ready;
+const Q = new URLSearchParams(location.search);
+const RENDER = Q.get('render') === '1', DEBUG = Q.get('debug') === '1';
+const W = 1080, H = 1920, FPS = 30;
+const B = [0, 5.57, 11.8, 16.52, 20.78, 26.33, 30.2], NAMES = ['repo-modul', 'force-push', 'rilis-klb', 'tiket-voters', 'plot-twist', 'merge-atau-baru'], STYLE = 'editorial';
+const SCENES = NAMES.map((id, i) => ({ idx: i + 1, id, t0: B[i], t1: B[i + 1] }));
+const DURATION = B[B.length - 1];
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = { o3: x => 1 - (1 - x) ** 3, io2: x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2, io3: x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2,
+  back: x => { const c = 1.7, c3 = c + 1; return 1 + c3 * (x - 1) ** 3 + c * (x - 1) ** 2; } };
+const pos0 = v => Math.max(.001, v);
+const $ = s => document.querySelector(s);
+
+/* kata per kata */
+document.querySelectorAll('[data-k="words"]').forEach(el => {
+  const at = +el.dataset.at, st = +(el.dataset.st || .25); let n = 0;
+  el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(line => line.trim().split(/\s+/).filter(Boolean).map(w => {
+    const hl = w.includes('*'); const s = `<span class="w${hl ? ' hl' : ''}" data-k="rise" data-at="${(at + st * n).toFixed(2)}">${w.replace(/\*/g, '')}</span>`; n++; return s;
+  }).join(' ')).join('<br>');
+  delete el.dataset.at; delete el.dataset.k;
+});
+const DUR = { rise: .6, wipe: .6, pop: .45, slideL: .6, slideR: .6, grow: .7, growY: .6, fade: .6, draw: .6 };
+const AN = [...document.querySelectorAll('[data-at]')].map(el => ({ el, k: el.dataset.k || 'rise', at: +el.dataset.at, d: +(el.dataset.d || DUR[el.dataset.k || 'rise'] || .6) }));
+function anim(t) {
+  for (const a of AN) {
+    const el = a.el, on = t >= a.at;
+    if (a.k === 'draw') { el.style.strokeDashoffset = (1 - E.io2(pr(t, a.at, a.at + a.d))).toFixed(4); el.style.opacity = on ? 1 : 0; continue; }
+    const p = pr(t, a.at, a.at + a.d), e = E.o3(p); let o = on ? 1 : 0, tr = '', fl = '', cp = '';
+    if (a.k === 'rise') { o = cl(p * 2.2); tr = `translateY(${(46 * (1 - e)).toFixed(1)}px)`; if (p > 0 && p < 1) fl = `blur(${(8 * (1 - e)).toFixed(1)}px)`; }
+    else if (a.k === 'wipe') cp = `inset(-20% ${(100 * (1 - E.io3(p))).toFixed(2)}% -20% 0)`;
+    else if (a.k === 'pop') { o = cl(p * 4); tr = `scale(${pos0(E.back(p)).toFixed(3)})`; }
+    else if (a.k === 'slideL') { o = cl(p * 2); tr = `translateX(${(-260 * (1 - e)).toFixed(1)}px)`; }
+    else if (a.k === 'slideR') { o = cl(p * 2); tr = `translateX(${(260 * (1 - e)).toFixed(1)}px)`; }
+    else if (a.k === 'grow') tr = `scaleX(${e.toFixed(4)})`;
+    else if (a.k === 'growY') tr = `scaleY(${e.toFixed(4)})`;
+    else if (a.k === 'fade') o = e;
+    el.style.opacity = o.toFixed(3); el.style.transform = tr; el.style.filter = fl; el.style.clipPath = cp;
+  }
+}
+
+/* transisi antar-adegan (beda per gaya) */
+const SC = [...document.querySelectorAll('.sc')];
+const TA = .25, TB = .35;
+const show = el => { el.style.visibility = 'visible'; };
+const TR = {
+  editorial(out, inn, k) {
+    const band = $('#wipe');
+    if (k < 0) { band.style.transform = 'translateY(2100px)'; return; }
+    const e = E.io3(k); band.style.transform = `translateY(${lerp(1920, -2400, e).toFixed(1)}px)`;
+    if (e < .5) { show(out); out.style.transform = `translateY(${(-320 * e).toFixed(1)}px) scale(1.025)`; }
+    else { show(inn); inn.style.transform = `translateY(${(320 * (1 - e)).toFixed(1)}px)`; }
+  },
+  doc(out, inn, k) {
+    const c = k < 0 ? 0 : E.io3(1 - Math.abs(2 * k - 1));
+    $('#shT').style.transform = `translateY(${(-960 * (1 - c)).toFixed(1)}px)`;
+    $('#shB').style.transform = `translateY(${(960 * (1 - c)).toFixed(1)}px)`;
+    $('#shL').style.opacity = (c ** 6).toFixed(3);
+    if (k < 0) return;
+    if (k < .5) { show(out); out.style.transform = 'scale(1.025)'; }
+    else { show(inn); inn.style.transform = `scale(${(1 + .07 * (1 - E.o3((k - .5) * 2))).toFixed(4)})`; }
+  },
+  cards(out, inn, k) {
+    if (k < 0) return;
+    const e = E.io3(k); show(out); show(inn);
+    out.style.transform = `translateY(${(-150 * e).toFixed(1)}px) scale(${(1.025 - .09 * e).toFixed(4)})`; out.style.opacity = (1 - .85 * e).toFixed(3);
+    inn.style.transform = `translateY(${(1920 * (1 - e)).toFixed(1)}px)`;
+  },
+};
+function scenes(t) {
+  SC.forEach(s => { s.style.visibility = 'hidden'; s.style.transform = ''; s.style.opacity = ''; });
+  let j = -1; for (let b = 1; b < B.length - 1; b++) if (t >= B[b] - TA && t < B[b] + TB) { j = b; break; }
+  if (j < 0) {
+    let i = 0; while (i < B.length - 2 && t >= B[i + 1]) i++;
+    show(SC[i]); SC[i].style.transform = `scale(${(1 + .025 * pr(t, B[i] + TB, B[i + 1] - TA)).toFixed(4)})`;
+    TR[STYLE](null, null, -1); return;
+  }
+  TR[STYLE](SC[j - 1], SC[j], pr(t, B[j] - TA, B[j] + TB));
+}
+
+/* latar bergerak */
+const BG = {
+  editorial(t) {
+    document.querySelectorAll('.col').forEach((c, i) => { c.style.transform = `translateX(${(Math.sin(t * .15 + i * 1.7) * 16).toFixed(1)}px)`; });
+    $('#ghost').style.transform = `translateX(${(-Math.sin(t * .09) * 70 - t * 3).toFixed(1)}px)`;
+  },
+  doc(t) { $('#leak').style.transform = `translate(${(Math.sin(t * .35) * 240).toFixed(1)}px,${(Math.cos(t * .27) * 320).toFixed(1)}px)`; },
+  cards(t) { document.querySelectorAll('.blob').forEach((b, i) => { b.style.transform = `translate(${(Math.sin(t * (.21 + i * .07) + i * 2) * 160).toFixed(1)}px,${(Math.cos(t * (.17 + i * .05) + i) * 220).toFixed(1)}px)`; }); },
+};
+
+/* subtitle */
+const CH = /*CH*/[[{"w": "Bayangin", "t0": 0.0, "t1": 0.4}, {"w": "futsal", "t0": 0.4, "t1": 0.8}, {"w": "Indonesia", "t0": 0.8, "t1": 1.18}, {"w": "satu", "t0": 1.18, "t1": 1.72}], [{"w": "repo.", "t0": 1.72, "t1": 2.36}], [{"w": "PSSI", "t0": 2.5, "t1": 3.26}, {"w": "maintainer-nya,", "t0": 3.26, "t1": 4.14}], [{"w": "FFI", "t0": 4.14, "t1": 4.68}, {"w": "modulnya.", "t0": 4.68, "t1": 5.54}], [{"w": "12", "t0": 5.6, "t1": 5.78}, {"w": "November,", "t0": 5.78, "t1": 6.46}], [{"w": "PSSI", "t0": 6.46, "t1": 7.08}, {"w": "force", "t0": 7.08, "t1": 7.38}, {"w": "push.", "t0": 7.38, "t1": 8.08}], [{"w": "Michael", "t0": 8.22, "t1": 8.52}, {"w": "Sianipar", "t0": 8.52, "t1": 9.08}, {"w": "dicopot", "t0": 9.08, "t1": 9.64}, {"w": "lewat", "t0": 9.64, "t1": 9.92}], [{"w": "SK,", "t0": 9.92, "t1": 10.6}], [{"w": "tanpa", "t0": 10.6, "t1": 10.96}, {"w": "kongres.", "t0": 10.96, "t1": 11.7}], [{"w": "Plt", "t0": 11.9, "t1": 12.38}, {"w": "Vivin", "t0": 12.38, "t1": 12.7}, {"w": "Cahyani", "t0": 12.7, "t1": 13.06}, {"w": "nyiapin", "t0": 13.06, "t1": 13.42}], [{"w": "rilis", "t0": 13.42, "t1": 13.72}, {"w": "baru:", "t0": 13.72, "t1": 14.26}], [{"w": "KLB,", "t0": 14.26, "t1": 15.1}], [{"w": "11", "t0": 15.1, "t1": 15.52}, {"w": "Desember.", "t0": 15.52, "t1": 16.48}], [{"w": "Versi", "t0": 16.56, "t1": 16.9}, {"w": "PSSI,", "t0": 16.9, "t1": 18.0}], [{"w": "puluhan", "t0": 18.0, "t1": 18.3}, {"w": "voters", "t0": 18.3, "t1": 18.64}, {"w": "udah", "t0": 18.64, "t1": 18.94}, {"w": "buka", "t0": 18.94, "t1": 19.22}], [{"w": "tiket", "t0": 19.22, "t1": 19.54}, {"w": "minta", "t0": 19.54, "t1": 19.86}, {"w": "KLB.", "t0": 19.86, "t1": 20.7}], [{"w": "Plot", "t0": 20.86, "t1": 21.14}, {"w": "twist,", "t0": 21.14, "t1": 21.7}], [{"w": "Michael", "t0": 21.7, "t1": 22.02}, {"w": "boleh", "t0": 22.02, "t1": 22.32}, {"w": "maju", "t0": 22.32, "t1": 22.68}, {"w": "lagi.", "t0": 22.68, "t1": 23.38}], [{"w": "Akunnya", "t0": 23.4, "t1": 23.85}, {"w": "di-kick,", "t0": 23.85, "t1": 24.3}], [{"w": "tapi", "t0": 24.3, "t1": 24.64}, {"w": "masih", "t0": 24.64, "t1": 24.9}, {"w": "boleh", "t0": 24.9, "t1": 25.22}, {"w": "pull", "t0": 25.22, "t1": 25.48}], [{"w": "request.", "t0": 25.48, "t1": 26.32}], [{"w": "Merge", "t0": 26.34, "t1": 26.66}, {"w": "Michael", "t0": 26.66, "t1": 27.0}, {"w": "lagi,", "t0": 27.0, "t1": 27.38}], [{"w": "atau", "t0": 27.38, "t1": 27.64}, {"w": "ketua", "t0": 27.64, "t1": 27.9}, {"w": "baru?", "t0": 27.9, "t1": 28.54}], [{"w": "Tulis", "t0": 28.54, "t1": 28.92}, {"w": "di", "t0": 28.92, "t1": 29.06}, {"w": "komentar.", "t0": 29.06, "t1": 29.56}]]/*CH*/;
+const subEl = $('#sub'); let subKey = -2, spans = [];
+function subs(t) {
+  let ci = -1; CH.forEach((c, i) => { if (t >= c[0].t0 - .05) ci = i; });
+  const c = ci >= 0 && t < CH[ci].at(-1).t1 + .45 ? CH[ci] : null, key = c ? ci : -1;
+  if (key !== subKey) { subKey = key; subEl.innerHTML = c ? c.map(w => `<span>${w.w}</span>`).join(' ') : ''; spans = [...subEl.children]; }
+  if (!c) return;
+  let wi = -1; c.forEach((w, i) => { if (t >= w.t0 - .04) wi = i; });
+  spans.forEach((s, i) => { s.className = i < wi ? 'pa' : i === wi ? 'now' : 'nx'; s.style.transform = i === wi ? `scale(${(1 + .1 * Math.exp(-Math.max(0, t - c[i].t0) * 12)).toFixed(3)})` : ''; });
+  const d = t - c[0].t0;
+  subEl.style.transform = `translateY(${(22 * Math.exp(-Math.max(0, d) * 10)).toFixed(1)}px)`; subEl.style.opacity = cl((d + .05) * 8).toFixed(2);
+}
+
+/* seek */
+const grain = $('#grain'); let curT = 0;
+function seekTimeline(t) {
+  curT = cl(t, 0, DURATION);
+  anim(curT); scenes(curT); BG[STYLE](curT); subs(curT);
+  grain.style.transform = `translate(${Math.round(Math.sin(curT * 37) * 30)}px,${Math.round(Math.cos(curT * 29) * 30)}px)`;
+  if (DEBUG) { dr.value = curT; dt.textContent = curT.toFixed(2) + ' / ' + DURATION.toFixed(2) + ' · ' + (SCENES.find(s => curT >= s.t0 && curT < s.t1) || SCENES.at(-1)).id; }
+}
+window.seekTo = sec => seekTimeline(sec);
+
+/* SFX otomatis */
+const SFX = [];
+const addS = (t, file, vol) => { if (t >= 0 && !SFX.some(x => Math.abs(x.t - t) < .14)) SFX.push({ t: +t.toFixed(3), file, vol }); };
+B.slice(1, -1).forEach(b => addS(b - .12, 'sfx_whoosh.wav', .15));
+AN.filter(a => a.k === 'pop').forEach(a => addS(a.at + .04, 'sfx_pop.wav', .14));
+AN.filter(a => a.k === 'wipe' && a.at > 0).forEach(a => addS(a.at, 'sfx_click.wav', .14));
+SFX.sort((a, b) => a.t - b.t);
+
+/* tampilan & preview */
+const stage = $('#stage');
+function fit() { const s = RENDER ? 1 : Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `scale(${s})`; stage.style.left = RENDER ? '0' : ((innerWidth - W * s) / 2) + 'px'; }
+addEventListener('resize', fit); fit();
+const dr = $('#dbg-r'), dt = $('#dbg-t');
+let playing = !RENDER && Q.get('t') === null, wall = 0, from = 0;
+if (DEBUG) { document.body.classList.add('debug'); dr.max = DURATION; dr.oninput = e => { playing = false; seekTimeline(+e.target.value); }; }
+const vo = new Audio('vo.mp3'); vo.preload = 'auto';
+function loop(now) { if (!playing) return; let t = from + (now - wall) / 1000; if (t >= DURATION) { from = 0; wall = now; t = 0; try { vo.currentTime = 0; } catch (e) {} } seekTimeline(Math.min(t, DURATION)); requestAnimationFrame(loop); }
+function play() { playing = true; wall = performance.now(); from = curT >= DURATION ? 0 : curT; try { vo.currentTime = from; vo.play().catch(() => {}); } catch (e) {} requestAnimationFrame(loop); }
+function pause() { playing = false; try { vo.pause(); } catch (e) {} }
+addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); playing ? pause() : play(); } });
+$('#dbg-play').onclick = () => playing ? pause() : play();
+window.OPENER = { ready: false, DURATION, FPS, WIDTH: W, HEIGHT: H, SCENES, SFX, seek: s => window.seekTo(s) };
+seekTimeline(Number(Q.get('t')) || 0);
+window.OPENER.ready = true;
+if (playing) play();
+})();
+</script></body></html>

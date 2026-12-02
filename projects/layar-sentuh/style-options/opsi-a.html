@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi A Makro Gelap</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI A — Sinematik gelap makro. Jari & pena = ASET SEMENTARA (Canvas), diganti Higgsfield setelah style dipilih. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070F}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#05070F}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;top:170px;width:870px;font:600 100px/1.06 'Schibsted Grotesk',sans-serif;letter-spacing:-.035em;color:#EEF6FF;text-shadow:0 4px 18px rgba(0,0,0,.5);white-space:nowrap}
+.cap .dim{color:rgba(238,246,255,.42)}
+.cap .k{color:#46E6FF}
+.tap{position:relative;display:inline-block;width:34px;height:34px;margin:0 24px 0 18px;vertical-align:.05em}
+.tap i{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+.tap .d{width:26px;height:26px;background:#46E6FF;box-shadow:0 0 22px #46E6FF}
+.tap .r{border:3px solid #46E6FF}
+.lab{position:absolute;font:500 34px 'IBM Plex Mono',monospace;color:#D4ECF7;white-space:nowrap}
+.credit{position:absolute;left:0;top:1222px;font:500 30px 'IBM Plex Mono',monospace;color:rgba(205,222,235,.64)}
+</style></head><body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="safe">
+    <div class="cap"><span class="dim">Tap pakai pulpen</span><br><span class="dim">layarnya</span><span class="tap"><i class="r r1"></i><i class="r r2"></i><i class="d"></i></span><span class="k">cuek</span></div>
+    <div class="lab" style="left:16px;top:790px">kaca</div>
+    <div class="lab" style="left:280px;top:735px">medan listrik</div>
+    <div class="lab" style="left:470px;top:1190px">elektroda</div>
+    <div class="credit">Ilustrasi diperbesar</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="frame-kit.js"></script>
+<script>
+(() => {
+  const rama = FrameKit.mount({ pos: 'kiri', size: 320, pose: 'point', look: 1 });
+  const c = document.getElementById('cv').getContext('2d');
+  const W = 1080, H = 1920, GT = 1060, GB = 1170, EY = 1196, PY = 1268, FX = 700, PX = 330;
+  const lerp = (a, b, k) => a + (b - a) * k, cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3);
+
+  function bg(t) {
+    c.fillStyle = '#05070F'; c.fillRect(0, 0, W, H);
+    const g = c.createRadialGradient(620, 860, 40, 620, 860, 1050);
+    g.addColorStop(0, 'rgba(38,70,128,.55)'); g.addColorStop(.6, 'rgba(12,20,42,.35)'); g.addColorStop(1, 'rgba(5,7,15,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // debu mikro naik pelan (techniques §7c #7), posisi = fungsi t
+    for (let i = 0; i < 70; i++) {
+      const sx = (i * 137.5) % W, sp = 16 + (i * 29) % 22, y0 = (i * 263) % 1000;
+      const y = GT - 40 - ((y0 + t * sp) % 1000), a = .07 + ((i * 53) % 10) / 70, r = 1.2 + (i % 4) * .7;
+      c.fillStyle = `rgba(150,205,255,${a.toFixed(3)})`; c.beginPath(); c.arc(sx + Math.sin(t * .7 + i) * 8, y, r, 0, 7); c.fill();
+    }
+  }
+
+  function stack(t) {
+    let g = c.createLinearGradient(0, GB, 0, H); g.addColorStop(0, '#0E1422'); g.addColorStop(1, '#04060B');
+    c.fillStyle = g; c.fillRect(0, GB, W, H - GB);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    const hg = c.createRadialGradient(540, PY + 20, 10, 540, PY + 20, 720);
+    hg.addColorStop(0, 'rgba(90,140,255,.22)'); hg.addColorStop(1, 'rgba(90,140,255,0)');
+    c.fillStyle = hg; c.fillRect(0, PY - 520, W, 1040);
+    const cols = ['#FF4B5C', '#3DFF8F', '#4B7BFF'];
+    for (let i = 0, x = 8; x < W; i++, x += 13) {
+      c.globalAlpha = .55 + .2 * Math.sin(t * 1.6 + i * .45); c.fillStyle = cols[i % 3];
+      c.shadowColor = cols[i % 3]; c.shadowBlur = 12; c.fillRect(x, PY, 8, 44);
+    }
+    c.restore();
+    c.fillStyle = 'rgba(160,190,230,.06)'; for (let y = PY + 90; y < H; y += 30) c.fillRect(0, y, W, 2);
+    g = c.createLinearGradient(0, GT, 0, GB); g.addColorStop(0, 'rgba(150,200,255,.20)'); g.addColorStop(1, 'rgba(90,140,210,.06)');
+    c.fillStyle = g; c.fillRect(0, GT, W, GB - GT);
+    c.fillStyle = 'rgba(230,245,255,.7)'; c.fillRect(0, GT, W, 2.5);
+    c.fillStyle = 'rgba(230,245,255,.12)'; c.fillRect(0, GB, W, 2);
+    for (let x = 60; x < W; x += 120) {
+      const e = c.createLinearGradient(0, EY - 9, 0, EY + 9); e.addColorStop(0, '#BFE9F5'); e.addColorStop(1, '#5C8FA3');
+      c.fillStyle = e; c.beginPath(); c.roundRect(x - 26, EY - 9, 52, 18, 5); c.fill();
+    }
+  }
+
+  // tanda tangan gerak: garis medan putus-putus yang mengalir, menekuk ke jari, tidak peduli pena
+  function field(t, tipY, touch) {
+    c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    for (let a = 60; a + 120 <= W + 60; a += 120) {
+      const b = a + 120, mid = a + 60;
+      for (const [h, al] of [[70, .9], [120, .6], [175, .38]]) {
+        const pull = Math.exp(-(((mid - FX) / 150) ** 2)) * touch;
+        const cx = lerp(mid, FX, pull * .8), cy = lerp(EY - 2 * h, tipY + 20, pull * (h / 175));
+        c.strokeStyle = `rgba(70,230,255,${al})`; c.lineWidth = 3; c.shadowColor = '#46E6FF'; c.shadowBlur = 16;
+        c.setLineDash([26, 14]); c.lineDashOffset = -t * 40;
+        c.beginPath(); c.moveTo(a + 20, EY - 9); c.quadraticCurveTo(cx, cy, b - 20, EY - 9); c.stroke();
+      }
+    }
+    c.setLineDash([]);
+    const rg = c.createRadialGradient(FX, tipY + 4, 0, FX, tipY + 4, 150);
+    rg.addColorStop(0, `rgba(190,250,255,${.75 * touch})`); rg.addColorStop(.4, `rgba(70,230,255,${.3 * touch})`); rg.addColorStop(1, 'rgba(70,230,255,0)');
+    c.shadowBlur = 0; c.fillStyle = rg; c.fillRect(FX - 160, tipY - 150, 320, 320);
+    c.restore();
+  }
+
+  function finger(tx, ty, bx, by) {
+    const w = 150, len = 1400;
+    c.save(); c.translate(tx, ty); c.rotate(Math.atan2(ty - by, tx - bx));
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 40; c.shadowOffsetY = 20;
+    const g = c.createLinearGradient(0, -w / 2, 0, w / 2);
+    g.addColorStop(0, '#7c4733'); g.addColorStop(.2, '#cf8d6b'); g.addColorStop(.5, '#f1c3a3'); g.addColorStop(.78, '#dca07f'); g.addColorStop(1, '#8e563e');
+    c.fillStyle = g; c.beginPath(); c.roundRect(-len, -w / 2, len, w, w / 2); c.fill();
+    c.shadowColor = 'transparent';
+    const ng = c.createLinearGradient(-110, 0, -20, 60); ng.addColorStop(0, '#f8dccf'); ng.addColorStop(1, '#e7ae9b');
+    c.fillStyle = ng; c.beginPath(); c.ellipse(-64, 24, 52, 30, 0, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(140,80,60,.45)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(-72, 36, 30, 7, 0, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(120,70,50,.35)'; c.lineWidth = 2.5;
+    for (const x of [-340, -362, -384]) { c.beginPath(); c.arc(x, 0, 60, -1.1, 1.1); c.stroke(); }
+    c.strokeStyle = 'rgba(140,230,255,.35)'; c.lineWidth = 4;   // rim light cyan dari medan
+    c.beginPath(); c.moveTo(-len, -w / 2 + 3); c.lineTo(-w / 2, -w / 2 + 3); c.stroke();
+    c.restore();
+  }
+
+  function pen(tx, ty, bx, by) {
+    c.save(); c.translate(tx, ty); c.rotate(Math.atan2(ty - by, tx - bx));
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 36; c.shadowOffsetY = 18;
+    const bg = c.createLinearGradient(0, -37, 0, 37);
+    bg.addColorStop(0, '#0c111c'); bg.addColorStop(.32, '#2a3750'); bg.addColorStop(.42, '#4a5c7e'); bg.addColorStop(.55, '#1f2a3e'); bg.addColorStop(1, '#090d15');
+    c.fillStyle = bg; c.fillRect(-1300, -37, 1180, 74);
+    c.shadowColor = 'transparent';
+    c.fillStyle = '#9aa3b2'; c.fillRect(-126, -38, 16, 76);
+    const gg = c.createLinearGradient(0, -37, 0, 37);
+    gg.addColorStop(0, '#4b5260'); gg.addColorStop(.38, '#e6ebf2'); gg.addColorStop(.6, '#a3acb9'); gg.addColorStop(1, '#3a404b');
+    c.fillStyle = gg; c.beginPath(); c.moveTo(-110, -36); c.lineTo(-14, -7); c.lineTo(-14, 7); c.lineTo(-110, 36); c.closePath(); c.fill();
+    c.fillStyle = '#d4d8df'; c.beginPath(); c.arc(-8, 0, 7, 0, 7); c.fill();
+    c.restore();
+  }
+
+  function leader(x1, y1, x2, y2) {
+    c.strokeStyle = 'rgba(212,236,247,.7)'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    c.fillStyle = '#D4ECF7'; c.beginPath(); c.arc(x2, y2, 6, 0, 7); c.fill();
+  }
+
+  const rings = [...document.querySelectorAll('.tap .r')];
+  function seekTo(t) {
+    bg(t); stack(t);
+    const tipY = GT - 6 - 60 * (1 - eo(cl(t / 1.4)));
+    const touch = cl(1 - (tipY - (GT - 6)) / -60);
+    field(t, tipY, touch);
+    pen(PX, GT - 3 + Math.sin(t * 1.3) * 3, -220, 260);
+    finger(FX, tipY, 1320, 170);
+    leader(146, 1012, 146, GT + 30);
+    leader(500, 958, 530, 1036);
+    leader(620, 1366, 660, EY + 10);
+    rings.forEach((r, i) => { const f = ((t * .8) + i * .5) % 1, s = 34 + f * 70;
+      r.style.width = r.style.height = s + 'px'; r.style.opacity = (1 - f).toFixed(3); });
+    rama(t);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 4, FPS: 30, WIDTH: W, HEIGHT: H, seek: seekTo };
+  document.fonts.ready.then(() => seekTo(2));
+})();
+</script>
+</body></html>

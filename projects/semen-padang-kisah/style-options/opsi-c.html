@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi C · Cap Pabrik</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Mono:wght@500;600&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF C — "Cap pabrik" · Retro/analog (label karung & stempel pabrik 1910-an)
+   palet: kertas karung #E6D9BC (turunan: karung semen), merah logo #E02020, hitam logo #202020, hijau stempel NIPCM #2E6B4A (dari logo 1910)
+   font: Alfa Slab One + IBM Plex Mono 500/600
+   gerak latar §7c #10 foto arsip Ken Burns + parallax 2 lapis, ditambah serat karung hidup · permukaan §7d f tekstur serat + tint
+   render objek §7e: stempel & label cetak (tinta meleber) · tanda tangan: stempel bulat dihentak, tintanya meleber
+   transisi: karung/label baru terlempar menutup lensa · momen istimewa: stempel NIPCM 1910 berganti jadi lambang klub 1980 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#E6D9BC}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(60% 45% at 50% 40%,#F1E7D0,#E6D9BC 55%,#CDBD98 100%)}
+.weave{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(120,96,50,.10) 0 3px,transparent 3px 9px),repeating-linear-gradient(90deg,rgba(120,96,50,.10) 0 3px,transparent 3px 9px)}
+.grain{position:absolute;inset:-60px;filter:url(#grain);opacity:.14;mix-blend-mode:multiply}
+.photo{position:absolute;left:150px;top:700px;width:820px;height:560px;transform:rotate(3deg);padding:18px;background:#F6F0E2;box-shadow:0 24px 40px rgba(60,40,10,.3)}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.55) contrast(1.1)}
+.stamp{position:absolute;left:40px;top:620px;width:330px;height:330px;border-radius:50%;border:10px solid #E02020;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg);background:rgba(230,217,188,.4)}
+.stamp b{font:400 96px/1 'Alfa Slab One',serif;color:#E02020}
+.stamp i{position:absolute;inset:18px;border-radius:50%;border:3px solid #E02020}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#202020;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(246,240,226,.7);border:1.5px solid rgba(32,32,32,.25);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:0;top:150px;width:870px;font:400 104px/1.02 'Alfa Slab One',serif;color:#202020;letter-spacing:-.01em}
+.big span{color:#E02020}
+.lbl{position:absolute;left:0;top:400px;font:600 38px 'IBM Plex Mono',monospace;color:#2E6B4A;letter-spacing:.02em}
+#rama{position:absolute;left:640px;top:1440px;width:580px;height:580px;transform-origin:0 0;transform:scale(.66)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="weave"></div>
+  <div class="photo"><img src="../assets/indarung1-cagar.jpg" alt=""></div>
+  <div class="stamp"><i></i><b>1910</b></div>
+  <div class="grain"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Semua bermula<br>dari <span>pabrik</span></div>
+    <div class="lbl">Indarung, Padang · 1910</div>
+  </div>
+  <div id="rama"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'present',fromPose:'present',k:1,look:-.6});
+</script></body></html>

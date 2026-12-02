@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi E kartun garis</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@800;900&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#85C664}
+svg.w{position:absolute;inset:0;display:none}svg.w.on{display:block}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(20,28,40,.35);border:1.5px solid rgba(255,255,255,.4)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.chap,.cap{position:absolute;left:0;width:870px;text-align:center;display:none}
+.chap.on,.cap.on{display:block}
+.chap{top:190px;font:900 124px/.95 'Rubik',sans-serif;color:#111;letter-spacing:-1px;-webkit-text-stroke:18px #fff;paint-order:stroke fill}
+.cap{top:200px;font:800 76px/1.05 'Rubik',sans-serif;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}
+.cap em{font-style:normal;color:#EA5C41}
+#rama{position:absolute;width:580px;height:580px;transform-origin:0 0}
+</style></head><body>
+<div id="stage">
+<svg class="w" id="v1" viewBox="0 0 1080 1920"></svg>
+<svg class="w" id="v2" viewBox="0 0 1080 1920"></svg>
+<div id="safe">
+  <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+    <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+  <div class="chap" id="t1">STADION<br>OVAL</div>
+  <div class="cap" id="t2">melengkung,<br>lalu <em>retak</em></div>
+</div>
+<div id="rama"><div id="rama-body"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const INK = '#111', CON = '#D5D0C8', CON2 = '#B8B4AC', CORAL = '#EA5C41';
+  const CROWD = ['#2F5FD0', '#1E2C5A', '#F2C230', '#EEEDE8', '#2F5FD0', '#F2C230'];
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const pill = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-7" y="-20" width="14" height="20" rx="7" fill="${c}" stroke="${INK}" stroke-width="2.2"/><circle cx="0" cy="-25" r="6.5" fill="${hash(x, y) > .5 ? '#E8C9A0' : '#3A2A22'}" stroke="${INK}" stroke-width="2.2"/></g>`;
+  const cloud = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-120 30 Q-140 -10 -95 -18 Q-90 -60 -40 -52 Q-15 -90 30 -62 Q80 -80 95 -30 Q140 -25 125 22 Q120 40 90 40 L-95 40 Q-120 42 -120 30 Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  const rain = (n, seed) => { let s = ''; for (let i = 0; i < n; i++) { const x = hash(i, seed) * 1180 - 50, y = hash(i, seed + 1) * 1920, l = 40 + hash(i, seed + 2) * 40;
+    s += `<line x1="${x}" y1="${y}" x2="${x - l * .22}" y2="${y + l}"/>`; } return `<g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55">${s}</g>`; };
+
+  // ---------- VIEW 1 (ronde 2): close-up lengkung tribun + lapangan ----------
+  {
+    const cx = 540, cy = 1420; let s = '';
+    s += `<defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA9E6"/><stop offset="1" stop-color="#B4DEF6"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="920" fill="url(#sky1)"/>`;
+    s += `<circle cx="880" cy="330" r="130" fill="#FFF3B0" opacity=".35"/><circle cx="880" cy="330" r="95" fill="#FFE57A" opacity=".5"/><circle cx="880" cy="330" r="62" fill="#FFD23F" stroke="${INK}" stroke-width="4"/>`;
+    s += cloud(540, 470, 1.9) + cloud(150, 640, .9);
+    s += `<path d="M0 800 Q180 710 380 790 Q560 730 760 790 Q930 720 1080 780 V960 H0 Z" fill="#9BC57A" stroke="${INK}" stroke-width="4"/>`;
+    s += `<path d="M0 850 Q260 790 520 850 Q800 800 1080 840 V960 H0 Z" fill="#8CBF67" stroke="${INK}" stroke-width="4"/>`;
+    // bibir luar stadion
+    s += `<ellipse cx="${cx}" cy="${cy - 14}" rx="1100" ry="578" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    const N = 7, ring = k => ({ rx: 1080 - k * 55, ry: 560 - k * 30, dy: k * 18 });
+    for (let k = 0; k <= N; k++) { const r = ring(k);
+      s += `<ellipse cx="${cx}" cy="${cy + r.dy}" rx="${r.rx}" ry="${r.ry}" fill="${k === N ? '#C9C4BB' : (k % 2 ? CON : '#DEDAD3')}" stroke="${INK}" stroke-width="${k === 0 ? 4 : 2.5}"/>`; }
+    const ppl = [];
+    for (let k = 0; k < N; k++) { const r = ring(k), rm = r.rx - 27, rym = r.ry - 15, n = Math.round(2 * Math.PI * rm / 30);
+      for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + k * .17, x = cx + rm * Math.cos(a), y = cy + r.dy + rym * Math.sin(a) + 10;
+        if (x < -30 || x > 1110 || y > 1960) continue;
+        ppl.push({ x, y, c: CROWD[Math.floor(hash(k, i) * CROWD.length)] }); } }
+    ppl.sort((a, b) => a.y - b.y).forEach(p => s += pill(p.x, p.y, p.c, .95 + (p.y - 860) / 1000 * .7));
+    // lapangan bergaris + gawang berjaring
+    // ronde 3: lapangan miring isometrik diagonal
+    s += `<g transform="translate(${cx} 1525) scale(1 .5) rotate(-28) scale(.92)">`;
+    for (let i = 0; i < 14; i++) s += `<rect x="${-410 + i * 820 / 14}" y="-280" width="${820 / 14 + .5}" height="560" fill="${i % 2 ? '#6FC04F' : '#5FB043'}"/>`;
+    s += `<rect x="-410" y="-280" width="820" height="560" fill="none" stroke="${INK}" stroke-width="6"/>`;
+    s += `<g fill="none" stroke="#fff" stroke-width="5"><rect x="-395" y="-265" width="790" height="530"/><line x1="0" y1="-265" x2="0" y2="265"/><circle r="70"/><rect x="-395" y="-130" width="110" height="260"/><rect x="285" y="-130" width="110" height="260"/><rect x="-395" y="-60" width="40" height="120"/><rect x="355" y="-60" width="40" height="120"/></g></g>`;
+    const goal = (x, y) => { let g = `<g transform="translate(${x - 12} ${y - 45})"><path d="M0 0 h24 v90 h-24 z" fill="rgba(255,255,255,.25)" stroke="${INK}" stroke-width="7"/><path d="M0 0 h24 v90 h-24 z" fill="none" stroke="#fff" stroke-width="3.5"/>`;
+      for (let j = 1; j < 6; j++) g += `<line x1="0" y1="${j * 15}" x2="24" y2="${j * 15}" stroke="#fff" stroke-width="1.5"/>`;
+      return g + `<line x1="12" y1="0" x2="12" y2="90" stroke="#fff" stroke-width="1.5"/></g>`; };
+    s += goal(207, 1613) + goal(873, 1437);
+    const pl = [[360, 1500, '#2F5FD0'], [500, 1440, '#EEEDE8'], [620, 1560, '#2F5FD0'], [700, 1470, '#EEEDE8'], [810, 1540, '#2F5FD0'], [450, 1600, '#EEEDE8'], [880, 1500, '#F2C230']];
+    pl.forEach(([x, y, c]) => s += `<ellipse cx="${x}" cy="${y + 3}" rx="14" ry="5" fill="#2E6B2A" opacity=".5"/>` + pill(x, y, c, 1.5));
+    document.getElementById('v1').innerHTML = s;
+  }
+
+  // ---------- VIEW 2 (ronde 2): tribun melengkung 3/4, atap dari bawah, hujan ----------
+  {
+    let s = '';
+    s += `<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A848F"/><stop offset="1" stop-color="#9BA4AE"/></linearGradient>
+      <pattern id="ht" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.2" fill="#4E8F42"/></pattern></defs>`;
+    s += `<rect width="1080" height="1600" fill="url(#sky2)"/>`;
+    s += `<path d="M0 1080 Q160 960 320 1030 Q460 930 640 1010 Q800 930 940 1000 Q1020 970 1080 990 V1600 H0 Z" fill="#6E7780"/>`;
+    s += `<g fill="#B5BCC4" opacity=".55">` + cloud(240, 760, 1.1).replace(/stroke="[^"]+"/, 'stroke="none"') + cloud(880, 860, .9).replace(/stroke="[^"]+"/, 'stroke="none"') + `</g>`;
+    // anak tangga melengkung menjauh ke kanan
+    const L = i => 1560 - i * 70, R = i => 1240 - i * 45, C = i => 1530 - i * 66;
+    const curve = i => `M-20 ${L(i)} Q540 ${C(i)} 1100 ${R(i)}`;
+    s += `<path d="M-20 ${L(7)} Q540 ${C(7)} 1100 ${R(7)} V1640 H-20 Z" fill="${CON2}"/>`;
+    for (let i = 7; i >= 0; i--) {
+      s += `<path d="M-20 ${L(i)} Q540 ${C(i)} 1100 ${R(i)} L1100 ${R(i) + 22} Q540 ${C(i) + 28} -20 ${L(i) + 30} Z" fill="${i % 2 ? CON : '#DEDAD3'}" stroke="${INK}" stroke-width="3"/>`;
+    }
+    // penonton di tiap anak tangga, mengecil ke kanan (perspektif)
+    const q = (i, t) => { const y0 = L(i), y1 = C(i), y2 = R(i); return { x: (1 - t) * (1 - t) * -20 + 2 * (1 - t) * t * 540 + t * t * 1100, y: (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * y1 + t * t * y2 }; };
+    for (let i = 7; i >= 1; i--) for (let j = 0; j < 22; j++) { const t = (j + (i % 2) * .5) / 22, p = q(i, t);
+      if (hash(i, j) < .25) continue; s += pill(p.x, p.y + 4, CROWD[Math.floor(hash(j, i) * CROWD.length)], 1.7 - t * .8); }
+    // tiang bulat di belakang
+    const cols = [[120, 1068, 1.25], [430, 1012, 1.1], [720, 962, .95], [980, 925, .82]];
+    const roofBack = x => 720 - x * .085, roofFront = x => 930 - x * .2;
+    cols.forEach(([x, yb, k]) => { const w = 34 * k, yt = roofBack(x);
+      s += `<rect x="${x - w}" y="${yt}" width="${2 * w}" height="${yb - yt}" fill="${CON2}" stroke="${INK}" stroke-width="4"/><rect x="${x - w}" y="${yt}" width="${w * .6}" height="${yb - yt}" fill="#CFCAC1"/>`; });
+    // atap: sisi bawah gelap + tepi depan koral
+    s += `<path d="M-20 ${roofBack(-20)} L1100 ${roofBack(1100)} L1100 ${roofFront(1100)} Q540 ${roofFront(540) + 30} -20 ${roofFront(-20)} Z" fill="#9C978F" stroke="${INK}" stroke-width="5"/>`;
+    s += `<path d="M-20 ${roofFront(-20)} Q540 ${roofFront(540) + 30} 1100 ${roofFront(1100)} L1100 ${roofFront(1100) - 34} Q540 ${roofFront(540) - 8} -20 ${roofFront(-20) - 46} Z" fill="${CORAL}" stroke="${INK}" stroke-width="5"/>`;
+    // penopang miring koral dari tiang ke tepi atap
+    cols.slice(0, 3).forEach(([x, yb, k]) => { const yt = roofBack(x) + 120 * k, ex = x + 150 * k, ey = roofFront(ex) + 10;
+      s += `<path d="M${x} ${yt} L${ex} ${ey} L${ex - 16 * k} ${ey + 12} L${x} ${yt + 30 * k} Z" fill="${CORAL}" stroke="${INK}" stroke-width="4"/>`; });
+    s += `<g stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M262 ${roofFront(262) - 4} l14 16 l-10 12 l16 14"/><path d="M300 ${roofFront(300) - 2} l-8 18 l14 10"/></g>`;
+    const arrow = (x, y) => `<path transform="translate(${x} ${y})" d="M-14 -90 H14 V-30 H36 L0 12 L-36 -30 H-14 Z" fill="${CORAL}" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path transform="translate(${x} ${y})" d="M-14 -90 H14 V-30 H36 L0 12 L-36 -30 H-14 Z" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+    s += arrow(500, 800) + arrow(700, 790);
+    s += `<rect y="1600" width="1080" height="320" fill="#74C766" stroke="${INK}" stroke-width="4"/><rect y="1604" width="1080" height="130" fill="url(#ht)"/>`;
+    // ronde 3: kamera mendekat 1,55× ke bagian kiri atap
+    s = `<g transform="translate(380 900) scale(1.55) translate(-380 -900)">${s}</g>`;
+    s += rain(90, 7);
+    document.getElementById('v2').innerHTML = s;
+  }
+
+  // ---------- (versi ronde 1, tidak dipakai) ----------
+  if (false) {
+    const cx = 540, cy = 1090; let s = '';
+    s += `<defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA9E6"/><stop offset="1" stop-color="#B4DEF6"/></linearGradient></defs>`;
+    s += `<rect width="1080" height="780" fill="url(#sky1)"/>`;
+    s += `<circle cx="890" cy="360" r="130" fill="#FFF3B0" opacity=".35"/><circle cx="890" cy="360" r="95" fill="#FFE57A" opacity=".5"/><circle cx="890" cy="360" r="62" fill="#FFD23F" stroke="${INK}" stroke-width="4"/>`;
+    s += cloud(540, 420, 1.9) + cloud(150, 560, .9);
+    s += `<path d="M0 700 Q180 610 380 690 Q560 630 760 690 Q930 620 1080 680 V820 H0 Z" fill="#9BC57A" stroke="${INK}" stroke-width="4"/>`;
+    s += `<path d="M0 760 Q260 700 520 760 Q800 710 1080 750 V900 H0 Z" fill="#8CBF67" stroke="${INK}" stroke-width="4"/>`;
+    s += `<rect y="820" width="1080" height="1100" fill="#85C664"/>`;
+    // dinding luar depan
+    s += `<path d="M${cx - 470} ${cy - 90} A470 235 0 0 0 ${cx + 470} ${cy - 90} L${cx + 470} ${cy - 5} A470 235 0 0 1 ${cx - 470} ${cy - 5} Z" fill="${CON2}" stroke="${INK}" stroke-width="4"/>`;
+    for (let i = 1; i < 12; i++) { const a = Math.PI * i / 12, x = cx - 470 * Math.cos(a), y = cy - 5 + 235 * Math.sin(a);
+      s += `<line x1="${x}" y1="${y - 85}" x2="${x}" y2="${y}" stroke="${INK}" stroke-width="2.5"/>`; }
+    // tingkat tribun
+    const N = 6, ring = k => ({ rx: 470 - k * 34, dy: -90 + k * 15 });
+    for (let k = 0; k <= N; k++) { const r = ring(k);
+      s += `<ellipse cx="${cx}" cy="${cy + r.dy}" rx="${r.rx}" ry="${r.rx * .5}" fill="${k === N ? '#C9C4BB' : (k % 2 ? CON : '#DEDAD3')}" stroke="${INK}" stroke-width="${k === 0 ? 4 : 2.5}"/>`; }
+    // penonton, diurutkan dari belakang ke depan
+    const ppl = [];
+    for (let k = 0; k < N; k++) { const r = ring(k), rm = r.rx - 17, n = Math.round(2 * Math.PI * rm / 24);
+      for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + k * .13; ppl.push({ x: cx + rm * Math.cos(a), y: cy + r.dy + rm * .5 * Math.sin(a) + 6, c: CROWD[Math.floor(hash(k, i) * CROWD.length)] }); } }
+    ppl.sort((a, b) => a.y - b.y).forEach(p => s += pill(p.x, p.y, p.c, .8));
+    // lapangan bergaris
+    s += `<g transform="translate(${cx} ${cy + 8}) scale(1 .5) rotate(-24)">`;
+    for (let i = 0; i < 10; i++) s += `<rect x="${-200 + i * 40}" y="-125" width="40" height="250" fill="${i % 2 ? '#6FC04F' : '#5FB043'}"/>`;
+    s += `<rect x="-200" y="-125" width="400" height="250" fill="none" stroke="${INK}" stroke-width="5"/>`;
+    s += `<g fill="none" stroke="#fff" stroke-width="4"><rect x="-188" y="-113" width="376" height="226"/><line x1="0" y1="-113" x2="0" y2="113"/><circle r="34"/><rect x="-188" y="-55" width="50" height="110"/><rect x="138" y="-55" width="50" height="110"/></g></g>`;
+    const pl = [[470, 1095, '#2F5FD0'], [560, 1060, '#EEEDE8'], [610, 1110, '#2F5FD0'], [500, 1140, '#EEEDE8'], [650, 1070, '#2F5FD0']];
+    pl.forEach(([x, y, c]) => s += `<ellipse cx="${x}" cy="${y + 2}" rx="8" ry="3" fill="#2E6B2A" opacity=".5"/>` + pill(x, y, c, .7));
+    document.getElementById('v1').innerHTML = s;
+  }
+
+  // ---------- (versi ronde 1, tidak dipakai) ----------
+  if (false) {
+    let s = '';
+    s += `<defs><linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A848F"/><stop offset="1" stop-color="#9BA4AE"/></linearGradient>
+      <pattern id="ht" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="7" cy="7" r="3.2" fill="#4E8F42"/></pattern></defs>`;
+    s += `<rect width="1080" height="1420" fill="url(#sky2)"/>`;
+    s += `<path d="M0 1180 Q140 1040 300 1120 Q420 1000 600 1100 Q760 1010 900 1090 Q1000 1040 1080 1080 V1420 H0 Z" fill="#6E7780"/>`;
+    s += `<g fill="#B5BCC4" opacity=".55">` + cloud(260, 640, 1.2).replace(/stroke="[^"]+"/, 'stroke="none"') + cloud(860, 760, 1).replace(/stroke="[^"]+"/, 'stroke="none"') + `</g>`;
+    s += `<rect y="1400" width="1080" height="520" fill="#74C766" stroke="${INK}" stroke-width="4"/>`;
+    s += `<rect x="150" y="1402" width="760" height="140" fill="url(#ht)"/>`;
+    // tribun bertingkat
+    let d = 'M140 1400 V800', x = 140, y = 800;
+    for (let i = 0; i < 7; i++) { x += 70; d += ` H${x}`; y += 80; d += ` V${y}`; }
+    d += ` V1400 Z`;
+    s += `<path d="${d}" fill="${CON}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    for (let i = 0; i < 7; i++) s += `<rect x="${140 + i * 70}" y="${800 + i * 80}" width="70" height="14" fill="${CON2}"/>`;
+    // tiang belakang
+    s += `<rect x="96" y="620" width="54" height="780" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    // penonton di anak tangga
+    [0, 1, 2, 3, 4, 5].forEach(i => s += pill(175 + i * 70, 800 + i * 80, ['#1E2C5A', '#2F5FD0', '#F2C230', '#2F5FD0', '#EEEDE8', '#1E2C5A'][i], 1.5));
+    // atap kantilever koral melendut + penopang
+    s += `<path d="M150 632 L150 668 Q560 690 930 830 L940 796 Q560 650 150 632 Z" fill="${CORAL}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    s += `<g stroke="${INK}" stroke-width="3"><line x1="860" y1="790" x2="900" y2="806"/><line x1="855" y1="802" x2="895" y2="818"/><line x1="850" y1="814" x2="890" y2="830"/></g>`;
+    s += `<path d="M150 760 L330 666 L330 690 L150 790 Z" fill="${CORAL}" stroke="${INK}" stroke-width="4"/>`;
+    s += `<g stroke="${INK}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M175 640 l16 18 l-12 12 l16 14"/><path d="M225 644 l-8 18 l14 10"/></g>`;
+    // panah beban bertepi putih
+    const arrow = (x, y) => `<path transform="translate(${x} ${y})" d="M-14 -90 H14 V-30 H36 L0 12 L-36 -30 H-14 Z" fill="${CORAL}" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path transform="translate(${x} ${y})" d="M-14 -90 H14 V-30 H36 L0 12 L-36 -30 H-14 Z" fill="none" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>`;
+    s += arrow(640, 650) + arrow(820, 710);
+    s += rain(90, 7);
+    document.getElementById('v2').innerHTML = s;
+  }
+
+  let rv = null;
+  try { rv = RamaVoxel.create(580); document.getElementById('rama-body').appendChild(rv.canvas); } catch (e) { console.error(e); }
+  const rama = document.getElementById('rama');
+  window.seekTo = sec => {
+    const v = sec >= 1 ? 2 : 1;
+    ['v1', 'v2'].forEach(id => document.getElementById(id).classList.toggle('on', id === 'v' + v));
+    document.getElementById('t1').classList.toggle('on', v === 1);
+    document.getElementById('t2').classList.toggle('on', v === 2);
+    Object.assign(rama.style, v === 1 ? { left: '700px', top: '1560px', transform: 'scale(.6)' } : { left: '680px', top: '1300px', transform: 'scale(.66)' });
+    rv && rv.render(v === 1
+      ? { t: .6, vol: .3, viseme: 'v3', blink: false, pose: 'point', fromPose: 'point', k: 1, look: -.35 }
+      : { t: .6, vol: .8, viseme: 'v5', blink: false, pose: 'shocked', fromPose: 'shocked', k: 1, look: -.35 });
+  };
+  window.seekTo(Number(new URLSearchParams(location.search).get('t')) || 0);
+})();
+</script>
+</body></html>

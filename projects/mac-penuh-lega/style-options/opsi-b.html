@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi B Color Block</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Azeret+Mono:wght@600;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI B — Poster color-block. Scene 2 (pelaku). */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFE680}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#FFE680;--pill-fg:#17161C;--pill-bg:rgba(255,248,230,.6);--pill-bd:rgba(23,22,28,.25)}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;top:160px;font:400 158px/.92 'Anton',sans-serif;letter-spacing:-.01em;color:#17161C}
+.cap .k{color:#F2542D}
+.blk{position:absolute;height:142px;border:5px solid #17161C;border-radius:14px;display:flex;align-items:center;gap:22px;padding-left:28px;font:700 46px 'Azeret Mono',monospace;box-shadow:10px 10px 0 #17161C;white-space:nowrap}
+.blk small{font:600 38px 'Azeret Mono',monospace;opacity:.85}
+#rama-body{filter:drop-shadow(0 18px 18px rgba(23,22,28,.35))!important}
+</style></head><body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="safe">
+    <div class="cap">Sampahnya<br>nggak<br><span class="k">kelihatan</span></div>
+    <div class="blk" id="b0" style="width:800px;background:#2D5BFF;color:#FFF8E6">Docker <small>12 GB</small></div>
+    <div class="blk" id="b1" style="width:720px;background:#F2542D;color:#FFF8E6">Cache <small>9,4 GB</small></div>
+    <div class="blk" id="b2" style="width:640px;background:#FFF8E6;color:#17161C">node_modules <small>4,7 GB</small></div>
+    <div class="blk" id="b3" style="width:560px;background:#17161C;color:#FFE680">Homebrew <small>4,1 GB</small></div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="frame-kit.js"></script>
+<script>
+(() => {
+  const rama = FrameKit.mount({ pos: 'kiri', size: 320, pose: 'point', look: 1 });
+  const c = document.getElementById('cv').getContext('2d'), W = 1080, H = 1920;
+  const cl = x => Math.max(0, Math.min(1, x)), eb = x => { const s = 1.6; x -= 1; return x * x * ((s + 1) * x + s) + 1; };
+  // posisi akhir balok (koordinat #safe): x, y, rotasi
+  const B = [[60, 1130, -2.5], [0, 970, 1.8], [150, 810, -1.2], [40, 660, 2.4]];
+  const els = B.map((_, i) => document.getElementById('b' + i));
+  function bg(t) {
+    c.fillStyle = '#FFE680'; c.fillRect(0, 0, W, H);
+    // medan merah menyapu dari pojok kiri bawah, snap di ketukan
+    const k = eb(cl((t - .2) / .35));
+    c.fillStyle = '#F2542D';
+    c.beginPath(); c.moveTo(0, H); c.lineTo(0, H - 760 * k); c.lineTo(620 * k, H); c.closePath(); c.fill();
+    // halftone halus yang bernapas
+    const s = 1 + .04 * Math.sin(t * .9);
+    c.fillStyle = 'rgba(23,22,28,.07)';
+    for (let y = 0; y < H; y += 36) for (let x = (y / 36) % 2 ? 18 : 0; x < W; x += 36) {
+      const r = (1.5 + 3.5 * (y / H)) * s; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    }
+  }
+  function seekTo(t) {
+    bg(t);
+    els.forEach((el, i) => {
+      const [x, y, r] = B[i], k = eb(cl((t - .15 - i * .22) / .45));
+      el.style.transform = `translate(${(x + (1 - k) * 1100).toFixed(1)}px,${y}px) rotate(${(r + (1 - k) * 8).toFixed(2)}deg)`;
+    });
+    rama(t);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 4, FPS: 30, WIDTH: W, HEIGHT: H, seek: seekTo };
+  document.fonts.ready.then(() => seekTo(2));
+})();
+</script>
+</body></html>

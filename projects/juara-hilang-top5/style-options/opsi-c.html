@@ -1,0 +1,31 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi C · Warna klub</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Onest:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF C — "Warna klub" · Poster color-block
+   palet: tiap entri memakai warna klubnya (Sriwijaya kuning #FFD200 + hijau #0B7A3B, Persipura merah #C8102E + hitam, PSIS biru #1B4FA0,
+          Semen Padang merah #E02020, Bandung Raya biru #2357B5 — dari logo klub), teks hitam #111 / krem #FFF6DC
+   font: Big Shoulders Display 900 (angka raksasa terpotong tepi) + Onest 500/700 (kalimat)
+   gerak latar §7c #12 medan warna klub snap di ketukan + #6 cincin besar berputar lambat · permukaan: flat + grain halus (sah untuk color-block)
+   render objek §7e flat solid (bola, garis lapangan) · tanda tangan: angka peringkat menabrak dari tepi lalu terpotong frame
+   transisi: medan warna klub berikutnya menyapu dari bawah, dipicu bola yang menendang lensa · momen istimewa: #1, medan kuning retak lalu runtuh jadi hitam */
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden}#stage{position:absolute;inset:0;overflow:hidden}#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}#rsr-logo{height:85px}.handle{display:flex;flex-direction:column;gap:6px;font:700 22px "JetBrains Mono",monospace;padding:10px 18px 10px 12px;border-radius:18px;white-space:nowrap}.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px "Plus Jakarta Sans",sans-serif}#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4}.grain{position:absolute;inset:-60px;filter:url(#grain);pointer-events:none}
+#stage{background:#FFD200}
+.ring{position:absolute;left:180px;top:520px;width:1200px;height:1200px;border-radius:50%;border:70px solid #0B7A3B;opacity:.9}
+.ring2{position:absolute;left:380px;top:720px;width:800px;height:800px;border-radius:50%;border:24px solid rgba(17,17,17,.15)}
+.num{position:absolute;left:-90px;top:470px;font:900 1250px/.8 'Big Shoulders Display',sans-serif;color:#111;letter-spacing:-.04em}
+.ball{position:absolute;left:640px;top:1130px;width:200px;height:200px;border-radius:50%;background:#FFF6DC;border:8px solid #111;box-shadow:inset -26px -20px 0 rgba(0,0,0,.12)}
+.ball:after{content:"";position:absolute;left:62px;top:60px;width:60px;height:60px;background:#111;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+.handle{color:#111;background:rgba(255,246,220,.6);border:1.5px solid rgba(17,17,17,.25)}
+.big{position:absolute;left:0;top:150px;width:870px;font:700 92px/1.03 'Onest',sans-serif;color:#111;letter-spacing:-.035em}
+.lbl{position:absolute;left:0;top:375px;font:500 40px 'Onest',sans-serif;color:#FFF6DC;background:#0B7A3B;padding:8px 22px;white-space:nowrap}
+</style></head><body><div id="stage"><div class="ring"></div><div class="ring2"></div><div class="num">1</div><div class="ball"></div>
+<div class="grain" style="opacity:.1;mix-blend-mode:multiply"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="big">Juara 2008 dan 2012</div>
+<div class="lbl">Sriwijaya FC · bulan ini mundur</div></div>
+<div id="rama" style="left:-20px;top:1370px;transform:scale(.6)"></div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'shocked',fromPose:'shocked',k:1,look:.5});</script></body></html>

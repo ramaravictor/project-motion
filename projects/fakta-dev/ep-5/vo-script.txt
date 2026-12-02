@@ -1,0 +1,18 @@
+# Fakta dev ep 5 — Flashdisk 64 GB kebaca 59
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav), sama dengan ep 1–4
+# Nada: Gen-Z Jakarta santai, lega di paragraf 2 ("nggak ada yang ilang")
+# Perkiraan durasi: ± 44 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: "giga", "tera", "byte" = "bait"; angka ditulis seperti diucapkan
+# Sumber fakta: ../sumber.md (Wikipedia, Gigabyte)
+
+Beli flashdisk enam puluh empat giga, kok di laptop kebacanya cuma lima puluh sembilan?
+
+Tenang, nggak ada yang ilang. Pabrik ngitung satu giga itu satu miliar bait, sesuai satuan internasional.
+
+Tapi Windows ngitung pakai pangkat dua. Satu giga versi dia itu satu miliar tujuh puluh tiga juta bait lebih.
+
+Jadi enam puluh empat miliar bait dibagi angka segitu, hasilnya sekitar lima puluh sembilan koma enam. Hardisk satu tera malah kebaca sembilan ratus tiga puluh satu giga.
+
+Pabrik hardisk sempat digugat gara-gara ini, tapi pengadilan Amerika bilang hitungan desimal pabrik itu sah.
+
+Kirim ke temen kamu yang ngira flashdisknya palsu, terus follow buat fakta dev berikutnya.

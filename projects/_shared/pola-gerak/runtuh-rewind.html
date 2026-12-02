@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uji runtuh rewind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  html, body { margin: 0; background: #14121c; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #1d1a2b; font-family: 'Bricolage Grotesque', system-ui, sans-serif; }
+  svg { position: absolute; inset: 0; }
+  #safe { position: absolute; top: 180px; left: 80px; width: 870px; height: 1290px; pointer-events: none; }
+  .cap { position: absolute; top: 150px; left: 0; width: 870px; text-align: center; font-weight: 800; font-size: 86px; line-height: 1.05; color: #fff;
+         -webkit-text-stroke: 3px #1d1a2b; paint-order: stroke fill; letter-spacing: -1px; }
+  .cap .w { display: inline-block; margin: 0 12px; }
+  #c2 { color: #FF8A3D; }
+  #c3 .ic { color: #FFD23F; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a2540"/><stop offset="1" stop-color="#191626"/>
+      </linearGradient>
+    </defs>
+    <rect width="1080" height="1920" fill="url(#sky)"/>
+
+    <!-- tampak samping: dinding, rak, meja -->
+    <g id="side">
+      <rect x="0" y="1500" width="1080" height="420" fill="#2f2a44"/>
+      <rect x="80" y="280" width="100" height="1220" fill="#4a4363"/>
+      <g id="desk">
+        <rect x="430" y="1310" width="450" height="26" rx="6" fill="#8b6a4f"/>
+        <rect x="455" y="1336" width="22" height="164" fill="#6d523d"/>
+        <rect x="833" y="1336" width="22" height="164" fill="#6d523d"/>
+        <rect x="560" y="1218" width="180" height="92" rx="8" fill="#3fb8af"/>
+        <rect x="540" y="1302" width="220" height="10" rx="4" fill="#2a8f88"/>
+        <rect x="790" y="1262" width="44" height="48" rx="8" fill="#e8e2d0"/>
+      </g>
+      <g id="bracket" opacity="0">
+        <polygon id="brk" points="180,856 180,1090 560,856" fill="#FFD23F"/>
+      </g>
+      <g id="shelf">
+        <rect x="180" y="820" width="720" height="36" rx="4" fill="#c98b5e"/>
+        <g id="boxes">
+          <rect class="bx" x="220" y="690" width="140" height="130" rx="6" fill="#d9a66b"/>
+          <rect class="bx" x="372" y="640" width="150" height="180" rx="6" fill="#c7925a"/>
+          <rect class="bx" x="534" y="700" width="120" height="120" rx="6" fill="#e0b47c"/>
+          <rect class="bx" x="666" y="610" width="130" height="210" rx="6" fill="#b88250"/>
+          <rect class="bx" x="808" y="730" width="80" height="90" rx="6" fill="#d9a66b"/>
+        </g>
+        <g id="cracks" stroke="#FF4D4D" stroke-width="7" stroke-linecap="round" fill="none" opacity="0">
+          <path d="M200 822 l18 14 l-10 10 l16 10"/>
+          <path d="M250 822 l-6 16 l14 8"/>
+        </g>
+      </g>
+      <g id="dust" fill="#d9d2c5">
+        <circle class="pf" cx="520" cy="1290" r="60"/><circle class="pf" cx="660" cy="1270" r="80"/>
+        <circle class="pf" cx="800" cy="1290" r="56"/><circle class="pf" cx="440" cy="1310" r="44"/>
+        <circle class="pf" cx="880" cy="1320" r="40"/>
+      </g>
+      <g id="arrows" fill="#FF4D4D" opacity="0">
+        <path d="M330 470 h30 v90 h28 l-43 50 l-43 -50 h28 z"/>
+        <path d="M530 430 h30 v130 h28 l-43 50 l-43 -50 h28 z"/>
+        <path d="M730 470 h30 v90 h28 l-43 50 l-43 -50 h28 z"/>
+      </g>
+    </g>
+
+    <!-- tampak atas: denah kamar -->
+    <g id="top" opacity="0">
+      <rect x="120" y="560" width="840" height="1000" rx="10" fill="#3a3352" stroke="#4a4363" stroke-width="36"/>
+      <rect x="160" y="620" width="40" height="300" fill="#c98b5e"/><polygon points="200,640 200,700 260,640" fill="#8a8f99"/>
+      <rect x="160" y="1000" width="40" height="300" fill="#c98b5e"/><polygon points="200,1020 200,1080 260,1020" fill="#8a8f99"/>
+      <rect x="880" y="700" width="40" height="420" fill="#c98b5e"/><polygon points="880,720 880,780 820,720" fill="#8a8f99"/>
+      <rect x="430" y="1300" width="320" height="180" rx="10" fill="#8b6a4f"/>
+      <rect x="520" y="1340" width="140" height="90" rx="8" fill="#3fb8af"/>
+      <circle cx="560" cy="900" r="120" fill="#2f2a44"/>
+    </g>
+
+    <g id="rain" stroke="#a9b8e8" stroke-width="3" stroke-linecap="round" opacity=".35"></g>
+
+    <!-- lencana analogi -->
+    <g id="badge" transform="translate(860 360)" opacity="0">
+      <circle r="120" fill="#FFD23F"/><circle r="104" fill="#1d1a2b"/>
+      <rect x="-60" y="-60" width="18" height="120" fill="#e8e2d0"/>
+      <rect x="-42" y="-30" width="100" height="14" fill="#c98b5e"/>
+      <polygon points="-42,-16 -42,30 6,-16" fill="#FFD23F"/>
+    </g>
+
+    <g id="vhs" opacity="0"></g>
+  </svg>
+
+  <div id="safe">
+    <div class="cap" id="c1"><span class="w">melengkung,</span><span class="w">lalu</span><span class="w">retak</span></div>
+    <div class="cap" id="c2"><span class="w">dan</span><span class="w">semua</span><span class="w">ikut</span><span class="w">ambruk!</span></div>
+    <div class="cap" id="c3"><span class="w ic">⏪</span><span class="w">solusinya?</span></div>
+  </div>
+</div>
+<script>
+(() => {
+  const DURATION = 3.47, FPS = 30;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const NS = 'http://www.w3.org/2000/svg';
+
+  // hujan: 60 garis, posisi fungsi murni dari t
+  const rain = $('#rain'), drops = [];
+  for (let i = 0; i < 60; i++) { const l = document.createElementNS(NS, 'line'); rain.appendChild(l); drops.push(l); }
+  function drawRain(t) {
+    drops.forEach((l, i) => {
+      const x0 = hash(i, 1) * 1180, sp = 1400 + hash(i, 2) * 600, len = 40 + hash(i, 3) * 50;
+      const y = ((hash(i, 4) * 2100 + t * sp) % 2100) - 100, x = x0 - y * 0.18;
+      l.setAttribute('x1', x); l.setAttribute('y1', y); l.setAttribute('x2', x - len * 0.18); l.setAttribute('y2', y + len);
+    });
+  }
+
+  // glitch VHS: batang merah/biru, posisi per frame 30 fps
+  const vhs = $('#vhs'), bars = [];
+  for (let i = 0; i < 10; i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', 0); r.setAttribute('width', 1080);
+    r.setAttribute('fill', i % 2 ? '#38d6ff' : '#ff3d6e'); vhs.appendChild(r); bars.push(r); }
+  function drawVHS(t) {
+    const on = t >= 1.33 && t < 1.90, k = Math.floor(t * 30);
+    vhs.setAttribute('opacity', on ? 0.3 : 0);
+    bars.forEach((r, i) => { r.setAttribute('y', hash(i, k) * 1920); r.setAttribute('height', 4 + hash(i + 20, k) * 18); });
+    $('#side').style.translate = on ? `${(hash(99, k) - 0.5) * 20}px 0` : '0 0';
+  }
+
+  const tl = gsap.timeline({ paused: true });
+  const SH = { svgOrigin: '180 838' };
+  gsap.set('#shelf', SH);
+
+  // 0,00–0,40 melengkung + retak, caption 1 keluar kiri → kanan
+  tl.fromTo('#shelf', { rotation: 2 }, { rotation: 7, duration: .33, ease: 'power1.in', ...SH }, 0)
+    .fromTo('#cracks', { opacity: .4 }, { opacity: 1, duration: .2, ease: 'none' }, 0)
+    .set($$('#c1 .w'), { opacity: 0, stagger: .067 }, .2)
+  // 0,33–0,40 tegang, bergetar kecil
+    .to('#shelf', { rotation: 9, duration: .033, yoyo: true, repeat: 1, ease: 'none', ...SH }, .30)
+  // 0,40–0,90 patah lalu jatuh (ronde 2: dimajukan dari 0,60, durasi 0,6 → 0,5)
+    // ronde 5: patah = sentakan cepat dua frame (0,40–0,54), lalu meluncur linear sampai 1,08
+    .to('#shelf', { y: 180, rotation: 24, duration: .14, ease: 'none', ...SH }, .40)
+    .to('#shelf', { y: 560, rotation: 38, duration: .54, ease: 'none', ...SH }, .54)
+    .to($$('.bx'), { y: i => 420 + i * 40, rotation: i => [-30, 18, -12, 26, -40][i], duration: .55, stagger: .02, ease: 'none', transformOrigin: '50% 50%' }, .47)
+  // 0,60 caption 2 per kata (step)
+    .fromTo($$('#c2 .w'), { opacity: 0 }, { opacity: 1, duration: .001, stagger: .067 }, .6)
+  // 0,92 benturan: debu tipis, tenang sebelum 1,13
+    .fromTo($$('.pf'), { scale: .4, opacity: .3, transformOrigin: '50% 50%' }, { scale: 1.2, opacity: 0, duration: .2, stagger: .01, ease: 'sine.out' }, .92)
+    .to('#desk', { y: 5, duration: .04, yoyo: true, repeat: 1, ease: 'none' }, .92)
+  // 1,40–1,90 rewind: caption 2 hilang, ⏪ solusinya?, objek kembali
+    .set($$('#c2 .w'), { opacity: 0, stagger: .033 }, 1.4)
+    .fromTo($$('#c3 .w'), { opacity: 0 }, { opacity: 1, duration: .001 }, 1.67)
+    .to('#shelf', { y: 0, rotation: 0, duration: .4, ease: 'power1.inOut', ...SH }, 1.47)
+    .to($$('.bx'), { y: 0, rotation: 0, duration: .4, ease: 'power1.inOut' }, 1.47)
+    .set('#cracks', { opacity: 0 }, 1.87)
+  // 1,93 panah gaya, 2,00 penyangga kuning, 2,13 jadi abu-abu
+    .set('#arrows', { opacity: 1 }, 1.93)
+    .set('#bracket', { opacity: 1 }, 2.0)
+    .fromTo('#brk', { scale: 0, svgOrigin: '180 856' }, { scale: 1, duration: .13, ease: 'back.out(2)', svgOrigin: '180 856' }, 2.0)
+    .set('#brk', { attr: { fill: '#8a8f99' } }, 2.13)
+  // 2,33 lencana masuk, caption 3 keluar, kamera mundur
+    .fromTo('#badge', { scale: 0, opacity: 1 }, { scale: 1, duration: .2, ease: 'back.out(2.2)' }, 2.33)
+    .set($$('#c3 .w'), { opacity: 0, stagger: .067 }, 2.33)
+    .to('#side', { scale: .28, opacity: 0, duration: .33, ease: 'power2.out', svgOrigin: '540 1000' }, 2.27)
+    .fromTo('#top', { scale: 2.2, opacity: 0, svgOrigin: '540 1000' }, { scale: 1, opacity: 1, duration: .33, ease: 'power2.out', svgOrigin: '540 1000' }, 2.33)
+  // 2,80–3,20 penyangga di denah menyala bergantian (ronde 2: referensi masih bergerak di sini)
+    // ronde 5: sorotan diganti kamera denah mendekat sedikit lalu kembali, selesai tepat 3,20
+    .to('#top', { scale: 1.04, duration: .17, yoyo: true, repeat: 1, ease: 'sine.inOut', svgOrigin: '540 1000' }, 2.86)
+    .to({}, { duration: .01 }, DURATION);
+
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    drawRain(curT); drawVHS(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES: [], SFX: [], seek: seekTo };
+  seekTo(Number(new URLSearchParams(location.search).get('t')) || 0);
+})();
+</script>
+</body>
+</html>

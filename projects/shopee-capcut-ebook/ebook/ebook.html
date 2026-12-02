@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>CapCut dari Nol sampai Cuan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A5; margin: 16mm 14mm 18mm 14mm; }
+  :root { --ink:#16171C; --muted:#5D606C; --orange:#FF5500; --soft:#FFF1E8; --line:#E4E2DE; }
+  * { box-sizing:border-box; }
+  body { font-family:'Plus Jakarta Sans',sans-serif; color:var(--ink); font-size:10.5pt; line-height:1.6; margin:0; }
+  h1,h2,h3 { line-height:1.15; letter-spacing:-0.3px; }
+  h2 { font-size:20pt; margin:0 0 4mm; }
+  h3 { font-size:12.5pt; margin:6mm 0 2mm; }
+  p { margin:0 0 3mm; }
+  ul,ol { margin:0 0 3mm; padding-left:5.5mm; }
+  li { margin-bottom:1.4mm; }
+  .mono { font-family:'JetBrains Mono',monospace; }
+  .chap { break-before:page; }
+  .kicker { font-family:'JetBrains Mono',monospace; color:var(--orange); font-weight:700; font-size:9pt; letter-spacing:1px; }
+  .lead { font-size:11.5pt; color:var(--muted); }
+  .box { background:var(--soft); border-left:3px solid var(--orange); padding:3mm 4mm; border-radius:2mm; margin:4mm 0; break-inside:avoid; }
+  .box b.t { display:block; font-family:'JetBrains Mono',monospace; font-size:8.5pt; color:var(--orange); letter-spacing:.8px; margin-bottom:1mm; }
+  .task { border:1.5px dashed var(--orange); padding:3mm 4mm; border-radius:2mm; margin:5mm 0 0; break-inside:avoid; }
+  .task b.t { display:block; font-weight:800; margin-bottom:1mm; }
+  table { width:100%; border-collapse:collapse; font-size:9.5pt; margin:2mm 0 4mm; break-inside:avoid; }
+  th,td { text-align:left; padding:1.8mm 2mm; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:800; background:#F6F4F1; }
+  .cover { height:174mm; display:flex; flex-direction:column; justify-content:space-between; background:#0E0F13; color:#fff; margin:-16mm -14mm 0; padding:18mm 14mm; }
+  .cover h1 { font-size:34pt; font-weight:800; margin:6mm 0 0; letter-spacing:-1px; line-height:1; }
+  .cover h1 em { font-style:normal; color:var(--orange); }
+  .cover .tag { display:inline-block; background:var(--orange); padding:1.5mm 3mm; border-radius:1.5mm; font-family:'JetBrains Mono',monospace; font-size:8.5pt; font-weight:700; }
+  .cover p { color:#B8BAC4; }
+  .toc li { display:flex; justify-content:space-between; border-bottom:1px solid var(--line); padding:1.6mm 0; list-style:none; }
+  .toc { padding:0; }
+  .small { font-size:8.5pt; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div>
+    <span class="tag">E-BOOK PANDUAN · EDISI 2026</span>
+    <h1>CapCut<br>dari Nol<br>sampai <em>Cuan</em></h1>
+    <p style="margin-top:5mm;font-size:11pt;">Belajar edit konten pendek yang ditonton,<br>bukan cuma diklik.</p>
+  </div>
+  <div>
+    <p style="font-weight:800;color:#fff;margin:0;">Vittore Premium</p>
+    <p class="mono" style="font-size:8.5pt;margin:0;">shopee · vittore_premium</p>
+  </div>
+</section>
+
+<section class="chap">
+  <div class="kicker">SEBELUM MULAI</div>
+  <h2>Cara memakai e-book ini</h2>
+  <p>E-book ini adalah panduan belajar editing video pendek (Reels, TikTok, Shorts) dengan aplikasi CapCut. Semua langkah bisa diikuti dengan CapCut versi gratis, baik di HP maupun desktop.</p>
+  <ul>
+    <li><b>Baca satu bab, langsung praktik.</b> Tiap bab ditutup dengan tugas latihan singkat. Kerjakan sebelum lanjut ke bab berikutnya.</li>
+    <li><b>Pakai video sendiri.</b> Rekaman HP 15–30 detik sudah cukup untuk semua latihan.</li>
+    <li><b>Letak tombol bisa berbeda.</b> CapCut sering memperbarui tampilannya. Kalau tombol tidak ada di tempat yang disebut, cari nama fiturnya lewat menu atau kolom pencarian di aplikasi.</li>
+  </ul>
+  <div class="box"><b class="t">CATATAN</b>Sebagian efek, template, dan aset di CapCut berlabel Pro. E-book ini fokus ke teknik yang bisa dikerjakan tanpa fitur berbayar. Produk ini adalah panduan belajar, bukan akun atau langganan aplikasi.</div>
+  <h3>Daftar isi</h3>
+  <ul class="toc">
+    <li><span>01 · Kenalan sama timeline</span></li>
+    <li><span>02 · Hook 3 detik pertama</span></li>
+    <li><span>03 · Caption otomatis yang rapi</span></li>
+    <li><span>04 · Transisi &amp; efek seperlunya</span></li>
+    <li><span>05 · Color grading dasar</span></li>
+    <li><span>06 · Audio yang enak didengar</span></li>
+    <li><span>07 · Ekspor tanpa turun kualitas</span></li>
+    <li><span>08 · Cara jual jasa edit</span></li>
+    <li><span>Penutup · Checklist sebelum posting</span></li>
+  </ul>
+  <p class="small">CapCut adalah merek milik pemiliknya. E-book ini adalah panduan independen dan tidak berafiliasi dengan CapCut atau ByteDance.</p>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 01</div>
+  <h2>Kenalan sama timeline</h2>
+  <p class="lead">Semua editing terjadi di timeline. Kalau sudah paham cara kerjanya, fitur lain tinggal ditempel di atasnya.</p>
+  <h3>Tiga area utama</h3>
+  <table>
+    <tr><th>Area</th><th>Fungsi</th></tr>
+    <tr><td>Preview</td><td>Menampilkan hasil video di posisi garis putih (playhead).</td></tr>
+    <tr><td>Timeline</td><td>Jalur klip video, teks, audio, dan overlay, tersusun dari kiri (awal) ke kanan (akhir).</td></tr>
+    <tr><td>Toolbar</td><td>Menu alat: Edit, Audio, Teks, Overlay, Efek, Filter, dan lainnya. Isinya berubah sesuai klip yang dipilih.</td></tr>
+  </table>
+  <h3>Gerakan dasar</h3>
+  <ul>
+    <li><b>Impor:</b> Proyek baru → pilih video → Tambah.</li>
+    <li><b>Geser playhead:</b> seret timeline ke kiri atau kanan. Cubit dua jari (HP) atau scroll sambil tahan Ctrl/Cmd (desktop) untuk memperbesar timeline.</li>
+    <li><b>Split:</b> taruh playhead di titik potong, pilih klip, tekan <i>Split</i>. Klip terbelah dua.</li>
+    <li><b>Trim:</b> pilih klip, seret ujung kiri atau kanannya untuk membuang bagian awal atau akhir.</li>
+    <li><b>Hapus:</b> pilih potongan yang tidak dipakai, tekan <i>Hapus</i>. Celah tertutup otomatis.</li>
+  </ul>
+  <h3>Layer: menumpuk klip</h3>
+  <p>Klip di jalur utama adalah video dasar. Video atau gambar tambahan dimasukkan lewat <i>Overlay</i> dan muncul di jalur di atasnya. Jalur yang lebih atas selalu tampil di depan. Teks dan stiker juga punya jalur sendiri, jadi bisa diatur kapan muncul dan hilang.</p>
+  <h3>Keyframe: membuat sesuatu bergerak</h3>
+  <p>Keyframe adalah titik penanda nilai pada waktu tertentu, misalnya ukuran atau posisi. CapCut mengisi gerakan di antara dua keyframe secara otomatis.</p>
+  <ol>
+    <li>Pilih klip, taruh playhead di awal gerakan, tekan ikon keyframe (berbentuk belah ketupat).</li>
+    <li>Geser playhead satu detik ke depan.</li>
+    <li>Ubah ukuran atau posisi klip di preview. Keyframe kedua dibuat otomatis.</li>
+    <li>Putar ulang. Klip sekarang bergerak dari kondisi pertama ke kondisi kedua.</li>
+  </ol>
+  <div class="box"><b class="t">TIPS</b>Gerakan zoom 100% → 110% dalam 0,3 detik pada momen penting membuat video terasa "hidup" tanpa efek tambahan.</div>
+  <div class="task"><b class="t">Latihan bab 01</b>Rekam video 30 detik berisi kamu bicara. Potong semua jeda diam dan kata "eee". Tambahkan satu zoom keyframe di kalimat terpenting. Target durasi akhir: di bawah 20 detik.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 02</div>
+  <h2>Hook 3 detik pertama</h2>
+  <p class="lead">Penonton memutuskan lanjut atau skip dalam beberapa detik pertama. Editing terbaik pun tidak menolong kalau pembukanya lemah.</p>
+  <h3>Lima pola hook yang bisa langsung dipakai</h3>
+  <table>
+    <tr><th>Pola</th><th>Contoh</th></tr>
+    <tr><td>Hasil duluan</td><td>Tampilkan hasil akhir dulu, baru proses: "Ini cuma pakai HP."</td></tr>
+    <tr><td>Pertanyaan</td><td>"Kenapa video kamu sepi padahal editnya bagus?"</td></tr>
+    <tr><td>Kesalahan umum</td><td>"Berhenti pakai transisi ini."</td></tr>
+    <tr><td>Angka spesifik</td><td>"3 setting yang bikin video lebih tajam."</td></tr>
+    <tr><td>Kontras</td><td>Potongan sebelum dan sesudah dalam satu detik.</td></tr>
+  </table>
+  <h3>Menyusun hook di timeline</h3>
+  <ul>
+    <li><b>Mulai di tengah aksi.</b> Buang salam pembuka, "halo guys", dan perkenalan. Video langsung masuk ke kalimat inti.</li>
+    <li><b>Teks hook di layar.</b> Tulis inti kalimat pembuka sebagai teks besar 3–6 kata, tampil sejak frame pertama. Banyak orang menonton tanpa suara.</li>
+    <li><b>Ganti gambar cepat.</b> Di 3 detik pertama, usahakan ada 2–3 perubahan visual: potongan, zoom, atau teks baru.</li>
+    <li><b>Janji yang ditepati.</b> Hook harus dibayar oleh isi video. Hook yang menipu membuat penonton keluar dan berhenti percaya.</li>
+  </ul>
+  <div class="box"><b class="t">TIPS</b>Buat 2 versi hook untuk video yang sama, unggah di waktu berbeda, lalu bandingkan berapa persen penonton yang bertahan sampai detik ke-3 di statistik platform.</div>
+  <div class="task"><b class="t">Latihan bab 02</b>Ambil video dari bab 01. Tulis 3 alternatif hook dengan pola berbeda, pilih yang paling kuat, lalu pasang teks hook-nya di detik 0.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 03</div>
+  <h2>Caption otomatis yang rapi</h2>
+  <p class="lead">Caption membuat video bisa dinikmati tanpa suara dan menahan mata penonton tetap di layar.</p>
+  <h3>Membuat caption otomatis</h3>
+  <ol>
+    <li>Buka menu <i>Teks</i> → <i>Caption otomatis</i> (namanya bisa "Auto captions").</li>
+    <li>Pilih bahasa sesuai suara di video, lalu mulai.</li>
+    <li>Tunggu proses selesai. Caption muncul sebagai potongan-potongan teks di timeline.</li>
+  </ol>
+  <h3>Merapikan hasilnya</h3>
+  <ul>
+    <li><b>Cek typo.</b> Hasil otomatis sering salah di nama orang, merek, dan istilah asing. Ketuk caption → Edit untuk mengoreksi.</li>
+    <li><b>Pendekkan baris.</b> Maksimal 2 baris, idealnya 3–6 kata per potongan. Pecah caption yang terlalu panjang.</li>
+    <li><b>Satu gaya untuk semua.</b> Atur font, warna, dan outline sekali, lalu terapkan ke semua caption (biasanya ada opsi "terapkan ke semua").</li>
+    <li><b>Kontras.</b> Teks putih dengan outline atau bayangan hitam terbaca di hampir semua latar.</li>
+    <li><b>Tandai kata kunci.</b> Warnai satu kata penting per kalimat. Jangan semua kata diwarnai.</li>
+  </ul>
+  <h3>Posisi aman</h3>
+  <p>Di video vertikal, bagian bawah layar tertutup nama akun, caption postingan, dan tombol. Sisi kanan tertutup tombol like dan komentar. Letakkan caption sedikit di bawah tengah layar, jangan menempel ke tepi bawah.</p>
+  <div class="task"><b class="t">Latihan bab 03</b>Pasang caption otomatis di video latihan, perbaiki semua typo, batasi tiap potongan maksimal 6 kata, dan warnai satu kata kunci per kalimat.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 04</div>
+  <h2>Transisi &amp; efek seperlunya</h2>
+  <p class="lead">Efek yang bagus terasa, bukan terlihat. Kalau penonton sadar ada efek, biasanya efeknya kebanyakan.</p>
+  <h3>Kapan butuh transisi</h3>
+  <ul>
+    <li><b>Jump cut (tanpa transisi)</b> adalah pilihan utama untuk video bicara. Cepat dan bersih.</li>
+    <li><b>Transisi pendek</b> (0,2–0,4 detik) dipakai saat pindah topik atau pindah lokasi.</li>
+    <li><b>Transisi mencolok</b> hanya untuk momen spesial, misalnya pengungkapan hasil.</li>
+  </ul>
+  <p>Cara memasang: ketuk ikon kecil di antara dua klip di timeline → pilih transisi → atur durasi.</p>
+  <h3>Tiga efek yang paling sering berguna</h3>
+  <table>
+    <tr><th>Efek</th><th>Kegunaan</th></tr>
+    <tr><td>Zoom punch-in</td><td>Menekankan kalimat penting (keyframe, bab 01).</td></tr>
+    <tr><td>Speed ramp</td><td>Mempercepat bagian membosankan, memperlambat momen bagus. Menu <i>Kecepatan</i> → <i>Kurva</i>.</td></tr>
+    <tr><td>Overlay teks/stiker</td><td>Memperjelas angka, nama, atau langkah.</td></tr>
+  </table>
+  <div class="box"><b class="t">ATURAN PRAKTIS</b>Satu jenis transisi untuk satu video. Gonta-ganti gaya transisi membuat video terlihat seperti demo aplikasi, bukan konten.</div>
+  <div class="task"><b class="t">Latihan bab 04</b>Pasang paling banyak 2 transisi di video latihan dan 1 speed ramp di bagian yang lambat. Tonton ulang: apakah ada efek yang bisa dihapus tanpa mengurangi isi? Kalau ada, hapus.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 05</div>
+  <h2>Color grading dasar</h2>
+  <p class="lead">Warna yang rapi membuat video HP terlihat lebih mahal. Kuncinya urutan pengerjaan, bukan filter.</p>
+  <h3>Urutan yang disarankan</h3>
+  <p>Buka klip → <i>Sesuaikan</i> (Adjust). Kerjakan berurutan:</p>
+  <ol>
+    <li><b>Kecerahan/eksposur:</b> wajah harus terlihat jelas, langit tidak putih polos.</li>
+    <li><b>Suhu (white balance):</b> kulit tidak terlalu biru atau terlalu kuning.</li>
+    <li><b>Kontras:</b> naikkan sedikit agar gambar tidak pudar.</li>
+    <li><b>Highlight &amp; shadow:</b> turunkan highlight untuk menyelamatkan area terang, naikkan shadow untuk area gelap.</li>
+    <li><b>Saturasi:</b> terakhir, naikkan secukupnya. Kalau warna kulit mulai oranye, sudah kelebihan.</li>
+  </ol>
+  <h3>Filter dan LUT</h3>
+  <ul>
+    <li>Pasang filter setelah koreksi dasar, lalu turunkan intensitasnya ke 30–60%. Filter 100% jarang terlihat natural.</li>
+    <li>LUT adalah preset warna yang bisa diimpor (biasanya file <span class="mono">.cube</span>) di fitur yang mendukungnya, terutama di CapCut desktop.</li>
+  </ul>
+  <h3>Konsisten antar-klip</h3>
+  <p>Setelah satu klip pas, salin pengaturannya ke klip lain yang diambil di tempat sama (fitur salin/tempel atau "terapkan ke semua"). Video terasa satu kesatuan.</p>
+  <div class="task"><b class="t">Latihan bab 05</b>Koreksi warna satu klip dengan urutan di atas, terapkan ke semua klip, lalu bandingkan sebelum dan sesudah. Simpan nilai yang kamu pakai sebagai "resep" pribadi.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 06</div>
+  <h2>Audio yang enak didengar</h2>
+  <p class="lead">Penonton masih mau menonton gambar yang biasa saja, tapi langsung pergi kalau suaranya jelek.</p>
+  <ul>
+    <li><b>Suara bicara paling utama.</b> Musik harus jauh lebih pelan. Kalau kata-kata tenggelam, turunkan volume musik.</li>
+    <li><b>Kurangi bising.</b> Pilih klip → cari opsi pengurang bising (noise reduction). Cek hasilnya, karena terlalu kuat bisa membuat suara terdengar seperti robot.</li>
+    <li><b>Samakan volume.</b> Klip yang direkam di tempat berbeda sering beda keras. Atur supaya terdengar setara dari awal sampai akhir.</li>
+    <li><b>Fade musik.</b> Beri fade-in dan fade-out 0,5–1 detik agar musik tidak terpotong kasar.</li>
+    <li><b>Potong sesuai ketukan.</b> Fitur penanda ketukan (beat) membantu menaruh potongan tepat di irama musik.</li>
+    <li><b>SFX secukupnya.</b> Bunyi "whoosh" atau "pop" kecil saat teks muncul membuat video lebih hidup. Jangan di setiap potongan.</li>
+  </ul>
+  <div class="box"><b class="t">HAK CIPTA MUSIK</b>Pakai musik dari pustaka resmi platform tempat video diunggah, atau musik bebas royalti. Musik populer yang diambil sembarangan bisa membuat video dibisukan atau dihapus, terutama untuk konten komersial klien.</div>
+  <div class="task"><b class="t">Latihan bab 06</b>Tambahkan musik latar dan 2 SFX ke video latihan. Dengarkan pakai earphone dan speaker HP: suara bicara harus tetap jelas di keduanya.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 07</div>
+  <h2>Ekspor tanpa turun kualitas</h2>
+  <p class="lead">Editing yang rapi bisa rusak di tahap terakhir kalau pengaturan ekspornya salah.</p>
+  <h3>Pengaturan yang disarankan</h3>
+  <table>
+    <tr><th>Pengaturan</th><th>Untuk video pendek</th><th>Catatan</th></tr>
+    <tr><td>Rasio</td><td>9:16</td><td>Atur di awal proyek, bukan saat ekspor.</td></tr>
+    <tr><td>Resolusi</td><td>1080p</td><td>Standar aman untuk Reels, TikTok, Shorts.</td></tr>
+    <tr><td>Frame rate</td><td>30 fps</td><td>Pakai 60 fps kalau rekaman aslinya 60 fps dan banyak gerakan cepat.</td></tr>
+    <tr><td>Bitrate</td><td>Tinggi/disarankan</td><td>Bitrate rendah membuat gambar pecah saat diunggah ulang oleh platform.</td></tr>
+  </table>
+  <h3>Kapan ekspor 4K</h3>
+  <p>Ekspor 4K hanya berguna kalau rekaman aslinya 4K dan videonya untuk YouTube atau klien yang memintanya. Rekaman 1080p yang diekspor ke 4K tidak bertambah tajam, hanya ukuran filenya yang membesar. Pilihan resolusi yang tersedia bisa berbeda antara versi HP, desktop, dan jenis akun.</p>
+  <h3>Sebelum ekspor</h3>
+  <ul>
+    <li>Tonton sekali lagi dari awal sampai akhir dengan suara.</li>
+    <li>Cek tidak ada frame hitam di ujung video atau klip yang tertinggal.</li>
+    <li>Cek watermark/ending bawaan aplikasi kalau tidak ingin ada.</li>
+  </ul>
+  <div class="task"><b class="t">Latihan bab 07</b>Ekspor video latihan dua kali: bitrate rendah dan tinggi. Unggah keduanya sebagai draf atau ke akun uji, lalu bandingkan ketajamannya di HP.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">BAB 08</div>
+  <h2>Cara jual jasa edit</h2>
+  <p class="lead">Skill editing bisa jadi penghasilan kalau dikemas jelas: apa yang dikerjakan, berapa harganya, dan berapa lama.</p>
+  <h3>1. Bangun portofolio</h3>
+  <ul>
+    <li>Buat 5–8 contoh video. Boleh dari footage sendiri atau footage bebas pakai.</li>
+    <li>Tampilkan sebelum dan sesudah, karena calon klien ingin melihat perubahannya.</li>
+    <li>Kumpulkan di satu tempat: akun media sosial khusus atau folder online.</li>
+  </ul>
+  <h3>2. Susun paket harga</h3>
+  <table>
+    <tr><th>Paket</th><th>Isi</th></tr>
+    <tr><td>Basic</td><td>Potong, caption, musik. 1 video sampai 60 detik. 1 kali revisi.</td></tr>
+    <tr><td>Standar</td><td>Basic + hook, zoom, SFX, color grading. 2 kali revisi.</td></tr>
+    <tr><td>Bulanan</td><td>Jumlah video tetap per bulan dengan harga per video lebih murah.</td></tr>
+  </table>
+  <p>Tentukan nominal sendiri berdasarkan waktu pengerjaan. Hitung berapa jam per video, lalu kalikan dengan tarif per jam yang kamu anggap layak. Naikkan harga setelah portofolio dan ulasan bertambah.</p>
+  <h3>3. Cari klien</h3>
+  <ul>
+    <li>Mulai dari lingkar dekat: UMKM, toko online, kreator kecil yang videonya belum rapi.</li>
+    <li>Tawarkan satu video contoh dari footage mereka. Hasil nyata lebih meyakinkan daripada janji.</li>
+    <li>Platform freelance dan grup komunitas kreator juga bisa jadi sumber klien.</li>
+  </ul>
+  <h3>4. Kerja yang rapi</h3>
+  <ul>
+    <li><b>Brief tertulis:</b> durasi, gaya, contoh referensi, tenggat, dan jumlah revisi.</li>
+    <li><b>Uang muka:</b> minta DP (misalnya 50%) sebelum mulai untuk klien baru.</li>
+    <li><b>Kirim preview</b> dengan watermark atau resolusi rendah, file final setelah pelunasan.</li>
+    <li><b>Hak footage dan musik:</b> pastikan klien punya hak atas materi yang dikirim, dan pakai musik berlisensi.</li>
+  </ul>
+  <div class="task"><b class="t">Latihan bab 08</b>Tulis 3 paket jasa versimu sendiri lengkap dengan isi, harga, dan waktu pengerjaan. Edit satu video contoh untuk calon klien pertama.</div>
+</section>
+
+<section class="chap">
+  <div class="kicker">PENUTUP</div>
+  <h2>Checklist sebelum posting</h2>
+  <ul style="list-style:none;padding:0;">
+    <li>☐ Hook jelas di 3 detik pertama, ada teks hook di layar.</li>
+    <li>☐ Tidak ada jeda diam atau kata pengisi yang tersisa.</li>
+    <li>☐ Caption tanpa typo, maksimal 2 baris, di posisi aman.</li>
+    <li>☐ Transisi dan efek hanya di tempat yang perlu.</li>
+    <li>☐ Warna kulit natural, semua klip konsisten.</li>
+    <li>☐ Suara bicara jelas, musik pelan, tidak ada musik bermasalah hak cipta.</li>
+    <li>☐ Rasio 9:16, 1080p, bitrate tinggi.</li>
+    <li>☐ Sudah ditonton ulang dari awal sampai akhir dengan suara.</li>
+  </ul>
+  <p style="margin-top:6mm;">Skill editing naik paling cepat dengan rutin. Targetkan satu video per hari selama dua minggu, pakai checklist ini setiap kali, dan bandingkan video pertama dengan video ke-14.</p>
+  <div class="box"><b class="t">BUTUH BANTUAN?</b>Kalau file e-book tidak bisa dibuka atau link-nya bermasalah, hubungi toko lewat chat Shopee.</div>
+  <p class="small" style="margin-top:8mm;">© 2026 Vittore Premium. E-book ini untuk pemakaian pribadi pembeli. Dilarang menjual ulang atau membagikan file ini. CapCut adalah merek milik pemiliknya; e-book ini tidak berafiliasi dengan CapCut atau ByteDance.</p>
+</section>
+
+</body>
+</html>

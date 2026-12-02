@@ -1,0 +1,33 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Siaran VHS</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Bungee&family=VT323&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.rama{position:absolute;width:300px;height:400px;z-index:4;border-radius:40px 40px 0 0;display:flex;align-items:flex-end;justify-content:center;font:700 22px 'JetBrains Mono';}
+#stage{background:linear-gradient(180deg,#12213A 0%,#1A3A66 46%,#2E5B8F 70%,#C9A76A 100%)}
+.sun{position:absolute;left:140px;top:640px;width:800px;height:800px;border-radius:50%;background:linear-gradient(180deg,#F2C46B,#E0703A 60%,#B8402E);
+-webkit-mask:repeating-linear-gradient(180deg,#000 0 46px,transparent 46px 58px);mask:repeating-linear-gradient(180deg,#000 0 46px,transparent 46px 58px);opacity:.9}
+.pitch{position:absolute;left:-200px;right:-200px;top:1180px;bottom:0;background:linear-gradient(#2F6B3F,#1E4A2B);transform:perspective(600px) rotateX(55deg);transform-origin:50% 0;
+background-image:linear-gradient(rgba(255,255,255,.35) 3px,transparent 3px),linear-gradient(90deg,rgba(255,255,255,.35) 3px,transparent 3px);background-size:160px 160px}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px);z-index:6;pointer-events:none}
+.vig{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,transparent 55%,rgba(0,0,0,.6));z-index:6}
+.handle{color:#F2E3C0;background:rgba(10,20,40,.55);border:1.5px solid rgba(242,227,192,.4)}
+.osd{position:absolute;left:0;top:130px;font:400 56px 'VT323';color:#F2E3C0;text-shadow:3px 0 #D8452E,-3px 0 #3DA8FF}
+.osd b{color:#D8452E;font-weight:400}
+.year{position:absolute;left:-10px;top:300px;font:400 330px/1 'Bungee';color:#F2E3C0;letter-spacing:-.02em;text-shadow:8px 0 rgba(216,69,46,.8),-8px 0 rgba(61,168,255,.7)}
+.score{position:absolute;left:0;top:700px;display:flex;font:400 58px 'VT323';}
+.score span{padding:8px 22px}.score .a{background:#1E50A0;color:#fff}.score .m{background:#F2E3C0;color:#12213A}.score .b{background:#2B8A3E;color:#fff}
+.line{position:absolute;left:0;top:1080px;width:820px;font:700 70px/1.05 'Space Grotesk';color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.4)}
+.rama{left:60px;top:1340px;background:linear-gradient(#fff,#ddd);color:#666;border:3px dashed #888}</style></head><body><div id="stage"><div class="sun"></div><div class="pitch"></div>
+<div id="safe">    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+<div class="osd">▶ PLAY <b>●</b> REC  SP 00:19:85</div><div class="year">1985</div>
+<div class="score"><span class="a">PERSIB 2</span><span class="m">PEN 2–3</span><span class="b">2 PSMS</span></div>
+<div class="line">Seratus lima puluh ribu orang. Persib kalah.</div></div>
+<div class="rama">Rama voxel</div><div class="scan"></div><div class="vig"></div></div></body></html>

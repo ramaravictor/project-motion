@@ -1,0 +1,4 @@
+# Hook 3 detik di depan tiap Short.
+# nama | sumber | detik mulai di sumber (mulai klip + detik punchline − 0,3) | teks (HTML, <br> & <b>kuning</b>)
+tag|GTA VI · NAMA STREAMER
+# 01-nama-momen|k02925|54.2|Udah bayar,<br><b>ternyata gak bisa</b> 😭

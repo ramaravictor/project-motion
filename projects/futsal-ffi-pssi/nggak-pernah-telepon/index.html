@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nggak Pernah Telepon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0}
+#bg,#scs{position:absolute;inset:0}
+.sc{position:absolute;inset:0;transform-origin:50% 40%;visibility:hidden}
+.x{position:absolute}
+.w{display:inline-block}
+[data-k=grow]{transform-origin:0 50%}[data-k=growY]{transform-origin:50% 0}
+.dr{fill:none;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round}
+.ph{position:absolute;overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+#grain{position:absolute;inset:-60px;pointer-events:none;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+#sub{position:absolute;left:80px;width:870px;top:1245px;z-index:20}
+#sub span{display:inline-block;transform-origin:50% 70%}
+#dbg{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;align-items:center;padding:10px 16px;background:rgba(0,0,0,.75);font:600 13px monospace;color:#ddd;z-index:99}
+#dbg input{flex:1}body.debug #dbg{display:flex}
+#stage{background:#0b0b0b;color:#fff;font-family:'Inter Tight'}
+.kick{font:700 28px 'Inter Tight';letter-spacing:.18em;white-space:nowrap;display:flex;align-items:center;gap:14px}
+.kick:before{content:'';width:14px;height:14px;border-radius:50%;background:#FFD23F}
+.hd{font-weight:900;line-height:.98;letter-spacing:-.035em;white-space:nowrap}
+.hd .hl{color:#FFD23F}
+.sm{font:500 40px/1.3 'Inter Tight';color:#cfcfcf;white-space:nowrap}
+.cr{font:600 20px 'Inter Tight';color:#8d8d8d;letter-spacing:.08em;white-space:nowrap}
+.qm{font:900 360px/1 'Inter Tight';color:#FFD23F}
+#leak{position:absolute;left:200px;top:300px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(rgba(255,190,90,.20),rgba(255,190,90,0) 65%)}
+#vgn{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 45%,rgba(0,0,0,.75))}
+#shT,#shB{position:absolute;left:0;width:1080px;height:960px;background:#000;z-index:15}
+#shT{top:0;transform:translateY(-960px)}#shB{top:960px;transform:translateY(960px)}
+#shL{position:absolute;left:0;top:956px;width:1080px;height:8px;background:#FFD23F;z-index:16;opacity:0}
+#sub{font:800 58px/1.2 'Inter Tight'}#sub .nx{opacity:.3}#sub .now{color:#FFD23F}
+.mono{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+#grain{opacity:0.14}</style></head><body>
+<div id="stage"><div id="bg"><div id="leak"></div></div><div id="scs">
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="0.05" style="left:80px;top:220px">KISRUH FFI · PSSI</div>
+ <div class="x mono" data-k="wipe" data-at="0.3" style="left:80px;top:290px;font-size:30px;color:#888"># grup-kantor</div>
+ <div class="x" data-k="slideL" data-at="1.18" style="left:80px;top:350px;width:640px;padding:26px 30px;background:#262626;border-radius:28px 28px 28px 6px;font:600 40px 'Inter Tight'">dev-1: kok lo nggak ngabarin?</div>
+ <div class="x" data-k="slideR" data-at="2.24" style="left:310px;top:500px;width:640px;padding:26px 30px;background:#FFD23F;color:#111;border-radius:28px 28px 6px 28px;font:700 40px 'Inter Tight'">dev-2: lah, lo juga nggak!</div>
+ <div class="x cr" data-k="fade" data-at="2.5" style="left:80px;top:640px">ILUSTRASI ANALOGI</div>
+ <div class="x hd" data-k="words" data-at="3.12" data-st=".3" style="left:80px;top:780px;font-size:130px">Kok nggak<br>*ngabarin?*</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="4.3" style="left:80px;top:220px">YUNUS NUSI · SEKJEN PSSI</div>
+ <div class="x" data-k="pop" data-at="6.56" style="left:70px;top:250px;font:900 480px/1 'Inter Tight';color:transparent;-webkit-text-stroke:5px #FFD23F">0</div>
+ <div class="x sm" data-k="rise" data-at="6.9" style="left:420px;top:430px">panggilan dari Michael</div>
+ <div class="x hd" data-k="words" data-at="6.86" data-st=".25" style="left:80px;top:790px;font-size:110px">Nggak pernah<br>telepon.</div>
+ <div class="x hd" data-k="words" data-at="8.38" data-st=".2" style="left:80px;top:1030px;font-size:70px;color:#FFD23F">Chat pun nggak.</div>
+ <div class="x cr" data-k="fade" data-at="8.7" style="left:80px;top:1140px">VERSI SEKJEN PSSI · IDN TIMES, 19 NOV 2026</div>
+</div>
+<div class="sc">
+ <img class="x" src="../part-3/assets/face-michael.jpg" alt="" style="left:0;top:0;width:1080px;height:1920px;object-fit:cover;filter:blur(40px) brightness(.3) saturate(.5);transform:scale(1.2)">
+ <div class="x ph" data-k="rise" data-at="9.35" style="left:80px;top:230px;width:360px;height:430px;box-shadow:0 30px 60px rgba(0,0,0,.6)"><img src="../part-3/assets/face-michael.jpg" alt=""></div><div class="x cr" data-k="fade" data-at="9.55" style="left:80px;top:672px">Foto: Ramadhikaas · CC BY-SA 4.0</div>
+ <div class="x kick" data-k="wipe" data-at="9.62" style="left:480px;top:240px">VERSI MICHAEL</div>
+ <div class="x hd" data-k="words" data-at="10.44" data-st=".3" style="left:480px;top:300px;font-size:64px">Nggak pernah<br>dipanggil<br>*klarifikasi*</div>
+ <div class="x" data-k="rise" data-at="12.6" style="left:80px;top:760px;width:870px;height:220px;background:#161616;border:2px solid #333;border-radius:18px;"></div>
+ <div class="x mono" data-k="wipe" data-at="12.7" style="left:120px;top:800px;font-size:42px">$ deploy sk-pencopotan</div>
+ <div class="x mono" data-k="wipe" data-at="13.52" style="left:120px;top:880px;font-size:36px;color:#FFD23F">✓ live · tanpa klarifikasi</div>
+</div>
+<div class="sc">
+ <div class="x ph" data-k="slideL" data-at="14.54" style="left:80px;top:220px;width:400px;height:480px"><img src="../part-3/assets/face-michael.jpg" alt=""></div><div class="x cr" data-k="fade" data-at="14.74" style="left:80px;top:760px">Foto: Ramadhikaas · CC BY-SA 4.0</div>
+ <div class="x" data-k="rise" data-at="14.7" style="left:80px;top:712px;font:700 30px 'Inter Tight'">Michael · Ketum FFI</div>
+ <svg class="x" style="left:478px;top:420px;overflow:visible" width="80" height="60"><path class="dr" data-k="draw" data-at="15.0" pathLength="1" d="M4 30 L70 30 M48 8 L72 30 L48 52" stroke="#FFD23F" stroke-width="8"/></svg>
+ <div class="x ph" data-k="slideR" data-at="15.28" style="left:550px;top:220px;width:400px;height:480px"><img src="../part-3/assets/face-erick.jpg" alt=""></div><div class="x cr" data-k="fade" data-at="15.48" style="left:550px;top:760px">Foto: Pemerintah RI · domain publik</div>
+ <div class="x" data-k="rise" data-at="15.45" style="left:550px;top:712px;font:700 30px 'Inter Tight'">Erick Thohir · Ketum PSSI</div>
+ <div class="x kick" data-k="wipe" data-at="16.7" style="left:80px;top:830px">DILAPORKAN KE</div>
+ <div class="x hd" data-k="words" data-at="16.96" data-st=".3" style="left:80px;top:880px;font-size:96px">Komite Etik *PSSI*</div>
+ <div class="x sm" data-k="rise" data-at="16.34" style="left:80px;top:1000px;color:#FFD23F">Terlapor: Erick Thohir &amp; Yunus Nusi</div>
+ <div class="x sm" data-k="rise" data-at="17.96" style="left:80px;top:1065px">Tembusan ke FIFA &amp; AFC</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="19.2" style="left:80px;top:220px">ANALOGINYA</div>
+ <div class="x" data-k="rise" data-at="19.3" style="left:80px;top:290px;width:870px;height:470px;background:#161616;border:2px solid #333;border-radius:18px;"></div>
+ <div class="x mono" data-k="wipe" data-at="19.46" style="left:120px;top:330px;font-size:30px;color:#7be495">● Open · issue</div>
+ <div class="x hd" data-k="rise" data-at="19.8" style="left:120px;top:385px;font-size:62px">Bug: komunikasi putus</div>
+ <div class="x mono" data-k="rise" data-at="20.28" style="left:120px;top:500px;font-size:30px;color:#999">Assignees</div>
+ <div class="x mono" data-k="pop" data-at="20.6" style="left:120px;top:555px;font-size:38px;background:#2a2a2a;padding:10px 22px;border-radius:99px">@pssi</div>
+ <div class="x mono" data-k="pop" data-at="20.94" style="left:330px;top:555px;font-size:38px;background:#2a2a2a;padding:10px 22px;border-radius:99px">@michael</div>
+ <div class="x mono" data-k="rise" data-at="22.6" style="left:120px;top:670px;font-size:30px;color:#ff6b6b">0 comments · belum dibuka</div>
+ <div class="x hd" data-k="words" data-at="21.78" data-st=".25" style="left:80px;top:830px;font-size:120px">Nggak ada<br>yang *buka.*</div>
+</div>
+<div class="sc">
+ <div class="x kick" data-k="wipe" data-at="23.35" style="left:80px;top:220px">MENURUT KAMU?</div>
+ <div class="x sm" data-k="rise" data-at="23.5" style="left:80px;top:290px">Yang nggak mau komunikasi:</div>
+ <div class="x hd" data-k="pop" data-at="23.84" style="left:80px;top:360px;font-size:200px">PSSI</div>
+ <div class="x sm" data-k="rise" data-at="24.2" style="left:86px;top:580px">atau</div>
+ <div class="x hd" data-k="pop" data-at="24.42" style="left:80px;top:640px;font-size:200px;color:#FFD23F">Michael</div>
+ <div class="x" data-k="rise" data-at="25.26" style="left:80px;top:930px;font:800 60px 'Inter Tight';white-space:nowrap">Tulis di komentar ↓</div>
+ <div class="x" data-k="grow" data-at="25.4" style="left:80px;top:1015px;width:540px;height:8px;background:#FFD23F"></div>
+</div></div></div><div id="vgn"></div><div id="shT"></div><div id="shB"></div><div id="shL"></div><div id="grain"></div><div id="sub"></div></div>
+<div id="dbg"><button id="dbg-play">❚❚</button><input id="dbg-r" type="range" min="0" step="0.01"><span id="dbg-t"></span></div>
+<script>
+(async () => {
+'use strict';
+await Promise.all(["900 100px 'Inter Tight'", "800 40px 'Inter Tight'", "500 40px 'Inter Tight'", "700 40px 'Inter Tight'"].map(f => document.fonts.load(f))).catch(() => {});
+await document.fonts.load("700 40px 'JetBrains Mono'").catch(() => {}); await document.fonts.load("500 40px 'JetBrains Mono'").catch(() => {}); await document.fonts.ready;
+const Q = new URLSearchParams(location.search);
+const RENDER = Q.get('render') === '1', DEBUG = Q.get('debug') === '1';
+const W = 1080, H = 1920, FPS = 30;
+const B = [0, 4.22, 9.27, 14.42, 19.12, 23.29, 26.8], NAMES = ['grup-kantor', 'nggak-telepon', 'versi-michael', 'komite-etik', 'tiket-bug', 'siapa'], STYLE = 'doc';
+const SCENES = NAMES.map((id, i) => ({ idx: i + 1, id, t0: B[i], t1: B[i + 1] }));
+const DURATION = B[B.length - 1];
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = { o3: x => 1 - (1 - x) ** 3, io2: x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2, io3: x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2,
+  back: x => { const c = 1.7, c3 = c + 1; return 1 + c3 * (x - 1) ** 3 + c * (x - 1) ** 2; } };
+const pos0 = v => Math.max(.001, v);
+const $ = s => document.querySelector(s);
+
+/* kata per kata */
+document.querySelectorAll('[data-k="words"]').forEach(el => {
+  const at = +el.dataset.at, st = +(el.dataset.st || .25); let n = 0;
+  el.innerHTML = el.innerHTML.split(/<br\s*\/?>/i).map(line => line.trim().split(/\s+/).filter(Boolean).map(w => {
+    const hl = w.includes('*'); const s = `<span class="w${hl ? ' hl' : ''}" data-k="rise" data-at="${(at + st * n).toFixed(2)}">${w.replace(/\*/g, '')}</span>`; n++; return s;
+  }).join(' ')).join('<br>');
+  delete el.dataset.at; delete el.dataset.k;
+});
+const DUR = { rise: .6, wipe: .6, pop: .45, slideL: .6, slideR: .6, grow: .7, growY: .6, fade: .6, draw: .6 };
+const AN = [...document.querySelectorAll('[data-at]')].map(el => ({ el, k: el.dataset.k || 'rise', at: +el.dataset.at, d: +(el.dataset.d || DUR[el.dataset.k || 'rise'] || .6) }));
+function anim(t) {
+  for (const a of AN) {
+    const el = a.el, on = t >= a.at;
+    if (a.k === 'draw') { el.style.strokeDashoffset = (1 - E.io2(pr(t, a.at, a.at + a.d))).toFixed(4); el.style.opacity = on ? 1 : 0; continue; }
+    const p = pr(t, a.at, a.at + a.d), e = E.o3(p); let o = on ? 1 : 0, tr = '', fl = '', cp = '';
+    if (a.k === 'rise') { o = cl(p * 2.2); tr = `translateY(${(46 * (1 - e)).toFixed(1)}px)`; if (p > 0 && p < 1) fl = `blur(${(8 * (1 - e)).toFixed(1)}px)`; }
+    else if (a.k === 'wipe') cp = `inset(-20% ${(100 * (1 - E.io3(p))).toFixed(2)}% -20% 0)`;
+    else if (a.k === 'pop') { o = cl(p * 4); tr = `scale(${pos0(E.back(p)).toFixed(3)})`; }
+    else if (a.k === 'slideL') { o = cl(p * 2); tr = `translateX(${(-260 * (1 - e)).toFixed(1)}px)`; }
+    else if (a.k === 'slideR') { o = cl(p * 2); tr = `translateX(${(260 * (1 - e)).toFixed(1)}px)`; }
+    else if (a.k === 'grow') tr = `scaleX(${e.toFixed(4)})`;
+    else if (a.k === 'growY') tr = `scaleY(${e.toFixed(4)})`;
+    else if (a.k === 'fade') o = e;
+    el.style.opacity = o.toFixed(3); el.style.transform = tr; el.style.filter = fl; el.style.clipPath = cp;
+  }
+}
+
+/* transisi antar-adegan (beda per gaya) */
+const SC = [...document.querySelectorAll('.sc')];
+const TA = .25, TB = .35;
+const show = el => { el.style.visibility = 'visible'; };
+const TR = {
+  editorial(out, inn, k) {
+    const band = $('#wipe');
+    if (k < 0) { band.style.transform = 'translateY(2100px)'; return; }
+    const e = E.io3(k); band.style.transform = `translateY(${lerp(1920, -2400, e).toFixed(1)}px)`;
+    if (e < .5) { show(out); out.style.transform = `translateY(${(-320 * e).toFixed(1)}px) scale(1.025)`; }
+    else { show(inn); inn.style.transform = `translateY(${(320 * (1 - e)).toFixed(1)}px)`; }
+  },
+  doc(out, inn, k) {
+    const c = k < 0 ? 0 : E.io3(1 - Math.abs(2 * k - 1));
+    $('#shT').style.transform = `translateY(${(-960 * (1 - c)).toFixed(1)}px)`;
+    $('#shB').style.transform = `translateY(${(960 * (1 - c)).toFixed(1)}px)`;
+    $('#shL').style.opacity = (c ** 6).toFixed(3);
+    if (k < 0) return;
+    if (k < .5) { show(out); out.style.transform = 'scale(1.025)'; }
+    else { show(inn); inn.style.transform = `scale(${(1 + .07 * (1 - E.o3((k - .5) * 2))).toFixed(4)})`; }
+  },
+  cards(out, inn, k) {
+    if (k < 0) return;
+    const e = E.io3(k); show(out); show(inn);
+    out.style.transform = `translateY(${(-150 * e).toFixed(1)}px) scale(${(1.025 - .09 * e).toFixed(4)})`; out.style.opacity = (1 - .85 * e).toFixed(3);
+    inn.style.transform = `translateY(${(1920 * (1 - e)).toFixed(1)}px)`;
+  },
+};
+function scenes(t) {
+  SC.forEach(s => { s.style.visibility = 'hidden'; s.style.transform = ''; s.style.opacity = ''; });
+  let j = -1; for (let b = 1; b < B.length - 1; b++) if (t >= B[b] - TA && t < B[b] + TB) { j = b; break; }
+  if (j < 0) {
+    let i = 0; while (i < B.length - 2 && t >= B[i + 1]) i++;
+    show(SC[i]); SC[i].style.transform = `scale(${(1 + .025 * pr(t, B[i] + TB, B[i + 1] - TA)).toFixed(4)})`;
+    TR[STYLE](null, null, -1); return;
+  }
+  TR[STYLE](SC[j - 1], SC[j], pr(t, B[j] - TA, B[j] + TB));
+}
+
+/* latar bergerak */
+const BG = {
+  editorial(t) {
+    document.querySelectorAll('.col').forEach((c, i) => { c.style.transform = `translateX(${(Math.sin(t * .15 + i * 1.7) * 16).toFixed(1)}px)`; });
+    $('#ghost').style.transform = `translateX(${(-Math.sin(t * .09) * 70 - t * 3).toFixed(1)}px)`;
+  },
+  doc(t) { $('#leak').style.transform = `translate(${(Math.sin(t * .35) * 240).toFixed(1)}px,${(Math.cos(t * .27) * 320).toFixed(1)}px)`; },
+  cards(t) { document.querySelectorAll('.blob').forEach((b, i) => { b.style.transform = `translate(${(Math.sin(t * (.21 + i * .07) + i * 2) * 160).toFixed(1)}px,${(Math.cos(t * (.17 + i * .05) + i) * 220).toFixed(1)}px)`; }); },
+};
+
+/* subtitle */
+const CH = /*CH*/[[{"w": "Dua", "t0": 0.0, "t1": 0.3}, {"w": "developer", "t0": 0.3, "t1": 0.84}, {"w": "saling", "t0": 0.84, "t1": 1.18}, {"w": "tuduh", "t0": 1.18, "t1": 1.86}], [{"w": "di", "t0": 1.86, "t1": 2.04}, {"w": "grup", "t0": 2.04, "t1": 2.24}, {"w": "kantor.", "t0": 2.24, "t1": 3.06}], [{"w": "Kok", "t0": 3.12, "t1": 3.24}, {"w": "nggak", "t0": 3.2, "t1": 3.36}, {"w": "ngabarin?", "t0": 3.36, "t1": 4.2}], [{"w": "Kata", "t0": 4.24, "t1": 4.38}, {"w": "Sekjen", "t0": 4.38, "t1": 4.74}, {"w": "PSSI", "t0": 4.74, "t1": 5.4}, {"w": "Yunus", "t0": 5.4, "t1": 5.78}], [{"w": "Nusi,", "t0": 5.78, "t1": 6.56}], [{"w": "Michael", "t0": 6.56, "t1": 6.86}, {"w": "nggak", "t0": 6.86, "t1": 7.4}, {"w": "pernah", "t0": 7.4, "t1": 7.62}, {"w": "telepon.", "t0": 7.62, "t1": 8.38}], [{"w": "Chat", "t0": 8.38, "t1": 8.58}, {"w": "pun", "t0": 8.58, "t1": 8.74}, {"w": "nggak.", "t0": 8.74, "t1": 9.22}], [{"w": "Versi", "t0": 9.32, "t1": 9.62}, {"w": "Michael,", "t0": 9.62, "t1": 10.44}], [{"w": "dia", "t0": 10.44, "t1": 10.66}, {"w": "nggak", "t0": 10.66, "t1": 10.84}, {"w": "pernah", "t0": 10.84, "t1": 11.08}, {"w": "dipanggil", "t0": 11.08, "t1": 11.58}], [{"w": "klarifikasi.", "t0": 11.58, "t1": 12.66}], [{"w": "SK", "t0": 12.7, "t1": 13.0}, {"w": "langsung", "t0": 13.0, "t1": 13.52}, {"w": "di-deploy.", "t0": 13.52, "t1": 14.3}], [{"w": "Michael", "t0": 14.54, "t1": 14.8}, {"w": "lapor", "t0": 14.8, "t1": 15.28}, {"w": "Erick", "t0": 15.28, "t1": 15.69}, {"w": "Thohir", "t0": 15.69, "t1": 16.1}], [{"w": "dan", "t0": 16.1, "t1": 16.34}, {"w": "Yunus", "t0": 16.34, "t1": 16.78}, {"w": "ke", "t0": 16.78, "t1": 16.96}, {"w": "Komite", "t0": 16.96, "t1": 17.26}], [{"w": "Etik,", "t0": 17.26, "t1": 17.88}], [{"w": "tembusan", "t0": 17.96, "t1": 18.3}, {"w": "ke", "t0": 18.3, "t1": 18.42}, {"w": "FIFA.", "t0": 18.4, "t1": 19.1}], [{"w": "Kayak", "t0": 19.14, "t1": 19.46}, {"w": "tiket", "t0": 19.46, "t1": 19.8}, {"w": "bug", "t0": 19.8, "t1": 20.02}, {"w": "yang", "t0": 20.02, "t1": 20.28}], [{"w": "di-assign", "t0": 20.28, "t1": 20.78}, {"w": "ke", "t0": 20.78, "t1": 20.94}, {"w": "dua", "t0": 20.94, "t1": 21.14}, {"w": "orang,", "t0": 21.14, "t1": 21.72}], [{"w": "tapi", "t0": 21.78, "t1": 22.06}, {"w": "nggak", "t0": 22.06, "t1": 22.24}, {"w": "ada", "t0": 22.24, "t1": 22.46}, {"w": "yang", "t0": 22.46, "t1": 22.6}], [{"w": "buka.", "t0": 22.6, "t1": 23.26}], [{"w": "Yang", "t0": 23.32, "t1": 23.46}, {"w": "nggak", "t0": 23.46, "t1": 23.64}, {"w": "mau", "t0": 23.64, "t1": 23.84}, {"w": "komunikasi", "t0": 23.84, "t1": 24.42}], [{"w": "siapa?", "t0": 24.42, "t1": 25.18}], [{"w": "Tulis", "t0": 25.26, "t1": 25.5}, {"w": "di", "t0": 25.5, "t1": 25.64}, {"w": "komentar.", "t0": 25.64, "t1": 26.16}]]/*CH*/;
+const subEl = $('#sub'); let subKey = -2, spans = [];
+function subs(t) {
+  let ci = -1; CH.forEach((c, i) => { if (t >= c[0].t0 - .05) ci = i; });
+  const c = ci >= 0 && t < CH[ci].at(-1).t1 + .45 ? CH[ci] : null, key = c ? ci : -1;
+  if (key !== subKey) { subKey = key; subEl.innerHTML = c ? c.map(w => `<span>${w.w}</span>`).join(' ') : ''; spans = [...subEl.children]; }
+  if (!c) return;
+  let wi = -1; c.forEach((w, i) => { if (t >= w.t0 - .04) wi = i; });
+  spans.forEach((s, i) => { s.className = i < wi ? 'pa' : i === wi ? 'now' : 'nx'; s.style.transform = i === wi ? `scale(${(1 + .1 * Math.exp(-Math.max(0, t - c[i].t0) * 12)).toFixed(3)})` : ''; });
+  const d = t - c[0].t0;
+  subEl.style.transform = `translateY(${(22 * Math.exp(-Math.max(0, d) * 10)).toFixed(1)}px)`; subEl.style.opacity = cl((d + .05) * 8).toFixed(2);
+}
+
+/* seek */
+const grain = $('#grain'); let curT = 0;
+function seekTimeline(t) {
+  curT = cl(t, 0, DURATION);
+  anim(curT); scenes(curT); BG[STYLE](curT); subs(curT);
+  grain.style.transform = `translate(${Math.round(Math.sin(curT * 37) * 30)}px,${Math.round(Math.cos(curT * 29) * 30)}px)`;
+  if (DEBUG) { dr.value = curT; dt.textContent = curT.toFixed(2) + ' / ' + DURATION.toFixed(2) + ' · ' + (SCENES.find(s => curT >= s.t0 && curT < s.t1) || SCENES.at(-1)).id; }
+}
+window.seekTo = sec => seekTimeline(sec);
+
+/* SFX otomatis */
+const SFX = [];
+const addS = (t, file, vol) => { if (t >= 0 && !SFX.some(x => Math.abs(x.t - t) < .14)) SFX.push({ t: +t.toFixed(3), file, vol }); };
+B.slice(1, -1).forEach(b => addS(b - .12, 'sfx_whoosh.wav', .15));
+AN.filter(a => a.k === 'pop').forEach(a => addS(a.at + .04, 'sfx_pop.wav', .14));
+AN.filter(a => a.k === 'wipe' && a.at > 0).forEach(a => addS(a.at, 'sfx_click.wav', .14));
+SFX.sort((a, b) => a.t - b.t);
+
+/* tampilan & preview */
+const stage = $('#stage');
+function fit() { const s = RENDER ? 1 : Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `scale(${s})`; stage.style.left = RENDER ? '0' : ((innerWidth - W * s) / 2) + 'px'; }
+addEventListener('resize', fit); fit();
+const dr = $('#dbg-r'), dt = $('#dbg-t');
+let playing = !RENDER && Q.get('t') === null, wall = 0, from = 0;
+if (DEBUG) { document.body.classList.add('debug'); dr.max = DURATION; dr.oninput = e => { playing = false; seekTimeline(+e.target.value); }; }
+const vo = new Audio('vo.mp3'); vo.preload = 'auto';
+function loop(now) { if (!playing) return; let t = from + (now - wall) / 1000; if (t >= DURATION) { from = 0; wall = now; t = 0; try { vo.currentTime = 0; } catch (e) {} } seekTimeline(Math.min(t, DURATION)); requestAnimationFrame(loop); }
+function play() { playing = true; wall = performance.now(); from = curT >= DURATION ? 0 : curT; try { vo.currentTime = from; vo.play().catch(() => {}); } catch (e) {} requestAnimationFrame(loop); }
+function pause() { playing = false; try { vo.pause(); } catch (e) {} }
+addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); playing ? pause() : play(); } });
+$('#dbg-play').onclick = () => playing ? pause() : play();
+window.OPENER = { ready: false, DURATION, FPS, WIDTH: W, HEIGHT: H, SCENES, SFX, seek: s => window.seekTo(s) };
+seekTimeline(Number(Q.get('t')) || 0);
+window.OPENER.ready = true;
+if (playing) play();
+})();
+</script></body></html>

@@ -1,0 +1,74 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi A · Lemari piala berdebu</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Martian+Mono:wght@500&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF A — "Lemari piala berdebu" · Mewah gelap
+   palet: dasar #0E0B08 (turunan: lemari kayu gelap), perunggu #A87B3C (turunan: trofi lama), emas kusam #E3BE7A, debu #CFC4B0
+   font: Bodoni Moda 500/700 (angka & kalimat) + Martian Mono 500 (label rak)
+   gerak latar §7c #7 debu NAIK pelan di sorot lampu + kamera bernapas · permukaan §7d a glow horizon + f grain
+   render objek §7e logam realistis (siluet trofi perunggu, rim light) · tanda tangan: sinar lampu menyapu satu piala per entri, debunya beterbangan
+   transisi: kamera dolly menyamping ke rak berikutnya (rak = benang merah) · momen istimewa: #1 Sriwijaya — piala jatuh dari rak, papan nama "Liga 4" tertinggal */
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden}#stage{position:absolute;inset:0;overflow:hidden}#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}#rsr-logo{height:85px}.handle{display:flex;flex-direction:column;gap:6px;font:700 22px "JetBrains Mono",monospace;padding:10px 18px 10px 12px;border-radius:18px;white-space:nowrap}.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px "Plus Jakarta Sans",sans-serif}#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4}.grain{position:absolute;inset:-60px;filter:url(#grain);pointer-events:none}
+#stage{background:radial-gradient(70% 40% at 50% 62%,rgba(168,123,60,.32),rgba(168,123,60,.08) 50%,transparent 72%),linear-gradient(180deg,#060504,#0E0B08 55%,#181109)}
+.beam{position:absolute;left:300px;top:-200px;width:520px;height:1500px;background:linear-gradient(180deg,rgba(227,190,122,.0),rgba(227,190,122,.16) 40%,rgba(227,190,122,.0));transform:skewX(-8deg);filter:blur(16px)}
+.shelf{position:absolute;left:-40px;top:1120px;width:1160px;height:34px;background:linear-gradient(180deg,#3A2A18,#1C130A);box-shadow:0 22px 40px rgba(0,0,0,.7)}
+.cup{position:absolute;bottom:800px;width:150px;height:260px}
+.cup .b{position:absolute;left:25px;top:0;width:100px;height:120px;border-radius:0 0 50px 50px;background:linear-gradient(100deg,#4A3417,#A87B3C 40%,#F0D59A 52%,#8A6028 70%,#3A2810)}
+.cup .s{position:absolute;left:66px;top:118px;width:18px;height:80px;background:linear-gradient(90deg,#4A3417,#C9A05A,#4A3417)}
+.cup .f{position:absolute;left:30px;top:196px;width:90px;height:64px;background:linear-gradient(90deg,#24180B,#6B4C22,#24180B)}
+.cup.dim{filter:brightness(.38) saturate(.6)}
+.dust{position:absolute;border-radius:50%;background:#CFC4B0}
+.handle{color:#E3BE7A;background:rgba(14,11,8,.55);border:1.5px solid rgba(227,190,122,.3)}
+.rank{position:absolute;left:0;top:150px;font:italic 500 230px/1 'Bodoni Moda',serif;color:#E3BE7A}
+.big{position:absolute;left:0;top:420px;width:870px;font:500 96px/1.04 'Bodoni Moda',serif;color:#F4EADA;letter-spacing:-.01em}
+.plate{position:absolute;left:110px;top:960px;font:500 30px 'Martian Mono',monospace;color:#1A1208;background:linear-gradient(90deg,#B8904E,#E8C98C,#B8904E);padding:10px 20px}
+</style></head><body><div id="stage"><div class="beam"></div>
+<div class="cup dim" style="left:40px"><i class="b"></i><i class="s"></i><i class="f"></i></div>
+<div class="cup" style="left:300px;transform:scale(1.5);transform-origin:50% 100%"><i class="b"></i><i class="s"></i><i class="f"></i></div>
+<div class="cup dim" style="left:640px"><i class="b"></i><i class="s"></i><i class="f"></i></div>
+<div class="cup dim" style="left:860px"><i class="b"></i><i class="s"></i><i class="f"></i></div>
+<div class="shelf"></div>
+<i class="dust" style="left:40px;top:250px;width:3px;height:3px;opacity:.1"></i>
+<i class="dust" style="left:177px;top:513px;width:4px;height:4px;opacity:.2"></i>
+<i class="dust" style="left:314px;top:776px;width:5px;height:5px;opacity:.3"></i>
+<i class="dust" style="left:451px;top:1039px;width:6px;height:6px;opacity:.4"></i>
+<i class="dust" style="left:588px;top:1302px;width:3px;height:3px;opacity:.5"></i>
+<i class="dust" style="left:725px;top:465px;width:4px;height:4px;opacity:.1"></i>
+<i class="dust" style="left:862px;top:728px;width:5px;height:5px;opacity:.2"></i>
+<i class="dust" style="left:999px;top:991px;width:6px;height:6px;opacity:.3"></i>
+<i class="dust" style="left:136px;top:1254px;width:3px;height:3px;opacity:.4"></i>
+<i class="dust" style="left:273px;top:417px;width:4px;height:4px;opacity:.5"></i>
+<i class="dust" style="left:410px;top:680px;width:5px;height:5px;opacity:.1"></i>
+<i class="dust" style="left:547px;top:943px;width:6px;height:6px;opacity:.2"></i>
+<i class="dust" style="left:684px;top:1206px;width:3px;height:3px;opacity:.3"></i>
+<i class="dust" style="left:821px;top:369px;width:4px;height:4px;opacity:.4"></i>
+<i class="dust" style="left:958px;top:632px;width:5px;height:5px;opacity:.5"></i>
+<i class="dust" style="left:95px;top:895px;width:6px;height:6px;opacity:.1"></i>
+<i class="dust" style="left:232px;top:1158px;width:3px;height:3px;opacity:.2"></i>
+<i class="dust" style="left:369px;top:321px;width:4px;height:4px;opacity:.3"></i>
+<i class="dust" style="left:506px;top:584px;width:5px;height:5px;opacity:.4"></i>
+<i class="dust" style="left:643px;top:847px;width:6px;height:6px;opacity:.5"></i>
+<i class="dust" style="left:780px;top:1110px;width:3px;height:3px;opacity:.1"></i>
+<i class="dust" style="left:917px;top:273px;width:4px;height:4px;opacity:.2"></i>
+<i class="dust" style="left:54px;top:536px;width:5px;height:5px;opacity:.3"></i>
+<i class="dust" style="left:191px;top:799px;width:6px;height:6px;opacity:.4"></i>
+<i class="dust" style="left:328px;top:1062px;width:3px;height:3px;opacity:.5"></i>
+<i class="dust" style="left:465px;top:1325px;width:4px;height:4px;opacity:.1"></i>
+<i class="dust" style="left:602px;top:488px;width:5px;height:5px;opacity:.2"></i>
+<i class="dust" style="left:739px;top:751px;width:6px;height:6px;opacity:.3"></i>
+<i class="dust" style="left:876px;top:1014px;width:3px;height:3px;opacity:.4"></i>
+<i class="dust" style="left:1013px;top:1277px;width:4px;height:4px;opacity:.5"></i>
+<i class="dust" style="left:150px;top:440px;width:5px;height:5px;opacity:.1"></i>
+<i class="dust" style="left:287px;top:703px;width:6px;height:6px;opacity:.2"></i>
+<i class="dust" style="left:424px;top:966px;width:3px;height:3px;opacity:.3"></i>
+<i class="dust" style="left:561px;top:1229px;width:4px;height:4px;opacity:.4"></i>
+<i class="dust" style="left:698px;top:392px;width:5px;height:5px;opacity:.5"></i>
+<div class="grain" style="opacity:.18;mix-blend-mode:overlay"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="rank">#2</div><div class="big">Empat kali juara liga</div>
+<div class="plate">PERSIPURA · 2005 · 08/09 · 10/11 · 2013</div></div>
+<div id="rama" style="left:690px;top:1380px;transform:scale(.6)"></div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'point',fromPose:'point',k:1,look:-.5});</script></body></html>

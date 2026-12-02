@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi A Grainy</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=DM+Mono:wght@500&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI A — Grainy gradient. Scene 1 (hook). */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#140A24}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#140A24}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;top:180px;width:870px;font:600 104px/1.02 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:#FFF3F7;text-shadow:0 4px 20px rgba(0,0,0,.45)}
+.cap .dim{color:rgba(255,243,247,.5)}
+.cap .k{color:#FF5C8A}
+.lab{position:absolute;font:500 36px 'DM Mono',monospace;color:#F3DDF0;white-space:nowrap}
+.lab b{font-weight:500;color:#FF5C8A}
+</style></head><body>
+<div id="stage">
+  <canvas id="cv" width="1080" height="1920"></canvas>
+  <div id="safe">
+    <div class="cap"><span class="dim">Mac gue bilang</span><br>penyimpanan<br><span class="k">hampir penuh</span></div>
+    <div class="lab" style="right:0;top:960px">sisa <b>18 GB</b> dari 245 GB</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="frame-kit.js"></script>
+<script>
+(() => {
+  const rama = FrameKit.mount({ pos: 'kanan', size: 340, pose: 'shocked', look: -1 });
+  const c = document.getElementById('cv').getContext('2d'), W = 1080, H = 1920;
+  const cl = x => Math.max(0, Math.min(1, x)), eo = x => 1 - Math.pow(1 - x, 3);
+  // butiran deterministik (hash), digeser per frame dari t
+  const gt = document.createElement('canvas'); gt.width = gt.height = 256;
+  const gc = gt.getContext('2d'), im = gc.createImageData(256, 256);
+  for (let i = 0; i < 65536; i++) { let h = Math.imul(i + 1, 2654435761); h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; const v = h & 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+  gc.putImageData(im, 0, 0);
+  const grain = c.createPattern(gt, 'repeat');
+
+  function disc(x, y, r, a, stops, alpha) {
+    const g = c.createConicGradient(a, x, y);
+    stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s));
+    c.save(); c.globalAlpha = alpha; c.beginPath(); c.arc(x, y, r, 0, 7); c.clip();
+    c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
+    const f = c.createRadialGradient(x, y, r * .2, x, y, r);
+    f.addColorStop(0, 'rgba(20,10,36,0)'); f.addColorStop(1, 'rgba(20,10,36,.9)');
+    c.fillStyle = f; c.fillRect(x - r, y - r, r * 2, r * 2); c.restore();
+  }
+  function bg(t) {
+    c.fillStyle = '#140A24'; c.fillRect(0, 0, W, H);
+    const h = c.createRadialGradient(540, 1250, 60, 540, 1250, 900);
+    h.addColorStop(0, 'rgba(123,60,255,.32)'); h.addColorStop(1, 'rgba(20,10,36,0)');
+    c.fillStyle = h; c.fillRect(0, 0, W, H);
+    disc(930 + Math.cos(t * .2) * 30, 1420, 560, t * .12, ['#FF5C8A', '#FF9A4D', '#7B3CFF', '#C2187A', '#FF5C8A'], .7);
+    disc(1040, 470 + Math.sin(t * .25) * 20, 300, -t * .18, ['#7B3CFF', '#2A0F5C', '#FF5C8A', '#7B3CFF'], .45);
+    disc(60, 1720, 260, t * .15, ['#FF9A4D', '#7B3CFF', '#FF9A4D'], .4);
+  }
+  // bar penyimpanan: kapsul bercahaya
+  const SEG = [[.24, '#FF5C8A', '#C2187A'], [.2, '#FF9A4D', '#E0543A'], [.18, '#B66CFF', '#6A2BD9'], [.12, '#FF7AB8', '#B0247A'], [.185, '#8A7FA8', '#4F4766']];
+  function bar(t) {
+    const X = 100, Y = 990, BW = 840, BH = 150, R = 75, grow = .55 + .37 * eo(cl(t / 1.6));
+    c.save(); c.beginPath(); c.roundRect(X, Y, BW, BH, R); c.clip();
+    c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(X, Y, BW, BH);
+    let x = X, used = 0;
+    SEG.forEach(([f, a, b]) => {
+      const w = Math.max(0, Math.min(f, grow - used)) * BW; used += f; if (w <= 0) return;
+      const g = c.createLinearGradient(0, Y, 0, Y + BH); g.addColorStop(0, a); g.addColorStop(1, b);
+      c.fillStyle = g; c.fillRect(x, Y, w - 6, BH);
+      const s = c.createLinearGradient(0, Y, 0, Y + BH * .5); s.addColorStop(0, 'rgba(255,255,255,.35)'); s.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = s; c.fillRect(x, Y, w - 6, BH * .5); x += w;
+    });
+    c.restore();
+    // ruang kosong yang tinggal sedikit: denyut peringatan
+    const p = .5 + .5 * Math.sin(t * 6);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    const gl = c.createRadialGradient(X + BW - 30, Y + BH / 2, 4, X + BW - 30, Y + BH / 2, 160);
+    gl.addColorStop(0, `rgba(255,92,138,${(.35 + .3 * p).toFixed(3)})`); gl.addColorStop(1, 'rgba(255,92,138,0)');
+    c.fillStyle = gl; c.fillRect(X + BW - 200, Y - 120, 400, BH + 240); c.restore();
+    c.lineWidth = 3; c.strokeStyle = 'rgba(255,243,247,.35)'; c.beginPath(); c.roundRect(X, Y, BW, BH, R); c.stroke();
+  }
+  function seekTo(t) {
+    bg(t); bar(t);
+    c.save(); c.globalCompositeOperation = 'overlay'; c.globalAlpha = .2;
+    const o = (Math.floor(t * 24) * 73) % 256; c.translate(-o, -((o * 3) % 256)); c.fillStyle = grain; c.fillRect(0, 0, W + 256, H + 256); c.restore();
+    rama(t);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 4, FPS: 30, WIDTH: W, HEIGHT: H, seek: seekTo };
+  document.fonts.ready.then(() => seekTo(2));
+})();
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+# KLB 11 Des · analogi programmer · versi pangkas 30 detik
+# Suara: OmniVoice, clone suara Bagas (ref-suara-bagas.wav). Nada: komentator santai. Target ±30 detik, 6 scene.
+
+Bayangin futsal Indonesia satu repo. PSSI maintainer-nya, FFI modulnya.
+
+Dua belas November, PSSI force push. Michael Sianipar dicopot lewat es ka, tanpa kongres.
+
+Pe el te Vivin Cahyani nyiapin rilis baru: KLB, sebelas Desember.
+
+Versi PSSI, puluhan voters udah buka tiket minta KLB.
+
+Plot twist, Michael boleh maju lagi. Akunnya di-kick, tapi masih boleh pull request.
+
+Merge Michael lagi, atau ketua baru? Tulis di komentar.

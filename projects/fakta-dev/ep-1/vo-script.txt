@@ -1,0 +1,18 @@
+# Fakta dev ep 1 — Internet lewat kabel dasar laut
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav), sama untuk semua episode seri
+# Nada: Gen-Z Jakarta santai, bikin kaget di kalimat pertama
+# Perkiraan durasi: ± 32 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: angka ditulis seperti diucapkan; "antarbenua" satu kata; "follow" dibaca biasa
+# Sumber fakta: ../sumber.md
+
+Internet kamu ternyata bukan dari satelit.
+
+Di Amerika, satelit cuma kebagian nol koma tiga tujuh persen kapasitas internet internasional. Sisanya hampir semua lewat kabel di dasar laut.
+
+Kabelnya cuma segede selang air, dan isinya serat kaca setipis rambut.
+
+Data kamu diubah jadi cahaya, terus nyebrang samudra dalam waktu kurang dari sepersepuluh detik.
+
+Dekat pantai, kabelnya dibungkus baja dan dikubur, soalnya dua pertiga kerusakan kabel gara-gara jangkar dan kapal ikan.
+
+Kirim ke temen kamu yang masih ngira internet dari satelit, terus follow buat fakta dev berikutnya.

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stadion Bab 3</title>
+<style>
+  html, body { margin: 0; background: #0d0f14; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; background: #7cc4f0; }
+  #sky { position: absolute; inset: 0; }
+  #sun { position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%;
+         background: radial-gradient(circle, #fffbe0 0 22%, #ffd23f 38%, rgba(255,210,63,0.35) 52%, rgba(255,210,63,0) 70%); }
+  .cloud { position: absolute; left: 0; top: 0; height: 110px; border-radius: 70px; background: #fff; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+  .cloud::before { width: 46%; height: 150%; left: 14%; top: -62%; }
+  .cloud::after  { width: 34%; height: 120%; left: 50%; top: -42%; }
+  #punch { position: absolute; inset: 0; transform-origin: 540px 900px; }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ov, #rain { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  #bolt { position: absolute; inset: 0; background: #e8f0ff; opacity: 0; }
+  .cap { position: absolute; left: 80px; width: 870px; top: 1250px; text-align: center;
+         font: 900 66px/1.18 "Arial Black", "Arial", sans-serif; color: #fff;
+         -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+  .cap span { visibility: hidden; display: inline-block; margin: 0 0.12em; }
+  .cap .warn { color: #ffb21a; }
+  .cap .bad { color: #ff4a3d; }
+  .cap .good { color: #5dff7a; }
+  #ask { position: absolute; left: 80px; width: 870px; top: 520px; text-align: center;
+         font: 900 150px/1.05 "Arial Black", "Arial", sans-serif; color: #ffc70d;
+         -webkit-text-stroke: 18px #000; paint-order: stroke fill; transform: scale(0); }
+  #ctl { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; font: 13px system-ui; color: #ddd; }
+  #ctl input { width: 320px; }
+  .render #ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="sky">
+    <div id="sun"></div>
+    <div class="cloud" id="c0" style="width:300px"></div>
+    <div class="cloud" id="c1" style="width:240px"></div>
+    <div class="cloud" id="c2" style="width:360px"></div>
+    <div class="cloud" id="c3" style="width:420px"></div>
+  </div>
+  <div id="punch">
+    <img id="world" alt="">
+    <svg id="ov" viewBox="0 0 1080 1920"></svg>
+  </div>
+  <svg id="rain" viewBox="0 0 1080 1920"></svg>
+  <div id="bolt"></div>
+  <div id="flash"></div>
+  <div class="cap" id="cap1"><span>sampai</span><span class="warn">hujan</span><span class="warn">turun</span></div>
+  <div class="cap" id="cap2"><span>semua</span><span class="bad">basah</span><span class="bad">kuyup</span></div>
+  <div class="cap" id="cap3"><span>pasang</span><span>atap</span><span>di</span><span>atas</span><span>tiang</span></div>
+  <div class="cap" id="cap4"><span class="good">aman,</span><span class="good">kering</span></div>
+  <div class="cap" id="cap5"><span>eh,</span><span>ketutup</span><span class="bad">tiang</span></div>
+  <div class="cap" id="cap6"><span>yang</span><span>di</span><span>belakangnya</span><span class="bad">rugi</span></div>
+  <div id="ask">terus<br>gimana?</div>
+</div>
+<div id="ctl"><button id="play">▶</button><input id="scrub" type="range" min="0" max="16" step="0.0333" value="0"><span id="tc">0.00</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="anchors.js"></script>
+<script>
+(() => {
+  const FPS = 30, W = 1080, H = 1920, NFRAMES = 480, DURATION = NFRAMES / FPS;
+  const RENDER = new URLSearchParams(location.search).has('render');
+  if (RENDER) document.body.classList.add('render');
+  const A = window.ANCHORS ? window.ANCHORS.anchors : null;
+  const F = (f) => (f - 1) / FPS;                 // nomor frame Blender -> detik
+
+  const tl = gsap.timeline({ paused: true });
+  // caption per kata, sinkron ke VO (waktu kata dari Whisper, digeser VO_OFF detik)
+  const VO_OFF = 1.5;
+  function captionsAt(list, lastEnd) {
+    list.forEach(([id, times], j) => {
+      const spans = [...document.querySelectorAll('#' + id + ' span')];
+      const ts = times.map(t => t + VO_OFF);
+      const next = j + 1 < list.length ? list[j + 1][1][0] + VO_OFF - 0.1 : lastEnd;
+      const end = Math.max(next, ts[ts.length - 1] + 0.4);
+      spans.forEach((s, k) => {
+        tl.set(s, { visibility: 'visible' }, ts[k]);
+        tl.set(s, { visibility: 'hidden' }, Math.max(ts[k] + 0.2, end - (spans.length - 1 - k) * 2 / FPS));
+      });
+    });
+  }
+  captionsAt([["cap1",[0.09,0.54,0.99]],["cap2",[1.86,2.08,2.44]],["cap3",[3.7,4,4.26,4.39,4.64]],["cap4",[5.66,5.78]],["cap5",[6.9,7.7,8.23]],["cap6",[9.04,9.37,9.43,10.05]]], 12.5);
+
+  const st = { rain: 0, splash: 0, cols: 0, block: 0, cross: 0 };
+
+  function caption(id, f0, f1) {
+    [...document.querySelectorAll('#' + id + ' span')].forEach((s, k) => {
+      tl.set(s, { visibility: 'visible' }, F(f0 + 4 * k));
+      tl.set(s, { visibility: 'hidden' }, F(f1 + 2 * k));
+    });
+  }
+
+  const SNAPS = [76, 161, 276, 401];
+  SNAPS.forEach(f => {
+    tl.fromTo('#flash', { opacity: 0.5 }, { opacity: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, F(f));
+    tl.fromTo('#punch', { scale: 1.05 }, { scale: 1, duration: 0.27, ease: 'power3.out', immediateRender: false }, F(f));
+  });
+
+  // petir saat hujan mulai
+  tl.fromTo('#bolt', { opacity: 0.85 }, { opacity: 0, duration: 0.12, ease: 'none', immediateRender: false }, F(20));
+  tl.fromTo('#bolt', { opacity: 0.6 }, { opacity: 0, duration: 0.25, ease: 'power2.out', immediateRender: false }, F(26));
+
+  // langit: cerah -> mendung
+  tl.fromTo('#stage', { backgroundColor: '#7cc4f0' }, { backgroundColor: '#5d6878', duration: 1.0, ease: 'power1.inOut', immediateRender: false }, F(20));
+  tl.fromTo('#sun', { opacity: 1 }, { opacity: 0, duration: 0.8, immediateRender: false }, F(20));
+  tl.fromTo('.cloud', { backgroundColor: '#ffffff' }, { backgroundColor: '#8b93a0', duration: 1.0, immediateRender: false }, F(20));
+
+  tl.to(st, { rain: 1, duration: 0.6, ease: 'power1.in' }, F(22));
+  tl.to(st, { splash: 1, duration: 0.3 }, F(84));
+  tl.to(st, { splash: 0, duration: 0.1 }, F(152));
+  tl.to(st, { cols: 1, duration: 0.2 }, F(170));
+  tl.to(st, { cols: 0, duration: 0.15 }, F(232));
+  tl.to(st, { block: 1, duration: 0.35, ease: 'back.out(2)' }, F(332));
+  tl.to(st, { cross: 1, duration: 0.25, ease: 'power3.out' }, F(346));
+  tl.to(st, { block: 0, cross: 0, duration: 0.1 }, F(394));
+
+  // judul tanya: pop, diam, keluar cepat
+  tl.set('#ask', { scale: 0 }, 0);
+  tl.to('#ask', { scale: 1.14, duration: 0.18, ease: 'power3.out' }, 12.6);
+  tl.to('#ask', { scale: 1, duration: 0.08, ease: 'power1.inOut' }, 12.6 + 0.18);
+  tl.to('#ask', { rotation: -3, duration: 0.3, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 12.9);
+  tl.to('#ask', { scale: 0, rotation: 0, duration: 0.07, ease: 'power3.in' }, F(472));
+
+  // ---------- langit & hujan (fungsi murni dari t) ----------
+  const sun = document.getElementById('sun');
+  const clouds = [['c0', 110, 18, 0], ['c1', 260, 26, 520], ['c2', 400, 12, 900], ['c3', 40, 9, 300]]
+    .map(([id, y, v, x0]) => ({ el: document.getElementById(id), y, v, x0 }));
+  function drawSky(t) {
+    sun.style.transform = `translate(${760 + Math.sin(t * 0.35) * 18}px, ${150 + Math.cos(t * 0.35) * 10}px)`;
+    for (const c of clouds) {
+      const span = W + 600, x = ((c.x0 + t * c.v) % span) - 420;
+      c.el.style.transform = `translate(${x}px, ${c.y + Math.sin(t * 0.8 + c.x0) * 6}px)`;
+    }
+  }
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(parent, tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  const rainSvg = document.getElementById('rain');
+  const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };   // acak deterministik
+  const DROPS = 170;
+  const drops = Array.from({ length: DROPS }, (_, k) => ({
+    e: el(rainSvg, 'line', { stroke: 'rgba(215,230,255,0.75)', 'stroke-width': 3 + hash(k + 9) * 3, 'stroke-linecap': 'round' }),
+    x: hash(k) * (W + 300) - 150, ph: hash(k + 3), v: 1700 + hash(k + 5) * 900, len: 50 + hash(k + 7) * 50,
+  }));
+  function drawRain(t) {
+    const r = st.rain;
+    drops.forEach((d, k) => {
+      const on = k / DROPS < r;
+      d.e.setAttribute('opacity', on ? 1 : 0);
+      if (!on) return;
+      const span = H + 200, y = ((d.ph * span + t * d.v) % span) - 100;
+      const x = d.x - y * 0.18;
+      d.e.setAttribute('x1', x); d.e.setAttribute('y1', y);
+      d.e.setAttribute('x2', x - d.len * 0.18); d.e.setAttribute('y2', y + d.len);
+    });
+  }
+
+  // ---------- anotasi yang menempel ke titik 3D ----------
+  const ov = document.getElementById('ov');
+  const splashes = Array.from({ length: 10 }, () => [0, 1, 2].map(() => el(ov, 'ellipse', { fill: 'none', stroke: '#bfe2ff', 'stroke-width': 6 })));
+  const colDots = Array.from({ length: 16 }, () => el(ov, 'circle', { fill: '#ffc70d', stroke: '#000', 'stroke-width': 5 }));
+  const blockRing = el(ov, 'circle', { fill: 'rgba(255,40,30,0.18)', stroke: '#ff2a1e', 'stroke-width': 10, 'stroke-dasharray': '22 12' });
+  const cross1 = el(ov, 'line', { stroke: '#ff2a1e', 'stroke-width': 22, 'stroke-linecap': 'round' });
+  const cross2 = el(ov, 'line', { stroke: '#ff2a1e', 'stroke-width': 22, 'stroke-linecap': 'round' });
+  [cross1, cross2].forEach(c => c.setAttribute('style', 'filter: drop-shadow(0 0 0 #000)'));
+
+  function P(name, i) { const a = A && A[name]; return a ? a[Math.min(a.length - 1, i)] : null; }
+  const show = (e, v) => e.setAttribute('opacity', v ? 1 : 0);
+  function drawOverlay(i, t) {
+    // percikan di kepala: 3 cincin per kepala, berulang tiap 0,6 s
+    for (let n = 0; n < 10; n++) {
+      const p = P('kepala' + n, i);
+      splashes[n].forEach((e, j) => {
+        const on = p && p[2] && st.splash > 0.01;
+        show(e, on); if (!on) return;
+        const ph = ((t + n * 0.17 + j * 0.2) % 0.6) / 0.6;
+        e.setAttribute('cx', p[0]); e.setAttribute('cy', p[1]);
+        e.setAttribute('rx', (10 + ph * 46) * st.splash); e.setAttribute('ry', (4 + ph * 16) * st.splash);
+        e.setAttribute('opacity', (1 - ph) * st.splash);
+      });
+    }
+    // titik di puncak tiang saat tiang naik
+    for (let k = 0; k < 16; k++) {
+      const p = P('tiang' + k, i), born = F(170 + k + 8);
+      const on = p && p[2] && st.cols > 0.01 && t >= born;
+      show(colDots[k], on); if (!on) continue;
+      const age = Math.min(1, (t - born) / 0.2);
+      colDots[k].setAttribute('cx', p[0]); colDots[k].setAttribute('cy', p[1]);
+      colDots[k].setAttribute('r', 16 * st.cols * (age < 1 ? 0.4 + age * 0.9 : 1 + Math.sin(t * 8 + k) * 0.1));
+    }
+    // tiang yang menghalangi
+    const c = P('tiang', i), b = st.block, x = st.cross;
+    const onB = c && c[2] && b > 0.01;
+    show(blockRing, onB);
+    if (onB) { blockRing.setAttribute('cx', c[0]); blockRing.setAttribute('cy', c[1]); blockRing.setAttribute('r', (150 + Math.sin(t * 7) * 10) * b); }
+    const onX = c && c[2] && x > 0.01;
+    show(cross1, onX); show(cross2, onX);
+    if (onX) {
+      const r = 95 * x;
+      cross1.setAttribute('x1', c[0] - r); cross1.setAttribute('y1', c[1] - r); cross1.setAttribute('x2', c[0] + r); cross1.setAttribute('y2', c[1] + r);
+      cross2.setAttribute('x1', c[0] + r); cross2.setAttribute('y1', c[1] - r); cross2.setAttribute('x2', c[0] - r); cross2.setAttribute('y2', c[1] + r);
+    }
+  }
+
+  // ---------- seek ----------
+  const img = document.getElementById('world');
+  const src = (i) => `frames/f_${String(i + 1).padStart(4, '0')}.png`;
+  let shown = -1;
+  async function seekTo(sec) {
+    const t = Math.max(0, Math.min(DURATION - 1 / FPS, sec));
+    const i = Math.min(NFRAMES - 1, Math.round(t * FPS));
+    tl.seek(t, false);
+    drawSky(t); drawRain(t); drawOverlay(i, t);
+    if (i !== shown) {
+      shown = i; img.src = src(i);
+      try { await img.decode(); } catch (e) { /* frame belum ada */ }
+    }
+  }
+  window.seekTo = seekTo;
+
+  const SFX = SNAPS.map(f => ({ t: F(f), file: 'sfx_whoosh.wav', vol: 0.15 })).concat([
+    { t: F(20), file: 'sfx_crack.wav', vol: 0.16 },
+    { t: F(86), file: 'sfx_splat.wav', vol: 0.14 }, { t: F(110), file: 'sfx_splat.wav', vol: 0.14 },
+    { t: F(178), file: 'sfx_tap.wav', vol: 0.14 }, { t: F(186), file: 'sfx_tap.wav', vol: 0.14 },
+    { t: F(246), file: 'sfx_success.wav', vol: 0.15 },
+    { t: F(332), file: 'sfx_bonk.wav', vol: 0.16 }, { t: F(346), file: 'sfx_glitch.wav', vol: 0.14 },
+    { t: 12.6, file: 'sfx_boing.wav', vol: 0.15 },
+  ]);
+
+  // ---------- preview ----------
+  const stage = document.getElementById('stage');
+  function fit() {
+    if (RENDER) { stage.style.transform = 'none'; return; }
+    stage.style.transform = `scale(${Math.min(innerWidth / W, (innerHeight - 50) / H)})`;
+  }
+  addEventListener('resize', fit); fit();
+  const scrub = document.getElementById('scrub'), tc = document.getElementById('tc'), btn = document.getElementById('play');
+  scrub.max = DURATION;
+  let playing = false, startWall = 0, startT = 0;
+  scrub.addEventListener('input', () => { playing = false; btn.textContent = '▶'; seekTo(+scrub.value); tc.textContent = (+scrub.value).toFixed(2); });
+  btn.addEventListener('click', () => { playing = !playing; btn.textContent = playing ? '❚❚' : '▶'; startWall = performance.now(); startT = +scrub.value; if (playing) loop(); });
+  function loop() {
+    if (!playing) return;
+    let t = startT + (performance.now() - startWall) / 1000;
+    if (t >= DURATION) { t = 0; startT = 0; startWall = performance.now(); }
+    scrub.value = t; tc.textContent = t.toFixed(2); seekTo(t);
+    requestAnimationFrame(loop);
+  }
+
+  seekTo(0).then(() => {
+    window.OPENER = { ready: true, DURATION, FPS, WIDTH: W, HEIGHT: H, SCENES: [], SFX, seek: seekTo };
+  });
+})();
+</script>
+<!-- CHANNEL:START -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>window.CHANNEL = {"rama":[[0,"kanan",380,"present"],[3.2,"kanan",380,"shocked"],[5.1,"kiri",380,"point"],[7.1,"kiri",380,"thumbs"],[8.3,"kanan",380,"shocked"],[12.5,"kanan",380,"present"]]};
+window.AUDIO_ENV = /*ENV*/[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.014,0.018,0.006,0,0.008,0.039,0.095,0.149,0.385,0.622,0.563,0.449,0.337,0.248,0.067,0.144,0.514,0.431,0.38,0.297,0.248,0.374,0.453,0.228,0.442,0.449,0.353,0.341,0.239,0.037,0.247,0.295,0.32,0.267,0.303,0.394,0.488,0.477,0.357,0.367,0.273,0.075,0.002,0.001,0,0,0,0,0,0,0.001,0.025,0.173,0.396,0.513,0.472,0.415,0.278,0.192,0.226,0.179,0.337,0.389,0.417,0.408,0.543,0.524,0.486,0.229,0.337,0.516,0.321,0.18,0.166,0.238,0.21,0.13,0.031,0.012,0.03,0.378,0.557,0.457,0.405,0.416,0.265,0.066,0.008,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0.004,0.242,0.465,0.463,0.426,0.344,0.302,0.198,0.163,0.369,0.299,0.169,0.141,0.096,0.049,0.009,0.002,0.045,0.638,0.585,0.361,0.192,0.156,0.452,0.535,0.261,0.195,0.309,0.457,0.187,0.031,0.391,0.385,0.085,0.137,0.394,0.447,0.377,0.049,0.255,0.226,0.126,0.144,0.035,0.004,0.187,0.322,0.327,0.307,0.236,0.12,0.08,0.074,0.043,0.013,0.005,0,0,0,0,0,0,0,0.009,0.113,0.392,0.607,0.571,0.681,0.617,0.571,0.33,0.142,0.097,0.053,0.015,0.015,0.03,0.002,0.059,0.361,0.345,0.379,0.36,0.398,0.334,0.199,0.148,0.122,0.067,0.01,0.002,0,0,0,0,0,0,0,0,0,0.022,0.362,0.711,0.596,0.35,0.177,0.1,0.055,0.025,0.008,0.003,0.001,0.002,0.001,0.1,0.342,0.246,0.042,0.382,0.375,0.065,0.049,0.703,0.672,0.438,0.452,0.507,0.43,0.392,0.487,0.476,0.418,0.229,0.23,0.375,0.025,0.176,0.502,0.243,0.034,0.358,0.297,0.047,0.039,0.005,0.048,0.379,0.492,0.704,0.617,0.436,0.192,0.103,0.083,0.042,0.011,0.006,0,0,0,0,0,0.005,0.166,0.422,0.672,0.64,0.534,0.546,0.911,0.703,0.594,0.608,0.426,0.36,0.684,0.585,0.272,0.385,0.597,0.311,0.017,0.022,0.178,0.33,0.721,0.504,0.235,0.346,0.624,0.632,0.327,0.04,0.181,0.363,0.287,0.322,0.33,0.37,0.382,0.283,0.483,0.485,0.226,0.166,0.136,0.251,0.158,0.067,0.013,0.011,0.008,0.005,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.137,0.508,0.695,0.555,0.232,0.173,0.196,0.473,0.507,0.427,0.433,0.457,0.392,0.423,0.555,0.473,0.343,0.088,0.023,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]/*ENV*/;</script>
+<script src="../channel.js"></script>
+<!-- CHANNEL:END -->
+</body>
+</html>

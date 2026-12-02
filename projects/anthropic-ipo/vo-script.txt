@@ -1,0 +1,31 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: Gen-Z Jakarta santai tapi jelas untuk awam; naik di scene 3-4, turun di 6-7. Target ± 60 detik, 9 scene.
+# Gaya: A Sinematik gelap (layar bursa neon hijau). Disetujui user 29 Nov 2026.
+# Cara baca: ANT = "a en te"; IPO = "ai pi o"; Nasdaq = "Nasdak"; Claude = "Klod"; Anthropic = "Entropik"; angka ditulis seperti diucapkan.
+# CTA: share + follow, tanpa kata kunci komentar (memori feedback-cta-share-follow). Bukan saran investasi.
+#
+# Sumber (status jujur 2 Des 2026): DIBACA LANGSUNG hanya artikel CNBC 18 Nov -> $83, $70-78, 980 juta lembar, $81,3 M, ANT.
+#   BELUM DIVERIFIKASI: buka $111,50, tertinggi $115,10, tutup $97,17, 24 Nov $81,91, valuasi $1,5 T, perbandingan SpaceX. Catatan lama di bawah:
+#   - harga IPO $83 (ditetapkan malam sebelumnya, di atas kisaran $70-$78); 980 juta lembar; dana $81,3 miliar
+#   - debut Nasdaq Kamis 19 Nov 2026, kode ANT; buka $111,50 (+34%); tertinggi $115,10; tutup $97,17 (+17,1%)
+#   - valuasi ± $1,1 T (saham beredar) s.d. $1,4-1,5 T terdilusi penuh; naskah: "sampai satu koma lima triliun"
+#   - Selasa 24 Nov 2026: tutup $81,91, pertama kali di bawah harga IPO; aksi jual saham teknologi dan AI (CNBC)
+#   - "IPO terbesar": penawaran dasar Anthropic $81,3 M > SpaceX $75 M, tapi SpaceX dengan overallotment $85,7 M -> naskah pakai "jajaran IPO terbesar"
+
+Perusahaan yang bikin AI yang kupakai buat bikin video ini, barusan masuk bursa saham. Namanya Entropik, pembuat Klod.
+
+Sembilan belas November, di bursa Nasdak. Kode sahamnya, a en te.
+
+Harganya dipatok delapan puluh tiga dolar per lembar. Itu di atas perkiraan awal, tujuh puluh sampai tujuh puluh delapan dolar.
+
+Begitu dibuka, langsung loncat ke seratus sebelas dolar lima puluh sen. Naik tiga puluh empat persen!
+
+Dana yang dikumpulkan delapan puluh satu koma tiga miliar dolar, masuk jajaran ai pi o terbesar sepanjang sejarah. Di harga ai pi o, valuasinya sekitar satu koma lima triliun dolar.
+
+Tapi euforianya nggak lama. Sore itu sahamnya ditutup di sembilan puluh tujuh dolar. Naiknya tinggal tujuh belas persen.
+
+Lima hari kemudian, a en te malah jatuh ke delapan puluh satu dolar. Di bawah harga ai pi o-nya sendiri.
+
+Penyebabnya, aksi jual saham teknologi dan AI. Investor mulai ragu sama biaya raksasa buat bikin model AI.
+
+Menurutmu, bakal naik lagi atau nggak? Share ke temanmu yang lagi belajar saham, dan follow buat update AI berikutnya.

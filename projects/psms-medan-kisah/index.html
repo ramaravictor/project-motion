@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSMS Medan · Daun Emas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* Template v2 (AGENTS.md v2). Kerangka tetap: kanvas, safe zone, header ramping, Rama voxel, lip-sync, panel cek.
+   Dunia visual (#world) dan teks scene (#copy) adalah PLACEHOLDER: ganti sesuai style brief Bang Motion.
+   Dari folder part (projects/<seri>/part-1/), ubah semua "../_shared/" menjadi "../../_shared/". */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0B0E14}
+
+/* ===== EDIT DI SINI: dunia / panggung visual =====
+   STYLE BRIEF A "Daun emas" (Mewah gelap × Sketsa vintage), lihat style-options/opsi-a.html
+   palet hijau tembakau #0E2A1C · emas #C9A24A / #E3C477 · krem #EFE6CF · font Cormorant Garamond + Cinzel
+   gerak latar §7c #7 debu emas naik · permukaan §7d d+f spotlight + grain · render §7e garis ukiran emas
+   benang merah: satu batang tembakau emas yang tumbuh sambil dipanjat kamera (#rig) */
+#world{position:absolute;inset:0;overflow:hidden;background:radial-gradient(62% 46% at 50% 44%,#1B4630 0%,#0E2A1C 48%,#06110B 100%)}
+#glow{position:absolute;left:0;top:0;width:1200px;height:1200px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.15),rgba(201,162,74,0) 65%)}
+#dust{position:absolute;inset:0}
+#dust i{position:absolute;left:0;top:0;border-radius:50%;background:#D9B865;filter:blur(1px)}
+#rig{position:absolute;left:0;top:0;width:1px;height:1px;transform-origin:0 0}
+#wsvg{position:absolute;left:-200px;top:-1800px;width:3200px;height:10600px;overflow:visible}
+.g{fill:none;stroke:#C9A24A;stroke-linecap:round;stroke-linejoin:round}
+.gl{fill:none;stroke:#E3C477;stroke-linecap:round;stroke-linejoin:round}
+.dr{stroke-dasharray:1;stroke-dashoffset:1}
+.phbox{position:absolute;box-sizing:border-box;padding:10px;border:3px solid #C9A24A;background:#0B2216;box-shadow:0 0 0 14px rgba(7,24,15,.92),0 0 0 16px rgba(201,162,74,.5),0 30px 60px rgba(0,0,0,.55)}
+.phbox img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.5) contrast(1.08) brightness(.9)}
+#grain{position:absolute;inset:-60px;filter:url(#grainF);opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 50%,transparent 55%,rgba(3,9,6,.7) 100%)}
+#copy .t{position:absolute;left:0;width:870px;color:#EFE6CF;font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1.02;letter-spacing:-.01em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+#copy .w{display:inline-block;white-space:nowrap}
+#copy .em{color:#E3C477;font-style:italic}
+#copy .lbl{position:absolute;left:0;width:870px;font:600 34px 'Cinzel',serif;letter-spacing:.08em;color:#C9A24A;white-space:nowrap}
+#copy .cr{position:absolute;left:0;width:870px;font:italic 500 30px 'Cormorant Garamond',serif;color:rgba(239,230,207,.75);white-space:nowrap}
+#copy .ghost{position:absolute;left:0;width:870px;text-align:center;font:500 260px/1 'Cormorant Garamond',serif;color:rgba(227,196,119,.24)}
+#copy .count{position:absolute;left:0;width:870px;text-align:center;font:600 280px/1 'Cormorant Garamond',serif;color:#E3C477;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+#copy .daterow,#copy .cta{position:absolute;left:0;width:870px;text-align:center}
+#copy .daterow span{display:inline-block;padding:16px 34px;border:2px solid #C9A24A;background:rgba(7,24,15,.92);font:600 50px 'Cinzel',serif;letter-spacing:.08em;color:#EFE6CF;white-space:nowrap}
+#copy .card{position:absolute;width:410px;height:190px;padding:30px 26px;background:rgba(7,24,15,.94);border:2px solid #C9A24A;box-shadow:inset 0 0 0 7px rgba(7,24,15,.94),inset 0 0 0 8.5px rgba(201,162,74,.45),0 18px 40px rgba(0,0,0,.45)}
+#copy .card .nm{font:600 46px/1.05 'Cormorant Garamond',serif;color:#EFE6CF;white-space:nowrap}
+#copy .card .cl{margin-top:14px;font:italic 500 38px/1 'Cormorant Garamond',serif;color:#E3C477;white-space:nowrap}
+#copy .rapw{position:absolute;left:0;font:italic 500 76px/1.05 'Cormorant Garamond',serif;color:#E3C477;white-space:nowrap}
+#copy .ctab{display:inline-block;padding:22px 38px;border:2px solid #C9A24A;background:rgba(7,24,15,.92)}
+#copy .c1{display:block;font:600 46px/1.15 'Cormorant Garamond',serif;color:#EFE6CF;white-space:nowrap}
+#copy .c2{display:block;margin-top:8px;font:italic 500 42px/1.1 'Cormorant Garamond',serif;color:#E3C477;white-space:nowrap}
+#logo{position:absolute;left:720px;top:380px;width:140px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5))}
+/* ===== akhir bagian EDIT ===== */
+
+/* safe zone: top 180, left 80, right 130, bottom 450 */
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+/* header: kiri & kanan sama-sama 80px dari tepi layar (x 80–1000), logo & pill sejajar tengah */
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+/* logo RSR menggantikan judul/topik video; boleh menonjol ke atas melewati batas header */
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(7,24,15,.55);border:1.5px solid rgba(201,162,74,.4)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle img{width:28px;height:28px;display:block}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+/* Rama voxel: kanvas 580px, diskalakan per scene */
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama canvas{display:block;width:580px;height:580px}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+/* preview: kontrol & panel cek (disembunyikan saat ?render=1) */
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+    <div id="world">
+    <svg width="0" height="0" style="position:absolute"><filter id="grainF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+    <div id="glow"></div><div id="dust"></div>
+    <div id="rig">
+      <svg id="wsvg" viewBox="-200 -1800 3200 10600"></svg>
+      <div id="ph1" class="phbox" style="left:1950px;top:210px;width:900px;height:519px"><img src="assets/pon-1953-stadion.jpg" alt=""></div>
+      <div id="ph2" class="phbox" style="left:2550px;top:526px;width:300px;height:388px"><img src="assets/teladan-1969.jpg" alt=""></div>
+    </div>
+    <div id="grain"></div><div id="vig"></div>
+  </div>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy"></div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q);
+
+  /* ===================== EDIT DI SINI ===================== */
+  // Tahap 3: t0/t1 = titik tengah jeda VO (envelope.mjs, 24 Nov 2026). Beat visual dicocokkan ke waktu kata whisper.
+  // Semua beat visual di timeline ditulis relatif ke t0/t1 scene, jadi cukup ubah angka di sini.
+  const DURATION = 69.1;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 4.90,  rama: { pos: 'sembunyi' } },                                   // hook: lahir dari enam
+    { id: 's02', t0: 4.90, t1: 13.07, rama: { pos: 'kanan', size: 380, pose: 'present' } },          // klub amatir, belum ada wadah
+    { id: 's03', t0: 13.07, t1: 19.06, rama: { pos: 'kanan', size: 380, pose: 'point', look: -1 } },  // 21 April 1950
+    { id: 's04', t0: 19.06, t1: 27.55, rama: { pos: 'kiri', size: 360, pose: 'point' } },             // enam tokoh, enam klub
+    { id: 's05', t0: 27.55, t1: 32.84, rama: { pos: 'kiri', size: 360, pose: 'present' } },           // 23 klub
+    { id: 's06', t0: 32.84, t1: 40.59, rama: { pos: 'kiri', size: 360, pose: 'point', look: 0.8 } },  // enam helai daun
+    { id: 's07', t0: 40.59, t1: 49.39, rama: { pos: 'sembunyi' } },                                   // Stadion Teladan 1953
+    { id: 's08', t0: 49.39, t1: 61.35, rama: { pos: 'kanan', size: 400, pose: 'shocked' } },          // The Killer, rap-rap
+    { id: 's09', t0: 61.35, t1: 69.10, rama: { pos: 'tengah', size: 500, pose: 'thumbs' } },          // penutup + CTA
+  ];
+  const SFX = [];   // diisi di bawah, relatif ke t0 scene
+  /* =================== akhir bagian EDIT =================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0,0,0.013,0.123,0.277,0.582,0.435,0.492,0.724,0.744,0.433,0.418,0.706,0.949,0.982,0.74,0.298,0.265,0.212,0.159,0.091,0.018,0.004,0.001,0,0,0,0,0,0.001,0.001,0.001,0,0.002,0.033,0.053,0.322,0.322,0.691,0.67,0.097,0.013,0.004,0.478,0.908,0.956,0.746,0.145,0.018,0.007,0.002,0.001,0.126,0.325,0.736,0.642,0.397,0.39,0.559,0.663,0.75,0.328,0.251,0.433,0.612,0.477,0.306,0.388,0.516,0.702,0.672,0.364,0.349,0.458,0.383,0.062,0.155,0.735,0.735,0.373,0.37,0.464,0.9,0.761,0.67,0.653,0.266,0.162,0.173,0.464,0.311,0.024,0.033,0.31,0.142,0.025,0.34,0.609,0.474,0.198,0.155,0.035,0.067,0.558,0.272,0.285,0.236,0.034,0.388,0.359,0.036,0.131,0.561,0.305,0.55,0.793,0.351,0.342,0.115,0.121,0.096,0.166,0.213,0.492,0.551,0.287,0.08,0.029,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.01,0.149,0.545,0.749,0.852,0.857,0.758,0.822,0.802,0.756,0.452,0.036,0.009,0.002,0.001,0,0,0,0,0,0.001,0.001,0.002,0.002,0.039,0.15,0.486,0.685,0.617,0.385,0.369,0.881,0.799,0.683,0.603,0.117,0.09,0.379,0.355,0.383,0.592,0.366,0.354,0.627,0.808,0.579,0.473,0.578,0.461,0.022,0.007,0.107,0.58,0.602,0.085,0.104,0.323,0.639,0.477,0.299,0.585,0.692,0.414,0.026,0.007,0.21,0.388,0.383,0.133,0.091,0.026,0.004,0.001,0.001,0.001,0.001,0.001,0.001,0.002,0.002,0.109,0.57,0.527,0.186,0.212,0.212,0.359,0.235,0.357,0.475,0.663,0.287,0.154,0.192,0.212,0.329,0.264,0.327,0.355,0.359,0.26,0.383,0.521,0.333,0.206,0.02,0.09,0.57,0.493,0.303,0.289,0.369,0.293,0.322,0.305,0.064,0.027,0.611,0.497,0.083,0.08,0.064,0.138,0.17,0.096,0.087,0.077,0.223,0.27,0.287,0.529,0.723,0.917,0.559,0.552,0.493,0.317,0.115,0.012,0.002,0.001,0,0,0,0,0,0,0.001,0.002,0.003,0.007,0.432,0.507,0.037,0.432,0.671,0.509,0.582,0.696,0.905,0.688,0.483,0.198,0.341,0.614,0.723,0.325,0.769,0.914,0.205,0.137,0.309,0.467,0.057,0.01,0.331,0.472,0.512,0.705,0.867,0.809,0.478,0.261,0.283,0.835,0.823,0.299,0.111,0.177,0.361,0.408,0.193,0.16,0.157,0.165,0.166,0.275,0.387,0.242,0.034,0.005,0.18,0.311,0.094,0.011,0.081,0.381,0.574,0.254,0.11,0.079,0.028,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.091,0.487,0.809,0.711,0.799,0.923,0.589,0.068,0.431,0.907,0.775,0.33,0.311,0.702,0.974,0.985,0.746,0.428,0.497,0.814,1,0.815,0.376,0.037,0.042,0.435,0.575,0.638,0.441,0.133,0.1,0.433,0.662,0.325,0.019,0.006,0.156,0.37,0.316,0.088,0.01,0.446,0.842,0.724,0.055,0.01,0.003,0.001,0.049,0.408,0.521,0.754,0.779,0.748,0.645,0.532,0.158,0.075,0.092,0.182,0.293,0.277,0.423,0.706,0.572,0.351,0.345,0.375,0.55,0.779,0.28,0.116,0.054,0.134,0.265,0.201,0.236,0.392,0.456,0.176,0.023,0.01,0.218,0.467,0.623,0.655,0.914,0.639,0.494,0.271,0.023,0.007,0.001,0,0,0,0,0,0.001,0.002,0.005,0.691,0.835,0.547,0.12,0.292,0.695,0.514,0.144,0.15,0.045,0.196,0.374,0.268,0.134,0.07,0.344,0.287,0.118,0.166,0.123,0.207,0.458,0.461,0.251,0.208,0.048,0.491,0.704,0.751,0.638,0.444,0.6,0.701,0.474,0.347,0.408,0.598,0.818,0.877,1,0.451,0.7,0.403,0.142,0.022,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.294,0.31,0.396,0.516,0.902,0.824,0.384,0.293,0.792,0.902,0.332,0.168,0.137,0.348,0.473,0.416,0.274,0.353,0.799,0.58,0.446,0.235,0.019,0.716,0.752,0.106,0.011,0.224,0.88,0.572,0.433,0.411,0.722,0.784,0.516,0.471,0.263,0.155,0.169,0.244,0.643,0.44,0.334,0.221,0.032,0.069,0.323,0.592,0.614,0.216,0.013,0.004,0.001,0.001,0,0,0,0,0.001,0,0,0.095,0.585,0.559,0.364,0.541,0.637,0.442,0.432,0.599,0.547,0.234,0.238,0.617,0.977,1,0.924,0.502,0.753,0.962,0.938,0.966,0.983,1,0.903,0.361,0.381,0.672,0.698,0.557,0.281,0.222,0.531,0.865,0.665,0.114,0.01,0.014,0.361,0.557,0.564,0.546,0.309,0.349,0.385,0.73,0.829,0.837,0.817,0.795,0.836,0.835,0.728,0.287,0.135,0.17,0.12,0.295,0.362,0.485,0.649,0.604,0.562,0.318,0.323,0.469,0.633,0.342,0.263,0.084,0.119,0.197,0.387,0.391,0.631,0.438,0.122,0.116,0.467,0.73,0.815,0.803,0.785,0.707,0.357,0.403,0.047,0.006,0.002,0.359,0.581,0.363,0.194,0.356,0.573,0.289,0.238,0.18,0.136,0.232,0.599,0.644,0.394,0.327,0.473,0.539,0.604,0.308,0.124,0.135,0.132,0.068,0.065,0.178,0.516,0.506,0.091,0.018,0.005,0.088,0.409,0.191,0.042,0.006,0.14,0.283,0.139,0.125,0.175,0.241,0.684,0.709,0.632,0.234,0.262,0.492,0.518,0.286,0.437,0.707,0.471,0.235,0.109,0.055,0.431,0.501,0.323,0.229,0.432,0.729,0.703,0.27,0.145,0.192,0.143,0.426,0.336,0.253,0.202,0.147,0.054,0.011,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.021,0.214,0.536,0.642,0.67,0.375,0.023,0.101,0.821,0.864,0.891,0.574,0.032,0.008,0.18,0.423,0.417,0.371,0.484,0.509,0.345,0.257,0.384,0.818,0.83,0.951,0.457,0.437,0.438,0.392,0.622,0.383,0.406,0.582,0.446,0.241,0.178,0.028,0.037,0.69,0.869,0.992,0.847,0.433,0.373,0.706,0.759,0.747,0.708,0.191,0.021,0.06,0.374,0.443,0.412,0.14,0.012,0.063,0.398,0.232,0.158,0.158,0.578,0.766,0.743,0.235,0.017,0.005,0.002,0.096,0.66,0.832,0.605,0.048,0.012,0.003,0.001,0.001,0,0,0,0,0.004,0.4,0.428,0.421,0.15,0.44,0.582,0.038,0.125,0.345,0.848,0.532,0.398,0.329,0.888,1,1,0.578,0.474,0.759,0.562,0.604,0.476,0.526,0.785,0.321,0.34,0.477,0.169,0.139,0.236,0.426,0.469,0.246,0.018,0.004,0.163,0.286,0.277,0.204,0.098,0.025,0.002,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.003,0.1,0.407,0.427,0.28,0.46,0.826,0.766,0.796,0.768,0.605,0.553,0.59,0.721,0.857,0.521,0.305,0.337,0.365,0.539,0.663,0.592,0.37,0.214,0.504,0.6,0.38,0.755,0.64,0.428,0.399,0.518,0.365,0.457,0.568,0.102,0.038,0.353,0.396,0.373,0.752,0.266,0.018,0.056,0.643,0.622,0.43,0.342,0.608,0.822,0.742,0.623,0.707,0.73,0.827,0.539,0.538,0.475,0.413,0.226,0.034,0.032,0.119,0.468,0.316,0.244,0.412,0.58,0.363,0.174,0.022,0.003,0.001,0.079,0.206,0.284,0.309,0.308,0.483,0.854,0.676,0.358,0.351,0.325,0.293,0.14,0.025,0.009,0.034,0.102,0.27,0.438,0.481,0.648,0.539,0.527,0.462,0.256,0.443,0.835,0.938,0.815,0.603,0.568,0.523,0.31,0.161,0.184,0.14,0.053,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0.001,0,0.001,0.086,0.354,0.908,0.958,0.88,0.534,0.545,0.683,0.763,0.141,0.015,0.124,0.556,0.5,0.419,0.488,0.56,0.435,0.419,0.753,0.514,0.029,0.017,0.197,0.376,0.549,0.472,0.403,0.352,0.37,0.496,0.474,0.133,0.134,0.209,0.228,0.568,0.584,0.2,0.372,0.594,0.379,0.202,0.137,0.18,0.377,0.27,0.198,0.064,0.046,0.178,0.39,0.488,0.066,0.011,0.016,0.191,0.299,0.328,0.269,0.22,0.183,0.043,0.045,0.303,0.281,0.092,0.122,0.148,0.168,0.161,0.103,0.047,0.012,0.001,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.005,0.522,0.658,0.293,0.156,0.468,0.756,0.599,0.543,0.306,0.156,0.098,0.289,0.373,0.282,0.391,0.555,0.482,0.338,0.365,0.477,0.806,0.609,0.122,0.085,0.046,0.297,0.322,0.275,0.332,0.422,0.194,0.032,0.135,0.273,0.328,0.154,0.016,0.062,0.355,0.223,0.184,0.288,0.711,0.845,0.707,0.386,0.031,0.006,0.002,0.001,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.001,0.037,0.102,0.011,0.211,0.834,0.814,0.42,0.358,0.863,0.826,0.792,0.489,0.328,0.091,0.723,0.764,0.622,0.758,0.817,0.725,0.355,0.511,1,0.889,0.508,0.478,0.175,0.122,0.077,0.378,0.527,0.617,0.166,0.166,0.117,0.593,0.746,0.634,0.54,0.265,0.369,0.528,0.302,0.335,0.797,0.828,0.667,0.372,0.361,0.505,0.585,0.401,0.241,0.223,0.285,0.2,0.111,0.439,0.027,0.009,0.002,0.161,0.725,0.485,0.288,0.235,0.167,0.231,0.08,0.008,0.078,0.496,0.432,0.26,0.159,0.527,0.738,0.787,0.738,0.493,0.16,0.045,0.005,0.001,0,0,0,0,0,0,0,0.058,0.215,0.695,0.94,0.466,0.444,0.217,0.171,0.109,0.497,0.705,0.58,0.4,0.258,0.025,0.588,0.745,0.718,0.491,0.118,0.138,0.091,0.051,0.027,0.316,0.617,0.636,0.42,0.671,0.435,0.333,0.34,0.322,0.231,0.58,0.553,0.242,0.517,0.241,0.026,0.153,0.559,0.614,0.34,0.288,0.268,0.542,0.705,0.411,0.3,0.231,0.022,0.02,0.597,0.614,0.274,0.181,0.493,0.178,0.104,0.105,0.05,0.317,0.361,0.158,0.129,0.047,0.073,0.307,0.161,0.056,0.068,0.104,0.137,0.119,0.098,0.084,0.056,0.011,0.001,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.005,0.621,0.837,0.232,0.319,0.788,0.856,0.702,0.778,0.711,0.777,0.634,0.609,0.893,0.661,0.097,0.014,0.347,0.802,0.81,0.903,0.585,0.328,0.409,0.741,0.733,0.388,0.285,0.134,0.021,0.005,0.001,0,0,0,0,0,0,0,0.002,0.514,0.814,0.526,0.233,0.115,0.578,0.583,0.164,0.169,0.117,0.127,0.512,0.447,0.246,0.121,0.023,0.163,0.689,0.596,0.138,0.19,0.192,0.203,0.199,0.25,0.685,0.408,0.488,0.316,0.318,0.322,0.38,0.292,0.318,0.444,0.465,0.434,0.337,0.754,0.635,0.332,0.264,0.059,0.008,0.095,0.486,0.234,0.323,0.359,0.429,0.535,0.726,0.76,0.267,0.202,0.143,0.183,0.213,0.117,0.127,0.159,0.248,0.538,0.64,0.417,0.316,0.07,0.009,0.002,0,0,0,0,0.002,0.143,0.538,0.933,0.61,0.417,0.152,0.205,0.141,0.558,0.522,0.473,0.39,0.442,0.531,0.553,0.454,0.644,0.673,0.45,0.216,0.146,0.099,0.026,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0.003,0.28,0.849,1,1,0.695,1,0.803,0.189,0.203,0.744,0.578,0.052,0.145,0.885,0.846,0.824,0.948,0.593,0.418,0.615,0.588,0.439,0.343,0.271,0.467,0.751,0.715,0.588,0.12,0.253,0.619,0.367,0.324,0.47,0.417,0.033,0.051,0.059,0.419,0.492,0.504,0.649,0.676,0.573,0.127,0.088,0.021,0.007,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.126,0.731,0.859,1,0.941,0.961,0.495,0.516,0.752,0.71,0.572,0.465,0.444,0.646,0.534,0.455,0.639,0.258,0.152,0.172,0.421,0.399,0.636,0.601,0.054,0.083,0.334,0.704,0.639,0.647,0.744,0.095,0.012,0.141,0.442,0.58,0.707,0.327,0.262,0.733,0.663,0.074,0.013,0.003,0.001,0,0,0,0,0,0,0,0,0,0.002,0.144,0.458,0.353,0.4,0.354,0.745,0.895,0.795,0.447,0.105,0.145,0.123,0.068,0.006,0.095,0.243,0.104,0.011,0.003,0.223,0.915,0.723,0.065,0.012,0.014,0.125,0.204,0.452,0.449,0.039,0.025,0.713,0.621,0.056,0.009,0.044,0.641,0.377,0.024,0.055,0.351,0.075,0.045,0.223,0.016,0.04,0.573,0.241,0.019,0.006,0.125,0.26,0.415,0.17,0.114,0.16,0.32,0.434,0.098,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.078,0.5,0.492,0.469,0.72,0.498,0.405,0.246,0.02,0.11,0.552,0.798,0.546,0.055,0.012,0.003,0.001,0,0,0,0,0.001,0.005,0.025,0.123,0.166,0.191,0.221,0.134,0.7,0.674,0.11,0.268,0.51,0.359,0.513,0.634,0.536,0.47,0.451,0.454,0.122,0.021,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0,0.001,0.004,0.025,0.728,0.968,0.792,0.871,0.944,0.457,0.467,0.677,1,1,0.205,0.023,0.012,0.036,0.486,0.412,0.194,0.152,0.889,0.523,0.159,0.047,0.013,0.46,0.811,0.682,0.226,0.253,0.483,0.624,0.721,0.188,0.07,0.549,0.449,0.023,0.006,0.248,0.522,0.676,0.758,0.685,0.437,0.205,0.022,0.006,0.001,0,0,0,0,0,0.04,0.2,0.755,0.844,0.56,0.469,0.076,0.359,0.857,0.879,0.743,0.725,0.72,0.279,0.202,0.133,0.167,0.242,0.571,0.254,0.147,0.491,0.598,0.369,0.544,0.478,0.262,0.329,0.637,0.37,0.075,0.017,0.248,0.629,0.757,0.185,0.028,0.063,0.207,0.318,0.75,0.733,0.472,0.346,0.579,0.688,0.706,0.688,0.528,0.27,0.267,0.275,0.473,0.534,0.46,0.417,0.386,0.285,0.441,0.25,0.023,0.088,0.211,0.248,0.375,0.196,0.019,0.516,0.525,0.078,0.016,0.163,0.404,0.222,0.065,0.038,0.01,0.001,0,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- dunia: batang tembakau emas yang tumbuh sambil dipanjat kamera ----------
+  const A = SCENES.map(s => s.t0), E = SCENES.map(s => s.t1);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const eOut = u => 1 - Math.pow(1 - u, 3), eIO = u => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  const backOut = u => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2); };
+  let svg = '';
+  // batang (digambar ulang tiap frame mengikuti kamera)
+  svg += `<path id="stem" class="g dr" pathLength="1" stroke-width="5" d="M540,7950 L540,300"/>`;
+  svg += `<path id="stem2" class="g dr" pathLength="1" stroke-width="1.6" opacity=".55" d="M557,7950 L557,300"/>`;
+  // s01: tanah, enam benih, enam akar menyatu jadi satu batang
+  svg += `<path class="g" stroke-width="2" opacity=".5" d="M-200,8560 L1280,8560"/><path class="g" stroke-width="18" stroke-dasharray="2 15" opacity=".2" d="M-200,8586 L1280,8586"/>`;
+  [170, 320, 470, 610, 760, 910].forEach(x => {
+    svg += `<path class="g dr root" pathLength="1" stroke-width="3" d="M${x},8446 C${x},8240 540,8170 540,7950"/>`;
+    svg += `<g transform="translate(${x},8480)"><g class="seedI"><circle r="34" class="g" stroke-width="4"/><circle r="22" class="g" stroke-width="1.5" opacity=".7"/><circle r="6" fill="#E3C477"/></g></g>`; });
+  // s02: lencana klub amatir yang tercerai + lingkar "wadah" yang masih kosong
+  const SH = [[150,700],[330,650],[530,720],[720,660],[895,735],[230,905],[430,880],[640,915],[850,890],[145,1110],[345,1130],[560,1090],[770,1150],[460,1310]];
+  const MOTIF = ['<path class="g" stroke-width="3" d="M0,-44 L0,52"/>', '<path class="g" stroke-width="3" d="M-40,-8 L40,-8 M-40,10 L40,10"/>',
+    '<circle r="16" class="g" stroke-width="3"/>', '<path class="g" stroke-width="3" d="M-36,-40 L36,36"/>', '<path class="g" stroke-width="3" d="M-30,0 L0,-26 L30,0 M-30,24 L0,-2 L30,24"/>'];
+  SH.forEach(([x, y], i) => { svg += `<g transform="translate(${x},${y + 5640})"><g class="shF"><g class="shI"><path class="g" stroke-width="3.5" fill="rgba(201,162,74,.06)" d="M-48,-56 L48,-56 L48,4 C48,40 18,58 0,66 C-18,58 -48,40 -48,4 Z"/>${MOTIF[i % 5]}</g></g></g>`; });
+  svg += `<circle id="wadah" cx="540" cy="6620" r="430" class="g" stroke-width="3" stroke-dasharray="10 16" opacity="0"/>`;
+  // s03: cincin waktu + jarum yang berhenti di 1950
+  let ticks = ''; for (let k = 0; k < 60; k++) { const a = k / 60 * Math.PI * 2, r1 = 312, r2 = k % 5 ? 330 : 350;
+    ticks += `M${(540 + r1 * Math.sin(a)).toFixed(1)},${(5050 - r1 * Math.cos(a)).toFixed(1)} L${(540 + r2 * Math.sin(a)).toFixed(1)},${(5050 - r2 * Math.cos(a)).toFixed(1)} `; }
+  svg += `<circle id="ring1" class="g dr" pathLength="1" stroke-width="4" cx="540" cy="5050" r="300"/><circle id="ring2" class="g dr" pathLength="1" stroke-width="1.5" cx="540" cy="5050" r="280" opacity=".7"/><path id="ticks" class="g dr" pathLength="1" stroke-width="2.5" d="${ticks}"/>`;
+  svg += `<g id="needle" opacity="0"><path class="gl" stroke-width="4" d="M540,5070 L540,4800"/><circle cx="540" cy="5050" r="14" fill="#E3C477"/></g>`;
+  // s04: simpul + enam cabang ke kartu tokoh
+  const CARD_C = [[295,3015],[735,3015],[295,3235],[735,3235],[295,3455],[735,3455]];
+  CARD_C.forEach(([x, y]) => { svg += `<path class="g dr branch" pathLength="1" stroke-width="3" d="M540,3235 Q${(540 + x) / 2},${y - 90} ${x},${y}"/>`; });
+  svg += `<circle id="hubR" class="g dr" pathLength="1" stroke-width="2" cx="540" cy="3235" r="46"/><g transform="translate(540,3235)"><circle id="hub" r="20" fill="#E3C477"/></g>`;
+  // s05: 23 cincin klub mengelilingi satu wadah
+  svg += `<circle id="c5a" class="g dr" pathLength="1" stroke-width="4" cx="540" cy="1950" r="70"/><circle id="c5b" class="g dr" pathLength="1" stroke-width="1.5" cx="540" cy="1950" r="54"/>`;
+  for (let k = 0; k < 23; k++) svg += `<g class="r23" opacity="0"><circle r="30" class="g" stroke-width="3"/><circle r="8" fill="#C9A24A"/></g>`;
+  // s06: enam helai daun (3 pasang) + kuncup, seperti tanaman di lambang
+  const LEAF = 'M0,0 C50,-62 170,-92 290,-40 C200,30 80,40 0,0 Z';
+  let veins = 'M0,0 C100,-22 190,-32 288,-40 '; [70, 130, 190].forEach(a => { const m = -0.14 * a; veins += `M${a},${m.toFixed(1)} L${a + 42},${(m - 36).toFixed(1)} M${a},${m.toFixed(1)} L${a + 32},${(m + 22).toFixed(1)} `; });
+  const LEAVES = []; [[840, 1], [660, 0.88], [480, 0.76]].forEach(([y, s]) => [-1, 1].forEach(side => LEAVES.push({ y, s, side })));
+  LEAVES.forEach(L => { const tf = `translate(540,${L.y}) scale(${L.side * L.s},${L.s}) rotate(-18)`;
+    svg += `<g class="leafS" data-y="${L.y}"><g transform="${tf}"><path class="leafFill" d="${LEAF}" fill="#C9A24A" stroke="none" opacity="0"/><path class="g dr leafO" pathLength="1" stroke-width="${(4 / L.s).toFixed(2)}" d="${LEAF}"/><path class="g dr leafV" pathLength="1" stroke-width="${(2 / L.s).toFixed(2)}" opacity=".85" d="${veins}"/></g></g>`; });
+  svg += `<path id="budF" d="M540,300 C506,270 512,214 540,176 C568,214 574,270 540,300 Z" fill="#E3C477" opacity="0"/><path id="bud" class="g dr" pathLength="1" stroke-width="4" d="M540,300 C506,270 512,214 540,176 C568,214 574,270 540,300 Z M540,300 L540,214 M522,250 L540,232 L558,250"/>`;
+  // s08: bola dunia berputar → busur ke Medan
+  const GX = 2250, GY = -1180, GR = 210, PX = 2650, PY = -1000;
+  let gl = `<circle class="g" stroke-width="4" cx="${GX}" cy="${GY}" r="${GR}" fill="rgba(201,162,74,.05)"/>`;
+  for (let k = 0; k < 6; k++) gl += `<ellipse class="g mer" stroke-width="1.8" cx="${GX}" cy="${GY}" rx="${GR}" ry="${GR}" opacity=".75"/>`;
+  [-120, -60, 0, 60, 120].forEach(dy => { gl += `<ellipse class="g" stroke-width="1.5" cx="${GX}" cy="${GY + dy}" rx="${Math.sqrt(GR * GR - dy * dy).toFixed(1)}" ry="${(14 * Math.sqrt(1 - dy * dy / (GR * GR))).toFixed(1)}" opacity=".6"/>`; });
+  svg += `<g><g id="globeI">${gl}</g></g>`;
+  [-50, -10, 30, 70].forEach(deg => { const a = deg * Math.PI / 180, x1 = GX + GR * Math.cos(a), y1 = GY + GR * Math.sin(a);
+    svg += `<path class="gl dr arc" pathLength="1" stroke-width="3" d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${((x1 + PX) / 2).toFixed(1)},${(Math.min(y1, PY) - 200).toFixed(1)} ${PX},${PY}"/>`; });
+  let rays = ''; for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; rays += `M${(56 * Math.cos(a)).toFixed(1)},${(56 * Math.sin(a)).toFixed(1)} L${(92 * Math.cos(a)).toFixed(1)},${(92 * Math.sin(a)).toFixed(1)} `; }
+  svg += `<g transform="translate(${PX},${PY})"><g id="pinI" opacity="0"><circle r="44" class="g" stroke-width="3"/><circle r="24" fill="#E3C477"/><path class="gl" stroke-width="4" d="${rays}"/></g></g>`;
+  $('#wsvg').innerHTML = svg;
+
+  // debu emas naik (deterministik dari t)
+  const DUST = [];
+  for (let i = 0; i < 36; i++) { const e = document.createElement('i'), sz = 3 + (i % 3) * 2;
+    e.style.width = e.style.height = sz + 'px'; e.style.opacity = (0.12 + ((i * 7) % 10) / 45).toFixed(2); $('#dust').appendChild(e);
+    DUST.push({ e, x: (i * 263) % 1080, y: (i * 571) % 2100, v: 16 + ((i * 7) % 5) * 6, p: i * 1.7 }); }
+
+  // ---------- kamera: keyframe eksplisit, dihitung murni dari t ----------
+  const H = [{x:540,y:8200,z:1},{x:540,y:6600,z:1},{x:540,y:5000,z:1},{x:540,y:3400,z:1},{x:540,y:1950,z:1},{x:540,y:500,z:1},{x:2400,y:500,z:1},{x:2400,y:-1100,z:1},{x:540,y:560,z:0.86}];
+  const TR = [null, { k: 'glide' }, { k: 'push', P: {x:540,y:6150,z:1.9}, Q: {x:540,y:5380,z:1.6} }, { k: 'glide' }, { k: 'glide' },
+    { k: 'glide', d: 1.25 }, { k: 'push', P: {x:770,y:420,z:3.2}, Q: {x:2400,y:540,z:1.5} }, { k: 'glide' }, { k: 'glide', d: 1.5 }];
+  const EASE = { lin: u => u, in: u => u * u * u, out: eOut, inout: eIO, step: u => (u >= 1 ? 1 : 0) };
+  const K = [], key = (t, p, e) => K.push({ t, x: p.x, y: p.y, z: p.z, e });
+  key(0, {x:540,y:8430,z:1.45}, 'lin'); key(1.1, H[0], 'out');
+  SCENES.forEach((s, i) => { if (!i) return; const b = s.t0, tr = TR[i], pb = { ...H[i - 1], z: H[i - 1].z * 1.03 };
+    if (tr.k === 'glide') { key(b - 0.35, pb, 'lin'); key(b - 0.35 + (tr.d || 1.1), H[i], 'inout'); }
+    else { key(b - 0.9, pb, 'lin'); key(b - 0.001, tr.P, 'in'); key(b, tr.Q, 'step'); key(b + 1.1, H[i], 'out'); } });
+  key(DURATION, { ...H[8], z: H[8].z * 1.03 }, 'lin');
+  function camAt(t) {
+    if (t <= K[0].t) return K[0];
+    for (let j = 1; j < K.length; j++) { const b = K[j]; if (t < b.t) { const a = K[j - 1], w = EASE[b.e]((t - a.t) / (b.t - a.t));
+      return { x: a.x + (b.x - a.x) * w, y: a.y + (b.y - a.y) * w, z: a.z + (b.z - a.z) * w }; } }
+    return K[K.length - 1];
+  }
+
+  const rig = $('#rig'), stem = $('#stem'), stem2 = $('#stem2'), grain = $('#grain'), glow = $('#glow'), needle = $('#needle'), ph1 = $('#ph1');
+  const shF = [...document.querySelectorAll('.shF')], r23 = [...document.querySelectorAll('.r23')], mer = [...document.querySelectorAll('.mer')], leafS = [...document.querySelectorAll('.leafS')];
+  let cnt = null;
+  function worldTick(t) {
+    const c = camAt(t);
+    rig.style.transform = `translate(${(540 - c.x * c.z).toFixed(2)}px,${(960 - c.y * c.z).toFixed(2)}px) scale(${c.z.toFixed(4)})`;
+    const tip = t >= A[5] + 1.4 ? 300 : clamp(c.y - 380, 300, 7950), off = ((tip - 300) / 7650).toFixed(4);
+    stem.style.strokeDashoffset = off; stem2.style.strokeDashoffset = off;
+    DUST.forEach(d => { const y = ((d.y - t * d.v) % 2100 + 2100) % 2100 - 90, x = d.x + Math.sin(t * 0.6 + d.p) * 14;
+      d.e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; });
+    const k = Math.floor(t * 12); grain.style.transform = `translate(${(k * 37) % 60 - 30}px,${(k * 61) % 60 - 30}px)`;
+    glow.style.transform = `translate(${(-60 + Math.sin(t * 0.21) * 140).toFixed(1)}px,${(260 + Math.sin(t * 0.17) * 180).toFixed(1)}px)`;
+    shF.forEach((g, i) => g.setAttribute('transform', `translate(0,${(Math.sin(t * 1.5 + i * 1.3) * 14).toFixed(2)}) rotate(${(Math.sin(t * 1.1 + i * 0.7) * 3).toFixed(2)})`));
+    const pn = clamp((t - (A[2] + 0.8)) / 1.6, 0, 1);
+    needle.setAttribute('transform', `rotate(${(-330 * (1 - eOut(pn)) + Math.sin(t * 2.4) * 1.5).toFixed(2)} 540 5050)`);
+    const cl = eIO(clamp((t - (E[4] - 1.0)) / 0.8, 0, 1)); let n = 0;
+    r23.forEach((g, i) => { const p = clamp((t - (A[4] + 0.9) - i * 0.1) / 0.35, 0, 1); if (p > 0.5) n++;
+      const a = i / 23 * Math.PI * 2 - Math.PI / 2, r = 370 * (1 - cl), s = p ? backOut(p) * (1 - cl * 0.6) : 0;
+      g.setAttribute('transform', `translate(${(540 + r * Math.cos(a)).toFixed(1)},${(1950 + r * Math.sin(a)).toFixed(1)}) scale(${s.toFixed(3)})`);
+      g.setAttribute('opacity', (p * (1 - cl)).toFixed(3)); });
+    if (cnt) cnt.textContent = String(n);
+    mer.forEach((m, i) => m.setAttribute('rx', (GR * Math.abs(Math.cos(t * 0.7 + i * Math.PI / 6))).toFixed(1)));
+    leafS.forEach((g, i) => g.setAttribute('transform', `rotate(${(Math.sin(t * 1.3 + i * 0.9) * 2.2).toFixed(2)} 540 ${g.dataset.y})`));
+    const pw = eIO(clamp((t - (A[6] + 0.2)) / 1.1, 0, 1)); ph1.style.clipPath = `inset(-60px ${((1 - pw) * 100).toFixed(2)}% -60px -60px)`;
+  }
+
+  // ---------- teks & beat (satu timeline GSAP) ----------
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  const copy = $('#copy');
+  const W = s => { let on = false; return s.split(' ').map(w => { if (w.startsWith('*')) on = true; const em = on; if (/\*[,.]?$/.test(w)) on = false;
+    return `<span class="w${em ? ' em' : ''}">${w.replace(/\*/g, '')}</span>`; }).join(' '); };
+  function T(html, css, cls = 't') { const el = document.createElement('div'); el.className = cls; el.innerHTML = html; Object.assign(el.style, css); copy.appendChild(el); return el; }
+  const tgt = el => { const ws = el.querySelectorAll('.w'); return ws.length ? ws : [el]; };
+  function say(el, at, o = {}) { tl.fromTo(tgt(el), { opacity: 0, x: o.dx || 0, y: o.dy ?? 36, filter: `blur(${o.b || 12}px)` },
+    { opacity: 1, x: 0, y: 0, filter: 'blur(0px)', duration: o.d || 0.85, stagger: o.st ?? 0.07, ease: 'power4.out' }, at); }
+  function unsay(el, at) { tl.to(tgt(el), { opacity: 0, y: -26, filter: 'blur(10px)', duration: 0.38, stagger: 0.02, ease: 'power2.in' }, at); }
+  function pop(el, at, o = {}) { tl.fromTo(el, { opacity: 0, y: o.dy ?? 44, scale: o.s ?? 0.94, filter: 'blur(10px)' },
+    { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: o.d || 0.7, ease: o.e || 'power4.out' }, at); }
+  function out(el, at) { tl.to(el, { opacity: 0, y: -24, filter: 'blur(8px)', duration: 0.35, ease: 'power2.in' }, at); }
+  const draw = (el, at, d = 0.9, e = 'power2.inOut') => tl.fromTo(el, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: e }, at);
+  const sfx = (t, file, vol = 0.15) => SFX.push({ t: +t.toFixed(2), file, vol });
+  const exitAt = i => (TR[i + 1] && TR[i + 1].k === 'push' ? E[i] - 0.9 : E[i] - 0.45);
+  SCENES.forEach((s, i) => { if (i) sfx(TR[i].k === 'push' ? s.t0 - 0.9 : s.t0 - 0.35, 'sfx_whoosh.wav'); });
+
+  // s01 — enam benih, enam akar, satu batang
+  tl.fromTo('.seedI', { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.6, stagger: 0.1, ease: 'back.out(2)', transformOrigin: '50% 50%' }, 0.25);
+  document.querySelectorAll('.root').forEach((r, i) => draw(r, 1.0 + i * 0.12, 1.3));
+  const s1a = T(W('Bukan dari satu kampung,'), { top: '160px', fontSize: '80px' }); say(s1a, 1.8, { dx: 30, dy: 20 });
+  const s1b = T(W('tapi dari *enam*'), { top: '262px', fontSize: '136px' }); say(s1b, 3.5, { dx: 30, dy: 20 });
+  unsay(s1a, exitAt(0)); unsay(s1b, exitAt(0));
+
+  // s02 — lencana klub tercerai, lingkar wadah kosong
+  tl.fromTo('.shI', { opacity: 0, scale: 0.6, y: 60 }, { opacity: 1, scale: 1, y: 0, duration: 0.7, stagger: 0.09, ease: 'back.out(1.6)', transformOrigin: '50% 50%' }, A[1] + 0.3);
+  const s2a = T(W('Banyak klub amatir,'), { top: '160px', fontSize: '88px', textAlign: 'right' }); say(s2a, A[1] + 0.9, { dx: -30 });
+  const s2l = T('Medan · sebelum 1950', { top: '380px', textAlign: 'right' }, 'lbl'); pop(s2l, A[1] + 1.6, { dy: 16 });
+  const s2b = T(W('belum ada *wadah*'), { top: '262px', fontSize: '88px', textAlign: 'right' }); say(s2b, A[1] + 5.5, { dx: -30 });
+  tl.fromTo('#wadah', { opacity: 0, scale: 1.25 }, { opacity: 0.85, scale: 1, duration: 1.2, ease: 'power3.out', transformOrigin: '50% 50%' }, A[1] + 5.6);
+  unsay(s2a, exitAt(1)); unsay(s2b, exitAt(1)); out(s2l, exitAt(1));
+
+  // s03 — cincin waktu, jarum berhenti, 21 April 1950
+  draw('#ring1', A[2] + 0.2, 1.2); draw('#ring2', A[2] + 0.35, 1.2); draw('#ticks', A[2] + 0.5, 1.4);
+  tl.fromTo('#needle', { opacity: 0 }, { opacity: 1, duration: 0.4 }, A[2] + 0.6);
+  const s3g = T('1950', { top: '700px' }, 'ghost'); pop(s3g, A[2] + 0.8, { dy: 0, s: 1.15, d: 1.2 });
+  const s3d = T('<span>21 April 1950</span>', { top: '1150px' }, 'daterow'); pop(s3d, A[2] + 1.0, { dy: 30 });
+  const s3m = T(W('PSMS resmi berdiri'), { top: '150px', fontSize: '96px', textAlign: 'center' }); say(s3m, A[2] + 3.1);
+  unsay(s3m, exitAt(2)); out(s3d, exitAt(2)); out(s3g, exitAt(2));
+
+  // s04 — enam tokoh, enam klub (kartu nama, tanpa wajah)
+  tl.fromTo('#hub', { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2)', transformOrigin: '50% 50%' }, A[3] + 0.9);
+  draw('#hubR', A[3] + 1.0, 0.8);
+  const s4k = T(W('Enam tokoh, *enam klub*'), { top: '150px', fontSize: '76px' }); say(s4k, A[3] + 1.0, { dx: 30 });
+  const CARDS = [['Adinegoro', 'Al Wathan'], ['Madja Purba', 'Sahata'], ['Sulaiman Siregar', 'PO Polisi'], ['T.M. Harris', 'Medan Sport'], ['dr. Pirngadi', 'Deli Maatschappij'], ['Tedja Singh', 'India Football Team']];
+  const branches = document.querySelectorAll('.branch');
+  const cards = CARDS.map(([nm, cl], i) => { const el = T(`<div class="nm">${nm}</div><div class="cl">${cl}</div>`, { left: (i % 2 ? 450 : 10) + 'px', top: (300 + Math.floor(i / 2) * 220) + 'px' }, 'card');
+    const at = A[3] + [2.5, 2.95, 3.8, 4.9, 5.6, 7.0][i]; draw(branches[i], at - 0.2, 0.5); pop(el, at, { dy: 40 }); sfx(at, 'sfx_tap.wav', 0.14); return el; });
+  unsay(s4k, exitAt(3)); tl.to(cards, { opacity: 0, y: -60, filter: 'blur(8px)', duration: 0.4, stagger: 0.04, ease: 'power2.in' }, exitAt(3) - 0.1);
+
+  // s05 — 23 klub mengelilingi satu wadah, lalu menyatu
+  draw('#c5a', A[4] + 0.5, 1.0); draw('#c5b', A[4] + 0.6, 1.0);
+  const s5l = T(W('klub bergabung jadi *satu*'), { top: '160px', fontSize: '72px', textAlign: 'center' }); say(s5l, A[4] + 0.9, { dy: -30 });
+  cnt = T('0', { top: '660px' }, 'count'); pop(cnt, A[4] + 0.8, { dy: 0, s: 0.8 });
+  out(cnt, E[4] - 0.7); unsay(s5l, exitAt(4));
+
+  // s06 — momen istimewa: enam helai daun tumbuh di batang, lalu lambang asli sebagai bukti
+  const s6m = T(W('Enam helai daun'), { top: '150px', fontSize: '112px' }); say(s6m, A[5] + 2.6, { dx: 40, dy: 0 });
+  const s6a = T('Bunga tembakau Deli', { top: '1170px', textAlign: 'center' }, 'lbl'); pop(s6a, A[5] + 1.7, { dy: 16 });
+  const leafO = document.querySelectorAll('.leafO'), leafV = document.querySelectorAll('.leafV'), leafF = document.querySelectorAll('.leafFill');
+  leafO.forEach((p, i) => { const at = A[5] + 1.5 + i * 0.42; draw(p, at, 0.8); draw(leafV[i], at + 0.3, 0.6);
+    tl.fromTo(leafF[i], { opacity: 0 }, { opacity: 0.14, duration: 0.6 }, at + 0.4); });
+  sfx(A[5] + 1.5, 'sfx_twinkle.wav');
+  draw('#bud', A[5] + 4.1, 0.8); tl.fromTo('#budF', { opacity: 0 }, { opacity: 0.35, duration: 0.6 }, A[5] + 4.5);
+  out(s6a, A[5] + 4.3);
+  const s6b = T('Dimaknai: enam klub perintis', { top: '1170px', textAlign: 'center' }, 'lbl'); pop(s6b, A[5] + 4.5, { dy: 16 });
+  const logo = document.createElement('img'); logo.id = 'logo'; logo.src = 'assets/logo-psms.png'; logo.alt = 'Logo PSMS Medan'; copy.appendChild(logo); pop(logo, A[5] + 4.8, { dy: 30, s: 0.85 });
+  const s6c = T('Logo © PSMS Medan', { top: '575px', textAlign: 'right' }, 'cr'); pop(s6c, A[5] + 5.1, { dy: 10 });
+  unsay(s6m, exitAt(5)); out(s6b, exitAt(5)); out(logo, exitAt(5)); out(s6c, exitAt(5));
+
+  // s07 — kamera menyelam ke urat daun → foto arsip Stadion Teladan
+  const s7m = T(W('Stadion Teladan'), { top: '150px', fontSize: '108px' }); say(s7m, A[6] + 1.2, { dy: 40 });
+  const s7a = T('Selesai 1953 · PON III', { top: '285px' }, 'lbl'); pop(s7a, A[6] + 2.4, { dy: 16 });
+  const s7c = T('Foto: Indonesian Affairs (1953) · Almanak Sumut (1969)', { top: '1220px' }, 'cr'); pop(s7c, A[6] + 2.1, { dy: 10 });
+  tl.fromTo('#ph2', { opacity: 0, y: 140, rotation: 12 }, { opacity: 1, y: 0, rotation: 4, duration: 0.9, ease: 'power4.out' }, A[6] + 6.0);
+  out(s7a, A[6] + 6.3);
+  const s7b = T('Kandang PSMS sampai sekarang', { top: '285px' }, 'lbl'); pop(s7b, A[6] + 6.6, { dy: 16 });
+  unsay(s7m, exitAt(6)); out(s7b, exitAt(6)); out(s7c, exitAt(6));
+
+  // s08 — lawan dari luar negeri → The Killer → rap-rap
+  tl.fromTo('#globeI', { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 1.0, ease: 'power3.out', transformOrigin: '50% 50%' }, A[7] + 0.3);
+  const s8l = T('Lawan dari luar negeri', { top: '160px', textAlign: 'center' }, 'lbl'); pop(s8l, A[7] + 1.9, { dy: 16 });
+  document.querySelectorAll('.arc').forEach((p, i) => draw(p, A[7] + 2.4 + i * 0.4, 0.8));
+  tl.fromTo('#pinI', { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'back.out(2.4)', transformOrigin: '50% 50%' }, A[7] + 4.1);
+  out(s8l, A[7] + 5.5);
+  const s8k = T(W('The Killer'), { top: '150px', fontSize: '96px', textAlign: 'center', fontFamily: "'Cinzel',serif", fontWeight: '700', letterSpacing: '.06em' });
+  say(s8k, A[7] + 6.1, { dy: 0, b: 18, st: 0.12, d: 0.6 }); sfx(A[7] + 6.1, 'sfx_pop.wav');
+  const s8r = T('Rap-rap', { top: '1000px' }, 'lbl'); pop(s8r, A[7] + 8.3, { dy: 16 });
+  const RW = ['keras', 'cepat', 'ngotot', 'tetap bersih'].map((w, i) => { const el = T(w, { top: '1046px' }, 'rapw'), at = A[7] + [9.62, 9.84, 10.06, 10.72][i];
+    pop(el, at, { dy: 30, d: 0.2 }); if (i < 3) out(el, at + 0.2); return el; });
+  unsay(s8k, exitAt(7)); out(s8r, exitAt(7)); out(RW[3], exitAt(7));
+
+  // s09 — kamera mundur ke tanaman utuh: penutup + CTA
+  tl.to(leafF, { opacity: 0.3, duration: 1.2 }, A[8] + 1.2);
+  const s9m = T(W('Enam klub,') + '<br>' + W('*satu nama*'), { top: '150px', fontSize: '112px', textAlign: 'center' }); say(s9m, A[8] + 1.2);
+  const s9c = T('<span class="ctab"><span class="c1">Follow untuk kisah klub berikutnya</span><span class="c2">Komen klub mana yang mau diceritakan</span></span>', { top: '950px' }, 'cta');
+  pop(s9c, A[8] + 2.5, { dy: 40 }); sfx(A[8] + 2.5, 'sfx_success.wav', 0.14);
+
+  SFX.sort((a, b) => a.t - b.t);
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+// ---------- Rama voxel ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const rv = RamaVoxel.create(580);
+  $('#rama-body').appendChild(rv.canvas);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
+    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    worldTick(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5; // header boleh x 80–1000, y mulai 120
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 61) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+
+    // header
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+
+    // teks di safe zone + Rama tidak menutupi teks, dicek di akhir & awal tiap scene
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+
+    // perpindahan Rama bergerak, bukan teleport
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+
+    // placeholder & struktur
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada (#world / #copy)` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene: pastikan adegan berganti karena dunia/kamera, bukan fade section` : 'tidak ada section yang di-toggle');
+
+    // tanpa CSS transition / keyframes
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+
+    // kode visual tanpa jam sistem
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+
+    // deterministik
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()),
+      ...[...stage.querySelectorAll('#world *, #copy *, .hdr')].map(e => e.style.transform + e.style.opacity)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+
+    // pose & lip-sync
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const vset = new Set();
+    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
+    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

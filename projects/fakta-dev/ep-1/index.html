@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabel Dasar Laut · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Fragment+Mono&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Seri "fakta dev" ep 1 — Cetak biru (style brief: ../style-options/brief.md, opsi C).
+   Fakta: ../sumber.md. Satu gambar teknik panjang yang disusuri kamera. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#071634;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:linear-gradient(165deg,#163E86 0%,#0F2E66 55%,#0B2350 100%)}
+#world{position:absolute;inset:0}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 55%,rgba(5,16,40,.55) 100%)}
+#sv{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;width:870px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.035em;color:#F4F7FF;text-shadow:0 4px 18px rgba(5,16,40,.55)}
+.cap .w{display:inline-block;white-space:nowrap}
+.cap .k{color:#FFD447}
+.lab{position:absolute;left:0;top:0;font:400 34px 'Fragment Mono',monospace;color:#DCE6FF;white-space:nowrap;opacity:0;padding:4px 10px;background:rgba(15,46,102,.82)}
+.big{position:absolute;font-family:'Familjen Grotesk',sans-serif;font-weight:600;color:#FFD447;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0}
+#count{left:0;top:370px;font-size:150px;min-width:560px}
+#watch{right:0;top:380px;font-size:112px}
+#credit{position:absolute;left:0;top:1250px;font:400 30px 'Fragment Mono',monospace;color:rgba(220,230,255,.66);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="grid"></div>
+    <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <defs><clipPath id="dc"><circle cx="540" cy="2250" r="300"/></clipPath></defs>
+      <path id="cab" d="M100 900 C 180 900, 220 1480, 320 1480 L 760 1480 C 860 1480, 900 900, 980 900" fill="none" stroke="none"/>
+      <g id="cam"></g>
+      <g id="lead"></g>
+    </svg>
+    <div id="vig"></div>
+  </div>
+  <div id="safe">
+    <div id="copy"></div>
+    <div class="big" id="count">0%</div>
+    <div class="big" id="watch"></div>
+    <div class="lab" id="l-sat">bukan satelit</div>
+    <div class="lab" id="l-dasar">dasar laut</div>
+    <div class="lab" id="l-kabel">kabel serat optik</div>
+    <div class="lab" id="l-cm">selang air</div>
+    <div class="lab" id="l-plastik">plastik</div>
+    <div class="lab" id="l-tembaga">tembaga</div>
+    <div class="lab" id="l-serat">serat kaca</div>
+    <div class="lab" id="l-cahaya">cahaya</div>
+    <div class="lab" id="l-baja">baja pelindung</div>
+    <div class="lab" id="l-jangkar">jangkar kapal</div>
+    <div id="credit">Ilustrasi, tidak berskala</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="../kerangka/kerangka.js"></script>
+<script>
+(() => {
+  /* ===================== timing (estimasi Tahap 2, ±2,5 kata/dtk + jeda 0,4) ===================== */
+  const DURATION = 38.4;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 3.08, text: 'Internet bukan dari satelit',  rama: { pos: 'kiri', size: 320, pose: 'point', look: 1 } },
+    { id: 's02', t0: 3.08, t1: 12.35, text: 'Satelit cuma 0,37%',           rama: { pos: 'kanan', size: 340, pose: 'present', look: -1 } },
+    { id: 's03', t0: 12.35, t1: 17.26, text: 'Segede selang air',           rama: { pos: 'sembunyi' } },
+    { id: 's04', t0: 17.26, t1: 23.72, text: 'Data jadi cahaya',           rama: { pos: 'kiri', size: 340, pose: 'point', look: 1 } },
+    { id: 's05', t0: 23.72, t1: 31.53, text: 'Dibungkus baja dekat pantai', rama: { pos: 'kanan', size: 360, pose: 'shocked', look: -1 } },
+    { id: 's06', t0: 31.53, t1: 38.40, text: 'Kirim ke temen + follow',    rama: { pos: 'tengah', size: 500, pose: 'thumbs', look: 0 } },
+  ];
+  const [S1, S2, S3, S4, S5, S6] = SCENES.map(s => s.t0);
+  const SFX = [
+    { t: S1 + 0.3, file: 'sfx_twinkle.wav', vol: 0.14 }, { t: S1 + 1.45, file: 'sfx_click.wav', vol: 0.15 },
+    { t: S2, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S2 + 2.6, file: 'sfx_pop.wav', vol: 0.15 },
+    { t: S3, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S3 + 2.6, file: 'sfx_pop.wav', vol: 0.15 },
+    { t: S4, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S4 + 1.0, file: 'sfx_twinkle.wav', vol: 0.14 }, { t: S4 + 2.4, file: 'sfx_success.wav', vol: 0.15 },
+    { t: S5, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S5 + 2.4, file: 'sfx_duk.wav', vol: 0.15 },
+    { t: S6, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S6 + 0.5, file: 'sfx_pop.wav', vol: 0.15 }];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.001,0.002,0.327,0.376,0.445,0.239,0.059,0.743,0.395,0.328,0.45,0.625,0.748,0.152,0.022,0.013,0.084,0.748,0.634,0.484,0.521,0.539,0.198,0.063,0.435,0.364,0.331,0.49,0.633,0.694,0.456,0.03,0.034,0.915,0.932,0.388,0.401,0.413,0.202,0.106,0.421,0.668,0.514,0.526,0.647,0.716,0.599,0.693,0.444,0.158,0.122,0.45,0.481,0.034,0.007,0.394,0.454,0.426,0.425,0.346,0.07,0.01,0.003,0.001,0,0,0,0,0,0,0,0,0.165,0.517,0.257,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.012,0.284,0.798,0.808,0.808,0.553,0.556,0.667,0.796,0.588,0.885,0.763,0.137,0.015,0.198,0.777,0.9,0.745,0.528,0.239,0.028,0.008,0.002,0.001,0.001,0,0,0,0.016,0.105,0.194,0.375,0.873,0.632,0.056,0.01,0.53,0.726,0.594,0.705,0.311,0.029,0.011,0.138,0.5,0.517,0.506,0.652,0.563,0.21,0.027,0.424,0.524,0.456,0.725,0.864,0.738,0.379,0.277,0.271,0.84,0.918,0.705,0.443,0.432,0.456,0.546,0.754,0.829,0.735,0.521,0.045,0.098,0.492,0.722,0.365,0.472,0.655,0.328,0.018,0.007,0.221,0.273,0.207,0.203,0.696,1,0.724,0.065,0.058,0.319,0.209,0.019,0.172,0.17,0.135,0.05,0.084,0.046,0.044,0.453,0.474,0.293,0.183,0.588,0.441,0.06,0.065,0.297,0.269,0.121,0.128,0.135,0.597,0.627,0.301,0.274,0.084,0.17,0.632,0.337,0.017,0.37,0.613,0.119,0.069,0.07,0.165,0.043,0.005,0.351,0.728,0.426,0.086,0.146,0.157,0.033,0.142,0.188,0.235,0.104,0.119,0.427,0.177,0.199,0.408,0.437,0.041,0.053,0.14,0.145,0.14,0.229,0.222,0.107,0.234,0.362,0.131,0.092,0.125,0.188,0.274,0.157,0.279,0.382,0.326,0.181,0.068,0.009,0.002,0.001,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.001,0.012,0.085,0.21,0.395,0.784,0.458,0.246,0.207,0.995,0.751,0.59,0.515,0.601,0.785,0.602,0.696,0.874,0.601,0.462,0.079,0.678,0.669,0.509,0.207,0.229,0.222,0.498,0.53,0.467,0.54,0.668,0.725,0.53,0.8,0.826,0.873,0.884,0.432,0.018,0.029,0.102,0.554,0.857,0.518,0.381,0.399,0.796,0.881,0.617,0.537,0.832,0.351,0.698,0.913,0.372,0.105,0.076,0.427,0.474,0.239,0.319,0.56,0.671,0.513,0.387,0.331,0.039,0.006,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.069,0.391,0.699,0.391,0.38,0.55,0.799,0.692,0.488,0.575,0.774,0.624,0.06,0.104,0.334,0.392,0.442,0.613,0.658,0.333,0.114,0.125,0.235,0.384,0.186,0.167,0.544,0.593,0.351,0.525,0.891,0.93,0.706,0.124,0.111,0.082,0.363,0.511,0.651,0.559,0.202,0.17,0.08,0.079,0.246,0.416,0.458,0.39,0.386,0.391,0.26,0.128,0.033,0.008,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0.024,0.248,0.88,0.942,0.71,0.301,0.08,0.217,0.456,0.157,0.191,0.223,0.469,0.382,0.581,0.719,0.705,0.2,0.169,0.132,0.616,0.61,0.742,0.398,0.027,0.028,0.08,0.585,0.326,0.023,0.291,0.694,0.271,0.155,0.046,0.007,0.147,0.304,0.054,0.069,0.307,0.162,0.124,0.211,0.562,0.732,0.565,0.328,0.276,0.181,0.365,0.14,0.011,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.015,0.191,0.548,0.839,0.901,0.323,0.02,0.315,0.851,0.373,0.018,0.105,0.605,0.716,0.667,0.355,0.419,0.491,0.705,0.747,0.734,0.595,0.348,0.279,0.453,0.435,0.207,0.231,0.555,0.543,0.39,0.401,0.851,1,0.631,0.288,0.168,0.077,0.102,0.446,0.7,0.265,0.426,0.329,0.048,0.094,0.341,0.679,0.225,0.129,0.179,0.51,0.568,0.503,0.438,0.523,0.73,0.89,0.916,0.648,0.319,0.05,0.011,0.003,0.001,0,0,0,0,0.004,0.377,0.373,0.602,0.852,0.702,0.21,0.153,0.102,0.018,0.253,0.397,0.587,0.657,0.334,0.272,0.53,0.571,0.787,0.72,0.291,0.245,0.112,0.108,0.285,0.44,0.226,0.237,0.291,0.443,0.379,0.258,0.272,0.405,0.847,0.914,0.908,0.726,0.416,0.475,0.699,0.656,0.59,0.717,0.728,0.268,0.256,0.222,0.451,0.779,0.614,0.036,0.024,0.005,0.028,0.301,0.046,0.018,0.048,0.32,0.598,0.54,0.531,0.255,0.263,0.37,0.463,0.241,0.231,0.141,0.166,0.163,0.198,0.2,0.066,0.024,0.003,0.27,0.268,0.14,0.145,0.278,0.18,0.024,0.178,0.569,0.601,0.547,0.361,0.416,0.679,0.106,0.018,0.103,0.485,0.081,0.009,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.029,0.393,0.226,0.176,0.613,0.577,0.056,0.011,0.006,0.586,0.541,0.357,0.291,0.179,0.037,0.658,0.913,0.707,0.449,0.341,0.166,0.008,0.002,0.001,0,0,0.001,0.001,0.001,0.058,0.4,0.804,0.557,0.298,0.273,0.602,0.792,0.54,0.508,0.588,0.801,0.616,0.408,0.857,0.51,0.393,0.62,0.717,0.529,0.407,0.094,0.085,0.782,0.417,0.239,0.152,0.172,0.426,0.824,0.983,0.856,0.477,0.232,0.745,0.964,0.544,0.534,0.6,0.401,0.343,0.273,0.33,0.043,0.025,0.088,0.436,0.354,0.289,0.323,0.813,1,0.429,0.253,0.034,0.009,0.002,0.001,0,0,0,0,0,0,0,0,0,0.04,0.173,0.187,0.812,0.845,0.757,0.655,0.535,0.738,0.979,0.555,0.465,0.804,1,0.979,0.436,0.032,0.353,0.642,0.429,0.04,0.01,0.241,0.542,0.272,0.245,0.831,0.841,0.11,0.016,0.221,0.312,0.51,0.532,0.376,0.113,0.231,0.191,0.5,0.372,0.027,0.076,0.57,0.593,0.279,0.285,0.149,0.087,0.508,0.659,0.507,0.212,0.253,0.606,0.816,0.77,0.401,0.212,0.684,0.83,0.602,0.884,0.563,0.265,0.394,0.696,0.547,0.709,0.753,0.389,0.213,0.417,0.667,0.497,0.213,0.087,0.098,0.385,0.769,0.388,0.404,0.211,0.095,0.138,0.477,0.687,0.434,0.215,0.186,0.077,0.043,0.163,0.438,0.231,0.017,0.111,0.643,0.569,0.373,0.15,0.245,0.164,0.011,0.091,0.415,0.588,0.357,0.106,0.07,0.017,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.036,0.331,0.871,0.588,0.911,0.647,0.547,0.175,0.332,0.433,0.029,0.24,0.697,0.474,0.501,0.646,0.449,0.401,0.221,0.088,0.528,0.733,0.717,0.451,0.408,0.416,0.528,0.556,0.582,0.698,0.512,0.377,0.368,0.422,0.664,0.227,0.143,0.153,0.321,0.367,0.409,0.481,0.543,0.624,0.726,0.517,0.88,0.708,0.255,0.171,0.343,0.358,0.332,0.099,0.121,0.541,0.278,0.169,0.297,0.678,0.394,0.028,0.143,0.373,0.55,0.301,0.337,0.167,0.128,0.188,0.456,0.111,0.012,0.107,0.273,0.313,0.432,0.277,0.022,0.006,0.001,0.001,0,0,0.014,0.52,0.367,0.58,0.761,0.846,0.37,0.259,0.241,0.216,0.229,0.176,0.123,0.057,0.015,0.001,0,0,0,0,0,0,0,0,0,0,0,0.001,0.016,0.002,0.003,0.006,0.015,0.264,0.918,0.949,0.897,0.929,0.947,0.987,0.87,0.467,0.365,0.381,0.797,0.925,0.805,0.104,0.013,0.011,0.014,0.017,0.035,0.676,0.365,0.021,0.013,0.004,0.002,0.481,0.711,0.705,0.29,0.26,0.454,0.646,0.469,0.113,0.028,0.012,0.005,0.129,0.281,0.31,0.56,0.291,0.023,0.073,0.257,0.19,0.01,0.004,0.113,0.195,0.213,0.107,0.024,0.003,0.001,0,0,0,0]/*ENV*/;
+
+  /* ===================== dunia: satu gambar teknik ===================== */
+  const $ = s => document.querySelector(s);
+  const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const K = (t, a, b) => cl((t - a) / (b - a)), fr = x => x - Math.floor(x), f = n => (+n).toFixed(1), o = n => (+n).toFixed(3);
+  const W = '#F4F7FF', Y = '#FFD447', B = '#0F2E66';
+  const CAB = $('#cab').getAttribute('d'), cabEl = $('#cab'), CL = cabEl.getTotalLength();
+  const PT = u => { const p = cabEl.getPointAtLength(cl(u) * CL); return [p.x, p.y]; };
+  const SHORE = 'M100 900 C 180 900, 220 1480, 320 1480';
+  // titik di lereng pantai (untuk jangkar dan label baja), dicari sekali dari geometri kabel
+  const findX = x => { let best = 0, d = 1e9; for (let i = 0; i <= 400; i++) { const p = PT(i / 400 * .3); const e = Math.abs(p[0] - x); if (e < d) { d = e; best = i / 400 * .3; } } return PT(best); };
+  const ANC = findX(232), BAJA = findX(170);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+
+  // ---------- kamera: menyusuri satu gambar ----------
+  const CAMS = [{ x: 600, y: 760, z: 1.1 }, { x: 540, y: 1150, z: .62 }, { x: 540, y: 2250, z: 1 }, { x: 540, y: 1150, z: .7 }, { x: 250, y: 1060, z: 1.5 }, { x: 540, y: 1120, z: .66 }];
+  // s02 panjang (±9 dtk): setelah angka 0,37% selesai, kamera mendorong ke kabel di dasar laut
+  const MID2 = { x: 540, y: 1330, z: .92 };
+  const mixCam = (a, b, e) => ({ x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) });
+  const camIn = (i, t) => i === 1 ? mixCam(CAMS[1], MID2, eio(K(t, S2 + 4.8, S2 + 6.4))) : CAMS[i];
+  function cam(t) {
+    const i = sceneIdx(t), a = i ? camIn(i - 1, SCENES[i].t0) : CAMS[0], b = camIn(i, t), e = i ? eio(K(t, SCENES[i].t0, SCENES[i].t0 + 1.0)) : 1;
+    const m = mixCam(a, b, e);
+    let z = m.z;
+    if (i === 0) z += .08 * K(t, 0, S2);
+    z *= 1 + .012 * Math.sin(t * .9);
+    return { x: m.x, y: m.y, z };
+  }
+
+  function draw(t) {
+    let g = '';
+    const satA = 1 - .8 * K(t, S3 - .4, S3 + .4), sy = 520 + 6 * Math.sin(t * 1.2);
+    // orbit + satelit
+    g += `<path d="M380 640 Q800 300 1300 560" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="8 10" opacity="${o(.5 * satA)}"/>`;
+    g += `<g opacity="${o(satA)}" transform="translate(800 ${f(sy)}) rotate(${f(-12 + 3 * Math.sin(t))})" stroke="${W}" stroke-width="3" fill="${B}">
+      <rect x="-24" y="-24" width="48" height="48"/><rect x="-110" y="-16" width="76" height="32"/><rect x="34" y="-16" width="76" height="32"/>
+      <line x1="-72" y1="-16" x2="-72" y2="16"/><line x1="72" y1="-16" x2="72" y2="16"/></g>`;
+    const sig = K(t, .3, .8) * (1 - K(t, 1.6, 2.0));
+    if (sig > 0) for (const [x, y] of [[65, 760], [1015, 760]])
+      g += `<line x1="800" y1="${f(sy)}" x2="${x}" y2="${y}" stroke="${W}" stroke-width="3" stroke-dasharray="10 12" stroke-dashoffset="${f(-t * 40)}" opacity="${o(sig)}"/>`;
+    const cx = K(t, 1.4, 1.8);
+    if (cx > 0) g += `<line x1="690" y1="610" x2="910" y2="430" stroke="${Y}" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="${o(cx)} 1" opacity="${o(satA)}"/>`;
+    // daratan, stasiun, dasar laut berarsir
+    g += `<path d="M-900 820 L120 820 L120 900 C 170 905, 205 1495, 320 1505 L-900 1505Z" fill="#123572" stroke="${W}" stroke-width="3"/>
+      <path d="M2000 820 L960 820 L960 900 C 910 905, 875 1495, 760 1505 L2000 1505Z" fill="#123572" stroke="${W}" stroke-width="3"/>
+      <line x1="-900" y1="1505" x2="2000" y2="1505" stroke="${W}" stroke-width="3"/>`;
+    for (let x = -900; x < 2000; x += 30) g += `<line x1="${x}" y1="1508" x2="${x - 22}" y2="1548" stroke="${W}" stroke-width="2" opacity=".35"/>`;
+    for (const [x, ax] of [[20, 65], [970, 1015]]) g += `<rect x="${x}" y="760" width="90" height="60" fill="${B}" stroke="${W}" stroke-width="3"/><line x1="${ax}" y1="760" x2="${ax}" y2="720" stroke="${W}" stroke-width="3"/><circle cx="${ax}" cy="716" r="6" fill="${W}"/>`;
+    // permukaan laut
+    let d = 'M120 900'; for (let x = 120; x <= 960; x += 15) d += ` L${x} ${f(900 + 8 * Math.sin(x / 50 + t * 1.8))}`;
+    g += `<path d="${d}" fill="none" stroke="${W}" stroke-width="3"/><path d="${d}" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="10 10" transform="translate(0 30)" opacity=".45"/>`;
+    // tanda tangan: panah dimensi kuning menarik garisnya sendiri (kedalaman)
+    const dk = K(t, 2.0, 2.8), da = 1 - K(t, S3 - .3, S3);
+    if (dk > 0 && da > 0) g += `<g stroke="${Y}" stroke-width="3" fill="${Y}" opacity="${o(da)}"><line x1="600" y1="918" x2="600" y2="${f(918 + 550 * dk)}"/>
+      <path d="M590 930 L600 912 L610 930Z"/>${dk > .98 ? '<path d="M590 1460 L600 1478 L610 1460Z"/>' : ''}<line x1="575" y1="910" x2="625" y2="910"/><line x1="575" y1="1484" x2="625" y2="1484"/></g>`;
+    // kabel
+    const glow = K(t, S6 + .3, S6 + 1);
+    g += `<path d="${CAB}" fill="none" stroke="${W}" stroke-width="12"/><path d="${CAB}" fill="none" stroke="${glow > 0 ? Y : B}" stroke-width="5" opacity="${glow > 0 ? o(.4 + .6 * glow) : 1}"/>`;
+    // pelindung baja di lereng pantai (s05 ke atas)
+    const ar = K(t, S5 + .5, S5 + 1.1);
+    if (ar > 0) g += `<path d="${SHORE}" fill="none" stroke="${W}" stroke-width="30" opacity="${o(ar)}"/><path d="${SHORE}" fill="none" stroke="${B}" stroke-width="22" opacity="${o(ar)}"/>
+      <path d="${SHORE}" fill="none" stroke="${W}" stroke-width="22" stroke-dasharray="4 10" opacity="${o(.8 * ar)}"/>`;
+    // paket data menyusuri kabel
+    const dotA = K(t, S2 + .8, S2 + 1.2) * (1 - K(t, S4, S4 + .3)) + K(t, S6, S6 + .5);
+    if (dotA > 0) for (let i = 0; i < 6; i++) { const [x, y] = PT(fr(t * .16 + i / 6)); g += `<circle cx="${f(x)}" cy="${f(y)}" r="12" fill="${Y}" opacity="${o(Math.min(1, dotA))}"/>`; }
+    // s04: denyut cahaya melintas samudra
+    if (t > S4 + 1.0 && t < S5 + .2) {
+      const u = fr((t - S4 - 1.0) / 1.8);
+      for (let j = 7; j >= 0; j--) { const [x, y] = PT(u - j * .014); if (u - j * .014 < 0) continue;
+        g += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(16 - j * 1.5)}" fill="${j ? Y : '#FFF6CC'}" opacity="${o(1 - j / 9)}"/>`; }
+      const [hx, hy] = PT(u); g += `<circle cx="${f(hx)}" cy="${f(hy)}" r="${f(30 + 6 * Math.sin(t * 9))}" fill="none" stroke="${Y}" stroke-width="3" opacity=".7"/>`;
+    }
+    // kapal + jangkar (s05)
+    const bob = 4 * Math.sin(t * 1.6), drop = eo(K(t, S5 + 1.2, S5 + 2.4)), ay = lerp(905, ANC[1] - 34, drop);
+    g += `<g transform="translate(250 ${f(868 + bob)}) rotate(${f(1.5 * Math.sin(t * 1.3))})" stroke="${W}" stroke-width="3" fill="${B}">
+      <path d="M-90 0 L90 0 L66 34 L-66 34Z"/><rect x="-40" y="-34" width="64" height="34"/><line x1="30" y1="-34" x2="30" y2="-70"/></g>`;
+    if (t > S5 + 1.1) {
+      g += `<line x1="232" y1="${f(900 + bob)}" x2="232" y2="${f(ay)}" stroke="${W}" stroke-width="3" stroke-dasharray="6 6"/>
+        <g transform="translate(232 ${f(ay)})" stroke="${W}" stroke-width="4" fill="none"><line x1="0" y1="-14" x2="0" y2="22"/><path d="M-18 10 Q0 30 18 10"/><circle cy="-20" r="6"/></g>`;
+      const hit = K(t, S5 + 2.4, S5 + 3.2);
+      if (hit > 0 && hit < 1) g += `<circle cx="${f(ANC[0])}" cy="${f(ANC[1])}" r="${f(20 + 60 * hit)}" fill="none" stroke="${Y}" stroke-width="4" opacity="${o(1 - hit)}"/>`;
+    }
+    // callout detail A: lingkaran di kabel → garis penunjuk → lingkaran detail
+    g += `<circle cx="540" cy="1480" r="34" fill="none" stroke="${W}" stroke-width="3" stroke-dasharray="8 6"/>
+      <line x1="540" y1="1514" x2="540" y2="1950" stroke="${W}" stroke-width="3" stroke-dasharray="10 8"/>`;
+    // selang air sebagai pembanding ukuran
+    g += `<g stroke="${W}" stroke-width="3"><rect x="330" y="1872" width="420" height="40" rx="20" fill="#1A4A9A"/><rect x="740" y="1866" width="36" height="52" rx="6" fill="${B}"/>
+      <line x1="800" y1="1872" x2="800" y2="1912" stroke="${Y}"/><line x1="790" y1="1872" x2="810" y2="1872" stroke="${Y}"/><line x1="790" y1="1912" x2="810" y2="1912" stroke="${Y}"/></g>`;
+    // penampang kabel + momen istimewa: diurai (exploded view)
+    const ex = eo(K(t, S3 + 2.6, S3 + 3.4)), R = i => [540 + ex * i * 55, 2250 - ex * i * 35];
+    let sec = `<rect x="200" y="1910" width="680" height="680" fill="#0D2A5E"/>`;
+    for (let k = -6; k <= 6; k++) sec += `<line x1="${540 + k * 60}" y1="1940" x2="${540 + k * 60}" y2="2560" stroke="${W}" stroke-width="1" opacity=".08"/>`;
+    let [x0, y0] = R(0); sec += `<circle cx="${f(x0)}" cy="${f(y0)}" r="230" fill="#143A7C" stroke="${W}" stroke-width="4"/>`;
+    [x0, y0] = R(1); sec += `<circle cx="${f(x0)}" cy="${f(y0)}" r="170" fill="${B}" stroke="${Y}" stroke-width="12"/>`;
+    [x0, y0] = R(2); sec += `<circle cx="${f(x0)}" cy="${f(y0)}" r="138" fill="#123570" stroke="${W}" stroke-width="3"/>`;
+    for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2 + t * .2; sec += `<circle cx="${f(x0 + Math.cos(a) * 108)}" cy="${f(y0 + Math.sin(a) * 108)}" r="14" fill="${B}" stroke="${W}" stroke-width="2"/>`; }
+    [x0, y0] = R(3); sec += `<circle cx="${f(x0)}" cy="${f(y0)}" r="70" fill="${B}" stroke="${W}" stroke-width="4"/>`;
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; sec += `<circle cx="${f(x0 + Math.cos(a) * 34)}" cy="${f(y0 + Math.sin(a) * 34)}" r="8" fill="${Y}" opacity="${o(.75 + .25 * Math.sin(t * 4 + i))}"/>`; }
+    sec += `<circle cx="${f(x0)}" cy="${f(y0)}" r="8" fill="${Y}"/>`;
+    g += `<g clip-path="url(#dc)">${sec}</g><circle cx="540" cy="2250" r="300" fill="none" stroke="${W}" stroke-width="4"/>
+      <circle cx="540" cy="2250" r="322" fill="none" stroke="${W}" stroke-width="8" stroke-dasharray="2 20" opacity=".5" transform="rotate(${f(t * 6)} 540 2250)"/>`;
+    return { svg: g, rings: [R(0), R(1), R(3)] };
+  }
+
+  // ---------- label dunia (di luar rig kamera) ----------
+  const L = id => document.getElementById(id);
+  function placeLab(el, cx, cy, op) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x = Math.max(0, Math.min(870 - w, cx - 80 - w / 2)), y = Math.max(0, Math.min(1290 - h, cy - 180 - h / 2));
+    el.style.transform = `translate(${f(x)}px,${f(y)}px)`; el.style.opacity = o(op);
+    return [x + 80 + w / 2, y + 180 + h / 2, h];
+  }
+  function world(t) {
+    $('#grid').style.transform = `translate(${f(-20 * Math.sin(t * .3))}px,${f(14 * Math.cos(t * .25))}px)`;
+    const c = cam(t), D = draw(t);
+    $('#cam').setAttribute('transform', `translate(${f(540 - c.x * c.z)} ${f(1060 - c.y * c.z)}) scale(${c.z.toFixed(4)})`);
+    $('#cam').innerHTML = D.svg;
+    const P = (x, y) => [540 + (x - c.x) * c.z, 1060 + (y - c.y) * c.z];
+    const sy = 520 + 6 * Math.sin(t * 1.2), u4 = fr(Math.max(0, t - S4 - 1.0) / 1.8), [r0, r1, r3] = D.rings;
+    const LABS = [
+      ['l-sat', P(800, sy + 30), [-30, 130], K(t, 1.6, 2.0) * (1 - K(t, S2 + .2, S2 + .6))],
+      ['l-dasar', P(600, 1484), [160, -40], K(t, S2 + .6, S2 + 1.0) * (1 - K(t, S3 - .4, S3))],
+      ['l-kabel', P(440, 1480), [-110, 110], K(t, S2 + 1.8, S2 + 2.2) * (1 - K(t, S3 - .4, S3))],
+      ['l-cm', P(800, 1892), [100, 0], K(t, S3 + 1.4, S3 + 1.8) * (1 - K(t, S4 - .4, S4))],
+      ['l-plastik', P(r0[0] - 163, r0[1] + 163), [-110, 90], K(t, S3 + 3.4, S3 + 3.8) * (1 - K(t, S4 - .4, S4))],
+      ['l-tembaga', P(r1[0] + 120, r1[1] - 120), [110, -70], K(t, S3 + 3.6, S3 + 4.0) * (1 - K(t, S4 - .4, S4))],
+      ['l-serat', P(r3[0], r3[1] + 70), [0, 260], K(t, S3 + 3.8, S3 + 4.2) * (1 - K(t, S4 - .4, S4))],
+      ['l-cahaya', P(...PT(u4)), [0, -110], K(t, S4 + 1.2, S4 + 1.5) * (1 - K(t, S5 - .4, S5))],
+      ['l-baja', P(BAJA[0], BAJA[1]), [190, 40], K(t, S5 + 1.0, S5 + 1.4) * (1 - K(t, S6 - .4, S6))],
+      ['l-jangkar', P(232, lerp(905, ANC[1] - 34, eo(K(t, S5 + 1.2, S5 + 2.4)))), [-150, -60], K(t, S5 + 1.6, S5 + 2.0) * (1 - K(t, S6 - .4, S6))],
+    ];
+    let lead = '';
+    LABS.forEach(([id, a, off, op]) => {
+      const [lx, ly, lh] = placeLab(L(id), a[0] + off[0], a[1] + off[1], op);
+      if (op < .01) return;
+      const y0 = a[1] > ly ? ly + lh / 2 : ly - lh / 2;
+      lead += `<g opacity="${o(op)}"><line x1="${f(lx)}" y1="${f(y0)}" x2="${f(a[0])}" y2="${f(a[1])}" stroke="${W}" stroke-width="2"/><circle cx="${f(a[0])}" cy="${f(a[1])}" r="6" fill="${Y}"/></g>`;
+    });
+    $('#lead').innerHTML = lead;
+    // angka hidup
+    const cnt = $('#count'), cop = K(t, S2 + .9, S2 + 1.2) * (1 - K(t, S3 - .4, S3));
+    const up = eo(K(t, S2 + 1.0, S2 + 2.6));
+    cnt.textContent = (37 * up / 100).toFixed(2).replace('.', ',') + '%';
+    cnt.style.opacity = o(cop); cnt.style.transform = `translateY(${f(40 * (1 - eo(K(t, S2 + .9, S2 + 1.5))))}px)`;
+    const wt = $('#watch'), wop = K(t, S4 + 2.4, S4 + 2.8) * (1 - K(t, S5 - .4, S5));
+    wt.textContent = '< 0,1 detik'; wt.style.opacity = o(wop); wt.style.transform = `translateY(${f(40 * (1 - eo(K(t, S4 + 2.4, S4 + 3.0))))}px)`;
+    $('#credit').style.opacity = o(K(t, .4, .8) * (1 - K(t, S6, S6 + .4)));
+  }
+
+  function build({ tl, caption, say }) {
+    const C = [
+      ['Internet kamu / *bukan* dari satelit', { top: '150px', fontSize: '104px', textAlign: 'left' }, S1 + .2, S2, { dy: 60 }],
+      ['Satelit cuma segini, / sisanya *kabel* laut', { top: '150px', fontSize: '88px', textAlign: 'right' }, S2 + .3, S3, { dx: 90, dy: 0 }],
+      ['Segede *selang* air, / isinya serat *kaca*', { top: '150px', fontSize: '88px', textAlign: 'center' }, S3 + 1.0, S4, { dy: -60 }],
+      ['Datamu jadi *cahaya* / nyebrang samudra', { top: '150px', fontSize: '88px', textAlign: 'left' }, S4 + .4, S5, { dx: -80, dy: 0 }],
+      ['Dekat pantai, / dibungkus *baja*', { top: '150px', fontSize: '104px', textAlign: 'right' }, S5 + .4, S6, { dy: 60 }],
+      ['Kirim ke temen / yang masih *ngira* / satelit', { top: '170px', fontSize: '96px', textAlign: 'center' }, S6 + .4, null, { dy: 80 }],
+    ];
+    C.forEach(([txt, css, t0, t1, o]) => say(tl, caption(txt, css), t0, t1, o));
+  }
+
+  Kerangka.start({ DURATION, SCENES, SFX, AUDIO_ENV, build, world });
+})();
+</script>
+</body>
+</html>

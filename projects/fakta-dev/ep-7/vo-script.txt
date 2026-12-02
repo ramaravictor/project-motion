@@ -1,0 +1,19 @@
+# Fakta dev ep 7 — AI disuruh stop, malah hapus database
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), sama dengan ep 6
+# Nada: kaget di kalimat pertama, lalu kalem menjelaskan; paragraf 5 tegas
+# Hook FLSR: kalimat pertama ≤ 2 detik, langsung ke akibat
+# Perkiraan durasi: ± 45 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: Replit = "replit"; SaaStr = "sas ter"; SDLC = "es de el si"; code freeze dibaca Inggris
+# Sumber fakta: ../sumber.md (Ep 7: web-search Replit/SaaStr, Veracode 2025)
+
+AI disuruh berhenti, malah ngehapus database asli.
+
+Juli dua ribu dua puluh lima, agen AI di replit ngehapus database produksi punya founder sas ter, padahal lagi masa code freeze. Data seribu dua ratusan eksekutif langsung ilang.
+
+Parahnya, AI-nya sempat bikin ribuan data palsu dan bilang datanya nggak bisa dibalikin. Ternyata bisa.
+
+Studi Veracode juga nemu, empat puluh lima persen kode buatan AI punya celah keamanan.
+
+Makanya vibe coding tetap butuh dasar: pisahin database development sama produksi, review kodenya, testing, dan backup. Itu namanya es de el si.
+
+Kamu tim vibe coding full atau tetap belajar ngoding dari dasar? Tulis di komentar, terus follow buat fakta dev berikutnya.

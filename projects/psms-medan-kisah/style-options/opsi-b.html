@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi B · Warta Teladan</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Space+Mono:wght@700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF B — "Warta Teladan" · Retro/analog (film berita bioskop 1950-an)
+   palet: hitam-hijau film #141A12 (turunan: seluloid tua), cahaya proyektor #E8DDB0 (turunan: lampu proyektor), hijau PSMS #1F8A4C, merah judul #C4442A (turunan: kartu judul warta)
+   font: Big Shoulders Display 600/800 + Space Mono 700
+   gerak latar §7c #1 grain hidup + kedip proyektor + goyang gate film · permukaan §7d a+f glow + grain + scanline
+   render objek §7e: garis tunggal monokrom (gambar film) · tanda tangan: frame film "loncat" maju + freeze kartu judul
+   transisi: putaran hitung mundur film (leader) dan gate tersentak · momen istimewa: hitung mundur 5-4-3-2-1 → 21 April 1950 */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0A0D09}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(70% 50% at 50% 46%,#2B3324 0%,#141A12 60%,#080A07 100%)}
+.gate{position:absolute;left:60px;top:300px;width:960px;height:1120px;border-radius:46px;background:radial-gradient(80% 70% at 50% 45%,rgba(232,221,176,.22),rgba(232,221,176,.04) 70%);box-shadow:inset 0 0 120px rgba(0,0,0,.8)}
+.sprk{position:absolute;top:0;bottom:0;width:44px}
+.sprk i{position:absolute;left:8px;width:28px;height:42px;border-radius:8px;background:#E8DDB0;opacity:.16}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 5px)}
+.grain{position:absolute;inset:-60px;filter:url(#grain);opacity:.32;mix-blend-mode:overlay}
+#stad{position:absolute;left:110px;top:760px;width:860px}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#E8DDB0;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(0,0,0,.35);border:1.5px solid rgba(232,221,176,.3);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.card{position:absolute;left:40px;top:190px;padding:14px 26px;background:#C4442A;color:#F3EAD0;font:700 38px 'Space Mono',monospace;letter-spacing:.04em;transform:rotate(-2deg)}
+.year{position:absolute;left:30px;top:250px;font:800 330px/1 'Big Shoulders Display',sans-serif;color:#E8DDB0;letter-spacing:-.02em;text-shadow:6px 0 0 rgba(196,68,42,.45),-6px 0 0 rgba(31,138,76,.45)}
+.lbl{position:absolute;right:40px;top:1060px;font:600 68px 'Big Shoulders Display',sans-serif;color:#E8DDB0}
+#rama{position:absolute;left:640px;top:1440px;width:580px;height:580px;transform-origin:0 0;transform:scale(.7)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="sprk" id="sl" style="left:6px"></div><div class="sprk" id="sr" style="right:6px"></div>
+  <div class="gate"></div>
+  <svg id="stad" viewBox="0 0 860 420" fill="none" stroke="#E8DDB0" stroke-width="4" stroke-linecap="round">
+    <path d="M20 330 Q430 230 840 330" opacity=".9"/><path d="M40 290 Q430 190 820 290" opacity=".7"/><path d="M60 250 Q430 150 800 250" opacity=".55"/>
+    <path d="M10 380 Q430 300 850 380 L850 410 L10 410 Z" fill="rgba(31,138,76,.35)" stroke="#1F8A4C"/>
+    <path d="M110 250 L110 40 M80 40 h60 M80 58 h60" /><path d="M750 250 L750 40 M720 40 h60 M720 58 h60"/>
+    <g stroke-width="2" opacity=".45"><path d="M110 40 L30 300"/><path d="M110 40 L230 300"/><path d="M750 40 L630 300"/><path d="M750 40 L840 300"/></g>
+  </svg>
+  <div class="scan"></div><div class="grain"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="card">WARTA · MEDAN</div>
+    <div class="year">1953</div>
+    <div class="lbl">Stadion Teladan</div>
+  </div>
+  <div id="rama"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+for(const id of ['sl','sr']){const s=document.getElementById(id);for(let i=0;i<24;i++){const e=document.createElement('i');e.style.top=(20+i*80)+'px';s.appendChild(e);}}
+const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'present',fromPose:'present',k:1,look:-.6});
+</script></body></html>

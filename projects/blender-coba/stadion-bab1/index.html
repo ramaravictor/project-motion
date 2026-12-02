@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stadion Bab 1</title>
+<style>
+  html, body { margin: 0; background: #0d0f14; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; background: #7cc4f0; }
+  #sky { position: absolute; inset: 0; }
+  #sun { position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%;
+         background: radial-gradient(circle, #fffbe0 0 22%, #ffd23f 38%, rgba(255,210,63,0.35) 52%, rgba(255,210,63,0) 70%); }
+  .cloud { position: absolute; left: 0; top: 0; height: 90px; border-radius: 60px; background: #fff; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+  .cloud::before { width: 46%; height: 150%; left: 14%; top: -62%; }
+  .cloud::after  { width: 34%; height: 120%; left: 50%; top: -42%; }
+  #punch { position: absolute; inset: 0; transform-origin: 540px 900px; }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  .cap { position: absolute; left: 80px; width: 870px; top: 1250px; text-align: center;
+         font: 900 66px/1.18 "Arial Black", "Arial", sans-serif; color: #fff;
+         -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+  .cap span { visibility: hidden; display: inline-block; margin: 0 0.12em; }
+  .cap .warn { color: #ffb21a; }
+  .cap .bad { color: #ff4a3d; }
+  .cap .good { color: #5dff7a; }
+  #title { position: absolute; left: 80px; width: 870px; top: 560px; text-align: center;
+           font: 900 220px/1 "Arial Black", "Arial", sans-serif; color: #ffc70d;
+           -webkit-text-stroke: 22px #000; paint-order: stroke fill; transform: scale(0); }
+  #ctl { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center; font: 13px system-ui; color: #ddd; }
+  #ctl input { width: 320px; }
+  .render #ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="sky">
+    <div id="sun"></div>
+    <div class="cloud" id="c0" style="width:260px"></div>
+    <div class="cloud" id="c1" style="width:200px"></div>
+    <div class="cloud" id="c2" style="width:320px"></div>
+  </div>
+  <div id="punch">
+    <img id="world" alt="">
+    <svg id="ov" viewBox="0 0 1080 1920"></svg>
+  </div>
+  <div id="flash"></div>
+  <div class="cap" id="cap1"><span>kamu</span><span>cat</span><span>sebuah</span><span class="good">lapangan</span></div>
+  <div class="cap" id="cap2"><span>jadi</span><span>deh</span><span class="warn">stadion</span></div>
+  <div class="cap" id="cap3"><span>cuma</span><span>baris</span><span>depan</span><span>yang</span><span class="good">lihat</span></div>
+  <div class="cap" id="cap4"><span>yang</span><span>belakang</span><span>lihat</span><span class="bad">tengkuk</span></div>
+  <div class="cap" id="cap5"><span>tiap</span><span>baris</span><span>satu</span><span class="warn">anak</span><span class="warn">tangga</span></div>
+  <div class="cap" id="cap6"><span>pandangan</span><span>lewat</span><span class="good">atas</span><span class="good">kepala</span></div>
+  <div id="title">TRIBUN</div>
+</div>
+<div id="ctl"><button id="play">▶</button><input id="scrub" type="range" min="0" max="18" step="0.0333" value="0"><span id="tc">0.00</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="anchors.js"></script>
+<script>
+(() => {
+  const FPS = 30, W = 1080, H = 1920, NFRAMES = 540, DURATION = NFRAMES / FPS;
+  const RENDER = new URLSearchParams(location.search).has('render');
+  if (RENDER) document.body.classList.add('render');
+  const A = window.ANCHORS ? window.ANCHORS.anchors : null;
+  const F = (f) => (f - 1) / FPS;                 // nomor frame Blender -> detik
+
+  const tl = gsap.timeline({ paused: true });
+  // caption per kata, sinkron ke VO (waktu kata dari Whisper, digeser VO_OFF detik)
+  const VO_OFF = 0;
+  function captionsAt(list, lastEnd) {
+    list.forEach(([id, times], j) => {
+      const spans = [...document.querySelectorAll('#' + id + ' span')];
+      const ts = times.map(t => t + VO_OFF);
+      const next = j + 1 < list.length ? list[j + 1][1][0] + VO_OFF - 0.1 : lastEnd;
+      const end = Math.max(next, ts[ts.length - 1] + 0.4);
+      spans.forEach((s, k) => {
+        tl.set(s, { visibility: 'visible' }, ts[k]);
+        tl.set(s, { visibility: 'hidden' }, Math.max(ts[k] + 0.2, end - (spans.length - 1 - k) * 2 / FPS));
+      });
+    });
+  }
+  captionsAt([["cap1",[0.21,0.28,0.49,0.91]],["cap2",[3.71,3.92,4.28]],["cap3",[5.65,5.86,6.23,6.63,7.33]],["cap4",[7.8,8.23,9.13,9.47]],["cap5",[11.48,11.63,12.31,12.62,13.16]],["cap6",[13.85,14.54,14.97,15.22]]], 16.5);
+
+  const st = { crowd: 0, eye: 0, block: 0, steps: 0 };
+
+  function caption(id, f0, f1) {
+    [...document.querySelectorAll('#' + id + ' span')].forEach((s, k) => {
+      tl.set(s, { visibility: 'visible' }, F(f0 + 4 * k));
+      tl.set(s, { visibility: 'hidden' }, F(f1 + 2 * k));
+    });
+  }
+
+  const SNAPS = [156, 336, 466];
+  SNAPS.forEach(f => {
+    tl.fromTo('#flash', { opacity: 0.5 }, { opacity: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, F(f));
+    tl.fromTo('#punch', { scale: 1.05 }, { scale: 1, duration: 0.27, ease: 'power3.out', immediateRender: false }, F(f));
+  });
+
+  // anotasi
+  tl.to(st, { crowd: 1, duration: 1.4, ease: 'none' }, F(66));
+  tl.set(st, { crowd: 0 }, F(150));
+  tl.to(st, { eye: 1, duration: 0.3, ease: 'back.out(2)' }, F(182));
+  tl.to(st, { eye: 0, duration: 0.1 }, F(240));
+  tl.to(st, { block: 1, duration: 0.3, ease: 'back.out(2.5)' }, F(266));
+  tl.to(st, { block: 0, duration: 0.1 }, F(326));
+  tl.to(st, { steps: 1, duration: 0.2 }, F(345));
+  tl.to(st, { steps: 0, duration: 0.15 }, F(462));
+
+  // judul bab: pop ±0,25 s, diam ±1 s, keluar ±0,07 s
+  tl.set('#title', { scale: 0 }, 0);
+  tl.to('#title', { scale: 1.14, duration: 0.18, ease: 'power3.out' }, 16.55);
+  tl.to('#title', { scale: 1, duration: 0.08, ease: 'power1.inOut' }, 16.55 + 0.18);
+  tl.to('#title', { scale: 0, duration: 0.07, ease: 'power3.in' }, 17.8);
+
+  // ---------- langit hidup (fungsi murni dari t) ----------
+  const sun = document.getElementById('sun');
+  const clouds = [['c0', 120, 18, 0], ['c1', 300, 26, 520], ['c2', 470, 12, 900]].map(([id, y, v, x0]) => ({ el: document.getElementById(id), y, v, x0 }));
+  function drawSky(t) {
+    sun.style.transform = `translate(${760 + Math.sin(t * 0.35) * 18}px, ${150 + Math.cos(t * 0.35) * 10}px) scale(${1 + Math.sin(t * 2.2) * 0.03})`;
+    for (const c of clouds) {
+      const span = W + 500, x = ((c.x0 + t * c.v) % span) - 350;
+      c.el.style.transform = `translate(${x}px, ${c.y + Math.sin(t * 0.8 + c.x0) * 6}px)`;
+    }
+  }
+
+  // ---------- anotasi yang menempel ke titik 3D ----------
+  const ov = document.getElementById('ov');
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); ov.appendChild(e); return e; }
+  const rings = [0, 1, 2, 3].map(() => el('circle', { fill: 'none', stroke: '#fff', 'stroke-width': 8 }));
+  const eyeRing = el('circle', { fill: 'rgba(31,123,255,0.2)', stroke: '#1f7bff', 'stroke-width': 8 });
+  const eyeTick = el('polyline', { fill: 'none', stroke: '#fff', 'stroke-width': 12, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+  const xs = [0, 1, 2].map(() => [0, 1].map(() => el('line', { stroke: '#ff2a1e', 'stroke-width': 14, 'stroke-linecap': 'round' })));
+  const stepDots = [1, 2, 3, 4].map(() => el('circle', { fill: '#ffc70d', stroke: '#000', 'stroke-width': 5 }));
+  const stepLbl = [1, 2, 3, 4].map(n => { const e = el('text', { 'font-family': 'Arial Black', 'font-size': 46, 'text-anchor': 'middle', fill: '#ffc70d', stroke: '#000', 'stroke-width': 8, 'paint-order': 'stroke' }); e.textContent = '+' + n; return e; });
+
+  function P(name, i) { const a = A && A[name]; return a ? a[Math.min(a.length - 1, i)] : null; }
+  const show = (e, v) => e.setAttribute('opacity', v ? 1 : 0);
+  function drawOverlay(i, t) {
+    // gelombang cincin saat penonton tiap tribun muncul
+    for (let k = 0; k < 4; k++) {
+      const p = P('tribun' + k, i), born = F(66 + k * 10), age = (t - born) / 0.6;
+      const on = p && p[2] && st.crowd > 0 && age > 0 && age < 1;
+      show(rings[k], on); if (!on) continue;
+      rings[k].setAttribute('cx', p[0]); rings[k].setAttribute('cy', p[1]);
+      rings[k].setAttribute('r', 30 + age * 170); rings[k].setAttribute('opacity', 1 - age);
+    }
+    const d = P('depan', i), onE = d && d[2] && st.eye > 0.01;
+    show(eyeRing, onE); show(eyeTick, onE);
+    if (onE) {
+      const r = 44 * st.eye, x = d[0], y = d[1] - 70;
+      eyeRing.setAttribute('cx', x); eyeRing.setAttribute('cy', y); eyeRing.setAttribute('r', r);
+      eyeTick.setAttribute('points', `${x - r * 0.45},${y} ${x - r * 0.1},${y + r * 0.35} ${x + r * 0.5},${y - r * 0.35}`);
+    }
+    for (let k = 0; k < 3; k++) {
+      const p = P('belakang' + k, i), on = p && p[2] && st.block > 0.01;
+      xs[k].forEach(e => show(e, on)); if (!on) continue;
+      const r = 30 * st.block, x = p[0], y = p[1] - 50;
+      xs[k][0].setAttribute('x1', x - r); xs[k][0].setAttribute('y1', y - r); xs[k][0].setAttribute('x2', x + r); xs[k][0].setAttribute('y2', y + r);
+      xs[k][1].setAttribute('x1', x + r); xs[k][1].setAttribute('y1', y - r); xs[k][1].setAttribute('x2', x - r); xs[k][1].setAttribute('y2', y + r);
+    }
+    // label "+n" ikut tiap anak tangga saat naik (f 345 + (n-1)*14 .. +16)
+    for (let n = 1; n <= 4; n++) {
+      const p = P('tangga' + n, i), born = F(345 + (n - 1) * 14);
+      const on = p && p[2] && st.steps > 0.01 && t >= born;
+      show(stepDots[n - 1], on); show(stepLbl[n - 1], on); if (!on) continue;
+      const age = Math.min(1, (t - born) / 0.25), s = st.steps * (age < 1 ? age * 1.2 : 1 + Math.sin(t * 7 + n) * 0.06);
+      stepDots[n - 1].setAttribute('cx', p[0]); stepDots[n - 1].setAttribute('cy', p[1]); stepDots[n - 1].setAttribute('r', 13 * s);
+      // label di atas titik (bukan di sampingnya, supaya "+1" tidak terbaca "+10"); tetap di dalam safe zone x ≥ 80
+      stepLbl[n - 1].setAttribute('x', Math.max(80 + 45, p[0])); stepLbl[n - 1].setAttribute('y', p[1] - 30 * s); stepLbl[n - 1].setAttribute('font-size', 46 * s);
+    }
+  }
+
+  // ---------- seek ----------
+  const world = document.getElementById('world');
+  const src = (i) => `frames/f_${String(i + 1).padStart(4, '0')}.png`;
+  let shown = -1;
+  async function seekTo(sec) {
+    const t = Math.max(0, Math.min(DURATION - 1 / FPS, sec));
+    const i = Math.min(NFRAMES - 1, Math.round(t * FPS));
+    tl.seek(t, false);
+    drawSky(t); drawOverlay(i, t);
+    if (i !== shown) {
+      shown = i; world.src = src(i);
+      try { await world.decode(); } catch (e) { /* frame belum ada */ }
+    }
+  }
+  window.seekTo = seekTo;
+
+  const SFX = SNAPS.map(f => ({ t: F(f), file: 'sfx_whoosh.wav', vol: 0.15 })).concat([
+    { t: F(6), file: 'sfx_whee.wav', vol: 0.14 },
+    { t: F(66), file: 'sfx_pop.wav', vol: 0.15 }, { t: F(86), file: 'sfx_pop.wav', vol: 0.15 },
+    { t: F(182), file: 'sfx_click.wav', vol: 0.15 },
+    { t: F(266), file: 'sfx_bonk.wav', vol: 0.16 },
+    { t: F(345), file: 'sfx_tap.wav', vol: 0.14 }, { t: F(359), file: 'sfx_tap.wav', vol: 0.14 },
+    { t: F(373), file: 'sfx_tap.wav', vol: 0.14 }, { t: F(387), file: 'sfx_tap.wav', vol: 0.14 },
+    { t: F(410), file: 'sfx_success.wav', vol: 0.15 },
+    { t: 16.55, file: 'sfx_pop.wav', vol: 0.16 },
+  ]);
+
+  // ---------- preview ----------
+  const stage = document.getElementById('stage');
+  function fit() {
+    if (RENDER) { stage.style.transform = 'none'; return; }
+    stage.style.transform = `scale(${Math.min(innerWidth / W, (innerHeight - 50) / H)})`;
+  }
+  addEventListener('resize', fit); fit();
+  const scrub = document.getElementById('scrub'), tc = document.getElementById('tc'), btn = document.getElementById('play');
+  scrub.max = DURATION;
+  let playing = false, startWall = 0, startT = 0;
+  scrub.addEventListener('input', () => { playing = false; btn.textContent = '▶'; seekTo(+scrub.value); tc.textContent = (+scrub.value).toFixed(2); });
+  btn.addEventListener('click', () => { playing = !playing; btn.textContent = playing ? '❚❚' : '▶'; startWall = performance.now(); startT = +scrub.value; if (playing) loop(); });
+  function loop() {
+    if (!playing) return;
+    let t = startT + (performance.now() - startWall) / 1000;
+    if (t >= DURATION) { t = 0; startT = 0; startWall = performance.now(); }
+    scrub.value = t; tc.textContent = t.toFixed(2); seekTo(t);
+    requestAnimationFrame(loop);
+  }
+
+  seekTo(0).then(() => {
+    window.OPENER = { ready: true, DURATION, FPS, WIDTH: W, HEIGHT: H, SCENES: [], SFX, seek: seekTo };
+  });
+})();
+</script>
+<!-- CHANNEL:START -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>window.CHANNEL = {"enter":true,"headerIntro":true,"rama":[[0,"kanan",380,"present"],[5.4,"kiri",380,"point"],[7.8,"kiri",380,"shocked"],[11.2,"kanan",380,"point"],[16.4,"kanan",380,"thumbs"]]};
+window.AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.003,0.005,0.097,0.572,0.612,0.559,0.423,0.442,0.472,0.608,0.472,0.148,0.023,0.281,0.603,0.487,0.063,0.05,0.182,0.136,0.294,0.238,0.291,0.432,0.372,0.223,0.208,0.291,0.373,0.315,0.065,0.014,0.296,0.535,0.468,0.335,0.322,0.33,0.338,0.206,0.111,0.096,0.071,0.009,0.004,0,0,0,0,0,0,0,0.007,0.457,0.518,0.515,0.555,0.471,0.471,0.37,0.149,0.018,0.017,0.45,0.439,0.426,0.561,0.603,0.62,0.546,0.514,0.272,0.048,0.46,0.584,0.505,0.53,0.462,0.289,0.53,0.141,0.014,0.312,0.401,0.372,0.375,0.291,0.378,0.479,0.371,0.295,0.269,0.335,0.288,0.209,0.106,0.066,0.047,0.039,0.025,0.016,0.006,0.001,0,0,0.006,0.112,0.327,0.663,0.698,0.628,0.335,0.319,0.815,0.852,0.469,0.197,0.466,0.453,0.257,0.091,0.055,0.048,0.084,0.122,0.005,0.16,0.399,0.371,0.271,0.114,0.178,0.397,0.456,0.46,0.391,0.277,0.199,0.11,0.086,0.06,0.083,0.072,0.01,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0.003,0.129,0.215,0.204,0.13,0.164,0.13,0.319,0.364,0.339,0.391,0.433,0.274,0.158,0.12,0.363,0.582,0.618,0.63,0.622,0.406,0.092,0.128,0.222,0.402,0.468,0.536,0.47,0.441,0.245,0.185,0.374,0.45,0.316,0.237,0.14,0.121,0.112,0.075,0.28,0.35,0.086,0.006,0.003,0.45,0.678,0.555,0.431,0.462,0.416,0.351,0.279,0.254,0.256,0.247,0.173,0.194,0.113,0.154,0.099,0.179,0.143,0.177,0.25,0.438,0.364,0.22,0.105,0.133,0.227,0.145,0.025,0.009,0.003,0.012,0.001,0,0,0,0.003,0.016,0.22,0.263,0.328,0.282,0.319,0.342,0.285,0.443,0.27,0.148,0.365,0.396,0.48,0.388,0.278,0.03,0.036,0.299,0.554,0.494,0.345,0.28,0.264,0.148,0.011,0.003,0,0,0,0,0,0,0,0,0,0,0,0.001,0.023,0.129,0.232,0.286,0.368,0.386,0.453,0.356,0.295,0.34,0.295,0.36,0.45,0.32,0.023,0.012,0.005,0.212,0.571,0.479,0.48,0.397,0.163,0.009,0.313,0.605,0.072,0.04,0.074,0.004,0.288,0.432,0.579,0.491,0.565,0.561,0.268,0.122,0.086,0.071,0.055,0.017,0.003,0,0,0,0,0,0,0,0,0,0,0,0.001,0.023,0.079,0.123,0.243,0.455,0.513,0.518,0.561,0.396,0.199,0.208,0.257,0.511,0.457,0.581,0.579,0.525,0.587,0.514,0.293,0.023,0.009,0.006,0.065,0.46,0.607,0.567,0.569,0.385,0.068,0.015,0.027,0.136,0.198,0.27,0.546,0.538,0.483,0.445,0.211,0.282,0.465,0.492,0.297,0.201,0.183,0.156,0.064,0.312,0.489,0.457,0.448,0.319,0.095,0.056,0.209,0.103,0.305,0.354,0.067,0.07,0.311,0.194,0.268,0.351,0.265,0.313,0.28,0.033,0.036,0.005,0.105,0.506,0.397,0.311,0.348,0.41,0.414,0.342,0.349,0.184,0.088,0.057,0.029,0.016,0.002,0,0,0,0,0,0,0,0.047,0.234,0.308,0.164,0.354,0.361,0.04,0.429,0.576,0.444,0.395,0.441,0.461,0.33,0.277,0.315,0.427,0.519,0.417,0.378,0.351,0.277,0.213,0.156,0.272,0.466,0.504,0.446,0.526,0.51,0.074,0.177,0.338,0.204,0.042,0.297,0.169,0.22,0.143,0.106,0.261,0.119,0.012,0.155,0.519,0.516,0.432,0.321,0.418,0.419,0.233,0.107,0.058,0.045,0.025,0.011,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0.079,0.51,0.628,0.656,0.578,0.51,0.458,0.662,0.675,0.404,0.139,0.038,0.064,0.454,0.709,0.826,0.59,0.249,0.377,0.656,0.573,0.381,0.287,0.126,0.018,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]/*ENV*/;</script>
+<script src="../channel.js"></script>
+<!-- CHANNEL:END -->
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi B Terminal Fosfor</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&family=Share+Tech+Mono&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI B — Retro/analog + brutalis: layar CRT fosfor amber, garis menyala, kata kunci blok terbalik. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#070906}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(70% 45% at 50% 62%,#2A1D05 0%,#120D04 55%,#070906 100%);
+  --pill-fg:#FFC247;--pill-bg:rgba(255,176,0,.08);--pill-bd:rgba(255,176,0,.32)}
+#sv{position:absolute;left:0;top:0}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 2px,transparent 2px 5px);pointer-events:none;z-index:2}
+#vig{position:absolute;inset:0;background:radial-gradient(85% 70% at 50% 50%,transparent 60%,rgba(0,0,0,.65) 100%);pointer-events:none;z-index:2}
+.cap{position:absolute;left:0;top:150px;width:870px;font:600 100px/1.08 'Chakra Petch',sans-serif;letter-spacing:-.01em;color:#FFD27A;text-shadow:0 0 18px rgba(255,176,0,.45)}
+.cap b{font-weight:600;background:#FFB000;color:#120D04;padding:0 14px;text-shadow:none}
+.lab{position:absolute;font:400 38px 'Share Tech Mono',monospace;color:#FFC247;white-space:nowrap;text-shadow:0 0 10px rgba(255,176,0,.5)}
+.credit{position:absolute;left:0;top:1236px;font:400 32px 'Share Tech Mono',monospace;color:rgba(255,194,71,.7)}
+#cur{display:inline-block;width:22px;height:38px;background:#FFC247;vertical-align:-6px;margin-left:6px}
+</style></head><body>
+<div id="stage">
+  <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs><filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path id="cab" d="M-40 860 C 150 860, 150 1370, 330 1370 L 750 1370 C 930 1370, 930 860, 1120 860" fill="none" stroke="none"/>
+    <g id="dyn" filter="url(#glow)"></g>
+  </svg>
+  <div id="scan"></div><div id="vig"></div>
+  <div id="safe">
+    <div class="cap">Internet kamu<br>lewat <b>dasar laut</b></div>
+    <div class="lab" style="left:430px;top:560px">satelit: 404</div>
+    <div class="lab" style="left:200px;top:1100px">&gt; kabel_serat_optik<span id="cur"></span></div>
+    <div class="credit">// ilustrasi</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="frame-kit.js"></script>
+<script>
+(() => {
+  const rama = FrameKit.mount({ pos: 'kiri', size: 320, pose: 'point', look: 1 });
+  const AMB = '#FFB000', cab = document.getElementById('cab'), L = cab.getTotalLength();
+  const fr = x => x - Math.floor(x), f = n => n.toFixed(1);
+  function seekTo(t) {
+    let g = '';
+    // grid lantai berperspektif di dasar laut (bernapas pelan)
+    const br = 1 + .03 * Math.sin(t * .8);
+    for (let i = 0; i < 9; i++) { const y = 1400 + i * i * 7 * br; g += `<line x1="0" y1="${f(y)}" x2="1080" y2="${f(y)}" stroke="${AMB}" stroke-width="2" opacity="${(.18 + i * .03).toFixed(2)}"/>`; }
+    for (let k = -8; k <= 8; k++) g += `<line x1="${540 + k * 40}" y1="1400" x2="${540 + k * 170}" y2="1990" stroke="${AMB}" stroke-width="2" opacity=".2"/>`;
+    // permukaan laut: garis sinyal patah-patah
+    for (let k = 0; k < 3; k++) { let d = `M150 ${880 + k * 30}`; for (let x = 150; x <= 940; x += 30) d += ` L${x} ${f(880 + k * 30 + 9 * Math.sin(x / 60 + t * 3 - k * 1.3))}`;
+      g += `<path d="${d}" fill="none" stroke="${AMB}" stroke-width="3" opacity="${(.85 - k * .25).toFixed(2)}"/>`; }
+    // stasiun darat
+    g += `<path d="M-20 860 L160 860 M920 860 L1100 860" stroke="${AMB}" stroke-width="6"/><rect x="40" y="760" width="70" height="90" fill="none" stroke="${AMB}" stroke-width="4"/><rect x="960" y="780" width="60" height="70" fill="none" stroke="${AMB}" stroke-width="4"/>`;
+    // kabel + paket data sebagai blok (tanda tangan: blok data melompat per piksel)
+    g += `<use href="#cab" stroke="${AMB}" stroke-width="6" opacity=".9"/>`;
+    for (let i = 0; i < 7; i++) { const u = Math.floor(fr(t * .2 + i / 7) * 60) / 60, p = cab.getPointAtLength(u * L);
+      g += `<rect x="${f(p.x - 12)}" y="${f(p.y - 12)}" width="24" height="24" fill="#FFE4A0"/>`; }
+    // satelit dengan glitch geser
+    const gx = Math.floor(t * 8) % 5 === 0 ? 10 : 0;
+    g += `<g transform="translate(${880 + gx} 660)" stroke="${AMB}" stroke-width="4" fill="none">
+      <rect x="-24" y="-24" width="48" height="48"/><rect x="-110" y="-16" width="76" height="32"/><rect x="34" y="-16" width="76" height="32"/></g>`;
+    g += `<path d="M780 600 L980 740 M980 600 L780 740" stroke="#FF5A3C" stroke-width="7" opacity="${(.6 + .4 * Math.sin(t * 6)).toFixed(2)}"/>`;
+    document.getElementById('dyn').innerHTML = g;
+    document.getElementById('cur').style.opacity = (Math.floor(t * 2) % 2 ? 0 : 1);
+    rama(t);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 4, FPS: 30, WIDTH: 1080, HEIGHT: 1920, seek: seekTo };
+  document.fonts.ready.then(() => seekTo(2.4));
+})();
+</script>
+</body></html>

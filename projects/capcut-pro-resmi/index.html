@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pro Resmi · Vittore Premium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=IBM+Plex+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Gaya "UI video editor": preview + toolbar + timeline multi-jalur + playhead (konsep #5 perjalanan di dalam UI).
+   Ajakan langganan CapCut Pro RESMI di akun penonton sendiri + ajakan e-book. Tanpa logo CapCut, tanpa Rama. */
+:root{--base:#0F1115;--panel:#15171D;--orange:#FF5500;--teal:#2EC4B6;--violet:#8B7CF6;--amber:#F2B35B;--cream:#FFF4EA}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:var(--base);font-family:'Unbounded',sans-serif;color:#fff}
+
+/* latar: spotlight + tint, grid jalur bernapas, grain hidup */
+#world{position:absolute;inset:0;overflow:hidden;z-index:0}
+#world .base{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 55%,#1E2430,var(--base) 75%),linear-gradient(180deg,#0B0D11,#12151B)}
+#world .grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:120px 120px}
+#world .glow{position:absolute;left:-200px;right:-200px;top:1250px;height:900px;background:radial-gradient(50% 50% at 50% 50%,rgba(255,85,0,.3),transparent 70%)}
+#grain{position:absolute;inset:-60px;opacity:.11;mix-blend-mode:overlay;filter:url(#gr);pointer-events:none;z-index:8;background:#808080}
+
+/* editor: benang merah sepanjang video */
+#ed{position:absolute;left:110px;top:580px;width:820px;height:860px;border-radius:30px;background:var(--panel);border:2px solid #252A35;box-shadow:0 40px 90px rgba(0,0,0,.6);z-index:1}
+#pv{position:absolute;left:20px;top:20px;width:780px;height:360px;border-radius:18px;overflow:hidden;background:#000;transform-origin:50% 50%}
+.layer{position:absolute;inset:0}
+.scn{position:absolute;left:0;top:-300px;width:780px;height:1100px}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#F5B98A 0%,#E7865A 42%,#7A3E2C 78%,#2A1A16 100%)}
+.sun{position:absolute;left:470px;top:250px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#FFF1C9,#FFC56B 60%,rgba(255,197,107,0) 72%)}
+.hill{position:absolute;left:-60px;right:-60px;border-radius:50% 50% 0 0}
+.hill.h1{top:640px;height:600px;background:#5E2F24}
+.hill.h2{top:720px;height:600px;left:300px;background:#3E211B}
+.head{position:absolute;left:325px;top:440px;width:140px;height:140px;border-radius:50%;background:#2A1C17}
+.body{position:absolute;left:265px;top:590px;width:260px;height:420px;border-radius:120px 120px 30px 30px;background:#2A1C17}
+.before{filter:grayscale(.8) brightness(.6) contrast(.82)}
+#after{filter:saturate(1.3) contrast(1.12);opacity:0}
+.ov{position:absolute;opacity:0;white-space:nowrap}
+#ov-hook{left:24px;top:24px;background:rgba(0,0,0,.72);border-radius:14px;padding:10px 18px;font-weight:700;font-size:34px}
+#ov-exp{right:24px;top:24px;background:var(--orange);border-radius:12px;padding:10px 16px;font:700 32px 'IBM Plex Mono',monospace}
+
+#tools{position:absolute;left:20px;top:400px;width:780px;height:80px;display:flex;gap:12px}
+.tool{flex:1;position:relative;border-radius:16px;background:#1E222C;border:2px solid #2A303C;display:flex;align-items:center;justify-content:center;font:600 30px 'IBM Plex Mono',monospace;color:#C9CDD8}
+.tool .lk{position:absolute;right:-8px;top:-16px;width:46px;height:46px;border-radius:50%;background:var(--base);border:3px solid var(--orange);display:flex;align-items:center;justify-content:center}
+.tool .lk svg{width:24px;height:24px}
+.tool .on{position:absolute;inset:-2px;border-radius:16px;border:3px solid var(--teal);opacity:0}
+
+#tlw{position:absolute;left:20px;top:500px;width:780px;height:340px;border-radius:16px;background:var(--base);overflow:hidden}
+.ruler{position:absolute;left:0;right:0;top:0;height:40px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 2px,transparent 2px 39px);border-bottom:2px solid #232733}
+.lane{position:absolute;left:12px;right:12px;height:86px}
+.lane.l1{top:52px}.lane.l2{top:148px}.lane.l3{top:244px}
+.clip{position:absolute;top:0;height:86px;border-radius:14px;display:flex;align-items:center;padding:0 14px;font:700 26px 'IBM Plex Mono',monospace;color:var(--base);white-space:nowrap;overflow:hidden}
+.l1 .clip{background:var(--violet);width:178px;transform:scaleX(0);transform-origin:0 50%}
+.l2 .clip{background:var(--teal)}
+.l3 .clip{background:var(--amber);left:0;width:756px}
+.wave{position:absolute;left:120px;right:0;top:20px;bottom:20px;background:repeating-linear-gradient(90deg,rgba(15,17,21,.45) 0 6px,transparent 6px 13px)}
+#ph{position:absolute;left:12px;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--orange);box-shadow:0 0 22px var(--orange);z-index:2}
+#ph:before{content:'';position:absolute;left:-16px;top:0;width:38px;height:30px;background:var(--orange);clip-path:polygon(0 0,100% 0,50% 100%)}
+
+#field{position:absolute;left:520px;top:780px;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FF7A2E,#FF5500 55%,#E04400);transform:scale(0);z-index:2}
+#ctabg{position:absolute;inset:0;z-index:2;opacity:0;overflow:hidden;background:radial-gradient(70% 50% at 70% 40%,#FF7A2E,#FF5500 55%,#D94200 100%)}
+#ctabg .bars{position:absolute;left:-200px;right:-200px;top:1250px;height:420px;background-image:linear-gradient(90deg,rgba(14,15,19,.09) 0 50%,transparent 50%);background-size:180px 100%}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#vmark{width:85px;height:85px;border-radius:22px;background:var(--orange);border:3px solid rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:46px;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:4px;white-space:nowrap;padding:10px 20px;border-radius:18px;background:rgba(14,15,19,.42);border:1.5px solid rgba(255,255,255,.22)}
+.handle b{font:700 23px 'Unbounded',sans-serif}
+.handle span{font:700 20px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.75)}
+
+.line{position:absolute;left:0;width:870px;font-weight:500;letter-spacing:-.03em;line-height:1.06;white-space:nowrap}
+.line .w{display:inline-block;margin-right:.24em;opacity:0}
+.line em{font-style:normal;color:var(--orange)}
+#t1{top:150px;font-size:82px}
+#t2{top:170px;font-size:76px;text-align:right}
+#t3{top:130px;font-size:52px;color:#C9CDD8}
+#roll{position:absolute;left:0;top:205px;width:870px;height:110px}
+#roll .r{position:absolute;left:0;top:0;font-weight:700;font-size:64px;letter-spacing:-.03em;color:var(--orange);opacity:0;line-height:1.1;white-space:nowrap}
+#t4{top:150px;font-size:64px;text-align:center}
+#card3{position:absolute;left:560px;top:580px;width:290px;border-radius:22px;background:var(--cream);color:var(--base);box-shadow:0 30px 60px rgba(0,0,0,.55);padding:26px 28px;opacity:0}
+#card3 small{display:block;font:700 22px 'IBM Plex Mono',monospace;color:var(--orange);margin-bottom:10px}
+#card3 h3{font-size:32px;font-weight:700;line-height:1.15}
+#book5{position:absolute;left:420px;top:470px;width:380px;height:500px;border-radius:10px 24px 24px 10px;padding:40px 30px 34px 44px;background:linear-gradient(135deg,#1A1B22,#0E0F13);box-shadow:-14px 0 0 #000 inset,0 40px 80px rgba(0,0,0,.45);opacity:0}
+#book5 h3{font-size:50px;font-weight:700;line-height:1.08}#book5 h3 em{font-style:normal;color:var(--orange)}
+#price{position:absolute;left:30px;top:170px;background:var(--cream);color:var(--base);border-radius:30px;padding:24px 34px;font-weight:700;font-size:112px;letter-spacing:-4px;line-height:1;box-shadow:0 18px 0 rgba(0,0,0,.25);opacity:0;white-space:nowrap}
+#pill5{position:absolute;left:0;top:1130px;background:var(--base);border-radius:22px;padding:18px 28px;font-weight:500;font-size:46px;opacity:0;white-space:nowrap}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'IBM Plex Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'IBM Plex Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+
+/* ---- versi 1:1 (1080×1080), aktif dengan ?sq=1. Timeline sama, hanya tata letak ---- */
+body.sq #stage{height:1080px}
+body.sq #world .glow{top:600px;height:700px}
+body.sq #ed{zoom:.64;left:434px;top:594px}   /* tampil di x278 y380, 525×550 */
+body.sq #field{left:540px;top:500px}
+body.sq #ctabg .bars{top:800px;height:280px}
+body.sq #safe{top:60px;left:60px;width:960px;height:960px}
+body.sq .hdr{top:-10px;right:0}
+body.sq .line{width:960px}
+body.sq #t1,body.sq #t2,body.sq #t3,body.sq #t4{top:90px}
+body.sq #roll{top:150px;width:960px}
+body.sq #card3{left:660px;top:380px}
+body.sq #price{left:0;top:110px}
+body.sq #book5{left:560px;top:250px}
+body.sq #pill5{top:790px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="gr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div id="world"><div class="base"></div><div class="grid"></div><div class="glow"></div></div>
+
+  <div id="ed">
+    <div id="pv">
+      <div class="layer before"><div class="scn"><div class="sky"></div><div class="sun"></div><div class="hill h1"></div><div class="hill h2"></div><div class="head"></div><div class="body"></div></div></div>
+      <div class="layer" id="after"><div class="scn"><div class="sky"></div><div class="sun"></div><div class="hill h1"></div><div class="hill h2"></div><div class="head"></div><div class="body"></div></div></div>
+      <div class="ov" id="ov-hook">Pro 1 bulan</div>
+      <div class="ov" id="ov-exp">✓ aman & jelas</div>
+    </div>
+    <div id="tools">
+      <div class="tool">teks</div>
+      <div class="tool">efek<div class="on"></div><div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.8"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div>
+      <div class="tool">transisi<div class="on"></div><div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.8"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div>
+      <div class="tool">template<div class="on"></div><div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke="#FF5500" stroke-width="2.8"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div></div>
+    </div>
+    <div id="tlw">
+      <div class="ruler"></div>
+      <div class="lane l1"><div class="clip" style="left:0">1 checkout</div><div class="clip" style="left:192px">2 chat</div><div class="clip" style="left:384px">3 aktif</div><div class="clip" style="left:576px">4 Pro 1 bln</div></div>
+      <div class="lane l2"><div class="clip" style="left:0;width:250px">klip 01</div><div class="clip" style="left:262px;width:200px">klip 02</div><div class="clip" style="left:474px;width:282px">klip 03</div></div>
+      <div class="lane l3"><div class="clip">musik<div class="wave"></div></div></div>
+      <div id="ph"></div>
+    </div>
+  </div>
+
+  <div id="field"></div>
+  <div id="ctabg"><div class="bars"></div></div>
+
+  <div id="safe">
+    <div class="hdr">
+      <div id="vmark">V</div>
+      <div class="handle"><b>Vittore Premium</b><span>shopee · vittore_premium</span></div>
+    </div>
+    <div class="line" id="t1"><span class="w">Butuh</span><span class="w">fitur</span><br><span class="w"><em>Pro</em></span><span class="w">CapCut?</span></div>
+    <div class="line" id="t2"><span class="w">Langganan</span><br><span class="w">yang</span><span class="w"><em>resmi</em></span></div>
+    <div class="line" id="t3"><span class="w">Caranya</span><span class="w">gampang</span></div>
+    <div id="roll"><span class="r">checkout di toko</span><span class="r">chat admin</span><span class="r">langsung aktif</span><span class="r">Pro 1 bulan</span></div>
+    <div id="card3"><small>langsung aktif</small><h3>Pro 1 Bulan<br>Aman &<br>Jelas</h3></div>
+    <div class="line" id="t4"><span class="w">Aktif</span><span class="w">di</span><span class="w">tangan</span><br><span class="w"><em>sendiri</em></span></div>
+    <div id="price">Rp17.900</div>
+    <div id="book5"><h3>Kuasai<br>Versi<br>Lengkap<br><em>CapCut</em></h3></div>
+    <div id="pill5">toko Vittore Premium</div>
+  </div>
+
+  <div id="grain"></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2 (tanpa Rama)</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const SQ = Q.has('sq');
+  if (SQ) document.body.classList.add('sq');
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+  /* Tahap 3: batas scene = titik tengah jeda VO suara Bagas (envelope.mjs, VO 25,64 s) */
+  const DURATION = 26.0;
+  const SCENES = [
+    { id: 's01', t0: 0.0,   t1: 2.18,  text: 'Butuh fitur Pro di CapCut?' },
+    { id: 's02', t0: 2.18,  t1: 7.66,  text: 'Langganan yang resmi, langsung aktif di tangan sendiri. Aman dan jelas.' },
+    { id: 's03', t0: 7.66,  t1: 15.01, text: 'Caranya gampang: checkout di Vittore Premium, chat admin, langsung aktif, dan bisa pakai Pro satu bulan.' },
+    { id: 's04', t0: 15.01, t1: 18.78, text: 'Semuanya aktif di tangan sendiri, aman dan jelas.' },
+    { id: 's05', t0: 18.78, t1: 26.0,  text: 'Kuasai versi lengkapnya lewat e-book Rp17.900 di toko Vittore Premium.' },
+  ];
+  const RT = [9.3, 11.2, 12.2, 13.1];   // langkah 1–4: checkout · chat admin · langsung aktif · Pro 1 bulan
+  const SFX = [
+    { t: 0.5, file: 'sfx_pop.wav', vol: 0.14 }, { t: 2.18, file: 'sfx_whoosh.wav', vol: 0.15 },
+    { t: 3.1, file: 'sfx_click.wav', vol: 0.15 }, { t: 7.66, file: 'sfx_whoosh.wav', vol: 0.15 },
+    ...RT.map(t => ({ t, file: 'sfx_tap.wav', vol: 0.14 })),
+    { t: 15.01, file: 'sfx_whoosh.wav', vol: 0.15 }, { t: 18.6, file: 'sfx_whoosh.wav', vol: 0.16 },
+    { t: 21.5, file: 'sfx_success.wav', vol: 0.15 },
+  ];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.011,0.07,0.14,0.267,0.457,0.284,0.022,0.098,0.559,0.39,0.128,0.084,0.077,0.066,0.053,0.21,0.41,0.404,0.063,0.009,0.004,0.003,0.357,0.52,0.459,0.31,0.21,0.024,0.005,0.064,0.23,0.33,0.442,0.426,0.422,0.244,0.318,0.339,0.039,0.081,0.345,0.132,0.012,0.004,0.002,0.036,0.072,0.314,0.411,0.333,0.042,0.016,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.006,0.104,0.216,0.446,0.446,0.361,0.374,0.207,0.427,0.557,0.453,0.565,0.572,0.5,0.578,0.56,0.463,0.453,0.375,0.359,0.256,0.268,0.338,0.212,0.159,0.161,0.137,0.059,0.226,0.56,0.565,0.474,0.412,0.368,0.277,0.186,0.209,0.335,0.536,0.458,0.319,0.253,0.203,0.139,0.126,0.107,0.26,0.267,0.235,0.072,0.02,0.143,0.415,0.385,0.169,0.021,0.012,0.004,0.002,0.415,0.513,0.292,0.061,0.057,0.04,0.014,0.11,0.252,0.34,0.176,0.009,0.214,0.373,0.266,0.188,0.195,0.237,0.206,0.18,0.124,0.087,0.179,0.252,0.227,0.295,0.349,0.326,0.246,0.171,0.119,0.064,0.028,0.021,0.013,0.008,0.002,0,0,0,0,0,0,0,0,0.012,0.235,0.442,0.569,0.473,0.337,0.362,0.435,0.617,0.562,0.395,0.404,0.406,0.462,0.466,0.317,0.476,0.45,0.335,0.398,0.397,0.232,0.169,0.39,0.347,0.293,0.239,0.191,0.111,0.08,0.055,0.101,0.136,0.115,0.086,0.076,0.053,0.03,0.008,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.004,0.019,0.006,0.165,0.473,0.601,0.503,0.56,0.772,0.57,0.56,0.547,0.509,0.424,0.206,0.387,0.628,0.594,0.42,0.348,0.239,0.074,0.152,0.287,0.152,0.093,0.074,0.069,0.019,0.008,0.004,0,0,0,0,0,0,0,0,0.005,0.198,0.296,0.447,0.271,0.025,0.036,0.168,0.665,0.619,0.183,0.034,0.014,0.092,0.265,0.582,0.515,0.302,0.074,0.065,0.057,0.442,0.588,0.11,0.015,0.063,0.371,0.505,0.499,0.337,0.495,0.475,0.42,0.185,0.016,0.006,0.004,0.266,0.361,0.52,0.465,0.45,0.518,0.544,0.516,0.41,0.296,0.223,0.158,0.131,0.09,0.035,0.017,0.011,0,0,0,0.003,0.012,0.196,0.46,0.383,0.047,0.017,0.035,0.005,0.182,0.412,0.416,0.198,0.018,0.009,0.198,0.462,0.389,0.317,0.219,0.163,0.117,0.085,0.012,0.004,0,0,0,0,0,0.001,0.012,0.137,0.255,0.268,0.172,0.1,0.15,0.115,0.215,0.21,0.148,0.228,0.273,0.134,0.029,0.007,0.128,0.639,0.475,0.094,0.048,0.017,0,0,0,0,0.004,0.19,0.443,0.411,0.48,0.352,0.417,0.209,0.161,0.352,0.697,0.22,0.041,0.579,0.592,0.063,0.223,0.581,0.44,0.111,0.022,0.011,0.004,0.254,0.418,0.592,0.522,0.436,0.221,0.148,0.187,0.388,0.195,0.054,0.425,0.351,0.21,0.256,0.389,0.401,0.388,0.358,0.301,0.177,0.099,0.079,0.031,0.012,0.007,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.019,0.101,0.125,0.14,0.29,0.403,0.443,0.45,0.416,0.465,0.425,0.407,0.489,0.45,0.424,0.135,0.152,0.319,0.215,0.047,0.012,0.052,0.002,0.099,0.355,0.155,0.057,0.03,0.115,0.234,0.376,0.171,0.012,0.116,0.445,0.344,0.24,0.255,0.296,0.289,0.202,0.143,0.136,0.297,0.332,0.234,0.286,0.32,0.241,0.224,0.136,0.21,0.213,0.212,0.132,0.023,0.002,0.001,0,0.021,0.158,0.376,0.426,0.375,0.43,0.502,0.518,0.448,0.477,0.434,0.232,0.32,0.284,0.255,0.228,0.109,0.214,0.262,0.25,0.215,0.174,0.111,0.07,0.055,0.084,0.087,0.09,0.076,0.061,0.048,0.026,0.012,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.022,0.384,0.561,0.716,0.57,0.359,0.214,0.18,0.367,0.37,0.368,0.34,0.117,0.042,0.326,0.516,0.36,0.257,0.142,0.164,0.134,0.299,0.434,0.507,0.434,0.38,0.334,0.163,0.058,0.396,0.563,0.475,0.063,0.027,0.016,0.013,0.235,0.366,0.392,0.425,0.394,0.31,0.433,0.458,0.418,0.445,0.644,0.545,0.076,0.031,0.012,0.002,0.011,0.245,0.378,0.426,0.306,0.238,0.23,0.246,0.519,0.596,0.321,0.03,0.009,0.001,0,0,0,0,0,0.065,0.471,0.669,0.237,0.182,0.373,0.681,0.416,0.244,0.399,0.647,0.609,0.609,0.617,0.38,0.222,0.17,0.207,0.281,0.529,0.521,0.265,0.397,0.492,0.225,0.207,0.095,0.386,0.513,0.386,0.465,0.478,0.392,0.29,0.229,0.391,0.349,0.057,0.135,0.243,0.13,0.126,0.21,0.187,0.28,0.19,0.02,0.004,0.191,0.392,0.438,0.501,0.571,0.408,0.234,0.103,0.049,0.007,0.006,0.009,0.01,0.009,0.008,0.008,0.007,0.005,0.002,0.001,0.044,0.147,0.247,0.295,0.203,0.012,0.004,0.002,0.235,0.56,0.454,0.216,0.025,0.011,0.027,0.367,0.55,0.461,0.244,0.08,0.074,0.301,0.425,0.098,0.011,0.005,0.237,0.478,0.478,0.469,0.333,0.464,0.418,0.354,0.09,0.015,0.098,0.243,0.423,0.36,0.354,0.41,0.4,0.339,0.265,0.205,0.147,0.096,0.086,0.059,0.02,0.009,0.001,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  const tl = gsap.timeline({ paused: true });
+  // header, latar, editor
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' }, .05)
+    .fromTo('#world .grid', { scale: 1, opacity: .7 }, { scale: 1.04, opacity: 1, duration: 4, ease: 'sine.inOut', yoyo: true, repeat: 5 }, 0)
+    .fromTo('#world .glow', { x: -120 }, { x: 120, duration: DURATION, ease: 'sine.inOut' }, 0)
+    .fromTo('#ed', { y: 90, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .8, ease: 'power3.out' }, .1)
+    // playhead berjalan sepanjang timeline (berhenti di tiap langkah s03)
+    .fromTo('#ph', { left: 12 }, { left: 190, duration: 2.2, ease: 'none' }, .3)
+    .to('#ph', { left: 330, duration: 6.5, ease: 'none' }, 2.5);
+
+  // s01 — gembok di toolbar bergetar
+  const w1 = $$('#t1 .w');
+  tl.fromTo(w1, { scale: 1.5, opacity: 0, filter: 'blur(14px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: .6, stagger: .08, ease: 'power4.out' }, .2)
+    .to(w1, { y: -70, opacity: 0, filter: 'blur(8px)', duration: .35, stagger: .03, ease: 'power2.in' }, 1.8)
+    .fromTo('.lk', { scale: 0 }, { scale: 1, duration: .45, stagger: .14, ease: 'back.out(2.4)' }, .5)
+    .to('.lk', { rotation: 12, duration: .06, yoyo: true, repeat: 7, ease: 'none' }, 1.2);
+
+  // s02 — langganan resmi: gembok lepas, alat menyala, preview jadi berwarna (momen istimewa)
+  const w2 = $$('#t2 .w');
+  tl.fromTo(w2, { x: 140, opacity: 0, filter: 'blur(10px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: .6, stagger: .07, ease: 'power3.out' }, 2.35)
+    .to(w2, { x: -120, opacity: 0, duration: .3, stagger: .03, ease: 'power2.in' }, 7.3)
+    .to('.lk', { y: -220, x: i => [-40, 20, 60][i], rotation: i => [-50, 40, 70][i], opacity: 0, duration: .6, stagger: .18, ease: 'power2.in' }, 3.1)
+    .fromTo('.tool .on', { opacity: 0 }, { opacity: 1, duration: .3, stagger: .18 }, 3.3)
+    .fromTo('#after', { opacity: 0 }, { opacity: 1, duration: 1.2, ease: 'sine.inOut' }, 3.9)
+    .to('#pv', { scale: 1.03, duration: .25, yoyo: true, repeat: 1, ease: 'power2.out' }, 3.9);
+
+  // s03 — 4 langkah: klip terpasang di jalur atas mengikuti playhead
+  const w3 = $$('#t3 .w');
+  tl.fromTo(w3, { y: -70, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .55, stagger: .06, ease: 'power3.out' }, 7.8)
+    .to(w3, { y: -60, opacity: 0, duration: .3, stagger: .03, ease: 'power2.in' }, 14.6);
+  const rolls = $$('#roll .r'), steps = $$('.l1 .clip'), PH = [12, 204, 396, 588, 768];
+  rolls.forEach((r, i) => {
+    tl.fromTo(r, { yPercent: 80, opacity: 0, filter: 'blur(10px)' }, { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: .45, ease: 'power3.out' }, RT[i])
+      .to(r, { yPercent: -80, opacity: 0, duration: .3, ease: 'power2.in' }, i < RT.length - 1 ? RT[i + 1] - .05 : 14.6)
+      .set('#ph', { left: PH[i] }, RT[i] - .05)
+      .fromTo(steps[i], { scaleX: 0 }, { scaleX: 1, duration: .5, ease: 'power3.out' }, RT[i])
+      .to('#ph', { left: PH[i + 1], duration: .5, ease: 'power3.out' }, RT[i]);
+  });
+  tl.fromTo('#ov-hook', { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .45, ease: 'back.out(2)' }, 13.2)
+    .fromTo('#ov-exp', { opacity: 0, scale: .5, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: .45, ease: 'back.out(2.4)' }, 13.6)
+    .fromTo('#card3', { x: 420, rotation: 26, opacity: 0 }, { x: 0, rotation: 5, opacity: 1, duration: .8, ease: 'back.out(1.5)' }, 13.5)
+    .to('#card3', { x: 480, rotation: 30, opacity: 0, duration: .4, ease: 'power2.in' }, 14.65);
+
+  // s04 — toolbar & timeline meredup, kamera mendekat ke preview
+  tl.to(['#tools', '#tlw'], { opacity: 0, y: 60, duration: .5, ease: 'power2.in' }, 15.05)
+    .to('#pv', { y: 200, scale: 1.08, duration: 1, ease: 'power3.inOut' }, 15.2)
+    .to('#ed', { backgroundColor: 'rgba(21,23,29,0)', borderColor: 'rgba(37,42,53,0)', boxShadow: '0 0 0 rgba(0,0,0,0)', duration: .6 }, 15.2)
+    .to('#pv', { rotation: -2, duration: 1.2, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 16.1);
+  const w4 = $$('#t4 .w');
+  tl.fromTo(w4, { y: 90, opacity: 0, filter: 'blur(10px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: .55, stagger: .07, ease: 'power3.out' }, 15.5)
+    .to(w4, { y: 60, opacity: 0, duration: .3, stagger: .03, ease: 'power2.in' }, 18.3);
+
+  // s05 — preview membesar jadi medan oranye, ajakan e-book
+  tl.to('#pv', { scale: .9, duration: .3, ease: 'power2.out' }, 18.35)
+    .fromTo('#field', { scale: 0 }, { scale: 15, duration: .75, ease: 'power3.in' }, 18.6)
+    .set('#ctabg', { opacity: 1 }, 19.36).set('#ed', { opacity: 0 }, 19.36)
+    .fromTo('#ctabg .bars', { x: 0 }, { x: -180, duration: DURATION - 19.36, ease: 'none' }, 19.36)
+    .fromTo('#book5', { y: 620, rotation: 22, opacity: 0 }, { y: 0, rotation: 6, opacity: 1, duration: .9, ease: 'power4.out' }, 19.45)
+    .to('#book5', { y: -16, duration: 1.5, yoyo: true, repeat: 2, ease: 'sine.inOut' }, 20.35)
+    .fromTo('#price', { y: -500, rotation: -22, opacity: 0 }, { y: 0, rotation: -4, opacity: 1, duration: .8, ease: 'back.out(1.6)' }, 21.5)
+    .fromTo('#pill5', { x: -320, opacity: 0, filter: 'blur(10px)' }, { x: 0, opacity: 1, filter: 'blur(0px)', duration: .6, ease: 'power3.out' }, 23.8)
+    .to({}, { duration: .01 }, DURATION);
+
+  const grain = $('#grain');
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    const k = Math.floor(curT * 12);
+    grain.style.transform = `translate(${(k * 37) % 60 - 30}px,${(k * 61) % 60 - 30}px)`;
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: SQ ? 1080 : 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 (tanpa Rama, header Vittore Premium) ----------
+  const stage = $('#stage');
+  function rectIn(el) { const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s }; }
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= 79.5 && r.y >= 179.5 && r.x + r.w <= 950.5 && r.y + r.h <= 1470.5;
+  const r0 = Math.round;
+  function visOp(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  const textEls = () => [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+    .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visOp(el) > .05; });
+
+  window.runChecks = function () {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail }), keep = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(2);
+    const h = $('.handle'), hr = rectIn($('.hdr')), bad = [];
+    if (!/Vittore Premium/.test(h.textContent) || !/vittore_premium/.test(h.textContent)) bad.push('pill harus berisi Vittore Premium + vittore_premium');
+    if (r0(hr.y) !== 120) bad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(bad.length ? 'fail' : 'pass', 'Header: tanda V + Vittore Premium (tanpa topik)', bad.join('<br>') || 'lengkap');
+    add(getComputedStyle(h).whiteSpace !== 'nowrap' || h.scrollWidth > h.clientWidth + 1 ? 'fail' : 'pass', 'Pill brand tidak terpotong (nowrap)', 'aman');
+    const outside = [];
+    SCENES.forEach(s => { for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * .4), s.t1 - .5]) { seekTo(t);
+      textEls().forEach(el => { const r = rectIn(el); if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`); }); } });
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', [...new Set(outside)].slice(0, 6).join('<br>') || 'x 80–950 / y 180–1470');
+    add('pass', 'Rama', 'tidak dipakai (branding Vittore Premium)');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', `${anim.length} elemen`);
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih');
+    const snap = () => [...stage.querySelectorAll('#world *, #ed, #ed *, #field, #ctabg, #ctabg *, #safe *, #grain')].map(e => e.style.transform + e.style.opacity + e.style.left + e.style.backgroundColor).join('|');
+    const probes = [.5, ...SCENES.flatMap(s => [s.t0 + .12, s.t0 + .3, (s.t0 + s.t1) / 2])];
+    let mis = 0; probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * .37); seekTo(0); seekTo(p); if (snap() !== a) mis++; });
+    add(mis ? 'fail' : 'pass', 'seekTo() deterministik', `${probes.length - mis}/${probes.length} titik identik`);
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    add(!AUDIO_ENV.length || Math.abs(AUDIO_ENV.length / FPS - DURATION) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keep);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out; return out;
+  };
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const H = window.OPENER.HEIGHT;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / H);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

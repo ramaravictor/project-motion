@@ -1,0 +1,6 @@
+Bayangin futsal Indonesia satu repo. PSSI maintainer-nya, FFI modulnya.
+12 November, PSSI force push. Michael Sianipar dicopot lewat SK, tanpa kongres.
+Plt Vivin Cahyani nyiapin rilis baru: KLB, 11 Desember.
+Versi PSSI, puluhan voters udah buka tiket minta KLB.
+Plot twist, Michael boleh maju lagi. Akunnya di-kick, tapi masih boleh pull request.
+Merge Michael lagi, atau ketua baru? Tulis di komentar.

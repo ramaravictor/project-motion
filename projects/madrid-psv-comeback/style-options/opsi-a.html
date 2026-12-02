@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi A Bola Berlari</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI A · Aksi kontinu (explainer 5) — bola sebagai pahlawan, skor = odometer di dalam dunia
+   Palet: gading #F4F1EA (jersey kandang Madrid, sumber: kit putih) · emas #E3A92B (lencana Madrid) · ungu #2A1B5C (turunan: malam Liga Champions) · merah PSV #E2001A (aksen lawan, hanya untuk gol PSV) */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#F4F1EA}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(70% 45% at 50% 62%,#FFF8E6 0%,#F4F1EA 55%,#E9E1CF 100%)}
+.ring{position:absolute;border-radius:50%;border:26px solid #E3A92B;opacity:.22}
+.r1{left:-240px;top:520px;width:1560px;height:1560px}
+.r2{left:140px;top:900px;width:800px;height:800px;border-width:14px;opacity:.3;border-style:dashed}
+.halfway{position:absolute;left:-100px;right:-100px;top:1300px;height:18px;background:#E3A92B;opacity:.25;transform:rotate(-8deg)}
+.grain{position:absolute;inset:0;filter:url(#g);opacity:.10;mix-blend-mode:multiply}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+.hdr img{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono';color:#2A1B5C;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(42,27,92,.07);border:1.5px solid rgba(42,27,92,.22);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans'}
+.odo{position:absolute;left:-40px;top:250px;width:950px;text-align:center;font:900 560px/0.9 'Big Shoulders Display';color:#2A1B5C;letter-spacing:-.02em;opacity:.92}
+.odo .d{color:#E3A92B}
+.ball{position:absolute;left:420px;top:700px;width:300px;height:300px}
+.trail{position:absolute;left:-120px;top:840px;width:640px;height:46px;border-radius:30px;background:linear-gradient(90deg,transparent,#2A1B5C);opacity:.85;transform:rotate(-8deg)}
+.trail.t2{top:900px;left:-40px;width:460px;height:24px;opacity:.5}
+.lbl{position:absolute;left:0;top:960px;font:500 76px/1.05 'Space Grotesk';color:#2A1B5C;letter-spacing:-.03em}
+.lbl b{font-weight:700;color:#2A1B5C;border-bottom:10px solid #E3A92B}
+.min{position:absolute;right:20px;top:860px;font:700 64px 'Big Shoulders Display';color:#fff;background:#2A1B5C;padding:4px 22px;border-radius:14px}
+#rama{position:absolute;left:620px;top:1440px;width:580px;height:580px;transform:scale(.72);transform-origin:0 0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="ring r1"></div><div class="ring r2"></div><div class="halfway"></div>
+  <div id="safe">
+    <div class="hdr"><img src="../../_shared/brand/monogram/rsr-header.png"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" width="28" height="28"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" width="26" height="26"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="odo">2<span class="d">–</span>1</div>
+    <div class="trail"></div><div class="trail t2"></div>
+    <svg class="ball" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#2A1B5C" stroke-width="5"/><path d="M50 30l15 11-6 18H41l-6-18z" fill="#2A1B5C"/><path d="M50 30V6M65 41l22-8M59 59l14 19M41 59L27 78M35 41l-22-8" stroke="#2A1B5C" stroke-width="5"/></svg>
+    <div class="lbl">Juggle dua kali,<br><b>luar kaki</b> Bellingham</div>
+    <div class="min">60'</div>
+  </div>
+  <div id="rama"></div>
+  <div class="grain"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);rv.render({t:0,vol:0,viseme:'v0',blink:false,pose:'point',fromPose:'point',k:1,look:-0.8});</script>
+</body></html>

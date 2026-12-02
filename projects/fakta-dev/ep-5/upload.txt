@@ -1,0 +1,16 @@
+JUDUL
+Flashdisk 64 GB kok kebaca 59? 💾
+
+DESKRIPSI
+Beli flashdisk 64 GB, kok di laptop kebacanya cuma 59? Tenang, nggak ada yang ilang.
+
+Pabrik ngitung 1 GB = 1.000.000.000 byte (satuan internasional SI), dan angka itu yang ditulis di kemasan. Windows ngitung pakai pangkat dua: 1 "GB" versi Windows = 1.073.741.824 byte. Jadi 64 miliar byte dibagi angka itu hasilnya sekitar 59,6. Hardisk 1 TB malah kebaca 931 GB. Pabrik sempat digugat soal ini, tapi tahun 2019 pengadilan Amerika memutuskan definisi desimal itu sah.
+
+Sumber: Wikipedia, Gigabyte.
+
+Kirim ke temen yang ngira flashdisknya palsu, dan follow buat fakta dev berikutnya.
+
+#faktadev #flashdisk #komputer #shorts
+
+TAG
+flashdisk 64gb kebaca 59, kapasitas flashdisk berkurang, gb vs gib, 1000 vs 1024, hardisk 1tb 931gb, fakta komputer, fakta dev, edukasi teknologi

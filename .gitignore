@@ -39,3 +39,16 @@ projects/**/frames/
 # Python cache
 __pycache__/
 *.pyc
+
+# Artefak skill reanimate (capture, frame, compare, salinan video referensi)
+.reanimate/
+
+# File sumber 3D Blender (berat) dan backup otomatisnya
+*.blend
+*.blend1
+
+# Log render / VO
+*.log
+
+# Screenshot sementara proses upload YouTube Studio
+projects/_upload/shot/

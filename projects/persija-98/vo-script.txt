@@ -1,0 +1,28 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: bola kisah, pelan dan bercerita, hangat; sedikit naik di bagian juara. Target ± 60 detik, 9 scene.
+# Gaya visual & bercerita: sama dengan atap-stadion (kartun garis, 4 sudut kamera, caption per kata, judul bab, rewind VHS).
+# Cara baca: VIJ dieja "ve i je"; PSSI dieja lewat kamus PRONOUNCE; angka ditulis seperti diucapkan.
+# Fakta (dicek 28 Nov 2026, https://id.wikipedia.org/wiki/Persija_Jakarta):
+#   - berdiri 28 November 1928, awalnya Voetbalbond Boemipoetera lalu V.I.J.; jadi Persija tahun 1950
+#   - VIJ bersama 6 klub lain mendirikan PSSI 19 April 1930, juara kompetisi pertama PSSI 1931
+#   - 9 gelar Perserikatan, juara Liga Indonesia 2001 dan 2018; julukan Macan Kemayoran
+#   - The Jakmania berdiri Desember 1997; kandang sekarang Jakarta International Stadium (82.000)
+# Tidak dipakai (belum terverifikasi / bertentangan): kepanjangan VIJ, nama pendiri.
+
+Stadion ini penuh oranye. Tapi ceritanya mulai jauh sebelum ada stadion semegah ini. Kita mundur ke tahun seribu sembilan ratus dua puluh delapan.
+
+Sebulan setelah Sumpah Pemuda, tanggal dua puluh delapan November, klub bola bumiputera di Batavia bersatu. Dari situ lahir ve i je.
+
+Dua tahun kemudian, ve i je dan enam klub lain mendirikan PSSI. Setahun setelahnya, ve i je juara kompetisi pertama PSSI.
+
+Indonesia merdeka. Tahun seribu sembilan ratus lima puluh, namanya berganti jadi Persija.
+
+Di era Perserikatan, Persija sembilan kali juara. Julukannya Macan Kemayoran.
+
+Tahun sembilan puluh tujuh, lahir The Jakmania. Empat tahun kemudian, Persija juara Liga Indonesia.
+
+Lalu lama nunggu. Tujuh belas tahun, sampai akhirnya dua ribu delapan belas, juara lagi.
+
+Sekarang rumahnya Jakarta International Stadium, delapan puluh dua ribu kursi.
+
+Sembilan puluh delapan tahun, dan belum pernah berhenti jadi Jakarta. Selamat ulang tahun, Persija!

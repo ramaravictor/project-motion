@@ -1,0 +1,25 @@
+# VO Semen Padang FC — kisah klub (Tahap 2, menunggu persetujuan)
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav)
+# Nada: pelan, bercerita; berat di scene bom & besi tua, bangga di scene 1980 dan 1992. Jeda antar-paragraf --gap 0.8 (cerita).
+# Perkiraan durasi: ± 60 detik · 9 paragraf = 9 scene
+# Cara baca: FC = "ef cé" (ejaan "ef ce" terbaca "FCE") · Nissan = "Nisan" · Galatama, Indarung, Azwar Anas, Harun Zain, Delfi Adri dibaca biasa
+#            angka tahun ditulis seperti diucapkan
+# Fakta: lihat assets/CREDITS.md (Wikipedia id/en "Semen Padang FC" + id "Semen Padang (perusahaan)")
+
+Ada klub bola di Padang, yang lahir bukan dari kampung, tapi dari pabrik semen.
+
+Pabriknya berdiri di Indarung, dan sudah ada sejak sembilan belas sepuluh.
+
+Tahun sembilan belas empat puluh empat, waktu perang, pabrik itu hancur dibom.
+
+Setelah dinasionalisasi, pabriknya sempat mau dijadikan besi tua. Gubernur Harun Zain menolak. Lalu Azwar Anas datang memimpin, dan menghidupkannya lagi.
+
+Dari pabrik itulah, pada tiga puluh November sembilan belas delapan puluh, lahir Semen Padang ef cé.
+
+Mulai dari Divisi Satu Galatama, dua musim kemudian naik ke Divisi Utama.
+
+Tahun sembilan belas sembilan puluh dua, juara Piala Galatama. Final lawan Arema, gol tunggal Delfi Adri.
+
+Lalu tampil di Piala Winners Asia, dan sempat menang dua satu atas Nisan dari Jepang, di Padang.
+
+Dari pabrik semen, jadi kebanggaan Ranah Minang. Follow buat kisah klub berikutnya, dan tulis di komentar klub mana yang mau diceritakan.

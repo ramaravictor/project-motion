@@ -1,0 +1,30 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Lima Bintang</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Cinzel:wght@500&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.rama{position:absolute;width:300px;height:400px;z-index:4;border-radius:40px 40px 0 0;display:flex;align-items:flex-end;justify-content:center;font:700 22px 'JetBrains Mono';}
+#stage{background:radial-gradient(60% 45% at 50% 38%,#16305E,#0A1630 60%,#05080F)}
+.rings{position:absolute;left:90px;top:330px;width:900px;height:900px;border-radius:50%;border:2px solid rgba(201,162,90,.35);box-shadow:0 0 0 60px rgba(30,80,160,.08),0 0 0 140px rgba(30,80,160,.05)}
+.rings:after{content:'';position:absolute;inset:90px;border-radius:50%;border:1px dashed rgba(201,162,90,.4)}
+.sweep{position:absolute;left:-300px;top:0;width:500px;height:1920px;background:linear-gradient(90deg,transparent,rgba(255,226,160,.12),transparent);transform:rotate(18deg)}
+.dust{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(232,200,130,.5) 1px,transparent 2px);background-size:90px 130px;opacity:.35}
+.handle{color:#E9D9B0;background:rgba(5,8,15,.5);border:1.5px solid rgba(201,162,90,.45)}
+.stars{position:absolute;left:0;width:870px;top:330px;display:flex;justify-content:center;gap:26px}
+.st{width:130px;text-align:center;font:500 30px 'Cinzel';color:#7E6A44;letter-spacing:.12em}
+.st svg{width:120px;height:120px;display:block;margin:0 auto 14px}
+.st.on{color:#F1D597}.st.on svg{filter:drop-shadow(0 0 18px rgba(241,213,151,.8))}
+.big{position:absolute;left:0;width:870px;top:600px;text-align:center;font:600 230px/1 'Cormorant Garamond';color:#F1D597;letter-spacing:.02em}
+.big small{display:block;font:500 40px 'Cinzel';letter-spacing:.4em;color:#C9A25A;margin-top:6px}
+.line{position:absolute;left:40px;top:1060px;width:790px;text-align:center;font:500 64px/1.1 'Cormorant Garamond';color:#fff;font-style:italic}
+.rama{left:700px;top:1320px;background:linear-gradient(#fff,#ccc);color:#666;border:3px dashed #888}</style></head><body><div id="stage"><div class="dust"></div><div class="rings"></div><div class="sweep"></div>
+<div id="safe">    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+<div class="stars"><div class="st on"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#E6C27A" stroke="#C9A25A" stroke-width=".6"/></svg>1995</div><div class="st on"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#E6C27A" stroke="#C9A25A" stroke-width=".6"/></svg>2014</div><div class="st on"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#E6C27A" stroke="#C9A25A" stroke-width=".6"/></svg>2024</div><div class="st on"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#E6C27A" stroke="#C9A25A" stroke-width=".6"/></svg>2025</div><div class="st on"><svg viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.6l-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z" fill="#FFF0C4" stroke="#C9A25A" stroke-width=".6"/></svg>2026</div></div><div class="big">3×<small>BERUNTUN</small></div>
+<div class="line">Lima bintang di atas logonya</div></div><div class="rama">Rama voxel</div></div></body></html>

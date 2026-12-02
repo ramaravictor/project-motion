@@ -1,0 +1,28 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: explainer santai, penasaran, sedikit dramatis di bagian ambruk. Perkiraan ± 65 detik, 11 scene.
+# Cara baca: Maracanã ditulis "Marakana"; "teflon" dibaca biasa; angka ditulis seperti diucapkan.
+# Fakta (dicek 28 Nov 2026):
+#   - Terkonfirmasi https://en.wikipedia.org/wiki/Maracan%C3%A3_Stadium : atap beton dibongkar, diganti "fiberglass tensioned membrane coated with polytetra-fluoroethylene", menutup 95 % kursi.
+#   - Hanya dari ringkasan pencarian (tanpa URL, belum terverifikasi): prinsip "horizontal spoked wheel" rancangan schlaich bergermann partner, 1 cincin tekan + 3 cincin tarik. Naskah menyebut cincin tengah secara umum (prinsip), bukan jumlah cincin Maracanã.
+
+Kamu bikin lapangan bola, terus tambahin tribun. Tapi kalau tribunnya rata, cuma baris depan yang bisa lihat.
+
+Jadi tiap baris dinaikin satu anak tangga. Sekarang semua bisa lihat lewat atas kepala orang di depannya.
+
+Empat tribun lurus masih nyisain sudut kosong. Satuin semuanya, jadilah stadion oval.
+
+Terus hujan turun, dan semua penonton basah kuyup.
+
+Pasang atap pakai tiang? Masalahnya, yang duduk di belakang tiang cuma lihat tiang.
+
+Buang tiang depannya, tahan atapnya dari belakang aja, kayak rak di dinding. Namanya kantilever.
+
+Tapi biar nutupin semua kursi, atapnya harus nongol jauh banget. Makin panjang, makin berat. Melengkung, retak, dan ambruk!
+
+Terus solusinya apa? Bayangin roda sepeda yang ditidurin. Cincin baja di luar, kabel kayak jari-jari, dan cincin kabel di tengah.
+
+Cincin luar ditekan, kabelnya ditarik, dan dua-duanya saling nahan. Atapnya nggak ditopang, tapi menggantung.
+
+Contohnya Marakana. Atap betonnya dibongkar, diganti membran fiberglass berlapis teflon. Cahaya masuk, hujan nggak, dan sembilan puluh lima persen kursi tertutup, tanpa satu tiang pun di depan penonton.
+
+Share ke temanmu yang suka bola!

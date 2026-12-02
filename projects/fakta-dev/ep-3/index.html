@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bom Waktu 2038 · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Fragment+Mono&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Seri "fakta dev" ep 3 — Cetak biru (style brief: ../style-options/brief.md, opsi C).
+   Fakta: ../sumber.md (Wikipedia, Year 2038 problem). Satu gambar teknik panjang, kamera turun. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#071634;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:linear-gradient(165deg,#163E86 0%,#0F2E66 55%,#0B2350 100%)}
+#world{position:absolute;inset:0}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 55%,rgba(5,16,40,.55) 100%)}
+#sv{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;width:870px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.035em;color:#F4F7FF;text-shadow:0 4px 18px rgba(5,16,40,.55)}
+.cap .w{display:inline-block;white-space:nowrap}
+.cap .k{color:#FFD447}
+.lab{position:absolute;left:0;top:0;font:400 34px 'Fragment Mono',monospace;color:#DCE6FF;white-space:nowrap;opacity:0;padding:4px 10px;background:rgba(15,46,102,.82)}
+.big{position:absolute;left:0;top:0;font-family:'Familjen Grotesk',sans-serif;font-weight:600;color:#FFD447;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0}
+#year{font-size:150px;color:#0F2E66;letter-spacing:-.02em}
+#num{font-size:104px;min-width:780px}
+#date{font-size:58px;color:#F4F7FF;font-family:'Fragment Mono',monospace;letter-spacing:0}
+#years{font-size:110px}
+#credit{position:absolute;left:0;top:1250px;font:400 30px 'Fragment Mono',monospace;color:rgba(220,230,255,.66);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="grid"></div>
+    <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g id="cam"></g>
+      <g id="lead"></g>
+    </svg>
+    <div id="vig"></div>
+  </div>
+  <div id="safe">
+    <div id="copy"></div>
+    <div class="big" id="year">2038</div>
+    <div class="big" id="num">0</div>
+    <div class="big" id="date"></div>
+    <div class="big" id="years">292 miliar tahun</div>
+    <div class="lab" id="l-epoch">1 Jan 1970</div>
+    <div class="lab" id="l-end">2038</div>
+    <div class="lab" id="l-now">sekarang</div>
+    <div class="lab" id="l-sign">bit tanda</div>
+    <div class="lab" id="l-32">32 bit</div>
+    <div class="lab" id="l-router">router</div>
+    <div class="lab" id="l-camip">kamera IP</div>
+    <div class="lab" id="l-abs">rem ABS</div>
+    <div class="lab" id="l-64">64 bit</div>
+    <div id="credit">Ilustrasi, tidak berskala</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="../kerangka/kerangka.js"></script>
+<script>
+(() => {
+  /* ===================== timing (estimasi Tahap 2, ±2,5 kata/dtk + jeda 0,4) ===================== */
+  const DURATION = 49.0;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 7.63,  text: '2038 dibaca 1901',          rama: { pos: 'kiri', size: 320, pose: 'shocked', look: 1 } },
+    { id: 's02', t0: 7.63, t1: 13.76, text: 'Detik sejak 1970',          rama: { pos: 'kanan', size: 340, pose: 'present', look: -1 } },
+    { id: 's03', t0: 13.76, t1: 24.20, text: '32 bit mentok',             rama: { pos: 'sembunyi' } },
+    { id: 's04', t0: 24.20, t1: 30.98, text: 'Muter jadi minus',          rama: { pos: 'kiri', size: 360, pose: 'shocked', look: 1 } },
+    { id: 's05', t0: 30.98, t1: 43.13, text: 'Router, kamera IP, rem ABS', rama: { pos: 'kanan', size: 340, pose: 'point', look: -1 } },
+    { id: 's06', t0: 43.13, t1: 49.00, text: 'Kirim ke temen + follow',   rama: { pos: 'tengah', size: 500, pose: 'thumbs', look: 0 } },
+  ];
+  const [S1, S2, S3, S4, S5, S6] = SCENES.map(s => s.t0);
+  const T5B = S5 + 7.2;            // beat kedua s05: 64 bit
+  const TOV = S4 + 1.0;            // detik overflow
+  const SFX = [
+    { t: S1 + 0.4, file: 'sfx_click.wav', vol: 0.14 }, { t: S1 + 3.0, file: 'sfx_glitch.wav', vol: 0.15 },
+    { t: S2, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S2 + 1.0, file: 'sfx_tap.wav', vol: 0.14 },
+    { t: S3, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S3 + 6.0, file: 'sfx_pop.wav', vol: 0.15 },
+    { t: S4, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: TOV, file: 'sfx_glitch.wav', vol: 0.16 },
+    { t: S5, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S5 + 1.6, file: 'sfx_bonk.wav', vol: 0.14 },
+    { t: T5B, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: T5B + 1.6, file: 'sfx_success.wav', vol: 0.15 },
+    { t: S6, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S6 + 0.5, file: 'sfx_pop.wav', vol: 0.15 }];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0,0,0.007,0.061,0.115,0.124,0.279,0.396,0.487,0.45,0.855,0.664,0.878,0.975,0.563,0.59,0.464,0.623,0.87,1,0.444,0.118,0.098,0.18,0.438,1,0.818,0.709,0.567,0.527,0.537,0.703,0.907,0.888,0.665,0.707,0.693,0.483,0.325,0.506,0.706,0.955,0.926,0.886,0.567,0.733,0.578,0.274,0.317,0.458,0.076,0.08,0.446,0.192,0.417,0.707,0.305,0.043,0.222,0.437,0.294,0.422,0.634,0.821,0.582,0.055,0.006,0.431,0.859,0.864,0.571,0.288,0.256,0.247,0.105,0.015,0.005,0.001,0,0,0,0,0,0,0,0.027,0.153,0.253,0.304,0.411,0.823,0.948,0.958,0.928,0.687,0.622,0.622,0.7,0.906,0.722,0.066,0.01,0.004,0.174,0.748,0.93,0.465,0.433,0.152,0.168,0.551,0.254,0.021,0.256,0.707,0.458,0.316,0.478,0.554,0.769,0.733,0.566,0.361,0.462,0.738,0.934,0.755,0.326,0.297,0.863,0.669,0.028,0.133,0.475,0.54,0.418,0.222,0.243,0.288,0.397,0.402,0.603,0.733,0.415,0.088,0.152,0.059,0.068,0.219,0.541,0.632,0.434,0.623,0.357,0.247,0.209,0.073,0.012,0.004,0.001,0,0,0,0,0.001,0.01,0.555,0.692,0.443,0.148,0.184,0.741,0.872,0.485,0.484,0.396,0.103,0.12,0.144,0.086,0.377,0.453,0.454,0.613,0.634,0.851,0.632,0.487,0.421,0.39,0.565,1,0.588,0.134,0.148,0.069,0.108,0.241,0.528,0.587,0.552,0.387,0.131,0.153,0.239,0.505,0.37,0.026,0.008,0.02,0.11,0.102,0.029,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.034,0.172,0.167,0.818,0.696,0.614,0.72,0.882,0.773,0.637,0.452,0.499,0.628,0.784,0.806,0.732,0.513,0.178,0.017,0.004,0.001,0.001,0,0,0,0.002,0.405,0.784,0.073,0.41,0.995,0.696,0.555,0.146,0.592,0.198,0.179,0.973,0.432,0.195,0.16,0.291,0.581,0.057,0.127,0.124,0.158,0.047,0.89,0.599,0.066,0.589,0.097,0.431,0.454,0.038,0.659,0.709,0.638,0.327,0.701,0.027,0.003,0.003,0.445,0.286,0.373,0.237,0.016,0.004,0.458,0.303,0.027,0.006,0.002,0,0,0,0,0,0,0.001,0.001,0.001,0.001,0.001,0.131,0.371,0.542,0.687,0.781,0.862,0.843,0.804,0.844,0.628,0.433,0.864,0.983,1,0.65,0.724,0.643,0.506,0.17,0.149,0.405,0.675,0.237,0.017,0.025,0.445,0.567,0.344,0.217,0.578,0.862,0.779,0.28,0.34,0.422,0.52,0.736,0.737,0.596,0.545,0.66,0.549,0.282,0.163,0.131,0.214,0.291,0.347,0.508,0.622,0.388,0.441,0.34,0.819,0.459,0.118,0.032,0.123,0.358,0.236,0.246,0.285,0.088,0.012,0.113,0.308,0.366,0.35,0.284,0.123,0.016,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.047,0.339,0.543,0.228,0.246,0.578,0.494,0.227,0.043,0.05,0.799,0.433,0.537,0.418,0.034,0.009,0.406,0.651,0.373,0.354,0.824,1,0.707,0.078,0.012,0.404,0.665,0.63,0.852,0.58,0.486,0.932,1,1,0.721,0.358,0.324,0.871,0.656,0.063,0.009,0.004,0.001,0,0,0,0,0,0.001,0.001,0.001,0.006,0.457,0.75,0.551,0.339,0.104,0.122,0.669,0.796,0.498,0.38,0.41,0.617,0.523,0.418,0.44,0.567,0.448,0.442,0.402,0.185,0.014,0.189,0.979,0.68,0.054,0.012,0.004,0.024,0.149,0.374,0.574,0.458,0.35,0.526,0.629,0.746,1,0.887,0.585,0.375,0.371,0.437,0.458,0.49,0.472,0.671,0.766,0.991,0.451,0.189,0.08,0.114,0.178,0.395,0.634,0.654,0.3,0.017,0.015,0.407,0.256,0.167,0.081,0.078,0.121,0.088,0.188,0.741,0.489,0.036,0.009,0.004,0.149,0.393,0.443,0.36,0.042,0.009,0.41,0.585,0.279,0.216,0.471,0.431,0.167,0.139,0.438,0.334,0.028,0.092,0.76,0.505,0.258,0.476,0.5,0.046,0.015,0.016,0.641,0.398,0.024,0.008,0.001,0,0,0,0,0,0,0,0,0,0.001,0.002,0.001,0.001,0.102,0.476,0.752,0.18,0.022,0.004,0.08,0.644,0.771,0.744,0.512,0.322,0.91,1,0.895,0.418,0.016,0.004,0.541,0.768,0.639,0.233,0.257,0.704,1,0.826,0.488,0.435,0.216,0.177,0.331,0.223,0.011,0.004,0.143,0.563,0.68,0.789,0.738,0.685,0.403,0.493,0.626,0.756,0.727,0.68,0.894,0.604,0.043,0.011,0.115,0.144,0.029,0.636,0.617,0.046,0.01,0.063,0.249,0.416,0.69,0.411,0.157,0.133,0.014,0.005,0.616,0.714,0.611,0.264,0.158,0.102,0.196,0.317,0.348,0.221,0.106,0.011,0.003,0.001,0.001,0,0,0.003,0.278,0.789,0.868,0.133,0.018,0.006,0.002,0.063,0.516,0.417,0.342,0.269,0.233,0.241,0.499,0.312,0.285,0.387,0.209,0.151,0.144,0.48,0.647,0.31,0.398,0.738,0.805,0.822,0.539,0.744,0.674,0.258,0.013,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.005,0.244,0.567,0.643,0.626,0.779,0.936,0.418,0.028,0.055,0.078,0.337,0.296,0.665,0.588,0.047,0.009,0.362,0.186,0.015,0.039,0.12,0.542,0.622,0.407,0.23,0.159,0.164,0.435,0.422,0.167,0.028,0.004,0.001,0,0,0,0,0,0,0.001,0.001,0,0.001,0.302,0.658,0.567,0.427,0.394,0.112,0.154,0.654,0.74,0.603,0.505,0.549,0.686,0.665,0.603,0.561,0.569,0.64,0.187,0.016,0.006,0.463,0.892,0.509,0.316,0.239,0.408,0.8,0.488,0.449,0.626,0.345,0.33,0.316,0.337,0.323,0.289,0.27,0.284,0.266,0.086,0.153,0.223,0.216,0.25,0.178,0.112,0.02,0.001,0,0,0,0,0,0.001,0.065,0.415,0.875,0.97,0.643,0.629,0.628,0.436,0.221,0.694,1,0.896,0.543,0.471,0.492,0.533,0.657,0.778,0.726,0.651,0.753,0.775,0.571,0.426,0.094,0.331,0.913,0.406,0.022,0.01,0.071,0.643,0.446,0.431,0.711,0.38,0.139,0.109,0.61,0.648,0.324,0.344,0.306,0.674,0.351,0.296,0.157,0.095,0.198,0.29,0.294,0.421,0.45,0.238,0.242,0.332,0.626,0.496,0.13,0.035,0.099,0.286,0.403,0.417,0.183,0.106,0.08,0.515,0.489,0.286,0.015,0.004,0.035,0.223,0.236,0.118,0.013,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.297,0.628,0.618,0.494,0.24,0.021,0.808,0.762,0.488,0.571,0.443,0.406,0.485,0.457,0.692,0.784,0.819,0.775,0.87,0.942,0.59,0.357,0.205,0.156,0.323,0.171,0.018,0.004,0.141,0.413,0.426,0.29,0.063,0.006,0.102,0.606,0.554,0.62,0.649,0.581,0.336,0.285,0.094,0.01,0.398,0.748,0.099,0.013,0.003,0.001,0.075,0.354,0.454,0.334,0.43,0.516,0.363,0.253,0.758,1,0.951,0.864,0.441,0.594,0.547,0.368,0.387,0.339,0.463,0.329,0.29,0.5,0.506,0.033,0.008,0.11,0.212,0.618,0.688,0.096,0.01,0.002,0.001,0,0,0,0.001,0.07,0.476,0.683,0.648,0.74,0.719,0.299,0.259,0.348,0.52,0.525,0.157,0.014,0.006,0.518,0.836,0.442,0.407,0.256,0.139,0.027,0.007,0.109,0.322,0.56,0.223,0.244,0.356,0.595,0.603,0.428,0.743,0.77,0.186,0.012,0.145,0.284,0.266,0.033,0.007,0.002,0.243,0.413,0.377,0.259,0.04,0.004,0.001,0,0,0,0,0,0,0,0,0,0.002,0.093,0.149,0.378,0.72,0.482,0.276,0.326,0.841,0.831,0.434,0.691,0.913,0.665,0.475,0.256,0.201,0.493,0.732,0.346,0.312,0.581,0.677,0.449,0.226,0.536,0.645,0.19,0.203,0.155,0.035,0.25,0.405,0.675,0.468,0.311,0.316,0.832,0.851,0.529,0.453,0.295,0.094,0.019,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0.001,0.031,0.12,0.215,0.213,0.834,0.447,0.235,0.075,0.008,0.624,0.824,0.66,0.489,0.208,0.039,0.235,0.461,0.779,0.734,0.625,0.243,0.404,0.841,0.806,0.535,0.475,0.216,0.904,0.555,0.08,0.195,0.331,0.611,0.197,0.03,0.173,0.544,0.947,0.959,0.834,0.924,0.85,0.231,0.017,0.229,0.698,0.375,0.438,0.558,0.777,0.702,0.494,0.407,0.434,0.718,0.878,0.996,1,0.887,0.528,0.806,0.805,0.491,0.036,0.01,0.526,0.6,0.187,0.186,0.142,0.361,0.353,0.362,0.489,0.695,0.405,0.306,0.077,0.227,0.49,0.521,0.469,0.37,0.401,0.653,0.736,0.874,1,0.766,0.39,0.393,0.373,0.417,0.435,0.48,0.508,0.665,0.706,0.658,0.414,0.121,0.016,0.005,0.475,0.637,0.47,0.14,0.17,0.376,0.248,0.234,0.29,0.462,0.667,0.557,0.248,0.172,0.186,0.289,0.206,0.052,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.024,0.291,0.963,0.717,1,0.666,0.601,0.397,0.132,0.574,0.225,0.015,0.58,0.472,0.472,0.607,0.486,0.416,0.333,0.134,0.443,0.729,0.774,0.44,0.398,0.463,0.579,0.691,0.667,0.704,0.832,0.731,0.492,0.28,0.235,0.233,0.304,0.739,0.654,0.353,0.114,0.167,0.196,0.221,0.354,0.596,0.359,0.062,0.015,0.007,0.447,0.769,0.111,0.014,0.051,0.442,0.701,0.655,0.265,0.42,0.471,0.144,0.011,0.303,0.483,0.271,0.257,0.427,0.558,0.595,0.546,0.167,0.169,0.176,0.345,0.373,0.383,0.411,0.328,0.141,0.017,0.004,0.001,0,0,0,0,0,0,0,0,0,0.003,0.293,0.555,0.864,0.845,0.319,0.249,0.101,0.042,0.521,0.967,0.972,0.728,0.778,0.939,0.855,0.44,0.379,0.633,0.846,0.643,0.047,0.023,0.145,0.63,0.088,0.02,0.005,0.445,0.81,0.566,0.321,0.774,0.617,0.15,0.04,0.21,0.415,0.51,0.639,0.131,0.029,0.265,0.391,0.072,0.012,0.12,0.299,0.372,0.339,0.115,0.014,0.002,0.001,0,0,0,0]/*ENV*/;
+
+  /* ===================== dunia ===================== */
+  const $ = s => document.querySelector(s);
+  const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const K = (t, a, b) => cl((t - a) / (b - a)), fr = x => x - Math.floor(x), f = n => (+n).toFixed(1), o = n => (+n).toFixed(3);
+  const W = '#F4F7FF', Y = '#FFD447', B = '#0F2E66', R = '#E4572E';
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+
+  const CAL = { x: 540, y: 860 }, TL = { y: 1700, x0: 140, x1: 940 }, REG = { y: 2520 }, DEV = { y: 3320 }, R64 = { y: 4040 }, TERM = { x: 540, y: 4720 };
+  const TX = yr => lerp(TL.x0, TL.x1, (yr - 1970) / (2038 - 1970));
+  const CELL = 26, GAP = 2, RX0 = 540 - 16 * (CELL + GAP);        // register 32 sel
+  const cellX = i => RX0 + i * (CELL + GAP);                         // i=0 bit tanda (paling kiri)
+  const MAX = 2147483647;
+
+  // nilai register 32 bit sebagai fungsi waktu
+  function regVal(t) {
+    if (t < S3) return 0;
+    if (t < TOV) return Math.floor(MAX * eo(K(t, S3 + 1.0, S3 + 6.0)));
+    return -2147483648;
+  }
+
+  // ---------- kamera ----------
+  const C = {
+    s1: { x: 540, y: 860, z: 1.0 }, s2: { x: 540, y: 1700, z: .95 }, s3: { x: 540, y: 2520, z: 1.0 },
+    s4: { x: 330, y: 2520, z: 1.35 }, s5a: { x: 540, y: 3320, z: .95 }, s5b: { x: 540, y: 4040, z: 1.0 }, s6: { x: 540, y: 4720, z: 1.0 } };
+  const mix = (a, b, e) => ({ x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) });
+  function camAt(t) {
+    if (t < S2) return C.s1;
+    if (t < S3) return C.s2;
+    if (t < S4) return C.s3;
+    if (t < S5) return C.s4;
+    if (t < S6) return mix(C.s5a, C.s5b, eio(K(t, T5B - .2, T5B + 1.0)));
+    return C.s6;
+  }
+  function cam(t) {
+    const i = sceneIdx(t);
+    let c = camAt(t);
+    if (i) { const t0 = SCENES[i].t0, e = eio(K(t, t0, t0 + 1.0)); if (e < 1) c = mix(camAt(t0 - .001), camAt(Math.max(t, t0)), e); }
+    const shake = K(t, TOV, TOV + .05) * (1 - K(t, TOV + .05, TOV + .6));
+    const z = c.z * (1 + .012 * Math.sin(t * .9)) + (i === 0 ? .05 * K(t, 0, S2) : 0);
+    return { x: c.x + 10 * shake * Math.sin(t * 70), y: c.y + 6 * shake * Math.cos(t * 55), z };
+  }
+
+  function calendar(t) {
+    // halaman 2038 di depan, sobek/terbalik ke atas memperlihatkan 1901 di belakang
+    const flip = eio(K(t, S1 + 2.9, S1 + 3.5)), x = CAL.x - 210, y = CAL.y - 230;
+    const page = (hl, red) => {
+      let g = `<rect x="${x}" y="${y}" width="420" height="460" rx="18" fill="${B}" stroke="${W}" stroke-width="4"/>
+        <rect x="${x}" y="${y}" width="420" height="140" rx="18" fill="${red ? R : Y}"/><rect x="${x}" y="${y + 110}" width="420" height="30" fill="${red ? R : Y}"/>`;
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) { const d = r * 7 + c, cx = x + 30 + c * 53, cy = y + 170 + r * 66;
+        g += `<rect x="${cx}" y="${cy}" width="40" height="44" rx="6" fill="${d === hl ? (red ? R : Y) : 'none'}" stroke="${W}" stroke-width="2" opacity="${d === hl ? 1 : .45}"/>`; }
+      return g;
+    };
+    let g = `<g stroke="${W}" stroke-width="5">${[0, 1, 2].map(i => `<line x1="${x + 90 + i * 120}" y1="${y - 26}" x2="${x + 90 + i * 120}" y2="${y + 20}"/>`).join('')}</g>`;
+    g += page(12, true);                                     // belakang: 1901 (merah)
+    if (flip < 1) g += `<g transform="translate(0 ${y}) scale(1 ${o(1 - flip)}) translate(0 ${-y})" opacity="${o(1 - .3 * flip)}">${page(18, false)}</g>`;
+    return g;
+  }
+
+  function timeline(t) {
+    let g = `<line x1="${TL.x0 - 40}" y1="${TL.y}" x2="${TL.x1 + 40}" y2="${TL.y}" stroke="${W}" stroke-width="5"/>`;
+    for (let yr = 1970; yr <= 2038; yr += 4) g += `<line x1="${f(TX(yr))}" y1="${TL.y - 12}" x2="${f(TX(yr))}" y2="${TL.y + 12}" stroke="${W}" stroke-width="2" opacity=".5"/>`;
+    g += `<circle cx="${f(TX(1970))}" cy="${TL.y}" r="16" fill="${Y}" stroke="${W}" stroke-width="4"/><circle cx="${f(TX(2038))}" cy="${TL.y}" r="16" fill="${R}" stroke="${W}" stroke-width="4"/>
+      <circle cx="${f(TX(2026))}" cy="${TL.y}" r="12" fill="${B}" stroke="${W}" stroke-width="4"/>`;
+    // tanda tangan: panah dimensi kuning menarik garis dari 1970 ke kursor
+    const run = eio(K(t, S2 + 1.0, S2 + 3.8)), cx = TX(lerp(1970, 2026, run));
+    if (t > S2 - .5) g += `<g stroke="${Y}" stroke-width="4" fill="${Y}"><line x1="${f(TX(1970))}" y1="${TL.y - 60}" x2="${f(cx)}" y2="${TL.y - 60}"/><path d="M${f(cx - 14)} ${TL.y - 70} L${f(cx + 4)} ${TL.y - 60} L${f(cx - 14)} ${TL.y - 50}Z"/></g>`;
+    // jam yang berdetak
+    const a = t * 6;
+    g += `<g transform="translate(540 ${TL.y + 230})"><circle r="110" fill="${B}" stroke="${W}" stroke-width="4"/>
+      ${[...Array(12)].map((_, i) => `<line x1="0" y1="-92" x2="0" y2="-80" stroke="${W}" stroke-width="4" transform="rotate(${i * 30})"/>`).join('')}
+      <line x1="0" y1="0" x2="0" y2="-82" stroke="${Y}" stroke-width="5" transform="rotate(${f(a * 60 % 360)})"/><line x1="0" y1="0" x2="0" y2="-50" stroke="${W}" stroke-width="7" transform="rotate(${f(a * 5 % 360)})"/><circle r="9" fill="${Y}"/></g>`;
+    return g;
+  }
+
+  function register(t) {
+    const v = regVal(t), flash = K(t, TOV, TOV + .08) * (1 - K(t, TOV + .08, TOV + .9));
+    let g = `<rect x="${RX0 - 30}" y="${REG.y - 80}" width="${32 * (CELL + GAP) + 58}" height="160" rx="14" fill="#123572" stroke="${W}" stroke-width="4"/>`;
+    for (let i = 0; i < 32; i++) {
+      const bit = (v >>> (31 - i)) & 1, sign = i === 0;
+      g += `<rect x="${cellX(i)}" y="${REG.y - 46}" width="${CELL}" height="92" rx="4" fill="${bit ? (sign ? R : Y) : B}" stroke="${sign ? (bit ? R : Y) : W}" stroke-width="${sign ? 4 : 2}"/>`;
+    }
+    if (flash > 0) g += `<rect x="${RX0 - 30}" y="${REG.y - 80}" width="${32 * (CELL + GAP) + 58}" height="160" rx="14" fill="${R}" opacity="${o(.55 * flash)}"/>`;
+    // kabel ke kalender bawah (benang merah ke 1901)
+    return g;
+  }
+
+  function devices(t) {
+    const warn = (x, y, k) => `<g transform="translate(${x} ${y})" opacity="${o(k * (.6 + .4 * Math.sin(t * 6)))}"><path d="M0 -30 L28 22 L-28 22Z" fill="${Y}" stroke="${B}" stroke-width="3"/><rect x="-3" y="-12" width="6" height="20" fill="${B}"/><circle cy="15" r="3.5" fill="${B}"/></g>`;
+    const wk = K(t, S5 + 1.4, S5 + 1.8);
+    let g = '';
+    // router
+    const rx = 220, ry = DEV.y + 40;
+    g += `<g stroke="${W}" stroke-width="4"><line x1="${rx - 60}" y1="${ry - 40}" x2="${rx - 90}" y2="${ry - 170}"/><line x1="${rx + 60}" y1="${ry - 40}" x2="${rx + 90}" y2="${ry - 170}"/>
+      <rect x="${rx - 120}" y="${ry - 40}" width="240" height="90" rx="14" fill="${B}"/></g>`;
+    for (let i = 0; i < 5; i++) g += `<circle cx="${rx - 80 + i * 40}" cy="${ry + 5}" r="9" fill="${(Math.floor(t * 4) + i) % 3 ? Y : B}" stroke="${W}" stroke-width="2"/>`;
+    g += warn(rx + 110, ry - 120, wk);
+    // kamera IP
+    const cx = 540, cy = DEV.y - 60, pan = 14 * Math.sin(t * .8);
+    g += `<g stroke="${W}" stroke-width="4" fill="${B}"><line x1="${cx}" y1="${cy - 120}" x2="${cx}" y2="${cy - 40}"/><rect x="${cx - 40}" y="${cy - 150}" width="80" height="30"/>
+      <g transform="rotate(${f(pan)} ${cx} ${cy - 30})"><rect x="${cx - 90}" y="${cy - 70}" width="180" height="80" rx="16"/><circle cx="${cx + 60}" cy="${cy - 30}" r="26"/><circle cx="${cx + 60}" cy="${cy - 30}" r="10" fill="${Y}"/></g></g>`;
+    g += warn(cx + 110, cy - 150, K(t, S5 + 2.0, S5 + 2.4));
+    // mobil + rem ABS
+    const mx = 820, my = DEV.y + 120, rot = t * 140;
+    g += `<g stroke="${W}" stroke-width="4" fill="${B}"><path d="M${mx - 170} ${my} L${mx - 170} ${my - 60} L${mx - 100} ${my - 70} L${mx - 50} ${my - 130} L${mx + 70} ${my - 130} L${mx + 120} ${my - 70} L${mx + 170} ${my - 60} L${mx + 170} ${my}Z"/></g>`;
+    for (const wx of [mx - 100, mx + 100]) g += `<g transform="translate(${wx} ${my})"><circle r="44" fill="${B}" stroke="${W}" stroke-width="4"/><circle r="26" fill="none" stroke="${wx > mx ? Y : W}" stroke-width="${wx > mx ? 6 : 3}"/>
+      <g transform="rotate(${f(rot % 360)})">${[0, 72, 144, 216, 288].map(a => `<line x1="0" y1="0" x2="0" y2="-24" stroke="${W}" stroke-width="3" transform="rotate(${a})"/>`).join('')}</g></g>`;
+    g += `<path d="M${mx + 70} ${my - 30} a34 34 0 0 1 60 0" fill="none" stroke="${Y}" stroke-width="10"/>`;
+    g += warn(mx + 150, my - 170, K(t, S5 + 2.6, S5 + 3.0));
+    return g;
+  }
+
+  function reg64(t) {
+    const w = 12, x0 = 540 - 32 * (w + 1), fill = eo(K(t, T5B + .4, T5B + 1.6));
+    let g = `<rect x="${x0 - 24}" y="${R64.y - 70}" width="${64 * (w + 1) + 46}" height="140" rx="14" fill="#123572" stroke="${W}" stroke-width="4"/>`;
+    for (let i = 0; i < 64; i++) { const on = i > 0 && i / 64 > 1 - fill * .5 && (i * 7 + Math.floor(t * 3)) % 5 === 0;
+      g += `<rect x="${x0 + i * (w + 1)}" y="${R64.y - 40}" width="${w}" height="80" rx="2" fill="${on ? Y : B}" stroke="${W}" stroke-width="1.5"/>`; }
+    // panah dimensi panjang ke kanan: "masih jauh"
+    const d = K(t, T5B + .6, T5B + 1.8);
+    g += `<g stroke="${Y}" stroke-width="3" fill="${Y}"><line x1="${x0}" y1="${R64.y + 110}" x2="${f(lerp(x0, 1500, d))}" y2="${R64.y + 110}"/><line x1="${x0}" y1="${R64.y + 92}" x2="${x0}" y2="${R64.y + 128}"/></g>`;
+    return g;
+  }
+
+  function terminal(t) {
+    let g = `<rect x="${TERM.x - 360}" y="${TERM.y - 240}" width="720" height="480" rx="20" fill="#0B2350" stroke="${W}" stroke-width="4"/>
+      <line x1="${TERM.x - 360}" y1="${TERM.y - 186}" x2="${TERM.x + 360}" y2="${TERM.y - 186}" stroke="${W}" stroke-width="3"/>`;
+    for (let i = 0; i < 3; i++) g += `<circle cx="${TERM.x - 320 + i * 34}" cy="${TERM.y - 213}" r="9" fill="${i ? 'none' : Y}" stroke="${W}" stroke-width="2"/>`;
+    const typed = K(t, S6 + .3, S6 + 2.4);
+    [420, 300, 520, 260, 380].forEach((w, i) => { const k = cl(typed * 5 - i);
+      if (k > 0) g += `<rect x="${TERM.x - 310}" y="${TERM.y - 140 + i * 66}" width="${f(w * k)}" height="22" rx="11" fill="${i === 2 ? Y : W}" opacity="${i === 2 ? 1 : .45}"/>`; });
+    return g;
+  }
+
+  function draw(t) {
+    const link = (y1, y2) => `<line x1="540" y1="${y1}" x2="540" y2="${y2}" stroke="${W}" stroke-width="3" stroke-dasharray="10 8" opacity=".6"/>`;
+    return calendar(t) + link(CAL.y + 240, TL.y - 120) + timeline(t) + link(TL.y + 350, REG.y - 90)
+      + register(t) + link(REG.y + 90, DEV.y - 220) + devices(t) + link(DEV.y + 180, R64.y - 80) + reg64(t) + link(R64.y + 140, TERM.y - 250) + terminal(t);
+  }
+
+  // ---------- label & angka (di luar rig kamera) ----------
+  const L = id => document.getElementById(id);
+  function place(el, cx, cy, op) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x = Math.max(0, Math.min(870 - w, cx - 80 - w / 2)), y = Math.max(0, Math.min(1290 - h, cy - 180 - h / 2));
+    el.style.transform = `translate(${f(x)}px,${f(y)}px)`; el.style.opacity = o(op);
+    return [x + 80 + w / 2, y + 180 + h / 2, h];
+  }
+  const fmt = n => (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('id-ID');
+  function world(t) {
+    $('#grid').style.transform = `translate(${f(-20 * Math.sin(t * .3))}px,${f(14 * Math.cos(t * .25))}px)`;
+    const c = cam(t);
+    $('#cam').setAttribute('transform', `translate(${f(540 - c.x * c.z)} ${f(1060 - c.y * c.z)}) scale(${c.z.toFixed(4)})`);
+    $('#cam').innerHTML = draw(t);
+    const P = (x, y) => [540 + (x - c.x) * c.z, 1060 + (y - c.y) * c.z];
+
+    // tahun di kepala kalender
+    const yr = L('year'), [yx, yy] = P(CAL.x, CAL.y - 162);
+    yr.textContent = t < S1 + 3.2 ? '2038' : '1901';
+    yr.style.color = t < S1 + 3.2 ? B : W;
+    place(yr, yx, yy, K(t, .2, .5) * (1 - K(t, S2 - .3, S2)));
+    yr.style.transform += ` scale(${c.z.toFixed(3)})`;
+
+    // angka detik di register
+    const n = L('num'), v = regVal(t);
+    n.textContent = fmt(v);
+    n.style.color = v < 0 ? R : Y;
+    place(n, 540, 640, K(t, S3 + .7, S3 + 1.0) * (1 - K(t, S5 - .3, S5)));
+    const d = L('date');
+    d.textContent = v < 0 ? '13 Des 1901' : '19 Jan 2038 · 10.14 WIB';
+    place(d, 540, 770, (v < 0 ? K(t, TOV + .2, TOV + .5) : K(t, S3 + 6.2, S3 + 6.6)) * (1 - K(t, S5 - .3, S5)));
+    const ys = L('years');
+    place(ys, 540, 660, K(t, T5B + 1.2, T5B + 1.6) * (1 - K(t, S6 - .3, S6)));
+
+    const LABS = [
+      ['l-epoch', P(TX(1970), TL.y), [40, 90], K(t, S2 + .6, S2 + 1.0) * (1 - K(t, S3 - .3, S3))],
+      ['l-end', P(TX(2038), TL.y), [-20, 90], K(t, S2 + 1.0, S2 + 1.4) * (1 - K(t, S3 - .3, S3))],
+      ['l-now', P(TX(2026), TL.y - 60), [-60, -90], K(t, S2 + 3.8, S2 + 4.2) * (1 - K(t, S3 - .3, S3))],
+      ['l-32', P(cellX(31) + CELL, REG.y + 80), [-60, 110], K(t, S3 + .4, S3 + .8) * (1 - K(t, S4 - .3, S4))],
+      ['l-sign', P(cellX(0) + CELL / 2, REG.y + 46), [90, 150], K(t, S4 + .4, S4 + .8) * (1 - K(t, S5 - .3, S5))],
+      ['l-router', P(220, DEV.y + 90), [0, 90], K(t, S5 + 1.4, S5 + 1.8) * (1 - K(t, T5B - .3, T5B))],
+      ['l-camip', P(540, DEV.y - 160), [0, -80], K(t, S5 + 2.0, S5 + 2.4) * (1 - K(t, T5B - .3, T5B))],
+      ['l-abs', P(920, DEV.y + 120), [-40, 120], K(t, S5 + 2.6, S5 + 3.0) * (1 - K(t, T5B - .3, T5B))],
+      ['l-64', P(540, R64.y + 70), [0, 120], K(t, T5B + .6, T5B + 1.0) * (1 - K(t, S6 - .3, S6))],
+    ];
+    let lead = '';
+    LABS.forEach(([id, a, off, op]) => {
+      const [lx, ly, lh] = place(L(id), a[0] + off[0], a[1] + off[1], op);
+      if (op < .01) return;
+      const y0 = a[1] > ly ? ly + lh / 2 : ly - lh / 2;
+      lead += `<g opacity="${o(op)}"><line x1="${f(lx)}" y1="${f(y0)}" x2="${f(a[0])}" y2="${f(a[1])}" stroke="${W}" stroke-width="2"/><circle cx="${f(a[0])}" cy="${f(a[1])}" r="6" fill="${Y}"/></g>`;
+    });
+    $('#lead').innerHTML = lead;
+    $('#credit').style.opacity = o(K(t, S5 + .5, S5 + .9) * (1 - K(t, S6, S6 + .4)));
+  }
+
+  function build({ tl, caption, say }) {
+    const C = [
+      ['Tahun 2038, komputer / bakal ngira *1901*', { top: '150px', fontSize: '96px', textAlign: 'left' }, S1 + .2, S2, { dy: 60 }],
+      ['Waktu dihitung / *detik* sejak 1970', { top: '150px', fontSize: '92px', textAlign: 'right' }, S2 + .3, S3, { dx: 90, dy: 0 }],
+      ['32 bit cuma / muat *segini*', { top: '150px', fontSize: '100px', textAlign: 'center' }, S3 + .3, S4, { dy: -60 }],
+      ['Sedetik lewat, / jadi *minus*', { top: '150px', fontSize: '104px', textAlign: 'left' }, S4 + .3, S5, { dx: -80, dy: 0 }],
+      ['Yang jarang di-update / paling *rawan*', { top: '150px', fontSize: '88px', textAlign: 'right' }, S5 + .3, T5B, { dy: 60 }],
+      ['64 bit? / Aman *lama* banget', { top: '150px', fontSize: '100px', textAlign: 'left' }, T5B + .3, S6, { dx: -80, dy: 0 }],
+      ['Kirim ke temen / yang masih pakai / *router* lama', { top: '160px', fontSize: '92px', textAlign: 'center' }, S6 + .4, null, { dy: 80 }],
+    ];
+    C.forEach(([txt, css, t0, t1, o]) => say(tl, caption(txt, css), t0, t1, o));
+  }
+
+  Kerangka.start({ DURATION, SCENES, SFX, AUDIO_ENV, build, world });
+})();
+</script>
+</body>
+</html>

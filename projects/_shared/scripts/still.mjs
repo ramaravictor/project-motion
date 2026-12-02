@@ -24,6 +24,7 @@ try {
   page.on('pageerror', e => console.error('[halaman] ' + e.message));
   await page.setViewport({ width: 1080, height: 1920, deviceScaleFactor: 1 });
   await page.goto(pathToFileURL(resolve(html)).href + '?render=1', { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => !window.OPENER || window.OPENER.ready, { timeout: 60000 });
   await page.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))); });
   await page.evaluate(t => { if (typeof window.seekTo === 'function') window.seekTo(t); }, +sec);
   await page.screenshot({ path: resolve(out), clip: { x: 0, y: 0, width: 1080, height: 1920 } });

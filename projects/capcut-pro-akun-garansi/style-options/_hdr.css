@@ -1,0 +1,6 @@
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:5}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+.vm{width:85px;height:85px;border-radius:22px;display:flex;align-items:center;justify-content:center;font:800 46px 'Plus Jakarta Sans',sans-serif;flex:none}
+.hd{display:flex;flex-direction:column;gap:4px;white-space:nowrap;padding:10px 20px;border-radius:18px}
+.hd b{font:800 23px 'Plus Jakarta Sans',sans-serif}.hd span{font:700 20px 'JetBrains Mono',monospace;opacity:.75}

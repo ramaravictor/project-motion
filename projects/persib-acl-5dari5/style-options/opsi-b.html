@@ -1,0 +1,67 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi B · Enam alas</title><link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,800;75..125,900&family=Geologica:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#040A24}#stage{position:absolute;inset:0;overflow:hidden}#gl{position:absolute;inset:0}#gl canvas{display:block}
+.pocket{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(3,8,30,.92),rgba(3,8,30,.6) 55%,transparent)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px "JetBrains Mono",monospace;padding:10px 18px 10px 12px;border-radius:18px;white-space:nowrap;color:#fff;background:rgba(5,14,50,.55);border:1.5px solid rgba(255,255,255,.28)}.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px "Plus Jakarta Sans",sans-serif}
+#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4}
+.big{position:absolute;left:0;top:150px;width:870px;font:700 78px/1.05 Geologica,sans-serif;color:#fff;letter-spacing:-.03em;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.lbl{position:absolute;left:0;font:700 38px Geologica,sans-serif;color:#0D2D8B;background:#FFD23F;padding:8px 22px;white-space:nowrap}
+</style></head><body>
+<!-- STYLE BRIEF B — "Enam alas" · Glossy 3D studio × Poster color-block
+   dunia: panggung studio biru berbentuk lengkung; enam alas clay putih tersusun melingkar. Lima alas sudah berisi bola mengilap biru Persib (satu per kemenangan), alas keenam berisi bola kaca kosong
+   palet: biru Persib #0D2D8B, biru terang #2E6BFF (turunan: lampu GBLA), clay #E9EDF7, kuning penanda #FFD23F, warna lawan di cincin alas (Seoul #C8102E, Viettel #D52B1E, Melbourne #0A1F44)
+   font: Anybody 800/900 (skor di alas) + Geologica 500/700
+   gerak latar §7c #6 cincin cahaya besar berputar lambat di belakang + kamera mengorbit alas · permukaan §7d d spotlight + tint di lantai mengilap
+   render objek §7e glossy 3D (clearcoat) + kaca (transmission) untuk laga yang belum dimainkan
+   tanda tangan gerak: bola jatuh dari atas ke alas, memantul dua kali, cincin alas menyala warna lawan
+   transisi: kamera mengorbit ke alas berikutnya (satu dunia, tanpa potong)
+   momen istimewa: kamera berhenti di bola kaca keenam "2 Des · Viettel", tanda tanya berputar di dalamnya -->
+<div id="stage"><div id="gl"></div><div class="pocket" style="height:700px"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="big">Lima laga, lima bola di rak.<br>Satu lagi masih kosong</div>
+<div class="lbl" style="top:1060px;background:#fff">ACL Two 2026/27 · Grup E</div></div>
+<div id="rama" style="left:660px;top:1390px;transform:scale(.6)"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="_kit.js"></script><script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const { hash, renderer, tex, glow, ballTex, W, H } = KIT;
+const R = renderer('gl'), S = new THREE.Scene();
+const bgT = tex(16, 512, (g, w, h) => { const l = g.createLinearGradient(0, 0, 0, h); l.addColorStop(0, '#04103F'); l.addColorStop(.55, '#0D2D8B'); l.addColorStop(1, '#2E6BFF'); g.fillStyle = l; g.fillRect(0, 0, w, h); });
+const dome = new THREE.Mesh(new THREE.SphereGeometry(120, 32, 32), new THREE.MeshBasicMaterial({ map: bgT, side: THREE.BackSide })); S.add(dome);
+const cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 400);
+const floor = new THREE.Mesh(new THREE.CircleGeometry(60, 64), new THREE.MeshPhysicalMaterial({ color: '#0B256E', roughness: .22, metalness: .3, clearcoat: 1, clearcoatRoughness: .1 }));
+floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; S.add(floor);
+// cincin cahaya besar di belakang
+const RINGS = [];
+[[14, .22, '#5B8CFF'], [10, .14, '#FFD23F'], [18, .1, '#8FB4FF']].forEach(([r, w, c], i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(r, w, 16, 160), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: .75 }));
+  m.position.set(0, 8, -16); m.rotation.x = .25 + i * .2; S.add(m); RINGS.push(m); });
+const clay = new THREE.MeshStandardMaterial({ color: '#E9EDF7', roughness: .78 });
+const GAMES = [['Seoul', '1–0', '#C8102E'], ['Viettel', '1–0', '#D52B1E'], ['Melbourne', '2–0', '#1C3D86'], ['Melbourne', '2–1', '#1C3D86'], ['Seoul', '3–1', '#C8102E'], ['Viettel', '2 Des', '#FFD23F']];
+const BALLS = [];
+GAMES.forEach(([vs, sc, c], i) => { const a = -1.05 + i * .42, rx = Math.sin(a) * 7.2, rz = -Math.cos(a) * 7.2 + 5, h = 1.2 + (i === 5 ? .6 : 0) + (i % 2) * .25;
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(1, 1.1, h, 64), clay); ped.position.set(rx, h / 2, rz); ped.castShadow = ped.receiveShadow = true; S.add(ped);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.03, .06, 12, 80), new THREE.MeshBasicMaterial({ color: c })); ring.rotation.x = Math.PI / 2; ring.position.set(rx, h - .05, rz); S.add(ring);
+  const lt = tex(512, 256, (g, w, hh) => { g.fillStyle = 'rgba(0,0,0,0)'; g.clearRect(0, 0, w, hh); g.fillStyle = i === 5 ? '#0D2D8B' : '#0D2D8B'; g.textAlign = 'center';
+    g.font = '900 120px Anybody, sans-serif'; g.fillText(sc, w / 2, 128); g.font = '700 54px Geologica, sans-serif'; g.fillStyle = '#41507A'; g.fillText(vs, w / 2, 205); });
+  const label = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .85), new THREE.MeshBasicMaterial({ map: lt, transparent: true }));
+  label.position.set(rx + Math.sin(a) * 1.12, h * .5, rz + Math.cos(a) * 1.12); label.lookAt(rx * 2.2, h * .5, rz * 2.2 + 8); S.add(label);
+  let ball;
+  if (i < 5) ball = new THREE.Mesh(new THREE.SphereGeometry(.78, 64, 48), new THREE.MeshPhysicalMaterial({ map: ballTex(), roughness: .2, clearcoat: 1, clearcoatRoughness: .08 }));
+  else ball = new THREE.Mesh(new THREE.SphereGeometry(.78, 64, 48), new THREE.MeshPhysicalMaterial({ color: '#CFE0FF', roughness: 0, transmission: .95, thickness: 1, transparent: true, opacity: .55, clearcoat: 1 }));
+  ball.castShadow = true; ball.position.set(rx, h + .78, rz); S.add(ball); BALLS.push(ball);
+  if (i === 5) { const q = tex(256, 256, (g, w) => { g.fillStyle = '#FFD23F'; g.font = '900 210px Anybody, sans-serif'; g.textAlign = 'center'; g.fillText('?', w / 2, 200); });
+    const qm = new THREE.Sprite(new THREE.SpriteMaterial({ map: q, transparent: true, depthTest: false })); qm.scale.setScalar(.9); qm.position.copy(ball.position); S.add(qm); }
+});
+S.add(new THREE.HemisphereLight('#AFC6FF', '#061238', .6));
+const key = new THREE.DirectionalLight('#FFFFFF', 1.6); key.position.set(-6, 14, 10); key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14 }); S.add(key);
+const rimL = new THREE.PointLight('#2E6BFF', 3, 30); rimL.position.set(6, 5, -4); S.add(rimL);
+const rimY = new THREE.PointLight('#FFD23F', 1.4, 20); rimY.position.set(-7, 3, -2); S.add(rimY);
+window.seekTo = t => { const o = -.08 + t * .05;
+  cam.position.set(Math.sin(o) * 22, 10.5, Math.cos(o) * 22 + 3); cam.lookAt(0, 3.2, 1.5);
+  RINGS.forEach((r, i) => { r.rotation.z = t * (.12 + i * .05); });
+  BALLS.forEach((b, i) => { b.rotation.y = t * .8 + i; });
+  R.render(S, cam); };
+document.fonts.ready.then(() => seekTo(0));
+seekTo(0);
+</script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'point',fromPose:'point',k:1,look:-.5});</script></body></html>

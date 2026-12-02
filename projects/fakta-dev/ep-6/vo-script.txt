@@ -1,0 +1,19 @@
+# Fakta dev ep 6 — Satu kabel laut putus, internet Pakistan lemot
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav) — ganti dari suara A sesuai permintaan user 24 Nov 2026
+# Nada: tegang di kalimat pertama, lalu kalem menjelaskan
+# Hook FLSR: kalimat pertama ≤ 2 detik, langsung ke akibat
+# Perkiraan durasi: ± 38 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: SEA-ME-WE 5 = "si mi wi lima"; Cloudflare = "klaodfler"; tanggal ditulis seperti diucapkan
+# Sumber fakta: ../sumber.md (web-search 25 Nov 2026, ringkasan PTA, Cloudflare Radar, TWA)
+
+Satu kabel di dasar laut rusak, internet satu negara langsung lemot.
+
+Delapan belas November dua ribu dua puluh enam, kabel si mi wi lima rusak sekitar sebelas kilometer dari pantai Pakistan.
+
+Menurut klaodfler, lalu lintas internet di Pakistan anjlok sampai tiga puluh enam persen.
+
+Datanya dialihin ke kabel lain, tapi jalurnya jadi padet, makanya lemot. Perbaikannya ditarget baru beres enam Desember.
+
+Penyebabnya belum ketahuan, dan sejauh ini belum ada bukti sabotase.
+
+Menurutmu internet Indonesia aman atau rawan kalau satu kabel putus? Tulis di komentar, terus follow buat fakta dev berikutnya.

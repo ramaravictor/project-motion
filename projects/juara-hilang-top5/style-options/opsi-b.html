@@ -1,0 +1,38 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi B · Lift kasta</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Martian+Mono:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF B — "Lift kasta" · Jurnalisme visual (2) × Brutalis mono
+   palet: kertas koran #EDEAE2 (turunan: halaman klasemen koran), tinta #141414, merah degradasi #D7261E (turunan: zona merah klasemen), hijau promosi #1E7F4F
+   font: Archivo Black (angka & kalimat) + Martian Mono 500/700 (label lantai)
+   gerak latar §7c #8 grid klasemen bernapas + #4 serat kertas hidup · permukaan §7d c+f kertas + tint
+   render objek §7e flat solid + isometrik tipis (poros lift 4 lantai) · tanda tangan: lencana klub jatuh lantai demi lantai, lantai berkedip merah saat dilewati
+   transisi: kamera ikut turun di poros (vertikal, satu dunia) · momen istimewa: #1 Sriwijaya jatuh menembus lantai 3 sampai lantai 4 */
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden}#stage{position:absolute;inset:0;overflow:hidden}#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}#rsr-logo{height:85px}.handle{display:flex;flex-direction:column;gap:6px;font:700 22px "JetBrains Mono",monospace;padding:10px 18px 10px 12px;border-radius:18px;white-space:nowrap}.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px "Plus Jakarta Sans",sans-serif}#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4}.grain{position:absolute;inset:-60px;filter:url(#grain);pointer-events:none}
+#stage{background:radial-gradient(60% 45% at 40% 35%,#F7F5EF,#EDEAE2 60%,#DAD5C8)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(20,20,20,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(20,20,20,.07) 2px,transparent 2px);background-size:60px 60px}
+.shaft{position:absolute;left:540px;top:760px;width:380px;height:1200px;border-left:6px solid #141414;border-right:6px solid #141414;background:rgba(20,20,20,.04)}
+.floor{position:absolute;left:-6px;width:380px;height:14px;background:#141414}
+.floor b{position:absolute;right:400px;top:-14px;font:700 26px 'Martian Mono',monospace;color:#141414;white-space:nowrap}
+.floor.red{background:#D7261E}.floor.red b{color:#D7261E}
+.badge{position:absolute;left:640px;top:1220px;width:170px;height:170px;border-radius:50%;background:#FFD200;border:10px solid #0B7A3B;display:flex;align-items:center;justify-content:center;font:400 46px 'Archivo Black',sans-serif;color:#0B7A3B;transform:rotate(-14deg)}
+.trail{position:absolute;left:716px;top:900px;width:20px;height:320px;background:repeating-linear-gradient(180deg,#141414 0 18px,transparent 18px 36px);opacity:.35}
+.handle{color:#141414;background:rgba(237,234,226,.75);border:1.5px solid rgba(20,20,20,.25)}
+.big{position:absolute;left:0;top:150px;width:870px;font:400 84px/1.02 'Archivo Black',sans-serif;color:#141414;letter-spacing:-.02em}
+.big em{font-style:normal;color:#D7261E}
+.tag{position:absolute;left:0;top:440px;font:700 30px 'Martian Mono',monospace;color:#EDEAE2;background:#141414;padding:10px 18px}
+</style></head><body><div id="stage"><div class="grid"></div><div class="grain" style="opacity:.12;mix-blend-mode:multiply"></div>
+<div class="shaft">
+ <div class="floor" style="top:0"><b>1 · SUPER LEAGUE</b></div>
+ <div class="floor" style="top:250px"><b>2 · CHAMPIONSHIP</b></div>
+ <div class="floor red" style="top:500px"><b>3 · LIGA NUSANTARA</b></div>
+ <div class="floor red" style="top:750px"><b>4 · LIGA 4</b></div>
+</div><div class="trail"></div><div class="badge">SFC</div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="big">Dua kali juara, kini <em>turun ke Liga 4</em></div>
+<div class="tag">#1 · SRIWIJAYA FC</div></div>
+<div id="rama" style="left:-30px;top:1360px;transform:scale(.62)"></div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'shocked',fromPose:'shocked',k:1,look:.5});</script></body></html>

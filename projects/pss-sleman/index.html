@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>PSS Sleman</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* pss-sleman · seri gaya atap-stadion / persija-98 (kartun garis, sudut kamera bergantian, caption per kata, judul bab, rewind VHS) */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#85C664}
+#world{position:absolute;inset:0;overflow:hidden}
+#world svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#world svg text{font-family:'Rubik',sans-serif}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(70,40,10,.72) 100%)}
+
+.cap{position:absolute;left:0;top:170px;width:870px;text-align:center;font:800 80px/1.06 'Rubik',sans-serif;color:#fff;letter-spacing:-.5px;-webkit-text-stroke:13px #111;paint-order:stroke fill}
+.cap span{display:inline-block;margin:0 .13em;opacity:0}
+.cap span.em{color:#4FD36B}
+.chap{position:absolute;left:0;top:160px;width:870px;text-align:center;font:900 128px/.94 'Rubik',sans-serif;color:#111;letter-spacing:-1px;-webkit-text-stroke:20px #fff;paint-order:stroke fill;opacity:0}
+#year{position:absolute;left:0;top:360px;width:870px;text-align:center;font:900 210px/1 'Rubik',sans-serif;color:#FFE57A;-webkit-text-stroke:22px #111;paint-order:stroke fill;font-variant-numeric:tabular-nums;opacity:0}
+.sign{position:absolute;left:40px;top:470px;padding:14px 28px 16px;border-radius:22px;background:#fff;border:5px solid #111;box-shadow:0 8px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:flex-start;gap:6px;opacity:0;white-space:nowrap}
+.sign b{font:800 56px/1.02 'Rubik',sans-serif;color:#111}
+.sign span{font:700 34px/1.1 'Rubik',sans-serif;color:#0F6B2C}
+#cal{position:absolute;left:560px;top:470px;width:300px;opacity:0}
+.calf{width:300px;background:#FBF7EC;border:6px solid #111;border-radius:18px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+.calf .m{background:#0F6B2C;color:#fff;font:800 38px/1 'Rubik',sans-serif;text-align:center;padding:12px 0;border-bottom:6px solid #111}
+.calf .d{font:900 130px/1 'Rubik',sans-serif;color:#111;text-align:center;padding-top:12px}
+.calf .y{font:700 34px/1.2 'Rubik',sans-serif;color:#444;text-align:center}
+.calf .n{font:800 32px/1.2 'Rubik',sans-serif;color:#0F6B2C;text-align:center;padding:4px 0 14px}
+#stamp{position:absolute;left:300px;top:640px;padding:10px 22px;border:7px solid #C62828;border-radius:14px;background:rgba(255,255,255,.88);color:#C62828;font:900 50px/1 'Rubik',sans-serif;white-space:nowrap;opacity:0}
+#tblW{position:absolute;left:60px;top:400px;width:750px;opacity:0}
+#tbl{background:#fff;border:6px solid #111;border-radius:22px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.25)}
+#tbl .th{background:#1E1E1E;color:#fff;font:800 34px/1 'Rubik',sans-serif;text-align:center;padding:16px 0}
+#tbl .tr{display:flex;align-items:center;gap:22px;height:86px;padding:0 26px;border-top:4px solid #111;font:800 46px/1 'Rubik',sans-serif;color:#111}
+#tbl .tr .r{width:60px;text-align:center;color:#666}
+#tbl .tr .bar{flex:1;height:22px;border-radius:11px;background:#D9D6CF}
+#tbl .tr.me{background:#C62828;color:#fff}
+#tbl .tr.me .r{color:#fff}
+#tbl .tr.me b{flex:1}
+.zt{position:absolute;left:225px;bottom:-66px;width:300px;text-align:center;padding:8px 0;border-radius:30px;background:#C62828;border:5px solid #111;color:#fff;font:800 32px/1 'Rubik',sans-serif}
+#score{position:absolute;left:60px;top:400px;width:750px;padding:22px 0 26px;background:#1E1E1E;border:6px solid #111;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:12px;opacity:0;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+#score .row{display:flex;align-items:center;gap:34px;font:900 58px/1 'Rubik',sans-serif;color:#fff}
+#score .num{font:900 112px/1 'Rubik',sans-serif;color:#FFE57A;font-variant-numeric:tabular-nums}
+#score .d{font:700 30px/1.1 'Rubik',sans-serif;color:#BBB}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(17,17,17,.4);border:1.5px solid rgba(255,255,255,.35)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama canvas{display:block;width:580px;height:580px}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"></div>
+  <div id="vig"></div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy">
+      <div id="year">2026</div>
+      <div id="cal"><div class="calf"><div class="m">MEI</div><div class="d">20</div><div class="y">1976</div><div class="n">Sleman</div></div></div>
+      <div class="sign" id="y2006"><b>2006</b><span>gempa Yogyakarta</span></div>
+      <div id="stamp">MUSIM BERHENTI</div>
+      <div class="sign" id="y2007"><b>2007</b><span>rumah baru</span></div>
+      <div class="sign" id="ytop"><b>2019 – 2024/25</b><span>di kasta tertinggi</span></div>
+      <div id="tblW"><div id="tbl"><div class="th">klasemen Super League 2026/27</div><div class="tr"><span class="r">15</span><span class="bar"></span></div><div class="tr"><span class="r">16</span><span class="bar"></span></div><div class="tr me"><span class="r">17</span><b>PSS Sleman</b><span class="p">5 poin</span></div></div><div class="zt">zona degradasi</div></div>
+      <div id="score"><div class="row"><span>PSS</span><span class="num">0–3</span><span>AREMA</span></div><div class="d">20 November 2026 · Maguwoharjo</div></div>
+    </div>
+  </div>
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+  /* ===================== SCENE (batas dari jeda VO 78,62 s) ===================== */
+  const DURATION = 80.2;
+  const SCENES = [
+    { id: 's01', t0: 0.00,  t1: 8.95,  text: 'Maguwoharjo kosong → mundur', rama: { pos: 'kanan', size: 360, pose: 'present' } },
+    { id: 's02', t0: 8.95,  t1: 16.90, text: '1976, Super Elang Jawa',      rama: { pos: 'kiri', size: 340, pose: 'point' } },
+    { id: 's03', t0: 16.90, t1: 24.97, text: 'gempa 2006',                  rama: { pos: 'sembunyi' } },
+    { id: 's04', t0: 24.97, t1: 34.91, text: 'Tridadi → Maguwoharjo, Slemania & BCS', rama: { pos: 'kanan', size: 340, pose: 'point' } },
+    { id: 's05', t0: 34.91, t1: 43.42, text: 'juara 2013 & 2018, naik kasta', rama: { pos: 'kiri', size: 340, pose: 'thumbs' } },
+    { id: 's06', t0: 43.42, t1: 52.03, text: 'pengaturan skor, −3, turun kasta', rama: { pos: 'kanan', size: 360, pose: 'shocked' } },
+    { id: 's07', t0: 52.03, t1: 56.48, text: 'bangkit, promosi',             rama: { pos: 'kiri', size: 340, pose: 'thumbs' } },
+    { id: 's08', t0: 56.48, t1: 65.42, text: 'zona degradasi, 0-3 Arema',    rama: { pos: 'kanan', size: 360, pose: 'shocked' } },
+    { id: 's09', t0: 65.42, t1: 72.97, text: 'tanpa penonton, elang sendirian', rama: { pos: 'sembunyi' } },
+    { id: 's10', t0: 72.97, t1: 80.20, text: 'ayo bertahan',                 rama: { pos: 'tengah', size: 440, pose: 'present' } },
+  ];
+  const CAPS = [
+    [0.05, 2.8, 'biasanya *nggak *pernah *sepi'], [3.44, 4.7, 'sampai akhir *musim *ini'], [4.98, 6.2, 'tribunnya *kosong'], [6.81, 7.4, 'kok *bisa?'], [7.66, 8.9, '⏪ kita *mundur'],
+    [9.54, 11.85, '*20 *Mei *1976'], [12.28, 14.1, 'lahir *PSS *Sleman'],
+    [17.55, 20.2, '*2006, gempa *Yogyakarta'], [20.71, 24.3, 'musimnya *nggak *selesai'],
+    [25.58, 26.6, 'setahun *kemudian'], [26.89, 29.25, 'pindah dari *Tridadi'], [29.51, 30.65, 'ke *Maguwoharjo'], [31.31, 34.3, '*Slemania dan *Brigata *Curva *Sud'],
+    [35.52, 36.1, 'lalu *juara'], [36.55, 40.2, '*2013 dan *2018'], [40.70, 42.75, 'naik ke kasta *tertinggi'],
+    [44.04, 46.75, 'kasus *2018, sanksi *2024/25'], [47.24, 48.6, 'poin *dipotong *tiga'], [49.11, 51.35, 'musim *2024/25, *turun *kasta'],
+    [52.65, 53.3, 'mereka *bangkit'], [53.67, 54.4, '*puncak *grup *2025/26'],
+    [57.10, 57.9, 'musim *2026/27'], [57.94, 60.5, 'tertahan di zona *degradasi'], [61.00, 62.6, 'kalah *0-3 dari *Arema'], [63.04, 64.6, 'suporter turun ke *lapangan'],
+    [66.17, 66.8, 'hukumannya *berat'], [69.86, 72.3, 'Elang Jawa terbang *sendirian'],
+    [73.58, 74.6, 'tribun boleh *kosong'], [74.86, 76.3, 'ceritanya *belum *selesai'],
+  ];
+  const CHAPS = [[14.61, 16.85, 'SUPER<br>ELANG JAWA', 116], [54.47, 56.42, 'PROMOSI!<br>2025/26', 120], [67.43, 69.8, 'TANPA<br>PENONTON', 128], [76.72, 80.2, 'AYO PSS,<br>BERTAHAN!', 118]];
+  const VIEWS = [{ v: 'mag', t0: 0 }, { v: 'old', t0: 8.95 }, { v: 'old', t0: 16.9 }, { v: 'map', t0: 24.97 }, { v: 'pov', t0: 31.0 },
+    { v: 'board', t0: 34.91 }, { v: 'board', t0: 43.42 }, { v: 'board', t0: 52.03 }, { v: 'mag', t0: 56.48 }, { v: 'mag', t0: 65.42 }, { v: 'mag', t0: 72.97 }];
+  const SFX = [
+    { t: 0.1, file: 'sfx_pop.wav', vol: 0.14 }, { t: 7.66, file: 'sfx_glitch.wav', vol: 0.16 },
+    ...VIEWS.slice(1).map(v => ({ t: v.t0, file: 'sfx_whoosh.wav', vol: 0.14 })),
+    { t: 9.6, file: 'sfx_click.wav', vol: 0.14 }, { t: 17.6, file: 'sfx_wobble.wav', vol: 0.16 }, { t: 18.5, file: 'sfx_crack.wav', vol: 0.16 }, { t: 20.8, file: 'sfx_bonk.wav', vol: 0.15 },
+    { t: 29.5, file: 'sfx_pop.wav', vol: 0.14 }, { t: 31.4, file: 'sfx_pop.wav', vol: 0.14 }, { t: 36.6, file: 'sfx_success.wav', vol: 0.14 }, { t: 38.9, file: 'sfx_twinkle.wav', vol: 0.14 },
+    { t: 40.75, file: 'sfx_boing.wav', vol: 0.14 }, { t: 47.3, file: 'sfx_bonk.wav', vol: 0.16 }, { t: 49.15, file: 'sfx_fall.wav', vol: 0.16 }, { t: 53.7, file: 'sfx_pop.wav', vol: 0.14 },
+    { t: 61.05, file: 'sfx_duk.wav', vol: 0.15 }, ...CHAPS.map(c => ({ t: c[0], file: 'sfx_pop.wav', vol: 0.15 })),
+  ];
+  /* ============================================================================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.002,0.062,0.122,0.144,0.036,0.032,0.532,0.636,0.599,0.354,0.257,0.276,0.564,0.641,0.588,0.523,0.588,0.602,0.623,0.544,0.447,0.266,0.191,0.288,0.421,0.434,0.451,0.464,0.354,0.211,0.183,0.298,0.404,0.204,0.318,0.137,0.206,0.623,0.551,0.295,0.201,0.282,0.504,0.454,0.344,0.214,0.163,0.142,0.12,0.315,0.364,0.38,0.485,0.407,0.337,0.372,0.464,0.415,0.476,0.199,0.065,0.013,0.006,0.18,0.414,0.273,0.268,0.398,0.475,0.528,0.434,0.215,0.117,0.114,0.161,0.1,0.191,0.034,0.004,0.081,0.144,0.101,0.077,0.029,0.012,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.002,0.298,0.551,0.527,0.092,0.046,0.467,0.35,0.234,0.278,0.43,0.423,0.32,0.093,0.335,0.376,0.267,0.366,0.394,0.172,0.127,0.238,0.236,0.187,0.357,0.268,0.155,0.12,0.119,0.257,0.281,0.245,0.293,0.38,0.504,0.526,0.516,0.393,0.288,0.092,0.004,0.001,0,0,0,0,0.002,0.163,0.314,0.503,0.553,0.398,0.189,0.228,0.474,0.468,0.454,0.525,0.576,0.588,0.463,0.402,0.276,0.259,0.461,0.452,0.222,0.028,0.034,0.213,0.354,0.282,0.217,0.042,0.052,0.18,0.377,0.319,0.165,0.177,0.174,0.177,0.297,0.181,0.088,0.064,0.061,0.036,0.011,0.009,0.006,0.001,0,0,0,0,0,0,0,0,0,0,0.076,0.523,0.316,0.162,0.197,0.377,0.531,0.333,0.216,0.185,0.168,0.316,0.143,0.049,0.044,0.037,0.017,0.01,0.003,0,0,0,0,0,0,0.034,0.363,0.423,0.025,0.072,0.633,0.494,0.415,0.43,0.563,0.457,0.27,0.392,0.268,0.211,0.136,0.241,0.316,0.267,0.196,0.153,0.096,0.038,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.012,0.044,0.13,0.31,0.545,0.606,0.648,0.544,0.286,0.034,0.146,0.545,0.559,0.479,0.223,0.151,0.206,0.287,0.31,0.348,0.352,0.36,0.415,0.33,0.197,0.1,0.117,0.092,0.261,0.255,0.46,0.389,0.201,0.279,0.344,0.188,0.15,0.173,0.476,0.475,0.405,0.446,0.377,0.455,0.39,0.423,0.42,0.298,0.12,0.085,0.006,0.109,0.364,0.24,0.158,0.365,0.257,0.031,0.164,0.364,0.355,0.225,0.131,0.161,0.23,0.247,0.348,0.369,0.434,0.385,0.303,0.298,0.122,0.004,0.003,0,0,0,0,0,0,0,0.002,0.008,0.139,0.243,0.486,0.584,0.46,0.176,0.131,0.222,0.327,0.31,0.254,0.229,0.029,0.005,0.002,0.224,0.564,0.477,0.425,0.321,0.195,0.084,0.175,0.303,0.197,0.136,0.088,0.14,0.118,0.035,0.045,0.188,0.411,0.258,0.164,0.133,0.137,0.091,0.043,0.014,0.045,0.093,0.114,0.13,0.148,0.346,0.351,0.346,0.42,0.41,0.368,0.272,0.299,0.276,0.233,0.156,0.087,0.069,0.058,0.023,0.008,0.001,0,0,0,0,0,0,0,0.019,0.123,0.268,0.644,0.667,0.692,0.696,0.381,0.03,0.092,0.637,0.622,0.454,0.432,0.454,0.482,0.439,0.455,0.281,0.221,0.263,0.231,0.398,0.619,0.178,0.019,0.166,0.5,0.369,0.117,0.232,0.404,0.362,0.367,0.379,0.331,0.268,0.282,0.264,0.15,0.237,0.386,0.385,0.385,0.371,0.297,0.244,0.166,0.121,0.073,0.061,0.047,0.04,0.025,0.008,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.277,0.595,0.343,0.286,0.426,0.66,0.484,0.488,0.423,0.676,0.829,0.602,0.469,0.803,0.658,0.242,0.574,0.719,0.293,0.346,0.606,0.643,0.671,0.674,0.67,0.383,0.32,0.348,0.224,0.021,0.013,0.011,0.008,0.008,0.008,0.15,0.184,0.367,0.627,0.497,0.542,0.452,0.174,0.12,0.769,0.636,0.484,0.373,0.425,0.513,0.546,0.527,0.238,0.372,0.45,0.434,0.428,0.234,0.132,0.34,0.302,0.293,0.303,0.328,0.281,0.045,0.044,0.283,0.376,0.254,0.029,0.046,0.284,0.354,0.167,0.212,0.019,0.009,0.121,0.14,0.088,0.062,0.049,0.041,0.022,0.007,0,0,0,0,0,0,0,0,0.024,0.332,0.421,0.344,0.204,0.369,0.366,0.055,0.197,0.471,0.277,0.183,0.168,0.415,0.418,0.199,0.372,0.356,0.251,0.18,0.223,0.327,0.356,0.232,0.042,0.009,0.363,0.537,0.544,0.339,0.345,0.308,0.173,0.179,0.401,0.5,0.45,0.361,0.402,0.4,0.421,0.407,0.368,0.274,0.187,0.193,0.14,0.438,0.435,0.433,0.248,0.039,0.329,0.443,0.274,0.183,0.413,0.427,0.18,0.196,0.171,0.299,0.484,0.519,0.232,0.227,0.152,0.114,0.058,0.024,0.01,0.006,0.094,0.341,0.275,0.461,0.252,0.113,0.025,0.008,0.003,0.412,0.365,0.293,0.415,0.5,0.531,0.661,0.444,0.225,0.153,0.083,0.04,0.032,0.094,0.168,0.144,0.41,0.477,0.476,0.446,0.253,0.312,0.263,0.184,0.456,0.485,0.419,0.212,0.108,0.076,0.048,0.023,0.012,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.01,0.078,0.067,0.196,0.079,0.007,0.307,0.465,0.372,0.131,0.213,0.296,0.347,0.285,0.093,0.082,0.248,0.313,0.346,0.315,0.319,0.206,0.177,0.33,0.31,0.339,0.416,0.464,0.514,0.466,0.288,0.309,0.245,0.059,0,0,0,0,0,0,0.187,0.673,0.565,0.288,0.256,0.332,0.503,0.341,0.217,0.163,0.141,0.088,0.189,0.372,0.316,0.172,0.169,0.09,0.036,0.005,0.066,0.478,0.661,0.562,0.427,0.41,0.339,0.593,0.595,0.354,0.181,0.092,0.166,0.345,0.386,0.34,0.322,0.271,0.034,0.104,0.222,0.329,0.365,0.194,0.357,0.46,0.419,0.265,0.244,0.34,0.065,0.048,0.239,0.213,0.295,0.23,0.267,0.278,0.232,0.113,0.112,0.153,0.339,0.489,0.518,0.488,0.452,0.271,0.474,0.543,0.476,0.351,0.12,0.002,0,0,0,0,0.016,0.082,0.126,0.023,0.278,0.599,0.695,0.415,0.226,0.242,0.545,0.699,0.578,0.467,0.39,0.444,0.524,0.583,0.405,0.225,0.139,0.282,0.479,0.401,0.386,0.257,0.294,0.466,0.467,0.371,0.193,0.139,0.344,0.394,0.311,0.167,0.098,0.048,0.017,0.011,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.13,0.201,0.349,0.361,0.221,0.192,0.414,0.634,0.649,0.557,0.573,0.627,0.733,0.688,0.56,0.524,0.52,0.484,0.241,0.288,0.513,0.434,0.449,0.305,0.16,0.154,0.17,0.189,0.169,0.194,0.142,0.278,0.358,0.424,0.386,0.353,0.443,0.5,0.56,0.553,0.449,0.532,0.53,0.584,0.56,0.557,0.381,0.404,0.501,0.488,0.425,0.247,0.201,0.339,0.44,0.413,0.336,0.364,0.321,0.19,0.132,0.237,0.494,0.375,0.163,0.163,0.565,0.59,0.478,0.047,0.06,0.49,0.494,0.219,0.023,0.031,0.371,0.441,0.391,0.216,0.071,0.188,0.465,0.4,0.211,0.184,0.178,0.293,0.325,0.229,0.054,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.004,0.114,0.267,0.555,0.66,0.62,0.579,0.678,0.706,0.36,0.178,0.223,0.543,0.642,0.515,0.515,0.427,0.223,0.213,0.122,0.06,0.043,0.035,0.017,0.005,0,0,0,0,0,0,0.003,0.093,0.266,0.593,0.332,0.116,0.378,0.472,0.24,0.219,0.307,0.219,0.28,0.541,0.391,0.072,0.112,0.678,0.561,0.484,0.542,0.595,0.58,0.298,0.25,0.544,0.523,0.468,0.359,0.483,0.207,0.208,0.381,0.09,0.139,0.363,0.139,0.315,0.437,0.421,0.189,0.145,0.342,0.426,0.609,0.494,0.366,0.163,0.135,0.13,0.086,0.058,0.02,0.014,0.009,0.054,0.159,0.285,0.402,0.318,0.376,0.361,0.358,0.401,0.427,0.608,0.36,0.27,0.177,0.193,0.218,0.719,0.457,0.477,0.466,0.419,0.199,0.187,0.188,0.482,0.475,0.539,0.521,0.433,0.293,0.202,0.378,0.342,0.395,0.273,0.321,0.226,0.142,0.259,0.247,0.203,0.292,0.31,0.078,0.199,0.397,0.31,0.332,0.254,0.215,0.203,0.164,0.093,0.056,0.075,0.089,0.076,0.062,0.023,0.007,0.004,0,0,0,0,0,0,0,0,0,0.004,0.565,0.668,0.455,0.265,0.093,0.158,0.361,0.362,0.254,0.169,0.191,0.122,0.091,0.15,0.224,0.421,0.355,0.172,0.16,0.089,0.11,0.358,0.503,0.59,0.58,0.519,0.417,0.228,0.023,0.009,0.054,0.241,0.316,0.067,0.007,0.055,0.341,0.399,0.24,0.099,0.162,0.068,0.023,0.303,0.391,0.271,0.044,0.049,0.389,0.225,0.238,0.041,0.009,0.22,0.367,0.38,0.482,0.517,0.442,0.189,0.252,0.173,0.094,0.049,0.013,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0.003,0.324,0.66,0.145,0.044,0.364,0.51,0.08,0.065,0.42,0.556,0.397,0.169,0.198,0.4,0.232,0.182,0.022,0.039,0.374,0.414,0.432,0.508,0.546,0.409,0.06,0.071,0.388,0.341,0.632,0.568,0.386,0.278,0.167,0.171,0.113,0.005,0.002,0.058,0.346,0.667,0.678,0.509,0.392,0.176,0.263,0.486,0.455,0.294,0.398,0.395,0.377,0.437,0.389,0.316,0.206,0.127,0.158,0.124,0.349,0.335,0.299,0.181,0.196,0.127,0.067,0.373,0.356,0.068,0.123,0.42,0.286,0.205,0.162,0.311,0.34,0.266,0.197,0.094,0.092,0.185,0.182,0.151,0.092,0.108,0.03,0.026,0.014,0.005,0,0,0,0,0,0,0,0.001,0.209,0.339,0.45,0.507,0.512,0.5,0.426,0.474,0.488,0.514,0.618,0.584,0.536,0.442,0.322,0.302,0.235,0.512,0.623,0.113,0.024,0.267,0.494,0.557,0.309,0.035,0.055,0.45,0.427,0.407,0.371,0.184,0.012,0.26,0.432,0.268,0.193,0.156,0.333,0.418,0.312,0.152,0.075,0.04,0.037,0.025,0.015,0.005,0,0,0,0,0,0,0.001,0.012,0.157,0.245,0.465,0.421,0.453,0.568,0.467,0.236,0.198,0.307,0.383,0.236,0.328,0.352,0.464,0.53,0.504,0.278,0.167,0.174,0.139,0.527,0.433,0.26,0.173,0.091,0.069,0.018,0.002,0.05,0.337,0.387,0.353,0.171,0.171,0.34,0.35,0.188,0.085,0.15,0.109,0.054,0.114,0.232,0.297,0.212,0.134,0.133,0.033,0.003,0.139,0.325,0.2,0.273,0.243,0.221,0.151,0.046,0.253,0.362,0.248,0.085,0.122,0.127,0.037,0.003,0.16,0.186,0.095,0.06,0.04,0.029,0.01,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.003,0.174,0.31,0.24,0.368,0.223,0.021,0.058,0.323,0.399,0.183,0.162,0.511,0.617,0.522,0.385,0.256,0.085,0.055,0.368,0.715,0.306,0.016,0.007,0,0,0,0,0,0,0,0.023,0.155,0.243,0.248,0.198,0.042,0.144,0.332,0.278,0.106,0.063,0.107,0.14,0.212,0.306,0.703,0.814,0.282,0.026,0.006,0,0,0,0,0.016,0.124,0.164,0.295,0.243,0.18,0.178,0.167,0.16,0.183,0.285,0.479,0.435,0.343,0.299,0.196,0.141,0.12,0.377,0.433,0.429,0.284,0.099,0.236,0.392,0.339,0.324,0.33,0.297,0.151,0.121,0.084,0.25,0.217,0.225,0.252,0.271,0.249,0.167,0.091,0.098,0.103,0.081,0.042,0.009,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.002,0.042,0.307,0.457,0.33,0.237,0.196,0.634,0.527,0.36,0.45,0.506,0.442,0.457,0.551,0.643,0.593,0.514,0.387,0.236,0.012,0.001,0,0,0,0,0.004,0.515,0.454,0.291,0.433,0.425,0.354,0.174,0.162,0.064,0.072,0.176,0.349,0.287,0.181,0.113,0.018,0.18,0.326,0.49,0.339,0.174,0.111,0.01,0.074,0.409,0.313,0.487,0.155,0.017,0.456,0.415,0.282,0.035,0.012,0.125,0.652,0.525,0.323,0.2,0.193,0.307,0.406,0.401,0.387,0.328,0.378,0.513,0.371,0.274,0.207,0.38,0.652,0.542,0.478,0.487,0.555,0.58,0.368,0.221,0.537,0.524,0.243,0.147,0.397,0.377,0.496,0.404,0.197,0.34,0.48,0.451,0.355,0.217,0.149,0.123,0.077,0.254,0.175,0.104,0.046,0.008,0.001,0,0,0,0,0,0,0,0,0.003,0.016,0.243,0.48,0.573,0.653,0.578,0.666,0.806,0.408,0.209,0.022,0.057,0.547,0.699,0.493,0.538,0.289,0.22,0.298,0.465,0.524,0.582,0.527,0.438,0.152,0.019,0.218,0.402,0.272,0.236,0.422,0.681,0.573,0.348,0.217,0.425,0.339,0.275,0.307,0.189,0.255,0.317,0.305,0.369,0.492,0.459,0.379,0.461,0.342,0.219,0.095,0.053,0.041,0.019,0,0,0,0,0,0,0,0.004,0.14,0.138,0.276,0.362,0.314,0.229,0.203,0.127,0.222,0.181,0.284,0.077,0.007,0.1,0.316,0.305,0.198,0.035,0.009,0.138,0.285,0.156,0.044,0.007,0.002,0.011,0.507,0.582,0.493,0.57,0.558,0.583,0.598,0.243,0.226,0.416,0.402,0.406,0.283,0.031,0.027,0.291,0.361,0.239,0.19,0.156,0.124,0.083,0.079,0.068,0.023,0.01,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.008,0.017,0.017,0.018,0.015,0.011,0.004,0.001,0.01,0.025,0.438,0.171,0.026,0.222,0.533,0.502,0.532,0.763,0.607,0.44,0.429,0.522,0.524,0.27,0.361,0.598,0.467,0.653,0.678,0.379,0.196,0.024,0.012,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0.009,0.39,0.512,0.476,0.466,0.352,0.068,0.486,0.76,0.484,0.053,0.087,0.48,0.516,0.64,0.755,0.652,0.462,0.353,0.083,0.109,0.587,0.521,0.51,0.441,0.206,0.134,0.322,0.534,0.53,0.37,0.278,0.106,0.076,0.562,0.511,0.311,0.146,0.162,0.415,0.287,0.137,0.082,0.072,0.323,0.372,0.194,0.278,0.42,0.442,0.384,0.214,0.16,0.136,0.144,0.344,0.243,0.162,0.074,0.044,0.039,0.029,0.017,0.008,0,0,0,0,0,0,0,0,0.001,0.048,0.1,0.11,0.191,0.014,0.04,0.458,0.539,0.539,0.425,0.667,0.479,0.231,0.105,0.181,0.327,0.423,0.564,0.569,0.394,0.446,0.445,0.262,0.21,0.402,0.447,0.439,0.385,0.325,0.32,0.501,0.661,0.424,0.374,0.288,0.164,0.091,0.08,0.098,0.155,0.186,0.497,0.372,0.391,0.388,0.205,0.104,0.005,0.047,0.42,0.335,0.32,0.207,0.198,0.196,0.601,0.522,0.395,0.401,0.269,0.126,0.115,0.325,0.481,0.349,0.358,0.407,0.39,0.245,0.363,0.381,0.33,0.225,0.163,0.081,0.067,0.053,0.016,0.005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.003,0.238,0.241,0.511,0.509,0.302,0.204,0.469,0.497,0.556,0.503,0.301,0.425,0.541,0.491,0.42,0.195,0.062,0.027,0.174,0.344,0.294,0.133,0.137,0.171,0.115,0.431,0.593,0.464,0.285,0.263,0.229,0.132,0.026,0.004,0,0,0,0,0.037,0.569,0.481,0.073,0.057,0.504,0.403,0.052,0.125,0.317,0.377,0.509,0.576,0.335,0.031,0.008,0.355,0.715,0.631,0.431,0.443,0.407,0.472,0.281,0.238,0.421,0.558,0.588,0.453,0.49,0.413,0.152,0.149,0.196,0.328,0.361,0.43,0.306,0.16,0.175,0.117,0.352,0.304,0.157,0.075,0.031,0.019,0.015,0.013,0.01,0.004,0,0,0,0,0.003,0.07,0.272,0.46,0.543,0.54,0.627,0.604,0.361,0.044,0.168,0.657,0.282,0.277,0.38,0.366,0.264,0.16,0.151,0.088,0.174,0.434,0.439,0.179,0.098,0.127,0.098,0.063,0.032,0.01,0.003,0,0,0,0.004,0.053,0.371,0.256,0.045,0.013,0.25,0.603,0.531,0.372,0.225,0.171,0.18,0.358,0.402,0.26,0.091,0.076,0.029,0.006,0.002,0,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- perkakas gambar ----------
+  const INK = '#111', CON = '#D5D0C8', CON2 = '#B8B4AC', CON3 = '#DEDAD3', STEEL = '#8D969B', GRN = '#1B8A3A', GRN2 = '#0F6B2C', BLK = '#1E1E1E';
+  const CROWD = [GRN, BLK, GRN, '#F4F1EA', GRN2, BLK], SEAT = [GRN, '#F4F1EA', GRN2, GRN];
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const f1 = n => n.toFixed(1);
+  const pill = (x, y, c, s = 1, hair) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(3)})"><rect x="-7" y="-20" width="14" height="20" rx="7" fill="${c}" stroke="${INK}" stroke-width="2.2"/><circle cx="0" cy="-25" r="6.5" fill="${hair || (hash(x, y) > .5 ? '#E8C9A0' : '#3A2A22')}" stroke="${INK}" stroke-width="2.2"/></g>`;
+  const cloud = (x, y, s, fill = '#fff', st = INK) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-120 30 Q-140 -10 -95 -18 Q-90 -60 -40 -52 Q-15 -90 30 -62 Q80 -80 95 -30 Q140 -25 125 22 Q120 40 90 40 L-95 40 Q-120 42 -120 30 Z" fill="${fill}" stroke="${st}" stroke-width="5" stroke-linejoin="round"/>`;
+  const hills = (d1, d2) => `<path d="${d1}" fill="#9BC57A" stroke="${INK}" stroke-width="4"/>` + (d2 ? `<path d="${d2}" fill="#8CBF67" stroke="${INK}" stroke-width="4"/>` : '');
+  const T = (x, y, size, txt, fill = '#fff', sw) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="900" fill="${fill}" stroke="${INK}" stroke-width="${sw ?? Math.round(size / 7)}" paint-order="stroke" stroke-linejoin="round">${txt}</text>`;
+  const trophy = (c = '#F2C230') => `<path d="M-33 -58 Q-60 -58 -55 -38 Q-50 -22 -28 -24" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M-33 -58 Q-60 -58 -55 -38 Q-50 -22 -28 -24" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>` +
+    `<path d="M33 -58 Q60 -58 55 -38 Q50 -22 28 -24" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M33 -58 Q60 -58 55 -38 Q50 -22 28 -24" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>` +
+    `<path d="M-34 -70 H34 Q36 -14 0 -4 Q-36 -14 -34 -70 Z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><rect x="-8" y="-6" width="16" height="22" fill="${c}" stroke="${INK}" stroke-width="4"/>` +
+    `<rect x="-27" y="14" width="54" height="18" rx="4" fill="#8B5A2B" stroke="${INK}" stroke-width="4"/><path d="M-20 -62 Q-19 -32 -8 -18" fill="none" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/>`;
+  const SH = 'M-62 -74 H62 V4 Q62 58 0 84 Q-62 58 -62 4 Z';
+  // logo resmi PSS Sleman (Wikimedia: Berkas:PSS_Sleman_logo.svg), rasio 211,7 × 254
+  const shield = (sc = 1) => `<g transform="scale(${sc})"><image href="assets/logo/pss-logo.svg" x="-66" y="-79" width="132" height="158"/></g>`;
+  const shieldOld = (sc = 1) => `<g transform="scale(${sc})"><path d="${SH}" fill="#000" opacity=".2" transform="translate(0 8)"/><path d="${SH}" fill="${GRN}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-58 -38 H58" stroke="${BLK}" stroke-width="16"/>${T(0, 28, 50, 'PSS', '#fff', 6)}</g>`;
+  const stadIcon = (x, y, rx, ry) => `<ellipse cx="${x}" cy="${y + 10}" rx="${rx}" ry="${ry}" fill="#000" opacity=".2"/><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${CON2}" stroke="${INK}" stroke-width="5"/>` +
+    `<ellipse cx="${x}" cy="${y}" rx="${rx * .62}" ry="${ry * .58}" fill="#5FB043" stroke="${INK}" stroke-width="4"/><line x1="${x}" y1="${y - ry * .58}" x2="${x}" y2="${y + ry * .58}" stroke="#fff" stroke-width="3"/>`;
+  const WING = 'M-24 -10 Q-110 -80 -230 -46 L-206 -24 L-226 -4 L-190 4 L-204 26 L-160 22 Q-96 18 -24 24 Z';
+  const wing = id => `<g id="${id}"><path d="${WING}" fill="#6B4428" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/><path d="M-196 -28 L-120 -2 M-162 -50 L-92 -12" stroke="${INK}" stroke-width="3" fill="none"/></g>`;
+
+  function buildSky() {
+    return `<defs><linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA9E6"/><stop offset="1" stop-color="#B4DEF6"/></linearGradient>
+      <linearGradient id="gWet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F7A86"/><stop offset="1" stop-color="#9BA4AE"/></linearGradient></defs>
+      <rect width="1080" height="1920" fill="url(#gSun)"/><rect id="skyWet" width="1080" height="1920" fill="url(#gWet)" opacity="0"/>
+      <g id="sun"><circle cx="880" cy="640" r="130" fill="#FFF3B0" opacity=".35"/><circle cx="880" cy="640" r="95" fill="#FFE57A" opacity=".5"/><circle cx="880" cy="640" r="62" fill="#FFD23F" stroke="${INK}" stroke-width="4"/></g>
+      <g id="clouds">${cloud(290, 600, 1.3)}${cloud(780, 500, .9)}</g>
+      <g id="cloudsWet" opacity="0">${cloud(290, 600, 1.3, '#B5BCC4', '#4A5058')}${cloud(780, 500, .9, '#B5BCC4', '#4A5058')}${cloud(560, 440, 1.7, '#9AA2AC', '#4A5058')}</g>`;
+  }
+
+  // ---------- sudut 1: Maguwoharjo isometrik (gaya San Siro: tanpa lintasan, 4 tribun terpisah, menara sudut) ----------
+  const iso = (u, v, h = 0) => [540 + (u - v) * 4.2, 1330 + (u + v) * 2.1 - h * 4];
+  const ptsD = pts => pts.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L');
+  const poly = (pts, fill, sw = 3, extra = '') => `<path d="M${ptsD(pts)} Z" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" ${extra}/>`;
+  const wl = pts => `<path d="M${ptsD(pts)}" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`;
+  const TRIB = { W: '#2F6FD6', E: '#D63A2F', N: GRN, S: '#F2C230' };
+  function buildMag() {
+    // latar: Gunung Merapi di utara Maguwoharjo, asap kawah (.msm dianimasikan di detailApply)
+    let s = `<path d="M-60 930 L420 645 Q540 585 660 645 L1140 930 Z" fill="#7F8C86" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M420 645 Q540 585 660 645 L622 690 Q540 655 458 690 Z" fill="#B7BDB2" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M470 700 L430 800 M540 680 L548 790 M610 700 L660 805 M380 760 L340 850 M700 770 L760 860" stroke="#66716B" stroke-width="5" stroke-linecap="round"/>` +
+      [0, 1, 2, 3, 4].map(i => `<circle class="msm" r="${26 + i * 6}" fill="#E4E4DE" stroke="${INK}" stroke-width="3"/>`).join('');
+    s += hills('M0 840 Q180 770 380 830 Q560 790 760 830 Q930 780 1080 820 V960 H0 Z', 'M0 880 Q260 830 520 880 Q800 840 1080 870 V960 H0 Z');
+    s += `<rect y="940" width="1080" height="980" fill="#85C664"/>`;
+    s += poly([iso(-92, -72), iso(92, -72), iso(92, 72), iso(-92, 72)], '#6FA94F', 0, 'opacity=".6"');
+    // lapangan tanpa lintasan atletik
+    for (let i = 0; i < 12; i++) { const a = -54 + i * 9; s += poly([iso(a, -36), iso(a + 9, -36), iso(a + 9, 36), iso(a, 36)], i % 2 ? '#6FC04F' : '#5FB043', 0); }
+    s += poly([iso(-54, -36), iso(54, -36), iso(54, 36), iso(-54, 36)], 'none', 6);
+    s += wl([iso(-52, -34), iso(52, -34), iso(52, 34), iso(-52, 34), iso(-52, -34)]) + wl([iso(0, -34), iso(0, 34)]);
+    const circ = []; for (let i = 0; i <= 32; i++) { const a = i / 32 * Math.PI * 2; circ.push(iso(9.15 * Math.cos(a), 9.15 * Math.sin(a))); } s += wl(circ);
+    [-1, 1].forEach(sd => {
+      s += wl([iso(sd * 52, -20), iso(sd * 36, -20), iso(sd * 36, 20), iso(sd * 52, 20)]) + wl([iso(sd * 52, -9), iso(sd * 46.5, -9), iso(sd * 46.5, 9), iso(sd * 52, 9)]);
+      const gd = ptsD([iso(sd * 52.5, -3.7), iso(sd * 52.5, -3.7, 2.4), iso(sd * 52.5, 3.7, 2.4), iso(sd * 52.5, 3.7)]);
+      s += `<path d="M${gd}" fill="rgba(255,255,255,.3)" stroke="${INK}" stroke-width="7"/><path d="M${gd}" fill="none" stroke="#fff" stroke-width="3.5"/>`; });
+    [[-20, -10, GRN], [-8, 14, '#F4F1EA'], [10, -6, GRN], [22, 10, '#F4F1EA'], [-34, 4, '#F2C230'], [36, -14, GRN], [4, 24, '#F4F1EA']].forEach(([u, v, c]) => {
+      const p = iso(u, v); s += `<ellipse cx="${f1(p[0])}" cy="${f1(p[1] + 3)}" rx="13" ry="5" fill="#2E6B2A" opacity=".5"/>` + pill(p[0], p[1], c, 1.4); });
+    // tribun bertingkat terpisah; penonton per baris dalam .mcrowd (bisa dikosongkan)
+    const R = 8, STEP = 3.2, RISE = 1.9;
+    const stand = (axis, side, a0, a1, base, col, front) => {
+      const pt = (a, d, h) => axis === 'u' ? iso(a, side * d, h) : iso(side * d, a, h);
+      const dmax = base + R * STEP, hmax = R * RISE; let g = '';
+      const rows = [...Array(R).keys()]; if (!front) rows.reverse();
+      rows.forEach(k => { const d0 = base + k * STEP, d1 = d0 + STEP, h = (k + 1) * RISE, dm = (d0 + d1) / 2;
+        g += poly([pt(a0, d0, h), pt(a1, d0, h), pt(a1, d1, h), pt(a0, d1, h)], k % 2 ? CON : CON3, 2.5);
+        if (!front) g += poly([pt(a0, d0, h - RISE), pt(a1, d0, h - RISE), pt(a1, d0, h), pt(a0, d0, h)], CON2, 2.5);
+        let seats = '', ppl = '';
+        for (let a = a0 + 2.5 + (k % 2) * 1.6; a < a1 - 2; a += 3.4) { const p = pt(a, dm, h);
+          seats += `<rect x="${f1(p[0] - 6)}" y="${f1(p[1] - 7)}" width="12" height="8" rx="2" fill="${col}" stroke="${INK}" stroke-width="1.3"/>`;
+          ppl += pill(p[0], p[1] - 1, CROWD[Math.floor(hash(a * 7 + k, side * 3 + (axis === 'u' ? 1 : 2)) * 6)], .62); }
+        g += seats + `<g class="mcrowd">${ppl}</g>`; });
+      if (front) g += poly([pt(a0, dmax, 0), pt(a1, dmax, 0), pt(a1, dmax, hmax), pt(a0, dmax, hmax)], CON2, 4);
+      const end = [pt(a1, base, 0)];
+      for (let k = 0; k < R; k++) { const d0 = base + k * STEP, h = (k + 1) * RISE; end.push(pt(a1, d0, h), pt(a1, d0 + STEP, h)); }
+      end.push(pt(a1, dmax, 0));
+      return g + poly(end, CON2, 4); };
+    // menara sudut dengan koridor spiral
+    const tower = (u, v) => { const [x, y] = iso(u, v), rx = 34, ry = 16, H = 150;
+      let g = `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${rx}" ry="${ry}" fill="${CON2}" stroke="${INK}" stroke-width="4"/><rect x="${f1(x - rx)}" y="${f1(y - H)}" width="${rx * 2}" height="${H}" fill="${CON}"/>`;
+      for (let j = 0; j < 5; j++) { const y0 = y - 8 - j * 27;
+        g += `<path d="M${f1(x - rx)} ${f1(y0)} L${f1(x + rx)} ${f1(y0 - 20)}" stroke="${CON2}" stroke-width="10"/><path d="M${f1(x - rx)} ${f1(y0 + 6)} L${f1(x + rx)} ${f1(y0 - 14)}" stroke="${INK}" stroke-width="2"/>`; }
+      return g + `<line x1="${f1(x - rx)}" y1="${f1(y - H)}" x2="${f1(x - rx)}" y2="${f1(y)}" stroke="${INK}" stroke-width="4"/><line x1="${f1(x + rx)}" y1="${f1(y - H)}" x2="${f1(x + rx)}" y2="${f1(y)}" stroke="${INK}" stroke-width="4"/>` +
+        `<ellipse cx="${f1(x)}" cy="${f1(y - H)}" rx="${rx}" ry="${ry}" fill="${CON3}" stroke="${INK}" stroke-width="4"/>`; };
+    s += tower(-66, -48);
+    // atap tribun samping (barat & timur, sejajar lapangan); tribun belakang gawang terbuka
+    const roof = (side, lis) => { const pt = (a, d, h) => iso(a, side * d, h); let g = '';
+      [-46, -23, 0, 23, 46].forEach(a => { const p0 = pt(a, 68, 0), p1 = pt(a, 68, 25);
+        g += `<line x1="${f1(p0[0])}" y1="${f1(p0[1])}" x2="${f1(p1[0])}" y2="${f1(p1[1])}" stroke="${INK}" stroke-width="10"/><line x1="${f1(p0[0])}" y1="${f1(p0[1])}" x2="${f1(p1[0])}" y2="${f1(p1[1])}" stroke="${STEEL}" stroke-width="5"/>`; });
+      // atap lengkung (vault) melintang tribun, panel hijau-putih bergantian, seperti foto Maguwoharjo
+      const hA = d => 22 + 8 * Math.sin(Math.PI * (d - 34) / 36), DS = [34, 40, 46, 52, 58, 64, 70];
+      const order = side < 0 ? [...Array(14).keys()] : [...Array(14).keys()].reverse();
+      order.forEach(i => { const a0 = -56 + i * 8, a1 = a0 + 8;
+        const ptsV = [...DS.map(d => pt(a0, d, hA(d))), ...DS.slice().reverse().map(d => pt(a1, d, hA(d)))];
+        g += poly(ptsV, i % 2 ? '#F4F4F0' : GRN, 3);
+        const ridge = DS.map(d => pt(a1, d, hA(d) + .8));
+        g += `<path d="M${ptsV.slice(0, 7).map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L')}" fill="none" stroke="${INK}" stroke-width="4"/>`; });
+      return g + poly([pt(-56, 34, 22), pt(56, 34, 22), pt(56, 34, 19.5), pt(-56, 34, 19.5)], lis, 4); };
+    s += stand('u', -1, -54, 54, 40, TRIB.W, false) + roof(-1, TRIB.W);
+    s += stand('v', -1, -36, 36, 57, TRIB.N, false);
+    s += tower(66, -48) + tower(-66, 48);
+    s += stand('v', 1, -36, 36, 57, TRIB.S, true);
+    s += stand('u', 1, -54, 54, 40, TRIB.E, true) + roof(1, TRIB.E);
+    s += tower(66, 48);
+    // invasi lapangan + asap di gawang
+    s += `<g id="magInv" opacity="0"><g id="invPpl">`;
+    for (let i = 0; i < 18; i++) { const p = iso(-40 + hash(i, 1) * 80, -26 + hash(i, 2) * 52); s += pill(p[0], p[1], [GRN, BLK, '#F4F1EA'][i % 3], 1.4); }
+    s += `</g>` + [0, 1, 2, 3, 4].map(i => { const p = iso(52.5 * (i % 2 ? 1 : -1), -8 + i * 4);
+      return `<circle class="smk" cx="${f1(p[0])}" cy="${f1(p[1])}" data-y="${f1(p[1])}" r="40" fill="#9AA0A6" stroke="${INK}" stroke-width="3"/>`; }).join('') + `</g>`;
+    return s;
+  }
+
+  // (versi lama mangkuk oval, tidak dipakai)
+  function buildMagOld() {
+    const cx = 540, cy = 1420; let s = hills('M0 800 Q180 710 380 790 Q560 730 760 790 Q930 720 1080 780 V960 H0 Z', 'M0 850 Q260 790 520 850 Q800 800 1080 840 V960 H0 Z');
+    s += `<rect y="940" width="1080" height="980" fill="#85C664"/><ellipse cx="${cx}" cy="${cy - 14}" rx="1100" ry="578" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    const N = 7, ring = k => ({ rx: 1080 - k * 55, ry: 560 - k * 30, dy: k * 18 });
+    for (let k = 0; k <= N; k++) { const r = ring(k); s += `<ellipse cx="${cx}" cy="${cy + r.dy}" rx="${r.rx}" ry="${r.ry}" fill="${k === N ? '#C9C4BB' : (k % 2 ? CON : CON3)}" stroke="${INK}" stroke-width="${k === 0 ? 4 : 2.5}"/>`; }
+    const pts = [];
+    for (let k = 0; k < N; k++) { const r = ring(k), rm = r.rx - 27, rym = r.ry - 15, n = Math.round(2 * Math.PI * rm / 30);
+      for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + k * .17, x = cx + rm * Math.cos(a), y = cy + r.dy + rym * Math.sin(a) + 10;
+        if (x < -30 || x > 1110 || y > 1960) continue; pts.push({ x, y, k, i }); } }
+    pts.sort((a, b) => a.y - b.y);
+    s += `<g id="magSeats">` + pts.map(p => { const sc = .95 + (p.y - 860) / 1000 * .7;
+      return `<rect x="${f1(p.x - 8 * sc)}" y="${f1(p.y - 12 * sc)}" width="${f1(16 * sc)}" height="${f1(11 * sc)}" rx="3" fill="${SEAT[(p.i + p.k) % 4]}" stroke="${INK}" stroke-width="1.5"/>`; }).join('') + `</g>`;
+    s += `<g id="magCrowd">` + pts.map(p => pill(p.x, p.y, CROWD[Math.floor(hash(p.k, p.i) * 6)], .95 + (p.y - 860) / 1000 * .7)).join('') + `</g>`;
+    s += `<g transform="translate(${cx} 1525) scale(1 .5) rotate(-28) scale(.92)">`;
+    for (let i = 0; i < 14; i++) s += `<rect x="${f1(-410 + i * 820 / 14)}" y="-280" width="${f1(820 / 14 + .5)}" height="560" fill="${i % 2 ? '#6FC04F' : '#5FB043'}"/>`;
+    s += `<rect x="-410" y="-280" width="820" height="560" fill="none" stroke="${INK}" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5"><rect x="-395" y="-265" width="790" height="530"/><line x1="0" y1="-265" x2="0" y2="265"/><circle r="70"/><rect x="-395" y="-130" width="110" height="260"/><rect x="285" y="-130" width="110" height="260"/></g></g>`;
+    const goal = (x, y) => { let g = `<g transform="translate(${x - 12} ${y - 45})"><path d="M0 0 h24 v90 h-24 z" fill="rgba(255,255,255,.25)" stroke="${INK}" stroke-width="7"/><path d="M0 0 h24 v90 h-24 z" fill="none" stroke="#fff" stroke-width="3.5"/>`;
+      for (let j = 1; j < 6; j++) g += `<line x1="0" y1="${j * 15}" x2="24" y2="${j * 15}" stroke="#fff" stroke-width="1.5"/>`; return g + `</g>`; };
+    s += goal(207, 1613) + goal(873, 1437);
+    s += `<g id="magInv" opacity="0"><g id="invPpl">`;
+    for (let i = 0; i < 18; i++) s += pill(260 + hash(i, 1) * 560, 1430 + hash(i, 2) * 190, [GRN, BLK, '#F4F1EA'][i % 3], 1.5);
+    s += `</g>` + [0, 1, 2, 3, 4].map(i => `<circle class="smk" cx="${300 + i * 120}" cy="1460" r="40" fill="#9AA0A6" stroke="${INK}" stroke-width="3"/>`).join('') + `</g>`;
+    return s;
+  }
+
+  // ---------- sudut 2: Tridadi + Merapi (tampak samping) ----------
+  const OCR = [[[260, 1000], [275, 1030], [262, 1055], [285, 1090], [270, 1130], [292, 1180]], [[400, 1060], [420, 1085], [405, 1110], [430, 1150], [418, 1180]],
+    [[300, 1180], [330, 1215], [310, 1250], [350, 1290], [335, 1330], [380, 1380]], [[640, 1180], [610, 1220], [650, 1260], [620, 1300], [665, 1350]]];
+  const OCL = OCR.map(p => p.reduce((L, q, i) => i ? L + Math.hypot(q[0] - p[i - 1][0], q[1] - p[i - 1][1]) : 0, 0));
+  function buildOld() {
+    let s = `<path d="M100 1010 L470 640 Q560 585 650 640 L1000 1010 Z" fill="#8E9A8C" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M470 640 Q560 585 650 640 L620 680 Q560 650 500 680 Z" fill="#B7BDB2" stroke="${INK}" stroke-width="4"/>` +
+      [0, 1, 2, 3, 4].map(i => `<circle class="msm" r="${26 + i * 6}" fill="#E4E4DE" stroke="${INK}" stroke-width="3"/>`).join('');
+    s += hills('M0 1010 Q200 940 420 990 Q640 930 860 980 Q980 950 1080 970 V1190 H0 Z');
+    s += `<rect x="-20" y="1180" width="1120" height="760" fill="#7DB85A" stroke="${INK}" stroke-width="5"/><line x1="-20" y1="1240" x2="1100" y2="1240" stroke="#fff" stroke-width="5" opacity=".55"/>
+      <ellipse cx="760" cy="1420" rx="150" ry="42" fill="none" stroke="#fff" stroke-width="5" opacity=".55"/>`;
+    s += `<rect x="92" y="872" width="14" height="308" fill="#6B4A2E" stroke="${INK}" stroke-width="3"/><rect x="296" y="898" width="12" height="172" fill="#6B4A2E" stroke="${INK}" stroke-width="3"/>`;
+    s += `<path d="M90 1180 V960 H180 V1015 H270 V1070 H360 V1125 H450 V1180 Z" fill="${CON}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+    [[135, 960], [225, 1015], [315, 1070], [405, 1125]].forEach(([x, y], i) => { s += pill(x - 18, y, i % 2 ? GRN : '#F4F1EA', 1.7) + pill(x + 20, y, i % 2 ? '#F4F1EA' : GRN, 1.7); });
+    s += `<g id="oldRoof"><polygon points="70,856 400,892 400,914 70,884" fill="#B9533A" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/></g>`;
+    s += `<path d="M845 1180 V1090 H995 V1180" fill="none" stroke="${INK}" stroke-width="13"/><path d="M845 1180 V1090 H995 V1180" fill="none" stroke="#fff" stroke-width="6"/>`;
+    for (let j = 1; j < 5; j++) s += `<line x1="${845 + j * 30}" y1="1093" x2="${845 + j * 30}" y2="1180" stroke="#fff" stroke-width="2" opacity=".7"/>`;
+    s += OCR.map((p, i) => `<path class="ocr" d="M${p.map(q => q.join(' ')).join(' L')}" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${f1(OCL[i])}" stroke-dashoffset="${f1(OCL[i])}"/>`).join('');
+    s += `<g id="oshield"><g transform="translate(720 1300)">${shield(1)}</g></g>`;
+    return s;
+  }
+
+  // ---------- sudut 3: peta Tridadi → Maguwoharjo ----------
+  const RA = [290, 1260], RC = [300, 760], RB = [770, 780];
+  const qpt = u => [(1 - u) * (1 - u) * RA[0] + 2 * (1 - u) * u * RC[0] + u * u * RB[0], (1 - u) * (1 - u) * RA[1] + 2 * (1 - u) * u * RC[1] + u * u * RB[1]];
+  let RL = 0; for (let i = 1; i <= 80; i++) { const a = qpt((i - 1) / 80), b = qpt(i / 80); RL += Math.hypot(b[0] - a[0], b[1] - a[1]); }
+  function buildMap() {
+    let s = `<rect width="1080" height="1920" fill="#8CC66E"/>`;
+    for (let i = 0; i < 9; i++) s += `<rect x="${f1(hash(i, 1) * 900)}" y="${f1(380 + hash(i, 2) * 1350)}" width="${f1(120 + hash(i, 3) * 160)}" height="${f1(80 + hash(i, 4) * 120)}" rx="16" fill="${i % 2 ? '#9BD07C' : '#7DB85A'}" stroke="${INK}" stroke-width="3"/>`;
+    s += `<path d="M-20 520 Q300 700 260 980 Q220 1300 520 1500 Q760 1660 1100 1600" fill="none" stroke="${INK}" stroke-width="42"/><path d="M-20 520 Q300 700 260 980 Q220 1300 520 1500 Q760 1660 1100 1600" fill="none" stroke="#5BA8D8" stroke-width="32"/>`;
+    s += `<path d="M-20 1020 H1100" stroke="${INK}" stroke-width="52"/><path d="M-20 1020 H1100" stroke="#A7A9AC" stroke-width="42"/><path d="M-20 1020 H1100" stroke="#fff" stroke-width="5" stroke-dasharray="30 26"/>`;
+    s += `<path d="M560 -20 V1940" stroke="${INK}" stroke-width="44"/><path d="M560 -20 V1940" stroke="#A7A9AC" stroke-width="34"/><path d="M560 -20 V1940" stroke="#fff" stroke-width="4" stroke-dasharray="30 26"/>`;
+    s += stadIcon(RA[0], RA[1], 88, 56) + `<g id="mStad">${stadIcon(RB[0], RB[1], 122, 78)}</g>`;
+    s += T(290, 1385, 46, 'TRIDADI') + T(770, 652, 46, 'MAGUWOHARJO');
+    const d = `M${RA[0]} ${RA[1]} Q${RC[0]} ${RC[1]} ${RB[0]} ${RB[1]}`;
+    s += `<path id="rt" d="${d}" fill="none" stroke="${INK}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${f1(RL)}" stroke-dashoffset="${f1(RL)}"/>
+      <path id="rt2" d="${d}" fill="none" stroke="#FFE57A" stroke-width="9" stroke-linecap="round" stroke-dasharray="${f1(RL)}" stroke-dashoffset="${f1(RL)}"/>
+      <g id="rtMk" opacity="0">${shield(.42)}</g>`;
+    return s;
+  }
+
+  // ---------- sudut 4: tribun Slemania & BCS ----------
+  const PVF = [];
+  function buildPov() {
+    let s = `<path d="M-20 -20 H1100 V420 Q540 470 -20 440 Z" fill="#9C978F" stroke="${INK}" stroke-width="5"/><path d="M-20 440 Q540 470 1100 420 L1100 384 Q540 432 -20 404 Z" fill="${GRN}" stroke="${INK}" stroke-width="5"/>`;
+    for (let r = 0; r < 10; r++) { const y = 600 + r * 92, sc = .9 + r * .26, gap = 30 * sc;
+      s += `<g class="pvRow"><rect x="-20" y="${y + 2}" width="1120" height="${f1(40 + r * 6)}" fill="${r % 2 ? CON : CON3}" stroke="${INK}" stroke-width="3"/>`;
+      for (let x = -10 + (r % 2) * gap / 2; x < 1100; x += gap) s += pill(x, y + 4, x < 540 ? [GRN, GRN2, GRN, '#F4F1EA'][Math.floor(hash(x, r) * 4)] : [BLK, BLK, '#3A3A3A', GRN][Math.floor(hash(x, r) * 4)], sc, hash(r, x) > .4 ? '#2A1E18' : '#5A3A22');
+      s += `</g>`; }
+    [[150, 980], [340, 900], [560, 960], [760, 880], [930, 990]].forEach(([x, y], i) => { PVF.push([x, y - 260]);
+      s += `<rect x="${x - 5}" y="${y - 260}" width="10" height="260" fill="#555" stroke="${INK}" stroke-width="2"/><path class="pvFlag" fill="${i < 3 ? GRN : BLK}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`; });
+    s += `<rect x="-20" y="1470" width="1120" height="470" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    s += `<g id="pvBan1"><rect x="130" y="1180" width="800" height="120" rx="10" fill="${GRN}" stroke="${INK}" stroke-width="7"/><rect x="146" y="1194" width="768" height="92" rx="6" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="20 12"/>${T(530, 1268, 80, 'SLEMANIA')}</g>
+      <g id="pvBan2"><rect x="130" y="1320" width="800" height="120" rx="10" fill="${BLK}" stroke="${INK}" stroke-width="7"/><rect x="146" y="1334" width="768" height="92" rx="6" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="20 12"/>${T(530, 1406, 66, 'BRIGATA CURVA SUD')}</g>`;
+    return s;
+  }
+
+  // ---------- sudut 5: tangga kasta ----------
+  function buildBoard() {
+    let s = hills('M0 760 Q200 690 420 740 Q640 680 860 730 Q980 700 1080 720 V900 H0 Z');
+    s += `<rect x="-20" y="700" width="1120" height="440" fill="${CON}" stroke="${INK}" stroke-width="5"/>`;
+    for (let r = 0; r < 4; r++) { s += `<rect x="-20" y="${740 + r * 100}" width="1120" height="14" fill="${CON2}"/>`;
+      for (let x = 10; x < 1080; x += 30) s += `<circle cx="${x + (r % 2) * 15}" cy="${728 + r * 100}" r="10" fill="${CROWD[Math.floor(hash(x, r + 7) * 6)]}" stroke="${INK}" stroke-width="2"/>`; }
+    s += `<rect x="-20" y="1135" width="1120" height="800" fill="#74C766" stroke="${INK}" stroke-width="5"/>`;
+    s += `<rect x="120" y="560" width="840" height="840" rx="26" fill="#1F4A2E" stroke="${INK}" stroke-width="8"/><rect x="140" y="580" width="800" height="800" rx="16" fill="none" stroke="#E8D9A8" stroke-width="4"/>`;
+    s += `<path d="M520 1150 Q560 930 640 820" fill="none" stroke="#E8D9A8" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/><path d="M618 832 L644 812 L650 846" fill="none" stroke="#E8D9A8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<rect x="560" y="800" width="370" height="26" rx="6" fill="#8B5A2B" stroke="${INK}" stroke-width="5"/>${T(745, 878, 40, 'KASTA TERTINGGI', '#FFE57A')}`;
+    s += `<rect x="150" y="1200" width="380" height="26" rx="6" fill="#8B5A2B" stroke="${INK}" stroke-width="5"/>${T(340, 1342, 40, 'KASTA KEDUA', '#fff')}`;
+    s += `<g id="t13"><g transform="translate(200 1168)">${trophy()}</g>${T(200, 1274, 40, '2013', '#FFE57A')}</g>`;
+    s += `<g id="t18"><g transform="translate(480 1168)">${trophy()}</g>${T(480, 1274, 40, '2018', '#FFE57A')}</g>`;
+    s += `<g id="mk">${shield(1)}<g id="mkMinus"><circle cx="55" cy="-65" r="36" fill="#C62828" stroke="${INK}" stroke-width="5"/>${T(55, -52, 36, '−3', '#fff', 0)}</g>
+      <g id="mkOne"><circle cx="55" cy="-65" r="36" fill="#FFD23F" stroke="${INK}" stroke-width="5"/>${T(55, -52, 38, '1', INK, 0)}</g></g>`;
+    return s;
+  }
+
+  const W = $('#world');
+  W.innerHTML = `<svg id="skyL" viewBox="0 0 1080 1920">${buildSky()}</svg>
+    <svg id="vMag" viewBox="0 0 1080 1920"><g class="cam">${buildMag()}</g></svg>
+    <svg id="vOld" viewBox="0 0 1080 1920"><g class="cam">${buildOld()}</g></svg>
+    <svg id="vMap" viewBox="0 0 1080 1920"><g class="cam">${buildMap()}</g></svg>
+    <svg id="vPov" viewBox="0 0 1080 1920"><g class="cam">${buildPov()}</g></svg>
+    <svg id="vBoard" viewBox="0 0 1080 1920"><g class="cam">${buildBoard()}</g></svg>
+    <svg id="fx" viewBox="0 0 1080 1920"><g id="rainG" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="0"></g>
+      <g id="eagle" opacity="0">${wing('wL')}<g transform="scale(-1 1)">${wing('wR')}</g>
+        <path d="M-30 70 L-40 120 L0 108 L40 120 L30 70 Z" fill="#4A2E1E" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
+        <ellipse cx="0" cy="10" rx="34" ry="70" fill="#5A3A24" stroke="${INK}" stroke-width="5"/><path d="M-18 -10 Q0 30 18 -10" fill="none" stroke="#E8D9B8" stroke-width="5"/>
+        <path d="M-6 -86 L0 -114 L9 -86 Z" fill="#3A2416" stroke="${INK}" stroke-width="3"/><circle cx="0" cy="-62" r="28" fill="#6B4428" stroke="${INK}" stroke-width="5"/>
+        <circle cx="-11" cy="-66" r="6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="11" cy="-66" r="6" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="-11" cy="-65" r="3" fill="${INK}"/><circle cx="11" cy="-65" r="3" fill="${INK}"/>
+        <path d="M-9 -54 L0 -36 L9 -54 Z" fill="#F2C230" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/></g>
+      <g id="scrG" stroke="#3A2A1A" stroke-width="2" opacity="0"></g><g id="vhsG" opacity="0"></g></svg>`;
+  const VEL = { mag: $('#vMag'), old: $('#vOld'), map: $('#vMap'), pov: $('#vPov'), board: $('#vBoard') };
+  const CAMEL = {}; for (const k in VEL) CAMEL[k] = VEL[k].querySelector('.cam');
+  const NS = 'http://www.w3.org/2000/svg';
+  const drops = [], bars = [], scr = [];
+  for (let i = 0; i < 100; i++) { const l = document.createElementNS(NS, 'line'); $('#rainG').appendChild(l); drops.push(l); }
+  for (let i = 0; i < 10; i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', -20); r.setAttribute('width', 1120); r.setAttribute('fill', i % 2 ? '#38d6ff' : '#ff3d6e'); $('#vhsG').appendChild(r); bars.push(r); }
+  for (let i = 0; i < 4; i++) { const l = document.createElementNS(NS, 'line'); l.setAttribute('y1', 0); l.setAttribute('y2', 1920); $('#scrG').appendChild(l); scr.push(l); }
+
+  // ---------- proxy transform SVG (titik pusat ditulis langsung, tanpa svgOrigin) ----------
+  const XF = [];
+  function xf(sel, ox, oy) { return $$(sel).map(el => { const p = { el, ox, oy, s: 1, sx: 1, sy: 1, x: 0, y: 0, r: 0 }; XF.push(p); return p; }); }
+  function xfApply() { XF.forEach(p => p.el.setAttribute('transform',
+    `translate(${(p.x + p.ox).toFixed(2)} ${(p.y + p.oy).toFixed(2)}) rotate(${p.r.toFixed(3)}) scale(${(p.s * p.sx).toFixed(4)} ${(p.s * p.sy).toFixed(4)}) translate(${-p.ox} ${-p.oy})`)); }
+  const P = {
+    roof: xf('#oldRoof', 70, 870), oshield: xf('#oshield', 720, 1300), mStad: xf('#mStad', 770, 780),
+    ban1: xf('#pvBan1', 540, 1240), ban2: xf('#pvBan2', 540, 1380),
+    t13: xf('#t13', 200, 1200), t18: xf('#t18', 480, 1200),
+    mk: xf('#mk', 0, 0), minus: xf('#mkMinus', 55, -65), one: xf('#mkOne', 55, -65),
+  };
+
+  // ---------- timeline ----------
+  gsap.defaults({ lazy: false });
+  const tl = gsap.timeline({ paused: true });
+  const copy = $('#copy');
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  CAPS.forEach(c => {
+    const [a, b, txt] = c, el = document.createElement('div'); el.className = 'cap';
+    el.innerHTML = txt.split(' ').map(w => w.startsWith('*') ? `<span class="em">${w.slice(1)}</span>` : `<span>${w}</span>`).join(' ');
+    copy.appendChild(el);
+    const ws = [...el.querySelectorAll('span')], n = ws.length, step = Math.min(0.32, (b - a) * 0.55 / n);
+    ws.forEach((w, i) => tl.fromTo(w, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .12, ease: 'back.out(3)' }, a + i * step));
+    ws.forEach((w, i) => tl.set(w, { opacity: 0 }, b - (n - i) * .035));
+  });
+  CHAPS.forEach(([a, b, html, size]) => {
+    const el = document.createElement('div'); el.className = 'chap'; el.innerHTML = html; el.style.fontSize = size + 'px'; copy.appendChild(el);
+    tl.fromTo(el, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, a);
+    if (b < DURATION - .01) tl.to(el, { opacity: 0, scale: .85, duration: .08 }, b - .08);
+  });
+
+  const ERA = { a: 0 }, YEAR = { v: 2026 }, RAIN = { a: 0 }, FULL = { a: 1 }, INV = { a: 0 }, ROUTE = { u: 0 };
+  const C0 = { s: 1, x: 540, y: 960 }, CAMS = {}; for (const k in VEL) CAMS[k] = { ...C0 };
+  tl.set(ERA, { a: 0 }, 0).set(YEAR, { v: 2026 }, 0).set(RAIN, { a: 0 }, 0).set(FULL, { a: 1 }, 0).set(INV, { a: 0 }, 0).set(ROUTE, { u: 0 }, 0);
+  for (const k in CAMS) tl.set(CAMS[k], C0, 0);
+  tl.set(P.mk, { x: 340, y: 1120, r: 0, s: 1 }, 0).set([...P.minus, ...P.one, ...P.t13, ...P.t18, ...P.oshield], { s: 0 }, 0)
+    .set([...P.ban1, ...P.ban2], { y: 420 }, 0).set(P.roof, { r: 0, y: 0 }, 0).set(P.mStad, { s: 1 }, 0)
+    .set(['#pvBan1', '#pvBan2'], { opacity: 0 }, 0).set('.ocr', { strokeDashoffset: i => OCL[i] }, 0);
+
+  // s01 Maguwoharjo: ramai → kosong, hujan → rewind
+  tl.set(CAMS.mag, { s: 1.25, x: 540, y: 1250 }, 0)
+    .to(CAMS.mag, { s: 1, y: 960, duration: 2.4, ease: 'power2.out' }, .1)
+    .to(FULL, { a: 0, duration: 1.2, ease: 'power1.in' }, 3.6)
+    .to(RAIN, { a: 1, duration: .6 }, 4.9)
+    .to(CAMS.mag, { s: 1.1, y: 1080, duration: 3, ease: 'sine.inOut' }, 5.0)
+    .fromTo('#year', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, 7.7)
+    .to(YEAR, { v: 1976, duration: 1.0, ease: 'power2.inOut' }, 7.8)
+    .to('#year', { opacity: 0, duration: .1 }, 8.85)
+    .to(RAIN, { a: 0, duration: .2 }, 8.9)
+    .set(ERA, { a: .85 }, 8.95);
+  // s02 Tridadi 1976
+  tl.set(CAMS.old, { s: 1.12, x: 540, y: 1150 }, 8.9)
+    .to(CAMS.old, { s: 1, y: 960, duration: 1.2, ease: 'power2.out' }, 8.95)
+    .fromTo('#cal', { opacity: 0, y: -80, rotation: -8 }, { opacity: 1, y: 0, rotation: -3, duration: .45, ease: 'back.out(2)' }, 9.6)
+    .to(P.oshield, { s: 1, duration: .45, ease: 'back.out(2.2)' }, 12.35)
+    .to(CAMS.old, { s: 1.06, y: 900, duration: 3, ease: 'sine.inOut' }, 12.3)
+    .to('#cal', { opacity: 0, x: 220, duration: .3, ease: 'power2.in' }, 14.3);
+  // s03 gempa 2006
+  tl.set(ERA, { a: .2 }, 16.9).set(CAMS.old, C0, 16.88).set(P.oshield, { s: 0 }, 16.88)
+    .fromTo('#y2006', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 17.6)
+    .to('.ocr', { strokeDashoffset: 0, duration: .25, stagger: .12, ease: 'power2.out' }, 18.5)
+    .to(P.roof, { r: 14, y: 60, duration: .5, ease: 'power2.in' }, 19.2)
+    .fromTo('#stamp', { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: .25, ease: 'power3.in' }, 20.8)
+    .to(CAMS.old, { s: 1.08, y: 1050, duration: 3.5, ease: 'sine.inOut' }, 21.0)
+    .to(['#stamp', '#y2006'], { opacity: 0, duration: .2 }, 24.7);
+  // s04 pindah ke Maguwoharjo, Slemania & BCS
+  tl.set(ERA, { a: 0 }, 24.95)
+    .to(CAMS.map, { s: 1.04, duration: 6, ease: 'sine.inOut' }, 25.0)
+    .fromTo('#y2007', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 25.6)
+    .to(ROUTE, { u: 1, duration: 2.2, ease: 'power1.inOut' }, 26.95)
+    .to(P.mStad, { s: 1.22, duration: .25, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 29.5)
+    .set('#y2007', { opacity: 0 }, 30.9)
+    .set(CAMS.pov, { s: 1.08, x: 540, y: 1050 }, 31.0)
+    .to(CAMS.pov, { s: 1, y: 960, duration: 1.3, ease: 'power2.out' }, 31.0)
+    .set('#pvBan1', { opacity: 1 }, 31.4).to(P.ban1, { y: 0, duration: .45, ease: 'back.out(1.6)' }, 31.4)
+    .set('#pvBan2', { opacity: 1 }, 32.6).to(P.ban2, { y: 0, duration: .45, ease: 'back.out(1.6)' }, 32.6);
+  // s05–s07 tangga kasta
+  tl.set(CAMS.board, C0, 34.9)
+    .to(P.t13, { s: 1, duration: .4, ease: 'back.out(2.5)' }, 36.6)
+    .to(P.t18, { s: 1, duration: .4, ease: 'back.out(2.5)' }, 38.9)
+    .to(P.mk, { x: 745, duration: .75, ease: 'power1.inOut' }, 40.75).to(P.mk, { y: 720, duration: .75, ease: 'back.out(1.3)' }, 40.75)
+    .to(CAMS.board, { s: 1.1, x: 640, y: 880, duration: 1, ease: 'power2.inOut' }, 40.75)
+    .fromTo('#ytop', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 41.6)
+    .set('#ytop', { opacity: 0 }, 47.2)
+    .set(CAMS.board, C0, 43.4)
+    .to(CAMS.board, { s: 1.15, x: 740, y: 760, duration: 1.2, ease: 'power2.inOut' }, 44.1)
+    .to(P.minus, { s: 1, duration: .3, ease: 'back.out(3)' }, 47.3)
+    .to(P.mk, { r: -8, duration: .06, yoyo: true, repeat: 5, ease: 'none' }, 47.35)
+    .to(CAMS.board, { s: 1, x: 540, y: 960, duration: .8, ease: 'power2.inOut' }, 48.6)
+    .to(P.mk, { x: 340, duration: .7, ease: 'power1.in' }, 49.15).to(P.mk, { y: 1120, duration: .7, ease: 'bounce.out' }, 49.15)
+    .set(CAMS.board, C0, 52.0)
+    .to(P.minus, { s: 0, duration: .2 }, 52.1)
+    .to(P.mk, { y: 1070, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, 52.7)
+    .to(P.one, { s: 1, duration: .3, ease: 'back.out(3)' }, 53.7)
+    .to(P.mk, { x: 745, duration: .7, ease: 'power1.inOut' }, 54.5).to(P.mk, { y: 720, duration: .7, ease: 'back.out(1.3)' }, 54.5);
+  // s08 musim ini, s09 tanpa penonton, s10 bertahan
+  tl.set(CAMS.mag, C0, 56.45).set(FULL, { a: 1 }, 56.45).set(RAIN, { a: 0 }, 56.45)
+    .to(CAMS.mag, { s: 1.05, y: 1000, duration: 4.4, ease: 'sine.inOut' }, 56.5)
+    .fromTo('#tblW', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .35, ease: 'back.out(1.8)' }, 57.95)
+    .fromTo('.tr.me', { scale: 1 }, { scale: 1.05, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 58.6)
+    .set('#tblW', { opacity: 0 }, 60.9)
+    .fromTo('#score', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 61.05)
+    .set('#score', { opacity: 0 }, 62.95)
+    .to(INV, { a: 1, duration: .4 }, 63.05)
+    .to(CAMS.mag, { s: 1.18, x: 540, y: 1330, duration: 1.4, ease: 'power2.inOut' }, 63.05)
+    .set(CAMS.mag, C0, 65.4).set(INV, { a: 0 }, 65.4).set(FULL, { a: 0 }, 65.4).set(RAIN, { a: 1 }, 65.4)
+    .to(CAMS.mag, { s: 1.12, y: 1100, duration: 7, ease: 'sine.inOut' }, 65.5)
+    .to(CAMS.mag, { s: 1, y: 960, duration: 3, ease: 'sine.inOut' }, 73.0)
+    .to(RAIN, { a: 0, duration: 1.5 }, 73.6);
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- render per frame (fungsi murni dari t) ----------
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const vig = $('#vig'), vhsG = $('#vhsG'), scrG = $('#scrG'), clouds = $('#clouds'), cWet = $('#cloudsWet'), skyWet = $('#skyWet'), sun = $('#sun'), rainG = $('#rainG'), yearEl = $('#year');
+  function skyApply(t) {
+    const dx = `translate(${(Math.sin(t * .15) * 30).toFixed(1)} 0)`, a = RAIN.a;
+    clouds.setAttribute('transform', dx); cWet.setAttribute('transform', dx);
+    skyWet.setAttribute('opacity', a.toFixed(3)); cWet.setAttribute('opacity', a.toFixed(3)); clouds.setAttribute('opacity', (1 - a).toFixed(3)); sun.setAttribute('opacity', (1 - a).toFixed(3));
+    rainG.setAttribute('opacity', (.6 * a).toFixed(3));
+    drops.forEach((l, i) => { const x0 = hash(i, 1) * 1240 - 40, sp = 1500 + hash(i, 2) * 600, len = 40 + hash(i, 3) * 45;
+      const y = ((hash(i, 4) * 2100 + t * sp) % 2100) - 100, x = x0 - y * .2;
+      l.setAttribute('x1', f1(x)); l.setAttribute('y1', f1(y)); l.setAttribute('x2', f1(x - len * .2)); l.setAttribute('y2', f1(y + len)); });
+    const e = ERA.a, kf = Math.floor(t * 30);
+    W.style.filter = e > 0.001 ? `sepia(${(e * .85).toFixed(3)}) saturate(${(1 - e * .25).toFixed(3)}) contrast(${(1 - e * .05).toFixed(3)})` : '';
+    vig.style.opacity = (e * .8).toFixed(3);
+    scrG.setAttribute('opacity', (e * .4).toFixed(3));
+    scr.forEach((l, i) => { const x = f1(hash(i, kf) * 1080); l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('opacity', hash(i + 9, kf) > .55 ? 1 : 0); });
+    const on = t >= 7.66 && t < 8.95;
+    vhsG.setAttribute('opacity', on ? .38 : 0);
+    bars.forEach((r, i) => { r.setAttribute('y', f1(hash(i, kf) * 1920)); r.setAttribute('height', f1(4 + hash(i + 20, kf) * 20)); });
+    W.style.transform = on ? `translateX(${((hash(99, kf) - .5) * 22).toFixed(1)}px)` : '';
+    yearEl.textContent = String(Math.round(YEAR.v));
+  }
+  function viewApply(t) {
+    let cur = VIEWS[0]; VIEWS.forEach(v => { if (t >= v.t0) cur = v; });
+    for (const k in VEL) VEL[k].style.display = k === cur.v ? '' : 'none';
+    const e = clamp01((t - cur.t0) / .22), zoom = cur.t0 === 0 ? 1 : 1 + .12 * (1 - easeOut(e));
+    const sh = cur.v === 'old' && t >= 17.6 && t < 20.4 ? 1 - (t - 17.6) / 2.8 : 0;
+    for (const k in CAMS) { const c = CAMS[k], act = k === cur.v, S = c.s * (act ? zoom : 1) * (1.008 + .008 * Math.sin(t * .6));
+      const jx = act ? Math.sin(t * 70) * 16 * sh : 0, jy = act ? Math.cos(t * 53) * 10 * sh : 0;
+      CAMEL[k].setAttribute('transform', `translate(${(540 + jx).toFixed(2)} ${(960 + jy).toFixed(2)}) scale(${S.toFixed(4)}) translate(${(-c.x).toFixed(3)} ${(-c.y).toFixed(3)})`); }
+    return cur.v;
+  }
+  const magCrowdL = $$('.mcrowd'), magCrowd = magCrowdL[0], magInv = $('#magInv'), invPpl = $('#invPpl'), smk = $$('.smk'), msm = $$('.msm');
+  const rt = $('#rt'), rt2 = $('#rt2'), rtMk = $('#rtMk'), pvRow = $$('.pvRow'), pvFlag = $$('.pvFlag');
+  function flagPath(x0, y0, w, h, t, ph) { const top = [], bot = [];
+    for (let u = 0; u <= 6; u++) { const k = u / 6, x = x0 + k * w, wv = Math.sin(t * 6 - u * 1.1 + ph) * 9 * k; top.push(`${f1(x)} ${f1(y0 + wv)}`); bot.unshift(`${f1(x)} ${f1(y0 + h + wv)}`); }
+    return 'M' + top.join(' L') + ' L' + bot.join(' L') + ' Z'; }
+  function detailApply(t) {
+    // semua sudut diperbarui tiap frame supaya sudut tersembunyi tidak menyimpan state lama
+    magCrowdL.forEach(g => { g.setAttribute('opacity', FULL.a.toFixed(3)); g.setAttribute('transform', `translate(0 ${(Math.sin(t * 7) * 2.5 * FULL.a).toFixed(2)})`); });
+    magInv.setAttribute('opacity', INV.a.toFixed(3));
+    invPpl.setAttribute('transform', `translate(${(Math.sin(t * 9) * 6 * INV.a).toFixed(2)} ${(-Math.abs(Math.sin(t * 11)) * 8 * INV.a).toFixed(2)})`);
+    smk.forEach((c, i) => { const q = (t * .45 + i * .23) % 1; c.setAttribute('cy', f1(+c.getAttribute('data-y') - q * 260)); c.setAttribute('r', f1(36 + q * 40)); c.setAttribute('opacity', ((1 - q) * .8).toFixed(2)); });
+    msm.forEach((c, i) => { const q = (t * .18 + i / 5) % 1; c.setAttribute('cx', f1(560 + Math.sin(q * 5 + i) * 30 + q * 90)); c.setAttribute('cy', f1(610 - q * 280)); c.setAttribute('opacity', (1 - q).toFixed(2)); });
+    const u = ROUTE.u, d = f1(RL * (1 - u)), p = qpt(u);
+    rt.setAttribute('stroke-dashoffset', d); rt2.setAttribute('stroke-dashoffset', d);
+    rtMk.setAttribute('transform', `translate(${f1(p[0])} ${f1(p[1] - 30)})`); rtMk.setAttribute('opacity', u > 0.001 ? 1 : 0);
+    pvRow.forEach((g, r) => g.setAttribute('transform', `translate(0 ${(-Math.abs(Math.sin(t * 6 + r * .6)) * (4 + r * 1.2)).toFixed(2)})`));
+    pvFlag.forEach((f, i) => f.setAttribute('d', flagPath(PVF[i][0] + 5, PVF[i][1], 130, 80, t, i)));
+  }
+  const eg = $('#eagle'), wL = $('#wL'), wR = $('#wR');
+  function eagleApply(t) {
+    let x = 0, y = 0, on = false, s = 1;
+    if (t >= 14.5 && t < 16.85) { const u = (t - 14.5) / 2.35; x = -170 + 1420 * u; y = 980 - 260 * u + 50 * Math.sin(u * Math.PI * 2); on = true; s = .9; }
+    else if (t >= 69.8) { if (t < 71.6) { const u = easeOut(clamp01((t - 69.8) / 1.8)); x = -170 + 710 * u; y = 1060 - 310 * u; }
+      else { const a = (t - 71.6) * .85; x = 540 + 230 * Math.sin(a); y = 820 - 70 * Math.cos(a); } on = true; }
+    eg.setAttribute('opacity', on ? 1 : 0);
+    eg.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${s})`);
+    const w = (Math.sin(t * 7) * 16).toFixed(2);
+    wL.setAttribute('transform', `rotate(${w} -24 -10)`); wR.setAttribute('transform', `rotate(${w} -24 -10)`);
+  }
+
+  // ---------- Rama voxel (kerangka v2) ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const rv = RamaVoxel.create(580);
+  $('#rama-body').appendChild(rv.canvas);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
+    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    xfApply(); skyApply(curT); viewApply(curT); detailApply(curT); eagleApply(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) { const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s }; }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('#safe *')].filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 61) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+  const numSnap = o => Object.keys(o).filter(k => typeof o[k] === 'number').map(k => k + ':' + o[k].toFixed(4)).join(',');
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr')), hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    const probesT = SCENES.flatMap(s => [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]).concat(CAPS.map(c => (c[0] + c[1]) / 2), CHAPS.map(c => c[0] + .5), [8.4, 10.5, 18.2, 21.5, 26.0, 58.5, 61.8]);
+    probesT.forEach(t => { seekTo(t); const i = sceneIdx(t), R = RAMA[i], rb = ramaBox();
+      textEls().forEach(el => { const r = rectIn(el);
+        if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${SCENES[i].id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+        if (!R.hidden && hit(r, rb)) cover.push(`${SCENES[i].id} "${el.textContent.trim().slice(0, 22)}"`); }); });
+    RAMA.forEach((R, i) => { if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${SCENES[i].id}: ${R.size}px`); });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene` : 'tidak ada section yang di-toggle');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()),
+      numSnap(ERA), numSnap(YEAR), numSnap(RAIN), numSnap(FULL), numSnap(INV), numSnap(ROUTE),
+      ...Object.keys(CAMS).map(k => numSnap(CAMS[k]) + CAMEL[k].getAttribute('transform')), W.style.filter, W.style.transform, yearEl.textContent,
+      ...XF.map(p => p.el.getAttribute('transform')), ...$$('#copy *, .hdr').map(e => e.style.transform + e.style.opacity),
+      rt.getAttribute('stroke-dashoffset'), rtMk.getAttribute('transform'), eg.getAttribute('transform') + eg.getAttribute('opacity'), magCrowd.getAttribute('opacity'), magInv.getAttribute('opacity'),
+      ...$$('.ocr, #pvBan1, #pvBan2').map(e => e.style.strokeDashoffset + e.style.opacity)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2]), 8.2, 18.0, 19.5, 28.0, 47.5, 50.0, 54.8, 63.5, 71.0, 75.0].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(DURATION); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const vset = new Set();
+    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
+    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

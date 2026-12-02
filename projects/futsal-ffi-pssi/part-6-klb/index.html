@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arsip Futsal · KLB 11 Des</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Permanent+Marker&family=Courier+Prime:wght@700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Prequel · gaya "papan arsip": dinding gabus, kertas kolase, selotip, cap stempel, benang merah antar-tahun.
+   Kamera 2D bergerak di atas satu papan besar. Semua gerak = fungsi murni dari t (seekTo). */
+:root{--ink:#1B1A17;--red:#C8202A;--paper:#F2EADB;--cork:#A2734A}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#120d09;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#2a1c12}
+#cam{position:absolute;inset:0;overflow:hidden}
+#world{position:absolute;left:0;top:0;width:3000px;height:7600px;transform-origin:0 0;background-color:var(--cork);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22  0 0 0 0 .13  0 0 0 0 .05  0 0 0 1.7 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .95  0 0 0 0 .8  0 0 0 0 .6  0 0 0 1.4 -.7'/></filter><rect width='100%' height='100%' filter='url(%23m)'/></svg>")}
+#lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 55% at 48% 38%,rgba(255,214,150,.22),rgba(255,214,150,0) 62%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 42%,transparent 45%,rgba(10,5,2,.72))}
+#grain{position:absolute;inset:-60px;opacity:.16;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
+.st{position:absolute;width:840px;height:1000px}
+.p{position:absolute;background-color:var(--paper);color:var(--ink);box-shadow:0 22px 34px -10px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.3);
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='q'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .37  0 0 0 0 .26  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23q)'/></svg>")}
+.tape{position:absolute;width:150px;height:46px;background:rgba(232,220,184,.78);box-shadow:0 2px 5px rgba(0,0,0,.18)}
+.pin{position:absolute;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7e,#c8202a 45%,#6e0d12);box-shadow:5px 9px 8px rgba(0,0,0,.5);z-index:6}
+.stamp{position:absolute;font:400 110px/1 'Anton';color:var(--red);border:10px solid var(--red);padding:14px 30px 8px;border-radius:14px;letter-spacing:.04em;white-space:nowrap;text-align:center;mix-blend-mode:multiply}
+.lbl{position:absolute;background:var(--ink);color:var(--paper);font:700 46px 'Courier Prime';padding:12px 22px 8px;letter-spacing:.14em;white-space:nowrap;box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.lbl.red{background:var(--red);color:#fff}
+.hand{font-family:'Permanent Marker';color:var(--ink);line-height:1.05}
+.ty{font-family:'Special Elite';color:var(--ink)}
+.an{font-family:'Anton';color:var(--ink);line-height:.98;letter-spacing:.01em}
+.ln{height:14px;background:#CBC1AE;margin:16px 0}
+.ilu{position:absolute;bottom:16px;left:24px;font:700 20px 'Courier Prime';color:#9A9080;letter-spacing:.1em}
+.rn{position:absolute;white-space:nowrap}
+.rn i{display:inline-block;font-style:normal;padding:4px 14px 0;margin:0 4px;box-shadow:0 10px 16px rgba(0,0,0,.45);line-height:1}
+.dr{fill:none;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round}
+.note{position:absolute;background:#FFE36E;box-shadow:0 22px 30px -10px rgba(0,0,0,.6);padding:34px 26px}
+.card{position:absolute;background:#FBF8F0;box-shadow:0 22px 34px -10px rgba(0,0,0,.6);padding:58px 30px 24px;
+  background-image:linear-gradient(#E3443B,#E3443B),repeating-linear-gradient(to bottom,transparent 0 54px,#BBD0EA 54px 57px);background-size:100% 3px,100% 100%;background-position:0 44px,0 40px;background-repeat:no-repeat,repeat}
+.cm{position:absolute;width:400px;background:#fff;border-radius:24px;padding:16px 22px 18px 86px;font:500 34px/1.15 'Oswald';color:#1B1A17;box-shadow:0 18px 28px -8px rgba(0,0,0,.6)}
+.cm:before{content:'';position:absolute;left:18px;top:18px;width:52px;height:52px;border-radius:50%;background:#C9CED6}
+.cm b{display:block;font:700 20px 'Courier Prime';color:#8a8f98;letter-spacing:.12em;margin-bottom:4px}
+.slip{width:190px;height:112px;display:flex;align-items:center;justify-content:center;font:400 56px 'Permanent Marker';color:var(--red)}
+#sub{position:absolute;left:60px;width:900px;top:1290px;text-align:center}
+#sub .k{display:inline-block;font:700 60px/1 'Courier Prime';text-transform:uppercase;color:#fff;background:var(--ink);padding:12px 14px 6px;margin:7px 5px;
+  box-shadow:0 8px 16px rgba(0,0,0,.55);transform:rotate(var(--r))}
+#sub .k.on{background:var(--red)}
+#dbg{position:fixed;left:0;right:0;bottom:0;display:none;gap:10px;align-items:center;padding:10px 16px;background:rgba(0,0,0,.75);font:600 13px monospace;color:#ddd;z-index:9}
+#dbg input{flex:1}
+body.debug #dbg{display:flex}
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="cam"><div id="world">
+  <!-- 1 · akhirnya ada tanggal: KLB 11 Des -->
+  <div class="st" data-i="0">
+    <div class="lbl a" data-at="-1" data-r="-2" style="left:10px;top:0;font-size:40px">AKHIRNYA ADA TANGGALNYA</div>
+    <div class="p a" data-at="0.4" data-r="-3" style="left:50px;top:100px;width:540px;height:580px;padding:10px"><svg width="520" height="560" viewBox="0 0 520 560"><rect width="520" height="86" fill="#C8202A"/>
+<text x="260" y="62" text-anchor="middle" font-family="Anton" font-size="54" fill="#F2EADB">DESEMBER 2026</text><text x="50" y="128" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="22" fill="#6d6455">SN</text><text x="120" y="128" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="22" fill="#6d6455">SL</text><text x="190" y="128" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="22" fill="#6d6455">RB</text><text x="260" y="128" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="22" fill="#6d6455">KM</text><text x="330" y="128" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="22" fill="#6d6455">JM</text><text x="400" y="128" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="22" fill="#6d6455">SB</text><text x="470" y="128" text-anchor="middle" font-family="Courier Prime" font-weight="700" font-size="22" fill="#6d6455">MG</text><text x="120" y="195" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">1</text><text x="190" y="195" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">2</text><text x="260" y="195" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">3</text><text x="330" y="195" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">4</text><text x="400" y="195" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">5</text><text x="470" y="195" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#C8202A">6</text><text x="50" y="265" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">7</text><text x="120" y="265" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">8</text><text x="190" y="265" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">9</text><text x="260" y="265" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">10</text><text x="330" y="265" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">11</text><text x="400" y="265" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">12</text><text x="470" y="265" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#C8202A">13</text><text x="50" y="335" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">14</text><text x="120" y="335" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">15</text><text x="190" y="335" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">16</text><text x="260" y="335" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">17</text><text x="330" y="335" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">18</text><text x="400" y="335" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">19</text><text x="470" y="335" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#C8202A">20</text><text x="50" y="405" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">21</text><text x="120" y="405" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">22</text><text x="190" y="405" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">23</text><text x="260" y="405" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">24</text><text x="330" y="405" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">25</text><text x="400" y="405" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">26</text><text x="470" y="405" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#C8202A">27</text><text x="50" y="475" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">28</text><text x="120" y="475" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">29</text><text x="190" y="475" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">30</text><text x="260" y="475" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="36" fill="#1B1A17">31</text>
+<circle class="dr a" data-k="draw" data-d=".55" data-at="4.25" pathLength="1" cx="330" cy="253" r="42" stroke="#C8202A" stroke-width="9" transform="rotate(-80 330 253)"/></svg>
+      <div class="tape" style="left:190px;top:-22px;transform:rotate(3deg)"></div></div>
+    <div class="stamp a" data-k="slam" data-at="2.95" data-r="9" style="left:470px;top:150px;font-size:96px">KLB FFI</div>
+    <div class="rn a" data-at="3.76" data-rn="11 DES" data-sz="180" style="left:40px;top:720px"></div>
+  </div>
+
+  <!-- 2 · Kamis, GBK Arena, bareng FFI -->
+  <div class="st" data-i="1">
+    <div class="lbl red a" data-at="5.3" data-r="-3" style="left:20px;top:10px;font-size:50px">KAMIS · 19 NOV 2026</div>
+    <svg class="a" data-at="5.6" data-r="-6" style="position:absolute;left:560px;top:120px" width="220" height="380" viewBox="0 0 220 380">
+      <rect x="60" y="10" width="100" height="150" rx="50" fill="#2b2b2b"/><g stroke="#555" stroke-width="5"><line x1="70" y1="50" x2="150" y2="50"/><line x1="65" y1="80" x2="155" y2="80"/><line x1="65" y1="110" x2="155" y2="110"/></g>
+      <path d="M30 120 Q30 220 110 220 Q190 220 190 120" fill="none" stroke="#1B1A17" stroke-width="14"/><rect x="102" y="220" width="16" height="120" fill="#1B1A17"/><rect x="50" y="335" width="120" height="22" rx="8" fill="#1B1A17"/></svg>
+    <div class="p a" data-k="slide" data-dx="-560" data-at="6.0" data-r="-2" style="left:20px;top:150px;width:520px;height:420px;padding:36px 40px">
+      <div class="ty" style="font-size:28px;letter-spacing:.18em;color:#6d6455">KONFERENSI PERS</div>
+      <div style="height:6px;background:var(--red);margin:14px 0 26px"></div>
+      <div class="an" style="font-size:110px">GBK<br>ARENA</div>
+      <div class="ty" style="font-size:30px;margin-top:14px">Jakarta</div></div>
+    <div class="lbl a" data-k="pop" data-at="7.1" data-r="-4" style="left:90px;top:680px;font-size:80px">PSSI</div>
+    <div class="hand a" data-k="pop" data-at="7.3" style="position:absolute;left:390px;top:680px;font-size:90px;color:#FFE36E">+</div>
+    <div class="lbl red a" data-k="pop" data-at="7.52" data-r="3" style="left:500px;top:690px;font-size:80px">FFI</div>
+  </div>
+
+  <!-- 3 · agenda: pilih pengurus baru, termasuk ketum -->
+  <div class="st" data-i="2">
+    <div class="lbl a" data-at="8.45" data-r="-2" style="left:20px;top:10px;font-size:56px">AGENDA KLB</div>
+    <div class="p a" data-at="8.9" data-r="2" style="left:40px;top:130px;width:620px;height:360px;padding:34px 40px;border-left:16px dotted #A2734A">
+      <div class="an" style="font-size:120px;color:var(--red)">1</div>
+      <div class="ty a" data-k="type" data-at="9.6" style="font-size:52px;position:absolute;left:150px;top:62px;width:400px;line-height:1.1">pilih pengurus baru</div>
+      <div class="ln" style="margin-top:20px"></div><div class="ln" style="width:60%"></div></div>
+    <svg class="a" data-at="10.3" data-r="-3" style="position:absolute;left:100px;top:540px" width="330" height="420" viewBox="0 0 330 420">
+      <rect x="60" y="10" width="210" height="210" rx="18" fill="#6B3F22"/><rect x="30" y="220" width="270" height="48" rx="10" fill="#8A5530"/>
+      <rect x="50" y="268" width="22" height="140" fill="#4a2a15"/><rect x="258" y="268" width="22" height="140" fill="#4a2a15"/>
+      <text x="165" y="150" text-anchor="middle" font-family="Anton" font-size="120" fill="#F2EADB">?</text></svg>
+    <div class="stamp a" data-k="slam" data-at="10.72" data-r="-8" style="left:330px;top:640px;font-size:100px">KETUA UMUM</div>
+  </div>
+
+  <!-- 4 · Michael terpilih 2024-2028 -->
+  <div class="st" data-i="3">
+    <div class="p a" data-at="12.1" data-r="-4" style="left:20px;top:20px;width:300px;height:390px;padding:15px 15px 0">
+      <img src="../part-3/assets/face-michael.jpg" alt="" style="width:270px;height:290px;object-fit:cover;display:block">
+      <div class="ty" style="font-size:24px;text-align:center;margin-top:10px">Michael Sianipar</div>
+      <div style="font:700 16px 'Courier Prime';color:#5d5545;margin-top:6px;text-align:center">Foto: Ramadhikaas · CC BY-SA 4.0</div>
+      <div class="tape" style="left:75px;top:-24px;transform:rotate(4deg)"></div></div>
+    <div class="note a" data-at="13.1" data-r="6" style="left:400px;top:60px;width:380px;height:250px"><span class="hand" style="font-size:52px">terpilih<br>Ketum FFI</span></div>
+    <div class="lbl red a" data-at="14.2" data-r="-2" style="left:20px;top:470px;font-size:46px">PERIODE</div>
+    <div class="p a" data-at="14.5" data-r="1" style="left:20px;top:560px;width:800px;height:280px;padding:0">
+      <svg width="800" height="280" viewBox="0 0 800 280">
+        <line x1="60" y1="140" x2="740" y2="140" stroke="#CBC1AE" stroke-width="18" stroke-linecap="round"/>
+        <path class="dr a" data-k="draw" data-d="2.4" data-at="14.96" pathLength="1" d="M60 140 L740 140" stroke="#1B1A17" stroke-width="18"/>
+        <g font-family="Anton" font-size="44" fill="#1B1A17" text-anchor="middle"><text x="60" y="225">2024</text><text x="230" y="225">2025</text><text x="400" y="225">2026</text><text x="570" y="225">2027</text><text x="740" y="225">2028</text></g>
+        <g fill="#1B1A17"><circle cx="60" cy="140" r="16"/><circle cx="230" cy="140" r="10"/><circle cx="400" cy="140" r="10"/><circle cx="570" cy="140" r="10"/><circle cx="740" cy="140" r="16"/></g>
+      </svg></div>
+    <svg class="a" data-k="pop" data-at="16.9" style="position:absolute;left:516px;top:600px;overflow:visible" width="80" height="200"><path d="M40 0 L40 150" stroke="#C8202A" stroke-width="12" stroke-dasharray="20 12"/><circle cx="40" cy="100" r="22" fill="#C8202A"/></svg>
+    <div class="lbl red a" data-k="pop" data-at="17.0" data-r="3" style="left:400px;top:870px;font-size:40px">KLB · 11 DES 2026</div>
+  </div>
+
+  <!-- 5 · jawaban atas surat voters 13 Nov -->
+  <div class="st" data-i="4" id="s4">
+    <div class="p a" data-k="slide" data-dx="600" data-at="18.0" data-r="-3" style="left:80px;top:150px;width:620px;height:400px;padding:0;background-color:#E8D7B5">
+      <svg style="position:absolute;inset:0" width="620" height="400"><path d="M0 0 L310 210 L620 0" fill="none" stroke="#b9a37c" stroke-width="6"/></svg>
+      <div class="an" style="position:absolute;left:0;right:0;top:230px;text-align:center;font-size:80px">SURAT VOTERS</div>
+      <div class="ty" style="position:absolute;left:0;right:0;top:330px;text-align:center;font-size:28px">permintaan KLB</div></div>
+    <div class="stamp a" data-k="slam" data-at="18.7" data-r="-9" style="left:120px;top:20px;font-size:96px">DIJAWAB PSSI</div>
+    <div class="lbl red a" data-k="pop" data-at="21.4" data-r="3" style="left:280px;top:640px;font-size:70px">13 NOV 2026</div>
+  </div>
+
+  <!-- 6 · tinggal 3 minggu, Michael maju lagi atau ketua baru -->
+  <div class="st" data-i="5">
+    <div class="rn a" data-at="22.7" data-rn="3 MINGGU" data-sz="120" style="left:0;top:0"></div>
+    <div class="lbl a" data-k="pop" data-at="23.2" data-r="-2" style="left:440px;top:200px;font-size:40px">MENUJU 11 DES</div>
+    <div class="card a" data-at="24.1" data-r="-4" style="left:10px;top:300px;width:400px;height:330px">
+      <div class="an" style="font-size:80px">MICHAEL<br>MAJU LAGI</div><div class="ty" style="font-size:30px;margin-top:14px">ikut KLB lagi</div>
+      <div class="pin" style="left:182px;top:-14px"></div></div>
+    <div class="card a" data-at="25.88" data-r="3" style="left:430px;top:350px;width:400px;height:330px">
+      <div class="an" style="font-size:84px">KETUA<br>BARU</div><div class="ty" style="font-size:30px;margin-top:14px">wajah baru di FFI</div>
+      <div class="pin" style="left:182px;top:-14px"></div></div>
+    <div class="a" data-k="pop" data-at="26.3" style="position:absolute;left:360px;top:660px;width:130px;height:130px;border-radius:50%;background:var(--red);color:#fff;font:400 100px/130px 'Anton';text-align:center;box-shadow:0 14px 24px rgba(0,0,0,.5)">?</div>
+    <div class="lbl red a" data-k="pop" data-at="26.84" data-r="-2" style="left:150px;top:860px;font-size:50px">TULIS DI KOMENTAR ↓</div>
+  </div>
+
+ </div></div>
+ <div id="lamp"></div><div id="vig"></div><div id="grain"></div>
+ <div id="sub"></div>
+</div>
+<div id="dbg"><button id="dbg-play">❚❚</button><input id="dbg-r" type="range" min="0" step="0.01"><span id="dbg-t"></span></div>
+
+<script>
+(async () => {
+'use strict';
+await Promise.all([
+  document.fonts.load("400 100px 'Anton'"), document.fonts.load("400 40px 'Special Elite'"), document.fonts.load("400 40px 'Permanent Marker'"),
+  document.fonts.load("700 40px 'Courier Prime'"), document.fonts.load("700 40px 'Oswald'"),
+]).catch(() => {});
+const Q = new URLSearchParams(location.search);
+const RENDER = Q.get('render') === '1', DEBUG = Q.get('debug') === '1';
+const W = 1080, H = 1920, FPS = 30;
+
+/* ============ SCENES (titik tengah jeda VO) ============ */
+const B = [0, 5.1, 8.24, 11.63, 17.86, 22.27, 28.2];
+const NAMES = ['klb-11-des', 'gbk-arena', 'agenda-ketum', 'periode-michael', 'surat-voters', 'tiga-minggu'];
+const SCENES = NAMES.map((id, i) => ({ idx: i + 1, id, t0: B[i], t1: B[i + 1] }));
+const DURATION = B[B.length - 1];
+
+const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const pr = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const E = {
+  o2: x => 1 - (1 - x) ** 2, o3: x => 1 - (1 - x) ** 3, i2: x => x * x,
+  io2: x => x < .5 ? 2 * x * x : 1 - (-2 * x + 2) ** 2 / 2, io3: x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2,
+  back: x => { const c = 1.9, c3 = c + 1; return 1 + c3 * (x - 1) ** 3 + c * (x - 1) ** 2; }
+};
+const hash = n => { const s = Math.sin(n * 127.1 + 311.7) * 43758.5453; return s - Math.floor(s); };
+const pos0 = v => Math.max(.001, v);
+
+/* ============ papan: posisi stasiun ============ */
+const ST = [
+  { x: 700, y: 700, s: 1, r: -1 },
+  { x: 1700, y: 1450, s: 1, r: 1.5 },
+  { x: 800, y: 2300, s: 1, r: -1.5 },
+  { x: 1750, y: 3100, s: 1, r: 1.2 },
+  { x: 800, y: 3900, s: 1, r: -1.2 },
+  { x: 1700, y: 4700, s: 1, r: 0.8 }
+];
+const CX = 515, CY = 760;
+const world = document.getElementById('world'), camEl = document.getElementById('cam');
+document.querySelectorAll('.st').forEach(el => { const s = ST[+el.dataset.i]; el.style.left = (s.x - 420) + 'px'; el.style.top = (s.y - 560) + 'px'; });
+
+/* huruf potongan koran */
+const RF = [['Anton', '#F2EADB', '#1B1A17'], ['Special Elite', '#1B1A17', '#F2EADB'], ['Oswald', '#C8202A', '#fff'], ['Permanent Marker', '#FFE36E', '#1B1A17'], ['Courier Prime', '#E9E1CF', '#C8202A'], ['Anton', '#1B1A17', '#FFE36E']];
+document.querySelectorAll('[data-rn]').forEach((el, n) => {
+  el.innerHTML = [...el.dataset.rn].map((ch, i) => {
+    if (ch === ' ') return '<span style="display:inline-block;width:34px"></span>';
+    const f = RF[(i * 5 + n) % RF.length], r = ((hash(i + 3) - .5) * 12).toFixed(1), base = +(el.dataset.sz || 130), sz = base + Math.round(hash(i + 9) * base * .3);
+    return `<i style="font-family:'${f[0]}';font-weight:700;background:${f[1]};color:${f[2]};font-size:${sz}px;transform:rotate(${r}deg) translateY(${Math.round((hash(i) - .5) * 26)}px)">${ch}</i>`;
+  }).join('');
+});
+
+/* lembar beterbangan */
+function slips(id, list, at0, step, cls, behind) {
+  const host = document.getElementById(id);
+  list.forEach(([x, y, txt], i) => {
+    const el = document.createElement('div');
+    el.className = cls + ' a';
+    if (cls === 'cm') el.innerHTML = '<b>KOMENTAR</b>' + txt; else el.textContent = txt;
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+    Object.assign(el.dataset, { k: 'fly', at: (at0 + i * step).toFixed(2), r: ((hash(i + x) - .5) * (cls === 'cm' ? 10 : 30)).toFixed(1), dx: x < 380 ? -900 : 900, dy: Math.round((hash(i + 2) - .5) * 700) });
+    behind ? host.insertBefore(el, host.children[1]) : host.appendChild(el);
+  });
+}
+slips('s4', [[-170, -20], [600, -160], [860, 120], [-170, 330], [880, 470], [-130, 640], [700, 700], [60, 820]].map(([x, y], i) => [x, y, i % 2 ? 'VOTER' : 'KLB!']), 20.65, .06, 'p slip', true);
+/* pin + benang merah antar-stasiun */
+const PINI = ST.map((_, i) => i), PIN = PINI.map(i => ({ i, x: ST[i].x - 440, y: ST[i].y - 590 }));
+const svgNS = 'http://www.w3.org/2000/svg', strSvg = document.createElementNS(svgNS, 'svg');
+strSvg.setAttribute('width', 3000); strSvg.setAttribute('height', 7600); strSvg.style.cssText = 'position:absolute;left:0;top:0;overflow:visible;pointer-events:none';
+world.appendChild(strSvg);
+PIN.forEach((p, k) => {
+  const d = document.createElement('div'); d.className = 'pin'; d.style.left = (p.x - 18) + 'px'; d.style.top = (p.y - 18) + 'px'; world.appendChild(d);
+  if (!k) return;
+  const a = PIN[k - 1], mx = (a.x + p.x) / 2, my = Math.max(a.y, p.y) + 260, at = (B[p.i] - .1).toFixed(2);
+  [['rgba(0,0,0,.35)', 'translate(5 9)'], ['#C8202A', '']].forEach(([c, tr]) => {
+    const e = document.createElementNS(svgNS, 'path');
+    e.setAttribute('d', `M${a.x} ${a.y} Q${mx} ${my} ${p.x} ${p.y}`); e.setAttribute('pathLength', 1); e.setAttribute('class', 'dr a');
+    e.setAttribute('stroke', c); e.setAttribute('stroke-width', 6); if (tr) e.setAttribute('transform', tr);
+    Object.assign(e.dataset, { k: 'draw', d: '.8', at }); strSvg.appendChild(e);
+  });
+});
+
+/* ============ animasi elemen ============ */
+const AN = [...document.querySelectorAll('[data-at]')].map(el => {
+  const k = el.dataset.k || 'drop';
+  return { el, k, at: +el.dataset.at, r: +(el.dataset.r || 0), dx: el.dataset.dx !== undefined ? +el.dataset.dx : -400, dy: +(el.dataset.dy || 0), d: +(el.dataset.d || .5), txt: k === 'type' ? el.textContent : null, n: -1 };
+});
+const DUR = { drop: .38, slam: .16, pop: .4, slide: .5, fly: .55 };
+function anim(t) {
+  for (const a of AN) {
+    const el = a.el, on = t >= a.at;
+    if (a.k === 'draw') { el.style.strokeDashoffset = (1 - E.io2(pr(t, a.at, a.at + a.d))).toFixed(4); el.style.opacity = on ? 1 : 0; continue; }
+    if (a.k === 'type') {
+      const n = Math.floor(a.txt.length * pr(t, a.at, a.at + a.txt.length / 26));
+      if (n !== a.n) { a.n = n; el.textContent = a.txt.slice(0, n); }
+      el.style.opacity = on ? 1 : 0; continue;
+    }
+    const p = pr(t, a.at, a.at + DUR[a.k]); let o = on ? 1 : 0, tr = '';
+    if (a.k === 'drop') { const e = E.o3(p); o = cl(p * 3); tr = `translate(0px,${(-80 * (1 - e)).toFixed(1)}px) rotate(${(a.r + 8 * (1 - e)).toFixed(2)}deg) scale(${(1 + .25 * (1 - e)).toFixed(3)})`; }
+    else if (a.k === 'slam') { const e = E.i2(p); o = cl(p * 4) * .93; tr = `rotate(${a.r}deg) scale(${(2.5 - 1.5 * e).toFixed(3)})`; }
+    else if (a.k === 'pop') { o = cl(p * 4); tr = `rotate(${a.r}deg) scale(${pos0(E.back(p)).toFixed(3)})`; }
+    else if (a.k === 'slide') { const e = E.o3(p); o = cl(p * 3); tr = `translate(${(a.dx * (1 - e)).toFixed(1)}px,${(a.dy * (1 - e)).toFixed(1)}px) rotate(${(a.r + (a.dx >= 0 ? 7 : -7) * (1 - e)).toFixed(2)}deg)`; }
+    else if (a.k === 'fly') { const e = E.o3(p); o = cl(p * 5); tr = `translate(${(a.dx * (1 - e)).toFixed(1)}px,${(a.dy * (1 - e)).toFixed(1)}px) rotate(${(a.r + 200 * (1 - e) * Math.sign(a.dx)).toFixed(1)}deg)`; }
+    el.style.opacity = o.toFixed(3); el.style.transform = tr;
+  }
+}
+
+/* ============ kamera ============ */
+const IMPACT = AN.filter(a => a.k === 'slam').map(a => a.at + .16);
+function camAt(t) {
+  let i = 0; while (i < B.length - 2 && t >= B[i + 1] - .1) i++;
+  const c = ST[i], dk = pr(t, B[i], B[i + 1]);
+  const cur = { x: c.x, y: c.y, s: c.s * (1 + .05 * dk), r: c.r + .8 * dk };
+  if (i === 0) cur.s = c.s * (1.08 - .08 * E.o2(pr(t, 0, 3.8)));
+  const ts = B[i] - .1, k = i ? E.io3(pr(t, ts, ts + .75)) : 1;
+  if (k >= 1) return cur;
+  const p = ST[i - 1], prev = { x: p.x, y: p.y, s: p.s * (i === 1 ? 1 : 1.05), r: p.r + .8 };
+  const dip = 1 - .2 * Math.sin(Math.PI * k);
+  return { x: lerp(prev.x, cur.x, k), y: lerp(prev.y, cur.y, k), s: lerp(prev.s, cur.s, k) * dip, r: lerp(prev.r, cur.r, k) };
+}
+function applyCam(t) {
+  const c = camAt(t), c2 = camAt(Math.max(0, t - 1 / FPS));
+  let sx = Math.sin(t * .8) * 4, sy = Math.cos(t * .6) * 4;
+  IMPACT.forEach(s => { if (t >= s) { const d = t - s, a = 16 * Math.exp(-d * 10); sx += Math.sin(d * 70) * a; sy += Math.cos(d * 63) * a; } });
+  world.style.transform = `translate(${(CX + sx).toFixed(1)}px,${(CY + sy).toFixed(1)}px) rotate(${c.r.toFixed(3)}deg) scale(${c.s.toFixed(4)}) translate(${(-c.x).toFixed(1)}px,${(-c.y).toFixed(1)}px)`;
+  const sp = Math.hypot(c.x - c2.x, c.y - c2.y) * c.s, bl = cl((sp - 25) / 14, 0, 7);
+  camEl.style.filter = bl > .3 ? `blur(${bl.toFixed(1)}px)` : 'none';
+}
+
+/* ============ subtitle: pita label per kata ============ */
+const CH = /*CH*/[[{"w": "Akhirnya", "t0": 0.0, "t1": 0.38}, {"w": "ada", "t0": 0.38, "t1": 0.56}, {"w": "tanggalnya.", "t0": 0.56, "t1": 1.2}], [{"w": "PSSI", "t0": 1.2, "t1": 1.82}, {"w": "resmi", "t0": 1.82, "t1": 2.46}, {"w": "tetapkan", "t0": 2.46, "t1": 2.9}, {"w": "KLB", "t0": 2.9, "t1": 3.33}], [{"w": "FFI,", "t0": 3.33, "t1": 3.76}], [{"w": "11", "t0": 3.76, "t1": 4.16}, {"w": "Desember.", "t0": 4.16, "t1": 5.16}], [{"w": "Diumumin", "t0": 5.16, "t1": 5.48}, {"w": "Kamis", "t0": 5.48, "t1": 5.74}, {"w": "kemarin,", "t0": 5.74, "t1": 6.44}], [{"w": "di", "t0": 6.44, "t1": 6.58}, {"w": "GBK", "t0": 6.58, "t1": 6.94}, {"w": "Arena,", "t0": 6.94, "t1": 7.18}], [{"w": "bareng", "t0": 7.18, "t1": 7.52}, {"w": "FFI.", "t0": 7.52, "t1": 8.16}], [{"w": "Agendanya", "t0": 8.42, "t1": 8.86}, {"w": "satu.", "t0": 8.86, "t1": 9.58}], [{"w": "Pilih", "t0": 9.58, "t1": 9.82}, {"w": "pengurus", "t0": 9.82, "t1": 10.12}, {"w": "baru,", "t0": 10.12, "t1": 10.32}], [{"w": "termasuk", "t0": 10.32, "t1": 10.72}, {"w": "ketua", "t0": 10.72, "t1": 10.94}, {"w": "umum.", "t0": 10.94, "t1": 11.56}], [{"w": "Padahal", "t0": 11.7, "t1": 12.1}, {"w": "Michael", "t0": 12.1, "t1": 12.44}, {"w": "Sianipar", "t0": 12.44, "t1": 13.06}, {"w": "terpilih", "t0": 13.06, "t1": 13.86}], [{"w": "buat", "t0": 13.86, "t1": 14.22}, {"w": "periode", "t0": 14.22, "t1": 14.96}, {"w": "2024", "t0": 14.96, "t1": 16.12}, {"w": "sampai", "t0": 16.12, "t1": 16.56}], [{"w": "2028.", "t0": 16.56, "t1": 17.8}], [{"w": "KLB", "t0": 17.94, "t1": 18.38}, {"w": "ini", "t0": 18.38, "t1": 18.5}, {"w": "jawaban", "t0": 18.5, "t1": 18.9}, {"w": "PSSI", "t0": 18.9, "t1": 19.92}], [{"w": "atas", "t0": 19.92, "t1": 20.36}, {"w": "surat", "t0": 20.36, "t1": 20.7}, {"w": "voters,", "t0": 20.7, "t1": 20.98}], [{"w": "tanggal", "t0": 20.98, "t1": 21.36}, {"w": "13", "t0": 21.36, "t1": 21.7}, {"w": "November.", "t0": 21.7, "t1": 22.28}], [{"w": "Tinggal", "t0": 22.28, "t1": 22.72}, {"w": "3", "t0": 22.72, "t1": 22.94}, {"w": "minggu", "t0": 22.94, "t1": 23.18}, {"w": "lagi.", "t0": 23.18, "t1": 23.82}], [{"w": "Michael", "t0": 23.9, "t1": 24.1}, {"w": "maju", "t0": 24.1, "t1": 24.46}, {"w": "lagi,", "t0": 24.46, "t1": 24.76}], [{"w": "atau", "t0": 24.76, "t1": 25.28}, {"w": "futsal", "t0": 25.28, "t1": 25.64}, {"w": "dapat", "t0": 25.64, "t1": 25.88}, {"w": "ketua", "t0": 25.88, "t1": 26.2}], [{"w": "baru?", "t0": 26.2, "t1": 26.84}], [{"w": "Tulis", "t0": 26.84, "t1": 27.06}, {"w": "di", "t0": 27.06, "t1": 27.2}, {"w": "komentar.", "t0": 27.2, "t1": 27.64}]]/*CH*/;
+const subEl = document.getElementById('sub');
+let subKey = '';
+function subs(t) {
+  let ci = -1; CH.forEach((c, i) => { if (t >= c[0].t0 - .05) ci = i; });
+  const c = ci >= 0 && t < CH[ci].at(-1).t1 + .45 ? CH[ci] : null;
+  let wi = -1; if (c) c.forEach((w, i) => { if (t >= w.t0 - .04) wi = i; });
+  const key = ci + ':' + wi;
+  if (key !== subKey) { subKey = key; subEl.innerHTML = c ? c.slice(0, wi + 1).map((w, i) => `<span class="k${i === wi ? ' on' : ''}" style="--r:${((hash(ci * 7 + i) - .5) * 3).toFixed(2)}deg">${w.w}</span>`).join('') : ''; }
+  const on = subEl.querySelector('.k.on');
+  if (on) { const d = t - c[wi].t0; on.style.transform = `rotate(var(--r)) scale(${(1 + .25 * Math.exp(-Math.max(0, d) * 14)).toFixed(3)})`; }
+}
+
+/* ============ seek ============ */
+const grain = document.getElementById('grain');
+let curT = 0;
+function seekTimeline(t) {
+  curT = cl(t, 0, DURATION);
+  anim(curT); applyCam(curT); subs(curT);
+  grain.style.transform = `translate(${Math.round(Math.sin(curT * 37) * 30)}px, ${Math.round(Math.cos(curT * 29) * 30)}px)`;
+  if (DEBUG) { dr.value = curT; dt.textContent = curT.toFixed(2) + ' / ' + DURATION.toFixed(2) + ' · ' + (SCENES.find(s => curT >= s.t0 && curT < s.t1) || SCENES.at(-1)).id; }
+}
+window.seekTo = sec => seekTimeline(sec);
+
+/* ============ SFX (otomatis dari animasi) ============ */
+const SFX = [];
+const addS = (t, file, vol) => { if (t >= 0 && !SFX.some(x => Math.abs(x.t - t) < .14)) SFX.push({ t: +t.toFixed(3), file, vol }); };
+AN.filter(a => a.k === 'slam').forEach(a => addS(a.at + .14, 'sfx_pop.wav', .16));
+B.slice(1, -1).forEach(b => addS(b - .1, 'sfx_whoosh.wav', .15));
+AN.filter(a => a.k === 'fly').slice(0, 1).forEach(a => addS(a.at, 'sfx_whoosh.wav', .14));
+AN.filter(a => ['drop', 'pop', 'slide'].includes(a.k) && a.at > 0).forEach(a => addS(a.at + .1, 'sfx_click.wav', .14));
+SFX.sort((a, b) => a.t - b.t);
+
+/* ============ tampilan & preview ============ */
+const stage = document.getElementById('stage');
+function fit() { const s = RENDER ? 1 : Math.min(innerWidth / W, innerHeight / H); stage.style.transform = `scale(${s})`; stage.style.left = RENDER ? '0' : ((innerWidth - W * s) / 2) + 'px'; }
+addEventListener('resize', fit); fit();
+const dr = document.getElementById('dbg-r'), dt = document.getElementById('dbg-t');
+let playing = !RENDER && Q.get('t') === null, wall = 0, from = 0;
+if (DEBUG) { document.body.classList.add('debug'); dr.max = DURATION; dr.oninput = e => { playing = false; seekTimeline(+e.target.value); }; }
+const vo = new Audio('vo.mp3'); vo.preload = 'auto';
+const bgm = new Audio('bgm.wav'); bgm.preload = 'auto';
+function loop(now) {
+  if (!playing) return;
+  let t = from + (now - wall) / 1000;
+  if (t >= DURATION) { from = 0; wall = now; t = 0; try { vo.currentTime = 0; bgm.currentTime = 0; } catch (e) {} }
+  seekTimeline(Math.min(t, DURATION)); requestAnimationFrame(loop);
+}
+function play() { playing = true; wall = performance.now(); from = curT >= DURATION ? 0 : curT; try { vo.currentTime = from; vo.play().catch(() => {}); bgm.currentTime = from; bgm.play().catch(() => {}); } catch (e) {} requestAnimationFrame(loop); }
+function pause() { playing = false; try { vo.pause(); bgm.pause(); } catch (e) {} }
+addEventListener('keydown', e => {
+  if (e.key === ' ') { e.preventDefault(); playing ? pause() : play(); }
+  if (e.key === 'r' || e.key === 'R') { seekTimeline(0); pause(); play(); }
+});
+document.getElementById('dbg-play').onclick = () => playing ? pause() : play();
+
+window.OPENER = { ready: false, DURATION, FPS, WIDTH: W, HEIGHT: H, SCENES, SFX, seek: s => window.seekTo(s) };
+seekTimeline(Number(Q.get('t')) || 0);
+window.OPENER.ready = true;
+if (playing) play();
+})();
+</script>
+</body>
+</html>

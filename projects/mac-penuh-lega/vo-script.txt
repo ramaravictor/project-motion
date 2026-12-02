@@ -1,0 +1,24 @@
+# Mac penuh lega — naskah VO (v2, ritme mengikuti reel referensi: hook "cara tercepat", langsung ke cara)
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: Gen-Z Jakarta, cepat dan to the point seperti tutorial, lega di hasil
+# Perkiraan durasi: ± 40 detik · 7 paragraf = 7 scene · --gap 0.6
+# Cara baca: MacBook = "Mekbuk", storage = "storej", cache = "kesh", install = "instol", node modules = "nod modyuls",
+#   prompt = "prom", Claude = "Klod", Antigravity = "Antigraviti", scan = "sken", Docker = "Doker",
+#   Homebrew = "Hom bru", share = "syer", follow = "folo"
+# CTA: share + follow (tanpa kata kunci komentar)
+# Teks layar tetap ejaan asli (MacBook, cache, node_modules, Docker, Homebrew, Claude, Antigravity, share, follow)
+# Angka dari sesi pembersihan asli 20 Nov 2026: sisa 18 GB jadi 37 GB
+
+Storej Mekbuk lo penuh, padahal file lo perasaan dikit? Ini cara paling cepet bersihin sampah yang nggak kelihatan di Mekbuk.
+
+Sampahnya itu ngumpet. Kesh, sisa instol, sama nod modyuls project lama yang udah nggak kepake.
+
+Nggak usah bongkar folder satu-satu. Buka Klod atau Antigraviti, terus kasih satu prom. Cek folder mana yang paling makan tempat.
+
+Dia sken semua, terus kasih daftar mana yang aman dihapus. Doker, kesh Hom bru, nod modyuls sisa praktikum.
+
+Tinggal bilang gas. Punya gue dari delapan belas giga, langsung jadi tiga puluh tujuh giga.
+
+Tenang, dia nanya dulu sebelum hapus. Data penting tetap aman.
+
+Syer ke temen lo yang Mekbuk-nya penuh, dan folo buat tips selanjutnya.

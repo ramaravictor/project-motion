@@ -1,0 +1,14 @@
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: santai, informatif. Perkiraan durasi: ±26 detik, 5 scene, --gap 0.4
+# Cara baca: kepkat = CapCut, Vitore = Vittore, i-buk = e-book
+# Isi: langganan Pro resmi aktif di tangan sendiri via Vittore Premium + ajakan e-book Rp17.900.
+
+Butuh fitur Pro di kepkat?
+
+Langganan yang resmi, langsung aktif di tangan sendiri. Aman dan jelas.
+
+Caranya gampang: checkout di Vitore Premium, chat admin, langsung aktif, dan bisa pakai Pro satu bulan.
+
+Semuanya aktif di tangan sendiri, aman dan jelas.
+
+Kuasai versi lengkapnya lewat i-buk tujuh belas ribu sembilan ratus rupiah di toko Vitore Premium.

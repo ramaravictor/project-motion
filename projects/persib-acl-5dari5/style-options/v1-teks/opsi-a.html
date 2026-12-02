@@ -1,0 +1,36 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi A · Skor menghantam</title>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,900&family=Geologica:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF A — "Skor menghantam" · Poster color-block
+   palet: biru Persib #0D2D8B (jersey kandang 2026–27), biru terang #2E6BFF (turunan: lampu GBLA), putih #FFFFFF, kuning aksen #FFD23F (turunan: penanda gol)
+          medan lawan: merah FC Seoul #C8102E, navy Melbourne #0A1F44, merah Viettel #D52B1E
+   font: Anybody 900 lebar 130 (angka raksasa terpotong tepi) + Geologica 500/700 (kalimat)
+   gerak latar §7c #12 medan warna snap di tiap ketukan skor + garis lapangan putih tipis berputar lambat (#6)
+   permukaan: flat + grain halus (sah untuk color-block) · render objek §7e flat solid (bola, gawang, garis lapangan)
+   tanda tangan gerak: blok skor menabrak dari tepi frame dan memantul sekali, angka terpotong tepi
+   transisi: bola ditendang ke lensa → medan warna berikutnya menyapu dari arah bola
+   momen istimewa: "5/5" retak jadi "6/6?" di akhir dan berkedip menunggu */
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden}#stage{position:absolute;inset:0;overflow:hidden}#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}#rsr-logo{height:85px}.handle{display:flex;flex-direction:column;gap:6px;font:700 22px "JetBrains Mono",monospace;padding:10px 18px 10px 12px;border-radius:18px;white-space:nowrap}.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px "Plus Jakarta Sans",sans-serif}#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4}.grain{position:absolute;inset:-60px;filter:url(#grain);pointer-events:none}
+#stage{background:#0D2D8B}
+.field{position:absolute;left:-200px;top:820px;width:1480px;height:1480px;border-radius:50%;border:10px solid rgba(255,255,255,.16)}
+.field2{position:absolute;left:340px;top:1360px;width:400px;height:400px;border-radius:50%;border:10px solid rgba(255,255,255,.16)}
+.band{position:absolute;left:-80px;top:1180px;width:1300px;height:260px;background:#2E6BFF;transform:rotate(-6deg)}
+.num{position:absolute;left:80px;top:400px;width:870px;font:900 560px/.82 'Anybody',sans-serif;font-stretch:105%;color:#fff;letter-spacing:-.03em;white-space:nowrap}
+.num i{font-style:normal;color:#FFD23F}
+.handle{color:#fff;background:rgba(13,45,139,.55);border:1.5px solid rgba(255,255,255,.3)}
+.big{position:absolute;left:0;top:150px;width:870px;font:700 84px/1.04 'Geologica',sans-serif;color:#fff;letter-spacing:-.03em}
+.lbl{position:absolute;left:0;top:1040px;font:700 40px 'Geologica',sans-serif;color:#0D2D8B;background:#FFD23F;padding:10px 24px;white-space:nowrap}
+.ball{position:absolute;left:760px;top:1240px;width:170px;height:170px;border-radius:50%;background:#fff;border:8px solid #0A1A55}
+.ball:after{content:"";position:absolute;left:52px;top:50px;width:52px;height:52px;background:#0A1A55;clip-path:polygon(50% 0,100% 38%,82% 100%,18% 100%,0 38%)}
+</style></head><body><div id="stage"><div class="field"></div><div class="field2"></div><div class="band"></div><div class="ball"></div>
+<div class="grain" style="opacity:.12;mix-blend-mode:overlay"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="big">Lima laga di Asia. Lima kali menang</div>
+<div class="num">5<i>/</i>5</div>
+<div class="lbl">PERSIB · ACL Two 2026/27</div></div>
+<div id="rama" style="left:-20px;top:1380px;transform:scale(.6)"></div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'thumbs',fromPose:'thumbs',k:1,look:.5});</script></body></html>

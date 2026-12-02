@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi AC · Cap dan Cetakan</title>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Saira+Stencil+One&family=IBM+Plex+Mono:wght@500;600&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF AC — "Cap dan cetakan" · Retro/analog (C) × Brutalis tekstur beton (A)
+   palet: kertas karung #E6D9BC (turunan: karung semen), merah logo #E02020, hitam logo #202020, kuning logo #F0E020,
+          hijau stempel NIPCM #2E6B4A (logo 1910), abu semen #8E8C86 (turunan: semen)
+   font: Alfa Slab One (judul) + IBM Plex Mono 500/600 (label) + Saira Stencil One (khusus angka yang dicetak di beton)
+   gerak latar §7c #4 serat karung hidup (offset dari t) + parallax foto arsip 2 lapis · permukaan §7d f serat + tint, beton di momen A
+   render objek §7e: cetak & stempel (tinta meleber); beton muncul sebagai lempeng yang dicor
+   tanda tangan: stempel dihentak, tintanya meleber · transisi: karung/label terlempar menutup lensa
+   momen istimewa (scene 1980): adonan semen dituang ke cetakan di atas kertas, cetakan diangkat → "1980" tertinggal di beton,
+   lalu stempel NIPCM 1910 di sampingnya berganti jadi lambang klub */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#E6D9BC}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(60% 45% at 50% 40%,#F1E7D0,#E6D9BC 55%,#CDBD98 100%)}
+.weave{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(120,96,50,.10) 0 3px,transparent 3px 9px),repeating-linear-gradient(90deg,rgba(120,96,50,.10) 0 3px,transparent 3px 9px)}
+.grain{position:absolute;inset:-60px;filter:url(#grain);opacity:.14;mix-blend-mode:multiply}
+.slab{position:absolute;left:90px;top:640px;width:900px;height:470px;background:#8E8C86;overflow:hidden;transform:rotate(-2deg);box-shadow:inset 0 10px 0 rgba(255,255,255,.14),inset 0 -14px 0 rgba(0,0,0,.25),0 30px 50px rgba(60,40,10,.35)}
+.slab .tex{position:absolute;inset:-40px;filter:url(#beton);opacity:.6;mix-blend-mode:multiply}
+.slab .num{position:absolute;left:0;right:0;top:50px;text-align:center;font:400 330px/1 'Saira Stencil One',sans-serif;color:#5A5954;text-shadow:0 -4px 0 rgba(0,0,0,.35),0 4px 0 rgba(255,255,255,.2)}
+.tape{position:absolute;left:30px;top:1150px;width:1020px;height:56px;background:repeating-linear-gradient(-45deg,#F0E020 0 40px,#202020 40px 80px);transform:rotate(1.5deg)}
+.stamp{position:absolute;left:700px;top:520px;width:250px;height:250px;border-radius:50%;border:9px solid #2E6B4A;display:flex;align-items:center;justify-content:center;transform:rotate(12deg);background:rgba(230,217,188,.55)}
+.stamp i{position:absolute;inset:14px;border-radius:50%;border:3px solid #2E6B4A}
+.stamp b{font:400 64px/1 'Alfa Slab One',serif;color:#2E6B4A}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#202020;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(246,240,226,.7);border:1.5px solid rgba(32,32,32,.25);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:0;top:150px;width:870px;font:400 104px/1.02 'Alfa Slab One',serif;color:#202020;letter-spacing:-.01em}
+.big span{color:#E02020}
+.lbl{position:absolute;left:0;top:1000px;font:600 40px 'IBM Plex Mono',monospace;color:#F6F0E2;background:#202020;padding:8px 20px;white-space:nowrap}
+#rama{position:absolute;left:620px;top:1450px;width:580px;height:580px;transform-origin:0 0;transform:scale(.66)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <filter id="beton"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="5" seed="3"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope="1.4"/></feComponentTransfer></filter>
+</svg>
+<div id="stage">
+  <div class="weave"></div>
+  <div class="slab"><div class="tex"></div><div class="num">1980</div></div>
+  <div class="stamp"><i></i><b>1910</b></div>
+  <div class="tape"></div>
+  <div class="grain"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Dari pabrik,<br>lahir <span>klub bola</span></div>
+    <div class="lbl">30 November 1980</div>
+  </div>
+  <div id="rama"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'point',fromPose:'point',k:1,look:-.6});
+</script></body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi C · Jurnalisme visual</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html,body{background:#0d0f14}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#24262b,#0b0b0d 70%)}
+#grain{position:absolute;inset:0;opacity:.18;background-image:repeating-radial-gradient(circle at 13% 27%,#fff 0 1px,transparent 1px 3px),repeating-radial-gradient(circle at 71% 63%,#fff 0 1px,transparent 1px 4px)}
+/* bingkai foto: isi foto asli GBK berlisensi nanti, sekarang placeholder bertanda */
+.photo{position:absolute;background:linear-gradient(160deg,#5b6b4f,#2f3a2a);border:10px solid #f2efe6;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.photo .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 30px 'IBM Plex Mono',monospace;color:rgba(255,255,255,.55);text-align:center;padding:30px}
+.tag{position:absolute;font:500 30px 'IBM Plex Mono',monospace;color:#0b0b0d;background:#f2efe6;padding:6px 14px}
+#p1{left:110px;top:430px;width:820px;height:560px;transform:rotate(-2.5deg)}
+#hl{position:absolute;left:150px;top:860px;width:760px;height:46px;background:rgba(230,40,40,.55);transform:rotate(-2.5deg)}
+#big{position:absolute;left:80px;top:1080px;width:870px;font:800 132px/0.92 'Barlow Condensed',sans-serif;color:#f2efe6;text-transform:none}
+#big mark{background:none;color:#ff3b30}
+#yr{position:absolute;left:80px;top:300px;font:600 64px 'Barlow Condensed',sans-serif;color:#ffd23f}
+</style></head><body>
+<div id="stage">
+  <div id="grain"></div>
+  <div id="yr">Asian Games 1962</div>
+  <div class="photo" id="p1"><div class="ph">[ foto GBK berlisensi<br>— belum ada ]</div></div>
+  <div id="hl"></div>
+  <div class="tag" style="left:620px;top:960px;transform:rotate(-2.5deg)">foto: (sumber)</div>
+  <div id="big">GBK dibangun buat <mark>pesta olahraga</mark></div>
+</div>
+<script>window.seekTo=()=>{};window.OPENER={ready:true};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>window.CHANNEL={rama:[[0,'kanan',380,'point']]};window.AUDIO_ENV=[];</script>
+<script src="../../blender-coba/channel.js"></script>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Cover Part 6C</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Permanent+Marker&family=Courier+Prime:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#A2734A}
+body{position:relative;background-color:#A2734A;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .22  0 0 0 0 .13  0 0 0 0 .05  0 0 0 1.7 -.6'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 40%,rgba(255,214,150,.18),transparent 55%),radial-gradient(ellipse 85% 75% at 50% 42%,transparent 50%,rgba(10,5,2,.75))}
+.p{position:absolute;background:#F2EADB;box-shadow:0 26px 40px -10px rgba(0,0,0,.65)}
+.pol{padding:18px 18px 0;width:400px;height:500px}
+.pol img{width:364px;height:390px;object-fit:cover;display:block;filter:contrast(1.08) saturate(1.1)}
+.pol .n{font:400 34px 'Special Elite';text-align:center;margin-top:14px;color:#1B1A17}
+.pol .c{font:700 15px 'Courier Prime';text-align:center;color:#6d6455;margin-top:2px}
+.tape{position:absolute;width:160px;height:48px;background:rgba(232,220,184,.8);box-shadow:0 2px 5px rgba(0,0,0,.2)}
+.pin{position:absolute;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7e,#c8202a 45%,#6e0d12);box-shadow:5px 9px 8px rgba(0,0,0,.5);z-index:5}
+.lbl{position:absolute;background:#1B1A17;color:#F2EADB;font:700 40px 'Courier Prime';padding:12px 22px 8px;letter-spacing:.12em;white-space:nowrap;box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.stamp{position:absolute;font:400 120px/1 'Anton';color:#C8202A;border:10px solid #C8202A;padding:12px 30px 6px;border-radius:14px;letter-spacing:.04em;white-space:nowrap;mix-blend-mode:multiply}
+.rn{position:absolute;left:80px;white-space:nowrap}
+.rn i{display:inline-block;font-style:normal;padding:6px 14px 0;margin:0 3px;line-height:1;box-shadow:0 12px 18px rgba(0,0,0,.5)}
+.note{position:absolute;background:#FFE36E;padding:26px 30px;box-shadow:0 22px 30px -10px rgba(0,0,0,.6);font:400 54px/1.05 'Permanent Marker';color:#1B1A17}
+.strip{position:absolute;left:80px;width:870px;top:1330px;background:#F2EADB;padding:16px 26px 12px;font:400 34px 'Special Elite';color:#1B1A17;box-shadow:0 14px 24px rgba(0,0,0,.5)}
+.strip b{color:#C8202A;font-weight:400}
+</style></head><body>
+<div class="vig"></div>
+<svg style="position:absolute;inset:0" width="1080" height="1920"><path d="M300 330 Q540 520 800 360" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="7" transform="translate(5 9)"/><path d="M300 330 Q540 520 800 360" fill="none" stroke="#C8202A" stroke-width="7"/></svg>
+<div class="lbl" style="left:80px;top:190px;transform:rotate(-2deg)">PART 6 · IKAN BESAR VS KECIL</div>
+<div class="p pol" style="left:70px;top:330px;transform:rotate(-6deg)"><img src="../part-3/assets/face-erick.jpg" alt=""><div class="n">Erick Thohir · PSSI</div><div class="c">Foto: Pemerintah RI · domain publik</div><div class="tape" style="left:120px;top:-26px;transform:rotate(-4deg)"></div></div>
+<div class="p pol" style="left:560px;top:370px;transform:rotate(5deg)"><img src="../part-3/assets/face-michael.jpg" alt=""><div class="n">Michael · Ketum FFI</div><div class="c">Foto: Ramadhikaas · CC BY-SA 4.0</div></div>
+<div class="pin" style="left:280px;top:310px"></div><div class="pin" style="left:780px;top:340px"></div>
+<div class="stamp" style="left:560px;top:540px;transform:rotate(-10deg);font-size:96px;background:rgba(242,234,219,.35)">ENGGAK ADA</div>
+<div class="rn" id="r1" data-t="IKAN BESAR" style="top:930px"></div>
+<div class="rn" id="r2" data-t="VS KECIL?" style="top:1110px"></div>
+<div class="note" style="left:640px;top:880px;transform:rotate(7deg);display:none"></div>
+<div class="strip" style="transform:rotate(-1deg)"><b>PSSI:</b> nggak ada orang kuat atau orang besar di belakang</div>
+<script>
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const RF=[['Anton','#F2EADB','#1B1A17'],['Anton','#C8202A','#fff'],['Oswald','#1B1A17','#FFE36E'],['Anton','#FFE36E','#1B1A17'],['Special Elite','#1B1A17','#F2EADB'],['Anton','#fff','#C8202A']];
+document.fonts.ready.then(()=>{
+ [['r1',170],['r2',150]].forEach(([id,base],n)=>{const el=document.getElementById(id);
+  el.innerHTML=[...el.dataset.t].map((ch,i)=>{const f=RF[(i*5+n*2)%RF.length],r=((hash(i+n*9)-.5)*12).toFixed(1),sz=base+Math.round(hash(i+n+4)*base*.22);
+   return `<i style="font-family:'${f[0]}';font-weight:700;background:${f[1]};color:${f[2]};font-size:${sz}px;transform:rotate(${r}deg) translateY(${Math.round((hash(i*3)-.5)*20)}px)">${ch}</i>`}).join('');
+  let s=1;while(el.scrollWidth*s>870&&s>.4)s-=.02;el.style.transform=`scale(${s})`;el.style.transformOrigin='0 0';});
+ document.body.dataset.ready=1;});
+</script></body></html>

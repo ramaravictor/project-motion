@@ -1,0 +1,39 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.8 (bola kisah)
+# Nada: pelan, bercerita; bangga di 2-5 dan 8, ragu di 6-7, hening dan berat di 9-10, bangkit di 11, khidmat di 12. Target ± 120 detik, 12 scene.
+# Gaya: seri persija-98 / pss-sleman / persebaya-99 (kartun garis + rewind VHS 2026 -> 1987). Lanjutan seri Jawa Timur dari persebaya-99.
+# Disetujui user 1 Des 2026 ("gass"), termasuk menyebut eksplisit bahwa lawan di Kanjuruhan juga Persebaya.
+# Cara baca: ISL = "i es el"; IPL = "i pe el"; Acub = "Acub"; angka ditulis seperti diucapkan.
+# Scene 9-10 (Kanjuruhan): tanpa humor, tanpa maskot, Rama sembunyi; hanya fakta yang pasti, tanpa menyalahkan pihak di luar sumber.
+#
+# Sumber (status jujur 2 Des 2026):
+#   - DIBACA LANGSUNG: https://id.wikipedia.org/wiki/Arema_FC : berdiri 11 Agustus 1987; Acub Zaenal; Arema Indonesia 2009, Cronus 2013, Arema FC 2017;
+#     Copa Indonesia 2005 & 2006; juara ISL 2009/10 (Robert Rene Alberts); Piala Presiden 2017, 2019, 2022, 2024
+#   - BELUM DIVERIFIKASI (tidak ada web search yang benar-benar jalan): Galatama 1992/93 + Singgih 16 gol; dualisme ISL/IPL 2011;
+#     Kanjuruhan (2-3, gas air mata, 135 meninggal); larangan main di Malang + kandang di Bali; final Piala Presiden 2024 penalti vs Borneo;
+#     Kanjuruhan dibuka lagi 2025; derby 29 Nov 2026 Arema 1-0 Persebaya
+#   - Video SUDAH diupload sebagai draf PRIBADI di Studio (2 Des). JANGAN publikasikan sebelum butir di atas dicek.
+#   (link berita untuk caption dicari sebelum upload)
+
+Kemarin, Bajul Ijo kalah satu nol. Yang menang, tetangganya sendiri dari Malang, Singo Edan. Kita kenalan, mundur dulu.
+
+Sebelas Agustus, seribu sembilan ratus delapan puluh tujuh. Arema lahir di Malang, digagas Acub Zaenal, mantan Gubernur Irian Jaya.
+
+Musim sembilan puluh dua, sembilan puluh tiga, Arema juara Galatama. Singgih Pitono jadi top skor dengan enam belas gol.
+
+Lalu dua kali beruntun juara Copa Indonesia. Dua ribu lima, dan dua ribu enam.
+
+Musim dua ribu sembilan, dua ribu sepuluh, Arema juara Liga Super Indonesia bersama Robert Alberts.
+
+Tapi tahun dua ribu sebelas, liga Indonesia terbelah dua. Arema ikut terbelah. Satu tim di i es el, satu lagi di i pe el, dan dua-duanya bernama Arema.
+
+Namanya pun terus berganti. Arema Indonesia, Arema Kronus, lalu Arema FC sejak dua ribu tujuh belas.
+
+Arema FC juara Piala Presiden dua ribu tujuh belas, dan dua ribu sembilan belas.
+
+Lalu datang malam satu Oktober dua ribu dua puluh dua. Arema kalah dua tiga dari Persebaya di Kanjuruhan. Suporter turun ke lapangan, gas air mata ditembakkan, sampai ke tribun.
+
+Penonton berdesakan di pintu keluar. Seratus tiga puluh lima orang meninggal dunia. Tragedi paling kelam dalam sejarah sepak bola Indonesia.
+
+Arema dilarang main di Malang, dan sempat berkandang jauh di Bali. Tapi mereka bangkit. Juara Piala Presiden dua ribu dua puluh empat, lewat adu penalti lawan Borneo. Dan dua ribu dua puluh lima, Kanjuruhan yang baru dibuka lagi.
+
+Kemarin, Singo Edan menang lagi atas Persebaya. Tapi seratus tiga puluh lima nama itu, tidak akan pernah dilupakan.

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Hapus Database · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Fragment+Mono&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Seri "fakta dev" ep 7 — Cetak biru (style brief: ../style-options/brief.md, opsi C).
+   Fakta: ../sumber.md (Ep 7). Hook FLSR: frame 0 sudah bergerak (baris database terhapus). */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#071634;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:linear-gradient(165deg,#163E86 0%,#0F2E66 55%,#0B2350 100%)}
+#world{position:absolute;inset:0}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 55%,rgba(5,16,40,.55) 100%)}
+#sv{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;width:870px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.035em;color:#F4F7FF;text-shadow:0 4px 18px rgba(5,16,40,.55)}
+.cap .w{display:inline-block;white-space:nowrap}
+.cap .k{color:#FFD447}
+.lab{position:absolute;left:0;top:0;font:400 34px 'Fragment Mono',monospace;color:#DCE6FF;white-space:nowrap;opacity:0;padding:4px 10px;background:rgba(15,46,102,.82)}
+.big{position:absolute;left:0;top:0;font-family:'Familjen Grotesk',sans-serif;font-weight:600;color:#FFD447;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0}
+#cnt{font-size:120px;min-width:420px;text-align:center}
+#pct{font-size:160px;color:#E4572E;min-width:380px;text-align:center}
+.opt{position:absolute;left:0;top:0;font:600 72px 'Familjen Grotesk',sans-serif;letter-spacing:-.03em;color:#F4F7FF;padding:14px 46px 20px;border:5px solid #F4F7FF;border-radius:24px;background:rgba(15,46,102,.88);white-space:nowrap;opacity:0}
+#o2{color:#FFD447;border-color:#FFD447}
+#credit{position:absolute;left:0;top:1250px;font:400 30px 'Fragment Mono',monospace;color:rgba(220,230,255,.66);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="grid"></div>
+    <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="cam"></g><g id="lead"></g></svg>
+    <div id="vig"></div>
+  </div>
+  <div id="safe">
+    <div id="copy"></div>
+    <div class="big" id="cnt">1.200+</div>
+    <div class="big" id="pct">0%</div>
+    <div class="opt" id="o1">vibe full</div>
+    <div class="opt" id="o2">belajar dasar</div>
+    <div class="lab" id="l-stop">code freeze</div>
+    <div class="lab" id="l-rep">Replit, Juli 2025</div>
+    <div class="lab" id="l-prod">database produksi</div>
+    <div class="lab" id="l-fake">ribuan data palsu</div>
+    <div class="lab" id="l-back">rollback → pulih</div>
+    <div class="lab" id="l-vc">Veracode 2025</div>
+    <div class="lab" id="l-dev">dev</div>
+    <div class="lab" id="l-rev">review</div>
+    <div class="lab" id="l-test">test</div>
+    <div class="lab" id="l-prd">prod</div>
+    <div class="lab" id="l-bak">backup</div>
+    <div id="credit">Ilustrasi, tidak berskala</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="../kerangka/kerangka.js"></script>
+<script>
+(() => {
+  /* ===================== timing (estimasi Tahap 2, ±2,5 kata/dtk + jeda 0,4) ===================== */
+  const DURATION = 50.6;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 3.87,  text: 'AI disuruh stop, hapus database',   rama: { pos: 'kiri', size: 320, pose: 'shocked', look: 1 } },
+    { id: 's02', t0: 3.87, t1: 16.59, text: 'Replit, Juli 2025, code freeze',    rama: { pos: 'kanan', size: 340, pose: 'point', look: -1 } },
+    { id: 's03', t0: 16.59, t1: 24.29, text: 'Data palsu, ternyata bisa pulih',   rama: { pos: 'kiri', size: 340, pose: 'shocked', look: 1 } },
+    { id: 's04', t0: 24.29, t1: 31.01, text: 'Veracode: 45% celah',               rama: { pos: 'sembunyi' } },
+    { id: 's05', t0: 31.01, t1: 41.41, text: 'SDLC: dev, review, test, backup',   rama: { pos: 'kanan', size: 360, pose: 'present', look: -1 } },
+    { id: 's06', t0: 41.41, t1: 50.60, text: 'Vibe full atau belajar dasar?',     rama: { pos: 'tengah', size: 500, pose: 'thumbs', look: 0 } },
+  ];
+  const [S1, S2, S3, S4, S5, S6] = SCENES.map(s => s.t0);
+  const SFX = [
+    { t: S1 + 0.3, file: 'sfx_click.wav', vol: 0.14 }, { t: S1 + 1.6, file: 'sfx_glitch.wav', vol: 0.15 },
+    { t: S2, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S2 + 2.6, file: 'sfx_pop.wav', vol: 0.14 }, { t: S2 + 7.0, file: 'sfx_crack.wav', vol: 0.15 },
+    { t: S3, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S3 + 1.0, file: 'sfx_glitch.wav', vol: 0.14 }, { t: S3 + 4.8, file: 'sfx_success.wav', vol: 0.15 },
+    { t: S4, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S4 + 1.8, file: 'sfx_crack.wav', vol: 0.15 },
+    { t: S5, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S5 + 2.0, file: 'sfx_click.wav', vol: 0.14 }, { t: S5 + 4.0, file: 'sfx_click.wav', vol: 0.14 }, { t: S5 + 6.0, file: 'sfx_click.wav', vol: 0.14 }, { t: S5 + 8.2, file: 'sfx_success.wav', vol: 0.15 },
+    { t: S6, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S6 + 1.4, file: 'sfx_pop.wav', vol: 0.15 }];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.003,0.016,0.022,0.026,0.012,0.002,0.073,0.38,0.566,0.437,0.184,0.136,0.379,0.442,0.444,0.296,0.331,0.358,0.189,0.153,0.132,0.458,0.37,0.41,0.461,0.25,0.237,0.528,0.273,0.283,0.283,0.391,0.506,0.515,0.45,0.162,0.021,0.114,0.487,0.325,0.161,0.085,0.019,0.014,0.009,0.014,0.158,0.289,0.358,0.32,0.333,0.245,0.172,0.209,0.239,0.262,0.177,0.277,0.409,0.426,0.068,0.015,0.007,0.048,0.292,0.467,0.289,0.158,0.136,0.112,0.077,0.043,0.013,0.092,0.363,0.489,0.331,0.048,0.049,0.383,0.258,0.206,0.299,0.185,0.152,0.107,0.096,0.198,0.243,0.21,0.127,0.141,0.112,0.063,0.211,0.197,0.19,0.115,0.066,0.015,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.006,0.051,0.124,0.132,0.3,0.562,0.658,0.629,0.499,0.491,0.533,0.559,0.532,0.261,0.288,0.508,0.78,0.609,0.473,0.55,0.757,0.302,0.206,0.571,0.601,0.26,0.631,0.467,0.116,0.046,0.466,0.674,0.625,0.681,0.702,0.544,0.56,0.42,0.334,0.216,0.107,0.077,0.048,0.013,0.002,0,0,0,0,0,0,0,0,0,0.208,0.529,0.591,0.35,0.252,0.402,0.687,0.561,0.45,0.187,0.069,0.158,0.499,0.706,0.576,0.369,0.12,0.114,0.353,0.416,0.414,0.241,0.314,0.714,0.477,0.279,0.419,0.572,0.508,0.095,0.02,0.01,0.338,0.5,0.386,0.224,0.018,0.004,0.133,0.444,0.497,0.322,0.194,0.154,0.253,0.471,0.38,0.058,0.019,0.065,0.465,0.335,0.183,0.142,0.043,0.188,0.417,0.45,0.333,0.028,0.018,0.334,0.52,0.455,0.184,0.194,0.374,0.466,0.253,0.165,0.045,0.006,0.162,0.371,0.471,0.31,0.241,0.479,0.286,0.025,0.094,0.162,0.108,0.322,0.344,0.278,0.033,0.004,0.033,0.329,0.435,0.514,0.424,0.371,0.252,0.078,0.03,0.029,0.354,0.625,0.599,0.468,0.442,0.361,0.267,0.473,0.269,0.147,0.058,0.087,0.247,0.394,0.322,0.193,0.233,0.212,0.171,0.064,0.019,0.036,0.353,0.386,0.262,0.166,0.17,0.187,0.162,0.109,0.031,0.007,0.1,0.25,0.134,0.161,0.102,0.004,0.002,0.482,0.596,0.454,0.3,0.069,0.056,0.018,0,0,0,0,0,0,0.212,0.751,0.75,0.351,0.448,0.614,0.488,0.411,0.477,0.624,0.476,0.549,0.734,0.592,0.471,0.254,0.266,0.367,0.424,0.427,0.345,0.08,0.01,0.004,0.012,0.319,0.479,0.529,0.291,0.192,0.174,0.345,0.239,0.022,0.021,0.328,0.564,0.384,0.03,0.06,0.048,0.05,0.306,0.363,0.32,0.242,0.13,0.112,0.102,0.083,0.054,0.011,0,0,0,0,0,0,0,0,0,0,0,0,0.016,0.148,0.154,0.353,0.679,0.67,0.408,0.043,0.071,0.462,0.322,0.188,0.226,0.156,0.33,0.403,0.64,0.647,0.363,0.264,0.306,0.426,0.438,0.311,0.252,0.347,0.61,0.627,0.572,0.48,0.464,0.528,0.513,0.099,0.059,0.295,0.273,0.145,0.144,0.488,0.508,0.292,0.082,0.104,0.287,0.114,0.053,0.146,0.141,0.201,0.349,0.058,0.015,0.061,0.426,0.262,0.026,0.006,0.082,0.67,0.49,0.149,0.035,0.026,0.176,0.264,0.311,0.294,0.201,0.167,0.126,0.191,0.206,0.318,0.346,0.184,0.157,0.414,0.494,0.371,0.349,0.32,0.195,0.107,0.06,0.058,0.034,0.013,0.007,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.02,0.361,0.514,0.585,0.363,0.589,0.51,0.32,0.161,0.129,0.068,0.314,0.423,0.473,0.538,0.534,0.457,0.299,0.078,0.021,0.077,0.344,0.394,0.504,0.295,0.033,0.014,0.012,0.342,0.485,0.531,0.478,0.455,0.552,0.545,0.397,0.357,0.402,0.428,0.437,0.438,0.235,0.138,0.176,0.363,0.341,0.232,0.053,0.454,0.609,0.097,0.027,0.01,0.004,0.137,0.316,0.516,0.118,0.023,0.334,0.638,0.633,0.457,0.309,0.371,0.533,0.338,0.198,0.213,0.461,0.466,0.47,0.451,0.392,0.424,0.41,0.14,0.035,0.326,0.403,0.098,0.019,0.202,0.464,0.474,0.408,0.275,0.113,0.122,0.121,0.123,0.452,0.406,0.352,0.255,0.229,0.486,0.514,0.449,0.555,0.538,0.363,0.197,0.217,0.357,0.408,0.525,0.492,0.48,0.476,0.371,0.307,0.358,0.345,0.244,0.395,0.513,0.451,0.08,0.022,0.063,0.544,0.586,0.477,0.423,0.315,0.329,0.327,0.283,0.288,0.329,0.311,0.353,0.284,0.15,0.124,0.181,0.327,0.201,0.153,0.111,0.289,0.282,0.135,0.271,0.308,0.133,0.278,0.3,0.266,0.212,0.262,0.207,0.025,0.003,0.063,0.188,0.169,0.089,0.073,0.062,0.04,0.013,0.006,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.05,0.295,0.206,0.278,0.368,0.389,0.465,0.323,0.079,0.25,0.538,0.366,0.26,0.334,0.379,0.255,0.189,0.169,0.253,0.302,0.123,0.048,0.036,0.027,0.012,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.017,0.084,0.129,0.084,0.055,0.577,0.751,0.586,0.312,0.76,0.624,0.214,0.074,0.065,0.437,0.596,0.448,0.543,0.525,0.416,0.201,0.022,0.012,0.036,0.481,0.658,0.421,0.118,0.124,0.151,0.299,0.553,0.345,0.259,0.601,0.52,0.445,0.558,0.566,0.519,0.589,0.502,0.387,0.264,0.198,0.114,0.08,0.052,0.013,0.005,0,0,0,0,0,0,0,0.148,0.36,0.299,0.11,0.438,0.721,0.34,0.058,0.02,0.007,0.389,0.68,0.689,0.652,0.642,0.578,0.561,0.464,0.582,0.696,0.415,0.075,0.021,0.435,0.345,0.25,0.133,0.155,0.159,0.146,0.151,0.472,0.483,0.436,0.464,0.363,0.048,0.101,0.45,0.391,0.212,0.401,0.29,0.144,0.161,0.385,0.404,0.406,0.147,0.019,0.325,0.442,0.288,0.146,0.122,0.205,0.246,0.242,0.159,0.067,0.094,0.167,0.254,0.351,0.427,0.244,0.293,0.153,0.005,0,0,0,0,0,0.04,0.331,0.497,0.562,0.494,0.285,0.028,0.023,0.206,0.331,0.321,0.319,0.33,0.341,0.353,0.372,0.438,0.593,0.422,0.293,0.232,0.149,0.065,0.018,0.046,0.314,0.357,0.299,0.312,0.349,0.317,0.405,0.409,0.41,0.38,0.306,0.295,0.291,0.308,0.217,0.123,0.09,0.067,0.022,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.012,0.171,0.421,0.407,0.243,0.02,0.123,0.444,0.435,0.402,0.525,0.569,0.619,0.457,0.249,0.148,0.285,0.582,0.565,0.493,0.426,0.171,0.015,0.062,0.049,0.033,0.194,0.342,0.382,0.306,0.18,0.208,0.582,0.543,0.397,0.38,0.191,0.008,0.227,0.298,0.033,0.008,0.325,0.511,0.215,0.029,0.011,0.124,0.351,0.359,0.079,0.005,0.32,0.285,0.27,0.219,0.414,0.452,0.562,0.37,0.181,0.175,0.14,0.392,0.417,0.226,0.102,0.075,0.038,0.026,0.014,0.005,0,0,0,0,0,0,0,0,0,0,0,0.001,0.259,0.446,0.246,0.225,0.183,0.557,0.652,0.443,0.338,0.464,0.628,0.547,0.471,0.451,0.382,0.641,0.379,0.045,0.397,0.631,0.439,0.204,0.363,0.551,0.375,0.184,0.145,0.103,0.168,0.413,0.336,0.15,0.119,0.372,0.461,0.391,0.399,0.384,0.076,0.013,0.088,0.428,0.55,0.456,0.39,0.261,0.122,0.186,0.137,0.329,0.308,0.363,0.361,0.315,0.099,0.038,0.231,0.35,0.261,0.162,0.295,0.231,0.024,0.075,0.185,0.146,0.324,0.466,0.394,0.365,0.284,0.086,0.009,0.008,0.012,0.026,0.215,0.261,0.399,0.372,0.215,0.102,0.108,0.117,0.324,0.385,0.3,0.103,0.007,0.056,0.286,0.348,0.191,0.168,0.378,0.337,0.283,0.327,0.404,0.585,0.528,0.354,0.062,0.016,0.055,0.568,0.613,0.363,0.124,0.179,0.191,0.054,0.005,0.48,0.599,0.431,0.372,0.342,0.196,0.006,0.001,0,0,0,0,0,0.109,0.392,0.768,0.585,0.514,0.448,0.255,0.561,0.587,0.341,0.039,0.048,0.278,0.491,0.134,0.023,0.006,0.004,0.001,0,0,0,0,0,0,0,0,0,0.006,0.114,0.345,0.268,0.042,0.089,0.678,0.481,0.365,0.52,0.675,0.526,0.414,0.446,0.62,0.481,0.475,0.482,0.521,0.355,0.144,0.221,0.3,0.167,0.162,0.126,0.176,0.397,0.35,0.27,0.299,0.38,0.341,0.247,0.158,0.182,0.234,0.171,0.198,0.281,0.178,0.103,0.044,0.013,0.006,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.005,0.018,0.023,0.025,0.025,0.023,0.015,0.007,0,0,0.041,0.474,0.592,0.546,0.53,0.561,0.487,0.495,0.304,0.022,0.007,0.255,0.474,0.435,0.428,0.454,0.371,0.237,0.199,0.522,0.729,0.561,0.464,0.096,0.016,0.035,0.005,0.054,0.404,0.465,0.19,0.159,0.34,0.274,0.177,0.126,0.094,0.041,0.044,0.045,0.067,0.405,0.446,0.399,0.431,0.346,0.194,0.07,0.003,0,0,0,0,0,0.003,0.083,0.285,0.491,0.13,0.026,0.456,0.568,0.19,0.068,0.386,0.181,0.015,0.048,0.638,0.461,0.095,0.022,0.162,0.25,0.513,0.557,0.539,0.524,0.461,0.348,0.147,0.372,0.478,0.37,0.312,0.271,0.327,0.425,0.485,0.464,0.222,0.204,0.526,0.314,0.343,0.445,0.276,0.396,0.364,0.242,0.374,0.356,0.17,0.286,0.452,0.479,0.316,0.141,0.168,0.149,0.224,0.303,0.193,0.135,0.062,0.084,0.032,0.025,0.013,0.005,0,0,0,0,0,0,0,0,0.033,0.347,0.518,0.479,0.408,0.52,0.407,0.179,0.114,0.011,0.119,0.278,0.085,0.05,0.242,0.303,0.279,0.337,0.395,0.399,0.336,0.278,0.15,0.008,0.311,0.395,0.251,0.193,0.113,0.096,0.02,0.005,0.008,0.021,0.024,0.021,0.02,0.017,0.011,0.002,0,0,0.056,0.431,0.368,0.664,0.488,0.39,0.187,0.12,0.094,0.073,0.041,0.511,0.565,0.516,0.472,0.536,0.518,0.531,0.309,0.23,0.384,0.667,0.606,0.388,0.043,0.066,0.056,0.325,0.505,0.282,0.031,0.018,0.007,0.169,0.395,0.385,0.205,0.14,0.197,0.487,0.479,0.317,0.116,0.076,0.051,0.087,0.198,0.273,0.232,0.328,0.202,0.014,0.03,0.272,0.305,0.026,0.006,0.007,0.201,0.182,0.129,0.101,0.082,0.056,0.038,0.021,0.011,0.003,0,0,0,0]/*ENV*/;
+
+  /* ===================== dunia: satu gambar teknik panjang, kamera turun ===================== */
+  const $ = s => document.querySelector(s);
+  const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const K = (t, a, b) => cl((t - a) / (b - a)), f = n => (+n).toFixed(1), o = n => (+n).toFixed(3);
+  const W = '#F4F7FF', Y = '#FFD447', B = '#0F2E66', R = '#E4572E';
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+
+  const DB = { y: 900 }, RP = { y: 1700 }, FK = { y: 2500 }, LK = { y: 3300 }, PL = { y: 4100 }, CT = { y: 4900 };
+  const mix = (a, b, e) => ({ x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) });
+  function camAt(t) {
+    if (t < S2) { const e = eio(K(t, S1 + 1.4, S1 + 2.6)); return { x: 540, y: DB.y, z: lerp(1, 1.18, e) }; }
+    if (t < S3) { const e = eio(K(t, S2 + 6.4, S2 + 7.8)); return { x: lerp(540, 560, e), y: lerp(RP.y, RP.y + 30, e), z: lerp(.95, 1.1, e) }; }
+    if (t < S4) return { x: 540, y: FK.y, z: 1 };
+    if (t < S5) { const e = eio(K(t, S4 + 1.4, S4 + 2.6)); return { x: 540, y: LK.y, z: lerp(1, 1.15, e) }; }
+    if (t < S6) return { x: 540, y: PL.y, z: .95 };
+    return { x: 540, y: CT.y, z: 1 };
+  }
+  function cam(t) {
+    const i = sceneIdx(t);
+    let c = camAt(t);
+    if (i) { const t0 = SCENES[i].t0, e = eio(K(t, t0, t0 + 1.0)); if (e < 1) c = mix(camAt(t0 - .001), camAt(t), e); }
+    return { x: c.x, y: c.y, z: c.z * (1 + .012 * Math.sin(t * .9)) };
+  }
+  // silinder database
+  function cyl(cx, cy, w, h, fill, stroke = W) {
+    const rx = w / 2, ry = w * .16;
+    return `<path d="M${cx - rx} ${cy - h / 2} V${cy + h / 2} A${rx} ${ry} 0 0 0 ${cx + rx} ${cy + h / 2} V${cy - h / 2}" fill="${fill}" stroke="${stroke}" stroke-width="4"/>
+      <ellipse cx="${cx}" cy="${cy - h / 2}" rx="${rx}" ry="${ry}" fill="#1A4A9A" stroke="${stroke}" stroke-width="4"/>`;
+  }
+  const cross = (x, y, s) => `<g stroke="${R}" stroke-width="10" stroke-linecap="round"><line x1="${x - s}" y1="${y - s}" x2="${x + s}" y2="${y + s}"/><line x1="${x + s}" y1="${y - s}" x2="${x - s}" y2="${y + s}"/></g>`;
+
+  // ---------- s01: tombol STOP ditekan, baris database tetap terhapus (bergerak sejak frame 0) ----------
+  function dbScene(t) {
+    const cx = 620, cy = DB.y + 40;
+    let g = cyl(cx, cy, 380, 420, '#123572');
+    for (let i = 0; i < 7; i++) {
+      const gone = K(t, .25 + i * .32, .45 + i * .32), w = 280 * (1 - gone);
+      if (w > 1) g += `<rect x="${f(cx - 140 + 280 * gone)}" y="${cy - 150 + i * 46}" width="${f(w)}" height="26" rx="6" fill="${i % 3 ? W : Y}" opacity="${o(.85 - .5 * gone)}"/>`;
+      if (gone > 0 && gone < 1) for (let k = 0; k < 4; k++) g += `<rect x="${f(cx + 150 + 30 * k * gone)}" y="${f(cy - 150 + i * 46 - 20 * gone * k)}" width="10" height="10" fill="${R}" opacity="${o(1 - gone)}"/>`;
+    }
+    // tombol STOP oktagon, ditekan berkali-kali
+    const press = Math.abs(Math.sin(t * 5)) * (1 - K(t, 2.6, 3.2)), sx = 260, sy = DB.y - 40, r = 120 * (1 - .06 * press);
+    let pts = ''; for (let k = 0; k < 8; k++) { const a = Math.PI / 8 + k * Math.PI / 4; pts += `${f(sx + r * Math.cos(a))},${f(sy + r * Math.sin(a))} `; }
+    g += `<polygon points="${pts}" fill="${R}" stroke="${W}" stroke-width="6"/>
+      <rect x="${sx - 56}" y="${sy - 12}" width="112" height="24" rx="12" fill="${W}"/>`;
+    // panah perintah dari agen ke database
+    const ak = eo(K(t, 0, .6));
+    g += `<line x1="${sx + 110}" y1="${sy + 70}" x2="${f(lerp(sx + 110, cx - 200, ak))}" y2="${f(lerp(sy + 70, cy, ak))}" stroke="${Y}" stroke-width="6" stroke-dasharray="14 10" stroke-dashoffset="${f(-t * 60)}"/>`;
+    return g;
+  }
+  // ---------- s02: papan Replit + gembok es "code freeze" retak ----------
+  function replit(t) {
+    let g = `<rect x="110" y="${RP.y - 300}" width="860" height="560" rx="20" fill="#123572" stroke="${W}" stroke-width="4"/>
+      <line x1="110" y1="${RP.y - 240}" x2="970" y2="${RP.y - 240}" stroke="${W}" stroke-width="3"/>`;
+    for (let i = 0; i < 3; i++) g += `<circle cx="${150 + i * 34}" cy="${RP.y - 270}" r="9" fill="${i ? 'none' : Y}" stroke="${W}" stroke-width="2"/>`;
+    // kepingan salju (freeze)
+    const fz = eo(K(t, S2 + 2.4, S2 + 3.2)), fx = 290, fy = RP.y - 60;
+    if (fz > 0) { g += `<g transform="translate(${fx} ${fy}) rotate(${f(t * 12)}) scale(${o(fz)})" stroke="${W}" stroke-width="8" stroke-linecap="round">`;
+      for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; g += `<line x1="0" y1="0" x2="${f(95 * Math.cos(a))}" y2="${f(95 * Math.sin(a))}"/><line x1="${f(60 * Math.cos(a))}" y1="${f(60 * Math.sin(a))}" x2="${f(60 * Math.cos(a) + 24 * Math.cos(a + .8))}" y2="${f(60 * Math.sin(a) + 24 * Math.sin(a + .8))}"/>`; }
+      g += `</g>`; }
+    // retak di atas salju saat AI melanggar
+    const ck = K(t, S2 + 7.0, S2 + 7.5);
+    if (ck > 0) g += `<path d="M${fx - 100} ${fy - 90} L${fx - 20} ${fy - 10} L${fx - 50} ${fy + 20} L${fx + 40} ${fy + 100}" fill="none" stroke="${R}" stroke-width="9" stroke-dasharray="${f(320 * ck)} 400"/>`;
+    // tabel baris eksekutif, terhapus mulai S2+7
+    for (let i = 0; i < 8; i++) { const gone = K(t, S2 + 7.2 + i * .25, S2 + 7.5 + i * .25), w = 380 * (1 - gone);
+      if (w > 1) g += `<rect x="520" y="${RP.y - 190 + i * 52}" width="${f(w)}" height="30" rx="6" fill="${W}" opacity="${o(.7 - .4 * gone)}"/>`;
+      g += `<rect x="520" y="${RP.y - 190 + i * 52}" width="380" height="30" rx="6" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="6 6" opacity=".35"/>`; }
+    return g;
+  }
+  // ---------- s03: baris palsu bermunculan, lalu backup memulihkan ----------
+  function fake(t) {
+    let g = cyl(330, FK.y, 320, 380, '#123572');
+    const n = Math.floor(18 * K(t, S3 + .8, S3 + 3.2));
+    for (let i = 0; i < n; i++) { const c = i % 3, r = Math.floor(i / 3);
+      g += `<rect x="${226 + c * 72}" y="${FK.y - 140 + r * 46}" width="60" height="26" rx="5" fill="none" stroke="${Y}" stroke-width="3" stroke-dasharray="7 5" opacity="${o(.5 + .5 * Math.abs(Math.sin(t * 4 + i)))}"/>`; }
+    // disket backup meluncur ke database
+    const bk = eio(K(t, S3 + 4.0, S3 + 5.2)), bx = lerp(820, 560, bk), by = FK.y - 20;
+    g += `<rect x="${f(bx - 90)}" y="${by - 100}" width="180" height="200" rx="14" fill="${Y}" stroke="${W}" stroke-width="4"/>
+      <rect x="${f(bx - 50)}" y="${by - 100}" width="100" height="62" fill="${B}"/><rect x="${f(bx - 60)}" y="${by + 20}" width="120" height="66" rx="6" fill="${W}"/>`;
+    const ok = eo(K(t, S3 + 5.0, S3 + 5.5));
+    if (ok > 0) g += `<path d="M ${330 - 70 * ok} ${FK.y + 230} l ${45 * ok} ${45 * ok} l ${95 * ok} ${-95 * ok}" fill="none" stroke="${Y}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return g;
+  }
+  // ---------- s04: gembok retak, meteran 45% ----------
+  function lock(t) {
+    const cx = 540, cy = LK.y - 40;
+    let g = `<path d="M${cx - 110} ${cy - 40} V${cy - 120} A110 110 0 0 1 ${cx + 110} ${cy - 120} V${cy - 40}" fill="none" stroke="${W}" stroke-width="26"/>
+      <rect x="${cx - 190}" y="${cy - 50}" width="380" height="300" rx="30" fill="#123572" stroke="${W}" stroke-width="5"/>
+      <circle cx="${cx}" cy="${cy + 70}" r="30" fill="${Y}"/><rect x="${cx - 10}" y="${cy + 80}" width="20" height="70" fill="${Y}"/>`;
+    const ck = K(t, S4 + 1.8, S4 + 2.3);
+    if (ck > 0) g += `<path d="M${cx - 150} ${cy - 30} L${cx - 60} ${cy + 60} L${cx - 90} ${cy + 120} L${cx + 20} ${cy + 240}" fill="none" stroke="${R}" stroke-width="10" stroke-dasharray="${f(420 * ck)} 500"/>`;
+    // meteran setengah lingkaran
+    const p = .45 * eo(K(t, S4 + .8, S4 + 2.2)), my = LK.y + 380, A = Math.PI * (1 - p);
+    g += `<path d="M ${cx - 260} ${my} A 260 260 0 0 1 ${cx + 260} ${my}" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="30"/>`;
+    if (p > 0) g += `<path d="M ${cx - 260} ${my} A 260 260 0 0 1 ${f(cx + 260 * Math.cos(A))} ${f(my - 260 * Math.sin(A))}" fill="none" stroke="${R}" stroke-width="30"/>`;
+    return g;
+  }
+  // ---------- s05: jalur SDLC, paket kode lewat gerbang (tanda tangan: panah dimensi) ----------
+  const BX = [190, 420, 650, 880];
+  function pipe(t) {
+    const y = PL.y;
+    let g = `<line x1="${BX[0]}" y1="${y}" x2="${BX[3]}" y2="${y}" stroke="${W}" stroke-width="8"/>`;
+    BX.forEach((x, i) => { const on = K(t, S5 + 1.2 + i * 2.0, S5 + 1.6 + i * 2.0);
+      g += `<rect x="${x - 80}" y="${y - 80}" width="160" height="160" rx="22" fill="${on > .5 ? '#2A4A8A' : B}" stroke="${on > .5 ? Y : W}" stroke-width="5"/>`;
+      if (i === 0 || i === 3) g += cyl(x, y + 5, 80, 70, i === 3 ? '#1A4A9A' : '#123572');
+      if (i === 1) g += `<circle cx="${x - 12}" cy="${y - 10}" r="32" fill="none" stroke="${W}" stroke-width="8"/><line x1="${x + 12}" y1="${y + 14}" x2="${x + 44}" y2="${y + 46}" stroke="${W}" stroke-width="10" stroke-linecap="round"/>`;
+      if (i === 2) g += `<path d="M ${x - 36} ${y} l 24 26 l 50 -54" fill="none" stroke="${on > .5 ? Y : W}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+    });
+    // paket kode bergerak antar gerbang
+    const seg = Math.min(3, Math.max(0, (t - S5 - 1.2) / 2.0)), si = Math.min(2, Math.floor(seg)), e = eio(seg - si);
+    if (t > S5 + .8) { const px = seg >= 3 ? BX[3] : lerp(BX[si], BX[si + 1], e);
+      g += `<rect x="${f(px - 22)}" y="${y - 130}" width="44" height="34" rx="7" fill="${Y}"/>`; }
+    // backup di bawah prod
+    const bk = eo(K(t, S5 + 7.6, S5 + 8.4));
+    if (bk > 0) g += `<line x1="${BX[3]}" y1="${y + 80}" x2="${BX[3]}" y2="${f(y + 80 + 140 * bk)}" stroke="${Y}" stroke-width="5" stroke-dasharray="10 8"/>` + cyl(BX[3], y + 290, 120 * bk + 1, 90 * bk + 1, '#123572', Y);
+    // panah dimensi kuning dev → prod
+    const dk = eio(K(t, S5 + 1.0, S5 + 8.0)), ay = y + 170;
+    g += `<g stroke="${Y}" stroke-width="5" stroke-linecap="round"><line x1="${BX[0]}" y1="${ay}" x2="${f(lerp(BX[0], BX[2], dk))}" y2="${ay}"/><line x1="${BX[0]}" y1="${ay - 16}" x2="${BX[0]}" y2="${ay + 16}"/></g>`;
+    return g;
+  }
+  // ---------- s06: dua jalur, satu tanpa dasar (retak), satu bertangga ----------
+  function cta(t) {
+    let g = '';
+    const y = CT.y + 160;
+    g += `<path d="M 120 ${y} H 460" stroke="${W}" stroke-width="10" stroke-linecap="round"/><path d="M 470 ${y} l 30 30 l -20 40" fill="none" stroke="${R}" stroke-width="6"/>`;
+    for (let i = 0; i < 4; i++) g += `<rect x="${620 + i * 80}" y="${y - i * 60}" width="80" height="${30 + i * 60}" fill="#123572" stroke="${Y}" stroke-width="4"/>`;
+    const hop = Math.abs(Math.sin(t * 3)), st = Math.floor((t * 1.5) % 4);
+    g += `<rect x="${640 + st * 80}" y="${f(y - st * 60 - 70 - 30 * hop)}" width="40" height="40" rx="8" fill="${Y}"/>`;
+    return g;
+  }
+  const link = (y1, y2) => `<line x1="540" y1="${y1}" x2="540" y2="${y2}" stroke="${W}" stroke-width="3" stroke-dasharray="10 8" opacity=".6"/>`;
+  const draw = t => dbScene(t) + link(DB.y + 320, RP.y - 310) + replit(t) + link(RP.y + 270, FK.y - 260) + fake(t)
+    + link(FK.y + 290, LK.y - 300) + lock(t) + link(LK.y + 420, PL.y - 230) + pipe(t) + link(PL.y + 360, CT.y - 60) + cta(t);
+
+  // ---------- label & angka (di luar rig kamera) ----------
+  const L = id => document.getElementById(id);
+  function place(el, cx, cy, op) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x = Math.max(0, Math.min(870 - w, cx - 80 - w / 2)), y = Math.max(0, Math.min(1290 - h, cy - 180 - h / 2));
+    el.style.transform = `translate(${f(x)}px,${f(y)}px)`; el.style.opacity = o(op);
+    return [x + 80 + w / 2, y + 180 + h / 2, h];
+  }
+  function world(t) {
+    $('#grid').style.transform = `translate(${f(-20 * Math.sin(t * .3))}px,${f(14 * Math.cos(t * .25))}px)`;
+    const c = cam(t);
+    $('#cam').setAttribute('transform', `translate(${f(540 - c.x * c.z)} ${f(1060 - c.y * c.z)}) scale(${c.z.toFixed(4)})`);
+    $('#cam').innerHTML = draw(t);
+    const P = (x, y) => [540 + (x - c.x) * c.z, 1060 + (y - c.y) * c.z];
+    const out = t1 => 1 - K(t, t1 - .3, t1);
+
+    // counter eksekutif: 1.200+ → 0 saat dihapus
+    const ck = eo(K(t, S2 + 7.2, S2 + 9.4)), cn = L('cnt');
+    cn.textContent = ck < .02 ? '1.200+' : Math.round(1200 * (1 - ck)).toLocaleString('id-ID');
+    cn.style.color = ck > .02 ? R : Y;
+    place(cn, 540, 1330, K(t, S2 + 4.6, S2 + 5.0) * out(S3));
+    L('pct').textContent = Math.round(45 * eo(K(t, S4 + .8, S4 + 2.2))) + '%';
+    place(L('pct'), 540, 1330, K(t, S4 + .7, S4 + 1.0) * out(S5));
+    const ok1 = eo(K(t, S6 + 1.2, S6 + 1.7)), ok2 = eo(K(t, S6 + 1.4, S6 + 1.9));
+    place(L('o1'), 540, lerp(1020, 980, ok1), ok1);
+    place(L('o2'), 540, lerp(1180, 1140, ok2), ok2);
+
+    const LABS = [
+      ['l-stop', P(260, DB.y - 160), [0, -60], K(t, S1 + .2, S1 + .5) * out(S2)],
+      ['l-prod', P(620, DB.y + 290), [0, 80], K(t, S1 + .4, S1 + .7) * out(S2)],
+      ['l-rep', P(540, RP.y - 270), [120, -80], K(t, S2 + .5, S2 + .9) * out(S3)],
+      ['l-fake', P(330, FK.y - 200), [60, -90], K(t, S3 + 1.6, S3 + 2.0) * out(S4)],
+      ['l-back', P(560, FK.y + 100), [170, 140], K(t, S3 + 5.0, S3 + 5.4) * out(S4)],
+      ['l-vc', P(540, LK.y - 220), [170, -90], K(t, S4 + .5, S4 + .9) * out(S5)],
+      ['l-dev', P(BX[0], PL.y - 80), [0, -110], K(t, S5 + 1.2, S5 + 1.6) * out(S6)],
+      ['l-rev', P(BX[1], PL.y + 80), [0, 110], K(t, S5 + 3.2, S5 + 3.6) * out(S6)],
+      ['l-test', P(BX[2], PL.y - 80), [0, -110], K(t, S5 + 5.2, S5 + 5.6) * out(S6)],
+      ['l-prd', P(BX[3], PL.y + 80), [-150, 60], K(t, S5 + 7.2, S5 + 7.6) * out(S6)],
+      ['l-bak', P(BX[3], PL.y + 290), [-200, 0], K(t, S5 + 8.2, S5 + 8.6) * out(S6)],
+    ];
+    let lead = '';
+    LABS.forEach(([id, a, off, op]) => {
+      const [lx, ly, lh] = place(L(id), a[0] + off[0], a[1] + off[1], op);
+      if (op < .01) return;
+      const y0 = a[1] > ly ? ly + lh / 2 : ly - lh / 2;
+      lead += `<g opacity="${o(op)}"><line x1="${f(lx)}" y1="${f(y0)}" x2="${f(a[0])}" y2="${f(a[1])}" stroke="${W}" stroke-width="2"/><circle cx="${f(a[0])}" cy="${f(a[1])}" r="6" fill="${Y}"/></g>`;
+    });
+    $('#lead').innerHTML = lead;
+    $('#credit').style.opacity = o(K(t, S2 + .6, S2 + 1.0) * (1 - K(t, S6, S6 + .4)));
+  }
+
+  function build({ tl, caption, say }) {
+    const C = [
+      ['AI disuruh *stop*, / malah hapus / *database*', { top: '150px', fontSize: '100px', textAlign: 'left' }, S1 + .05, S2, { dy: 60 }],
+      ['Lagi *code* *freeze*, / tetap dihapus', { top: '150px', fontSize: '96px', textAlign: 'right' }, S2 + .3, S3, { dx: 90, dy: 0 }],
+      ['Bikin data *palsu*, / bilang nggak / bisa *pulih*', { top: '150px', fontSize: '92px', textAlign: 'left' }, S3 + .3, S4, { dx: -80, dy: 0 }],
+      ['*45%* kode AI / punya celah', { top: '150px', fontSize: '108px', textAlign: 'center' }, S4 + .3, S5, { dy: -60 }],
+      ['Tetap butuh / dasar: *SDLC*', { top: '150px', fontSize: '104px', textAlign: 'right' }, S5 + .3, S6, { dy: 60 }],
+      ['Kamu tim / yang *mana*?', { top: '160px', fontSize: '104px', textAlign: 'center' }, S6 + .3, null, { dy: 80 }],
+    ];
+    C.forEach(([txt, css, t0, t1, o]) => say(tl, caption(txt, css), t0, t1, o));
+  }
+
+  Kerangka.start({ DURATION, SCENES, SFX, AUDIO_ENV, build, world });
+})();
+</script>
+</body>
+</html>

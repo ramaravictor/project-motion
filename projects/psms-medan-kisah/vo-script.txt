@@ -1,0 +1,25 @@
+# VO PSMS Medan — kisah klub (Tahap 2, menunggu persetujuan)
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav)
+# Nada: pelan, bercerita, hangat; tanpa slang. Jeda antar-paragraf --gap 0.8 (cerita).
+# Perkiraan durasi: ± 70 detik · 9 paragraf = 9 scene
+# Cara baca: PSMS = "pe es em es" · T.M. Harris = "Te Em Harris" · Tedja Singh = "Teja Sing"
+#            PON = "pon" · The Killer = "de kiler" · rap-rap = "raap raap" (ejaan "rap rap" terbaca "rep-rep")
+# Fakta: lihat assets/CREDITS.md (Wikipedia id "PSMS Medan" & "Stadion Teladan")
+
+Di Medan, ada klub yang lahirnya bukan dari satu kampung, tapi dari enam.
+
+Dulu, Medan punya banyak klub amatir, masing-masing dengan komunitasnya sendiri. Tapi belum ada satu wadah yang menyatukan.
+
+Lalu pada dua puluh satu April, sembilan belas lima puluh, pe es em es resmi berdiri.
+
+Penggagasnya enam tokoh dari enam klub. Adinegoro, Madja Purba, Sulaiman Siregar, Te Em Harris, dokter Pirngadi, dan Teja Sing.
+
+Mereka kemudian merangkul dua puluh tiga klub untuk bergabung jadi satu.
+
+Di lambangnya ada bunga tembakau Deli dengan enam helai daun. Banyak yang memaknainya sebagai enam klub perintis.
+
+Tahun sembilan belas lima puluh tiga, Stadion Teladan selesai dibangun untuk pon ketiga, dan sampai sekarang jadi kandang pe es em es.
+
+Tahun lima puluhan, pe es em es sering mengundang tim luar negeri, dan sering menang. Dari situ lahir julukan de kiler. Gaya mainnya disebut raap raap. Keras, cepat, ngotot, tapi tetap bersih.
+
+Enam klub, satu nama. Follow buat kisah klub berikutnya, dan tulis di komentar klub mana yang mau diceritakan.

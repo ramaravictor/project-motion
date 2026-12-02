@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi C Kota Elektron</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI C — Kartun panggung (explainer gaya 6): dunia di dalam layar, elektron bermuka. Nol caption. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFE3BF}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#FFE3BF;
+  --pill-fg:#2A1E36;--pill-bg:rgba(255,255,255,.45);--pill-bd:rgba(42,30,54,.18)}
+#sv{position:absolute;left:0;top:0}
+</style></head><body>
+<div id="stage">
+  <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9C9"/><stop offset="1" stop-color="#FFC2A1"/></linearGradient>
+      <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9BE0FF"/><stop offset="1" stop-color="#3D9DEB"/></linearGradient>
+    </defs>
+    <rect width="1080" height="1100" fill="url(#sky)"/>
+    <g id="sun"></g><g id="clouds"></g>
+    <rect y="1080" width="1080" height="840" fill="url(#floor)"/>
+    <g id="wires"></g>
+    <rect y="1074" width="1080" height="10" fill="#FFFFFF" opacity=".8"/>
+    <g id="world"></g>
+  </svg>
+  <div id="safe"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="frame-kit.js"></script>
+<script>
+(() => {
+  const rama = FrameKit.mount({ pos: 'kiri', size: 340, pose: 'present', look: 1 });
+  const $ = s => document.querySelector(s);
+  const INK = '#1F1B3A';
+  // lantai kaca berperspektif: y = 700 + 1520/z, x = 540 + X*(y-700)*.57
+  const P = (X, z) => { const y = 700 + 1520 / z; return [540 + X * (y - 700) * .57, y, (y - 700) / 724]; };
+  const ROWS = [4, 3.2, 2.6, 2.1, 1.75, 1.45, 1.25], COLS = [];
+  for (let X = -3; X <= 3.01; X += .5) COLS.push(+X.toFixed(2));
+  const FT = { X: .63, z: 2.1 }, PT = { X: -.9, z: 2.6 };
+
+  let w = '';
+  for (const X of COLS) { const a = P(X, 4), b = P(X, 1.15);
+    w += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#1E4FC2" stroke-width="7"/><line x1="${a[0] - 2}" y1="${a[1]}" x2="${b[0] - 3}" y2="${b[1]}" stroke="#C4ECFF" stroke-width="2" opacity=".7"/>`; }
+  for (const z of ROWS) { const y = P(0, z)[1], s = P(0, z)[2];
+    w += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#1E4FC2" stroke-width="${(3 + 6 * s).toFixed(1)}"/>`; }
+  $('#wires').innerHTML = w;
+
+  function electron(x, y, r, mode, hop, look) {
+    const ex = r * .32, ey = -r * .12, er = r * .13, sw = (r * .1).toFixed(1);
+    let eyes, mouth, extra = '';
+    if (mode === 'sleep') {
+      eyes = `<path d="M${-ex - er} ${ey} h${2 * er} M${ex - er} ${ey} h${2 * er}" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      mouth = `<circle cx="0" cy="${r * .38}" r="${r * .09}" fill="${INK}"/>`;
+      extra = `<text x="${r * .75}" y="${-r * .85}" font-family="Fredoka" font-weight="600" font-size="${(r * .9).toFixed(0)}" fill="${INK}" opacity=".75">z</text>`;
+    } else if (mode === 'hype') {
+      eyes = `<path d="M${-ex - er} ${ey + er * .6} l${er} ${-er * 1.3} l${er} ${er * 1.3} M${ex - er} ${ey + er * .6} l${er} ${-er * 1.3} l${er} ${er * 1.3}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      mouth = `<path d="M${-r * .32} ${r * .18} Q0 ${r * .78} ${r * .32} ${r * .18} Z" fill="${INK}"/>`;
+      extra = `<path d="M${-r * 1.5} ${r * .2} h${-r * .6} M${-r * 1.4} ${r * .65} h${-r * .4}" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" opacity=".6"/>`;
+    } else {
+      eyes = `<circle cx="${-ex + look * er * .6}" cy="${ey}" r="${er}" fill="${INK}"/><circle cx="${ex + look * er * .6}" cy="${ey}" r="${er}" fill="${INK}"/>`;
+      mouth = `<path d="M${-r * .22} ${r * .32} Q0 ${r * .5} ${r * .22} ${r * .32}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    }
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><ellipse cy="${r * .15}" rx="${r * .85}" ry="${r * .24}" fill="#1E3F9A" opacity=".35"/>
+      <g transform="translate(0 ${(-r - hop).toFixed(1)})"><circle r="${r}" fill="#FFD23F" stroke="${INK}" stroke-width="${sw}"/><circle cx="${-r * .38}" cy="${-r * .42}" r="${r * .18}" fill="#FFF3B8"/>${eyes}${mouth}${extra}</g></g>`;
+  }
+
+  function finger(tx, ty, bx, by) {
+    const a = Math.atan2(ty - by, tx - bx) * 180 / Math.PI, W = 170, L = 1700;
+    return `<g transform="translate(${tx} ${ty}) rotate(${a.toFixed(2)})">
+      <rect x="${-L}" y="${-W / 2}" width="${L}" height="${W}" rx="${W / 2}" fill="#F5B793" stroke="#5B2C1A" stroke-width="7"/>
+      <rect x="${-L}" y="${W * .12}" width="${L - W * .5}" height="${W * .3}" rx="${W * .15}" fill="#E89C74" opacity=".8"/>
+      <ellipse cx="${-W * .55}" cy="${W * .14}" rx="${W * .36}" ry="${W * .22}" fill="#FCE0D0" stroke="#5B2C1A" stroke-width="5"/>
+      <path d="M${-W * 2.5} ${-W * .38} q${-W * .16} ${W * .38} 0 ${W * .76} M${-W * 2.72} ${-W * .36} q${-W * .16} ${W * .36} 0 ${W * .72}" fill="none" stroke="#5B2C1A" stroke-width="5" stroke-linecap="round"/></g>`;
+  }
+  function pen(tx, ty, bx, by) {
+    const a = Math.atan2(ty - by, tx - bx) * 180 / Math.PI;
+    return `<g transform="translate(${tx} ${ty}) rotate(${a.toFixed(2)})">
+      <rect x="-1500" y="-42" width="1360" height="84" rx="10" fill="#3346B8" stroke="${INK}" stroke-width="7"/>
+      <rect x="-1500" y="-30" width="1360" height="18" fill="#5C70E0"/>
+      <path d="M-140 -42 L-22 -10 L-22 10 L-140 42Z" fill="#F2C94C" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="-14" cy="0" r="11" fill="#C9CED8" stroke="${INK}" stroke-width="5"/></g>`;
+  }
+
+  function seekTo(t) {
+    // langit hidup: matahari berputar pelan + awan bergeser (gerak latar dunia kartun)
+    let s = `<circle cx="320" cy="560" r="120" fill="#FFF3D9"/><g transform="rotate(${(t * 8).toFixed(2)} 320 560)" stroke="#FFF3D9" stroke-width="14" stroke-linecap="round">`;
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; s += `<line x1="${320 + Math.cos(a) * 150}" y1="${560 + Math.sin(a) * 150}" x2="${320 + Math.cos(a) * 190}" y2="${560 + Math.sin(a) * 190}"/>`; }
+    $('#sun').innerHTML = s + '</g>';
+    const cloud = (x, y, k) => `<g transform="translate(${x.toFixed(1)} ${y}) scale(${k})" fill="#FFFFFF"><ellipse rx="120" ry="46"/><circle cx="-50" cy="-34" r="52"/><circle cx="34" cy="-48" r="64"/></g>`;
+    $('#clouds').innerHTML = cloud(620 + t * 10, 440, 1) + cloud(200 - t * 7, 900, .8) + cloud(900 + t * 6, 980, .6);
+
+    const [fx, fy] = P(FT.X, FT.z), [px, py] = P(PT.X, PT.z);
+    let g = '';
+    // cincin listrik di bawah jari
+    g += `<ellipse cx="${fx}" cy="${fy}" rx="${130 + 10 * Math.sin(t * 6)}" ry="40" fill="#FFE45C" opacity=".55"/><ellipse cx="${fx}" cy="${fy}" rx="80" ry="24" fill="#FFF6B0"/>`;
+    g += `<ellipse cx="${px}" cy="${py + 4}" rx="60" ry="16" fill="#1E3F9A" opacity=".3"/>`;
+    // elektron di titik silang kawat
+    const list = [];
+    ROWS.slice(1, 6).forEach((z, ri) => COLS.forEach((X, ci) => {
+      if (Math.abs(X) > 2.2) return;
+      const [x, y, k] = P(X, z), r = 46 * k, i = ri * 13 + ci;
+      const df = Math.hypot(X - FT.X, (z - FT.z) * .8), dp = Math.hypot(X - PT.X, (z - PT.z) * .8);
+      let mode = 'idle', ox = x, oy = y, hop = Math.abs(Math.sin(t * 2 + i)) * r * .15;
+      if (df < .85) { mode = 'hype'; const m = .38 + .06 * Math.sin(t * 5 + i); ox = lerp(x, fx, m); oy = lerp(y, fy, m); hop = Math.abs(Math.sin(t * 5 + i)) * r * .9; }
+      else if (dp < .7) { mode = 'sleep'; hop = 0; }
+      list.push({ y: oy, svg: electron(ox, oy, r, mode, hop, Math.sign(fx - x)) });
+    }));
+    list.sort((a, b) => a.y - b.y).forEach(e => g += e.svg);
+    g += pen(px, py - 4 + Math.sin(t * 1.4) * 4, -150, -80);
+    g += finger(fx, fy - 14, 1150, -100);
+    $('#world').innerHTML = g;
+    rama(t);
+  }
+  const lerp = (a, b, k) => a + (b - a) * k;
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 4, FPS: 30, WIDTH: 1080, HEIGHT: 1920, seek: seekTo };
+  document.fonts.ready.then(() => seekTo(2));
+})();
+</script>
+</body></html>

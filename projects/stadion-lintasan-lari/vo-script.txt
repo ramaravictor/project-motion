@@ -1,0 +1,21 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: santai, gaya komentator bola yang lagi cerita; naik di scene 1 dan scene 5.
+# 6 paragraf = 6 scene, perkiraan ± 46 detik (2,5 kata/detik + jeda 0,6 dtk).
+# Cara baca: "ge, be, ka" = GBK, "je, i, es" = JIS, "pe o en" = PON. Angka ditulis seperti diucapkan.
+# Sumber: Wikipedia "Gelora Bung Karno Main Stadium" & "Jakarta International Stadium" (dicek lewat url-analyser 2 Des 2026).
+#   GBK: selesai 21 Juli 1962 untuk Asian Games 1962, stadion serbaguna, kini 77.193 kursi.
+#   JIS: dibuka 2022, 82.000 kursi, stadion khusus sepak bola terbesar di Asia, rencana resmi tanpa lintasan lari.
+# Klaim "stadion Eropa kebanyakan milik klub" & "stadion daerah dibangun untuk PON" belum bersumber primer:
+#   ditulis sebagai pola umum, tanpa angka atau nama.
+
+Pernah nonton bola di stadion kita, terus pemainnya kelihatan kecil banget?
+
+Itu gara-gara ada lintasan lari yang muterin lapangan. Tribunnya jadi kedorong jauh ke belakang.
+
+Soalnya stadion kita kebanyakan dibangun buat pesta olahraga, kayak pe o en atau Asian Games. Jadi harus bisa dipakai lari, lompat, sampai upacara pembukaan. Contohnya ge, be, ka, yang dibangun buat Asian Games seribu sembilan ratus enam puluh dua.
+
+Beda sama Eropa. Di sana banyak stadion yang dibangun khusus buat sepak bola, jadi tribunnya bisa nempel ke pinggir lapangan.
+
+Sekarang kita juga punya. Je, i, es. Delapan puluh dua ribu kursi, stadion khusus sepak bola terbesar di Asia. Dan rancangan awalnya sempat pakai lintasan lari, sebelum akhirnya dibuang.
+
+Kalau kamu lebih suka yang mana? Share ke temen yang suka bola, dan follow buat cerita stadion berikutnya.

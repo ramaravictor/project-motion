@@ -1,0 +1,17 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: santai, menjelaskan, sedikit jenaka; naik di "ambruk!" dan judul bab.
+# 6 paragraf = 6 bab. Tiap paragraf harus muat di durasi babnya:
+#   bab 1: 18 dtk · bab 2: 17 · bab 3: 16 · bab 4: 15 · bab 5: 18 · bab 6: 20  (total 104 dtk)
+# Cara baca: "Marakana" = Maracanã. "kantilever" dibaca biasa.
+
+Kamu cat sebuah lapangan, taruh penonton di pinggirnya, jadi deh stadion. Masalahnya, cuma baris depan yang bisa lihat. Yang di belakang? Cuma lihat tengkuk orang. Solusinya, tiap baris naik satu anak tangga, jadi pandangan lewat atas kepala. Inilah tribun.
+
+Empat tribun lurus. Tapi sudutnya kosong melompong, dan yang duduk di pojok nontonnya dari samping. Jadi sambung semuanya jadi satu cincin, biar semua menghadap ke tengah. Namanya oval. Sekarang semua bisa lihat.
+
+Sampai hujan turun, dan semua basah kuyup. Ya udah, pasang atap di atas tiang. Aman, kering. Eh, tapi pandangan ketutup tiang, dan yang duduk di belakangnya rugi. Terus gimana?
+
+Copot tiang depannya, jadi atap cuma ditahan dari belakang, kayak rak dinding. Ini namanya kantilever. Biar semua tertutup, atapnya harus menjorok jauh. Lama-lama melendut, dan ambruk! Jadi, solusinya?
+
+Bayangin roda sepeda yang ditidurkan. Ada cincin baja di luar, kabel seperti jari-jari, dan cincin kabel di dalam. Yang luar ditekan, yang dalam ditarik, jadi saling mengimbangi. Hasilnya, atapnya menggantung. Inilah atap roda sepeda.
+
+Atapnya dari membran tembus cahaya, jadi cahaya masuk, hujan tidak. Dan tidak ada satu tiang pun di depan, karena atapnya tidak ditopang, tapi digantung. Begitulah atap Marakana. Dari lapangan kosong, jadi deh stadion.

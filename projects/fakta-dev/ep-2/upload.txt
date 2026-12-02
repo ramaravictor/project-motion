@@ -1,0 +1,25 @@
+FILE
+fakta-dev-ep2.mp4 (38,8 dtk, 1080x1920 → otomatis Shorts)
+
+JUDUL
+Kenapa error di kode namanya bug? 🐛
+
+DESKRIPSI
+Programmer nyebut error itu bug. Dan dulu, bug-nya beneran serangga.
+
+9 September 1947, komputer Harvard Mark II lagi dites. Operatornya nemu ngengat nyangkut di rilei nomor 70, panel F. Ngengatnya ditempel di buku log dengan catatan: "First actual case of bug being found." Plot twist-nya, kata bug udah dipakai buat gangguan mesin sejak zaman Edison.
+
+Sumber: Naval History and Heritage Command (foto NH 96566-KN); surat Thomas Edison ke Tivadar Puskás, 1878.
+
+Kirim ke temen yang lagi pusing benerin bug, dan follow buat fakta dev berikutnya.
+
+#faktadev #bug #programming #shorts
+
+TAG
+asal kata bug, sejarah bug komputer, harvard mark ii, debugging, fakta programming, fakta dev, sejarah komputer, edukasi teknologi
+
+PENGATURAN
+- Penonton: bukan untuk anak-anak
+- Konten sintetis: Tidak (ilustrasi animasi)
+- Kategori: Pendidikan
+- Bahasa: Indonesia

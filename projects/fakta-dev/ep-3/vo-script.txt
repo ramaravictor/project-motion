@@ -1,0 +1,18 @@
+# Fakta dev ep 3 — Bom waktu 2038
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav), sama dengan ep 1–2
+# Nada: Gen-Z Jakarta santai, sedikit tegang di paragraf 4
+# Perkiraan durasi: ± 42 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: angka & tahun ditulis seperti diucapkan; "di-update" = "di apdet"; "ABS" dieja "a be es"
+# Sumber fakta: ../sumber.md (Wikipedia, Year 2038 problem)
+
+Sembilan belas Januari dua ribu tiga puluh delapan, banyak komputer lama bakal ngira sekarang tahun sembilan belas nol satu.
+
+Soalnya komputer ngitung waktu pakai detik, mulai dari satu Januari sembilan belas tujuh puluh.
+
+Di sistem tiga puluh dua bit, angkanya mentok di dua miliar seratus empat puluh tujuh juta detik. Itu jatuh jam sepuluh lewat empat belas pagi, waktu Indonesia barat.
+
+Lewat sedetik aja, angkanya muter jadi minus, dan jamnya loncat ke Desember sembilan belas nol satu.
+
+Yang paling rawan itu perangkat yang jarang di apdet, kayak router, kamera I P, sampai rem a be es mobil. Sistem enam puluh empat bit baru penuh dua ratus sembilan puluh dua miliar tahun lagi.
+
+Kirim ke temen kamu yang masih pakai router lama, terus follow buat fakta dev berikutnya.

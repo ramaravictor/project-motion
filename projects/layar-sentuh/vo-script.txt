@@ -1,0 +1,17 @@
+# Layar sentuh — naskah VO (dipakai versi A, B, dan C)
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav)
+# Nada: Gen-Z Jakarta santai, penasaran, tidak terburu-buru
+# Perkiraan durasi: ± 32 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: "HP" ditulis "ha pe"; "nggak" dibaca biasa; tanpa singkatan lain
+
+Tap pakai pulpen, layar ha pe kamu cuek. Pakai jari, langsung nyala.
+
+Soalnya di bawah kaca ada kawat super tipis yang nyebar medan listrik.
+
+Badan kamu itu penghantar listrik. Pas jari nempel, sedikit muatan pindah ke jari, dan ha pe langsung tahu titiknya.
+
+Pulpen plastik sama sarung tangan rajut nggak ngantar listrik, jadi sama layar dianggap nggak ada.
+
+Kawatnya nyusun jaring baris dan kolom, makanya posisi jari kamu ketahuan persis.
+
+Kirim ke temen kamu yang penasaran, terus follow buat penjelasan seru lainnya.

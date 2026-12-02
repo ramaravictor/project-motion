@@ -1,0 +1,43 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.8 (bola kisah)
+# Nada: pelan, bercerita; berat di scene 6-7 (dualisme), bangkit di 8-10. Target ± 92 detik, 12 scene (dualisme diperluas jadi 4 scene atas permintaan user 30 Nov).
+# Gaya: seri persija-98 / pss-sleman (kartun bergaris hitam + rewind VHS 2026 -> 1927). Disetujui user 29 Nov 2026.
+# Cara baca: SIVB = "es i ve be"; PSMS = "pe es em es"; Pamoedji = "Pamuji"; Jacksen = "Jeksen"; angka ditulis seperti diucapkan.
+# Hook (diganti 1 Des 2026): hasil Derby Jatim Minggu 29 Nov 2026, Arema FC 1-0 Persebaya, gol sundulan Johan Ahmat Farizi menit 11 dari sepak pojok,
+#   Stadion Kapten I Wayan Dipta, pekan 11 Super League 2026/27 (web search 1 Des 2026: umpan pojok Marcos Vinícius; kemenangan liga pertama Arema atas Persebaya sejak 2019)
+#
+# Sumber (dicek 29 Nov 2026):
+#   - https://id.wikipedia.org/wiki/Persebaya_Surabaya : berdiri 18 Juni 1927 sebagai SIVB oleh M. Pamoedji; Persibaja 1938; Persebaya 1959;
+#     juara Perserikatan 1951, 1952, 1978, 1987/88; Liga Indonesia 1996/97 final 3-1 Bandung Raya (28 Juli 1997), Jacksen F Tiago 26 gol; juara 2004;
+#     dualisme 2010-2017, keanggotaan PSSI dibekukan; dipulihkan kongres PSSI 8 Januari 2017; juara Liga 2 2017 kalahkan PSMS Medan;
+#     GBT 46.806; Liga Super 2025-2026 peringkat 4; Piala Presiden 2026
+#   - Piala Presiden 2026: final Kamis 6 Agustus 2026 di Kapten I Wayan Dipta, 1-1 vs Persib, adu penalti 6-5 (web search 29 Nov: gol Sananta 20', Matricardi 24'; trofi Piala Presiden pertama Persebaya)
+#   - Dualisme (id.wikipedia, bagian Dualisme, dibaca 30 Nov): musim 2009/2010 dipaksa main ulang 3x vs Persik (Kediri, Yogyakarta, Palembang),
+#     menolak laga ulang ketiga, degradasi; ikut Liga Primer Indonesia sebagai Persebaya 1927; slot Divisi Utama dipakai Persikubar yang didaftarkan
+#     sebagai Persebaya; Bonek setia pada Persebaya 1927; 2015 Persebaya 1927 menang gugatan hak nama & logo; klub satunya -> Bonek FC -> Surabaya United -> Bhayangkara FC
+#   - Logo: https://id.wikipedia.org/wiki/Berkas:Persebaya_logo.svg
+#   - Jadwal derby: web search 29 Nov (Minggu 29 Nov 2026 15.30 WIB, Kapten I Wayan Dipta, Arema tuan rumah)
+#   - id.wikipedia dibaca langsung 29 Nov: semua 9 fakta cocok; ejaan di artikel "Jaksen F Tiago" / "Jacksen F. Tiago"
+
+Kemarin, Derby Jatim. Bajul Ijo kalah satu nol dari Arema, lewat sundulan Johan Farizi di menit sebelas. Tapi sebelum larut sedih, kita mundur dulu.
+
+Delapan belas Juni, seribu sembilan ratus dua puluh tujuh. Pamuji mendirikan es i ve be, klub untuk pemain pribumi Surabaya.
+
+Tahun tiga puluh delapan, namanya berganti jadi Persibaja. Lalu tahun lima puluh sembilan, jadi Persebaya.
+
+Di era Perserikatan, mereka juara empat kali. Seribu sembilan ratus lima puluh satu, lima puluh dua, tujuh puluh delapan, dan delapan puluh delapan.
+
+Tahun sembilan puluh tujuh, Persebaya juara Liga Indonesia. Bandung Raya ditekuk tiga satu, dan Jeksen Tiago jadi top skor dengan dua puluh enam gol. Tahun dua ribu empat, juara lagi.
+
+Tapi akhir musim dua ribu sepuluh, badai datang. Persebaya dipaksa main ulang tiga kali melawan Persik. Di laga ketiga mereka menolak, dan turun kasta.
+
+Manajemen lalu pindah ke liga tandingan, Liga Primer, dengan nama Persebaya seribu sembilan ratus dua puluh tujuh. Sementara slot di Divisi Utama dipakai klub lain, yang juga bernama Persebaya.
+
+Dualisme. Satu kota, dua Persebaya. Bonek tetap setia pada yang asli, meski keanggotaannya di PSSI dibekukan.
+
+Tahun dua ribu lima belas, Persebaya seribu sembilan ratus dua puluh tujuh menang gugatan hak nama dan logo. Klub satunya berganti nama, dan sekarang dikenal sebagai Bhayangkara FC.
+
+Delapan Januari dua ribu tujuh belas, Persebaya akhirnya diakui lagi. Mulai dari Liga dua, dan langsung juara setelah mengalahkan pe es em es di final.
+
+Sekarang, rumahnya Gelora Bung Tomo. Musim lalu peringkat empat, lalu juara Piala Presiden dua ribu dua puluh enam lewat adu penalti lawan Persib.
+
+Sembilan puluh sembilan tahun, dari es i ve be sampai hari ini. Ayo Bonek, dukung terus Bajul Ijo!

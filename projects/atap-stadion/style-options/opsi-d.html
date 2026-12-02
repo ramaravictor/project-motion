@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi D isometrik</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800;900&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#8FA3B8 0%,#B7C6D3 38%,#9CC27A 38.1%,#86B565 100%)}
+#stage.sun{background:linear-gradient(180deg,#5FB3E8 0%,#BFE4F7 38%,#9CC27A 38.1%,#86B565 100%)}
+svg.w{position:absolute;inset:0}
+.view{display:none}.view.on{display:block}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(20,28,40,.35);border:1.5px solid rgba(255,255,255,.35)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+/* judul bab: kapital tebal, outline putih */
+.chap{position:absolute;left:0;top:170px;width:870px;text-align:center;font:900 118px/.95 'Rubik',sans-serif;color:#1B2230;letter-spacing:-1px;
+  -webkit-text-stroke:14px #fff;paint-order:stroke fill;filter:drop-shadow(0 8px 0 rgba(0,0,0,.18))}
+/* caption per kata: putih, outline gelap */
+.cap{position:absolute;left:0;top:190px;width:870px;text-align:center;font:800 78px/1.05 'Rubik',sans-serif;color:#fff;
+  -webkit-text-stroke:10px #1B2230;paint-order:stroke fill}
+.cap em{font-style:normal;color:#FF8A1F}
+#rama{position:absolute;width:580px;height:580px;transform-origin:0 0}
+</style></head><body>
+<div id="stage">
+<!-- VIEW 1: isometrik, stadion oval di bawah hujan -->
+<svg class="w view" id="v1" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9DCE3"/><stop offset="1" stop-color="#A9AFBC"/></linearGradient>
+  </defs>
+  <!-- bayangan tanah -->
+  <ellipse cx="540" cy="1150" rx="470" ry="250" fill="#5E8F48" opacity=".55"/>
+  <!-- sisi luar tribun (ekstrusi) -->
+  <path d="M90 1060 A450 240 0 0 0 990 1060 L990 1000 A450 240 0 0 1 90 1000 Z" fill="#8C93A3"/>
+  <ellipse cx="540" cy="1000" rx="450" ry="240" fill="url(#st)"/>
+  <!-- baris tribun -->
+  <g fill="none" stroke="#9AA1B0" stroke-width="5">
+    <ellipse cx="540" cy="1012" rx="400" ry="212"/><ellipse cx="540" cy="1024" rx="350" ry="184"/><ellipse cx="540" cy="1036" rx="300" ry="156"/>
+  </g>
+  <!-- penonton (titik warna) -->
+  <g>
+    <circle cx="220" cy="930" r="11" fill="#E2231A"/><circle cx="300" cy="880" r="11" fill="#2F6FE0"/><circle cx="420" cy="845" r="11" fill="#FFD23F"/>
+    <circle cx="660" cy="845" r="11" fill="#2F6FE0"/><circle cx="780" cy="880" r="11" fill="#E2231A"/><circle cx="860" cy="930" r="11" fill="#FFD23F"/>
+    <circle cx="250" cy="1110" r="11" fill="#2F6FE0"/><circle cx="380" cy="1170" r="11" fill="#E2231A"/><circle cx="700" cy="1170" r="11" fill="#FFD23F"/><circle cx="830" cy="1110" r="11" fill="#2F6FE0"/>
+    <circle cx="260" cy="960" r="11" fill="#FFD23F"/><circle cx="820" cy="960" r="11" fill="#E2231A"/><circle cx="540" cy="1210" r="11" fill="#E2231A"/>
+  </g>
+  <!-- lapangan (rombus isometrik) -->
+  <g transform="matrix(0.866,0.5,-0.866,0.5,540,900)">
+    <rect x="-20" y="-20" width="240" height="160" fill="#4FA34A"/>
+    <g fill="none" stroke="#EAF6E4" stroke-width="3"><rect x="-10" y="-10" width="220" height="140"/><line x1="100" y1="-10" x2="100" y2="130"/><circle cx="100" cy="60" r="22"/></g>
+  </g>
+  <!-- pemain -->
+  <g fill="#E2231A"><rect x="500" y="1000" width="8" height="18"/><rect x="590" y="1030" width="8" height="18"/></g>
+  <g fill="#2F6FE0"><rect x="470" y="1060" width="8" height="18"/><rect x="620" y="980" width="8" height="18"/></g>
+  <!-- hujan -->
+  <g stroke="#E8EEF5" stroke-width="3" stroke-linecap="round" opacity=".7">
+    <line x1="140" y1="620" x2="128" y2="670"/><line x1="320" y1="700" x2="308" y2="750"/><line x1="520" y1="640" x2="508" y2="690"/><line x1="760" y1="690" x2="748" y2="740"/><line x1="940" y1="640" x2="928" y2="690"/>
+    <line x1="200" y1="1300" x2="188" y2="1350"/><line x1="460" y1="1360" x2="448" y2="1410"/><line x1="700" y1="1320" x2="688" y2="1370"/><line x1="900" y1="1380" x2="888" y2="1430"/>
+    <line x1="80" y1="1500" x2="68" y2="1550"/><line x1="600" y1="1560" x2="588" y2="1610"/><line x1="980" y1="1520" x2="968" y2="1570"/>
+  </g>
+</svg>
+<!-- VIEW 2: potongan samping, kantilever melendut -->
+<svg class="w view" id="v2" viewBox="0 0 1080 1920">
+  <rect y="1300" width="1080" height="620" fill="#7FAE5C"/>
+  <path d="M120 1300 V800 H200 V880 H280 V960 H360 V1040 H440 V1120 H520 V1200 H600 V1300 Z" fill="#C3C8D2" stroke="#8C93A3" stroke-width="6"/>
+  <g fill="#2B3445"><rect x="225" y="836" width="22" height="44" rx="8"/><rect x="305" y="916" width="22" height="44" rx="8"/><rect x="385" y="996" width="22" height="44" rx="8"/><rect x="465" y="1076" width="22" height="44" rx="8"/><rect x="545" y="1156" width="22" height="44" rx="8"/></g>
+  <g fill="#FFD23F"><circle cx="236" cy="826" r="13"/><circle cx="476" cy="1066" r="13"/></g>
+  <g fill="#E2231A"><circle cx="316" cy="906" r="13"/><circle cx="556" cy="1146" r="13"/></g>
+  <circle cx="396" cy="986" r="13" fill="#2F6FE0"/>
+  <rect x="100" y="640" width="44" height="660" fill="#6E7585"/>
+  <path d="M122 650 Q560 670 960 820 L954 852 Q560 712 122 690 Z" fill="#F2A33A" stroke="#B9741C" stroke-width="5"/>
+  <g stroke="#E2231A" stroke-width="7" stroke-linecap="round" fill="none"><path d="M160 652 l16 18 l-12 12 l16 14"/><path d="M210 656 l-8 18 l14 10"/></g>
+  <g fill="#E2231A"><path d="M760 520 h24 v80 h22 l-34 42 l-34 -42 h22 z"/><path d="M880 560 h24 v80 h22 l-34 42 l-34 -42 h22 z"/></g>
+  <g stroke="#E8EEF5" stroke-width="3" stroke-linecap="round" opacity=".7">
+    <line x1="700" y1="900" x2="688" y2="950"/><line x1="860" y1="980" x2="848" y2="1030"/><line x1="980" y1="920" x2="968" y2="970"/><line x1="760" y1="1140" x2="748" y2="1190"/><line x1="920" y1="1200" x2="908" y2="1250"/>
+  </g>
+</svg>
+<div id="safe">
+  <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+    <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+  <div class="chap view" id="t1">STADION<br>OVAL</div>
+  <div class="cap view" id="t2">melengkung, lalu <em>retak</em></div>
+</div>
+<div id="rama"><div id="rama-body"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  let rv = null;
+  try { rv = RamaVoxel.create(580); document.getElementById('rama-body').appendChild(rv.canvas); } catch (e) { console.error(e); }
+  const rama = document.getElementById('rama');
+  window.seekTo = sec => {
+    const v = sec >= 1 ? 2 : 1;
+    document.querySelectorAll('.view').forEach(el => el.classList.toggle('on', el.id === 'v' + v || el.id === 't' + v));
+    if (v === 1) { rama.style.left = '640px'; rama.style.top = '1300px'; rama.style.transform = 'scale(.66)'; }
+    else { rama.style.left = '650px'; rama.style.top = '1250px'; rama.style.transform = 'scale(.72)'; }
+    rv && rv.render(v === 1
+      ? { t: .6, vol: .3, viseme: 'v3', blink: false, pose: 'point', fromPose: 'point', k: 1, look: -.35 }
+      : { t: .6, vol: .8, viseme: 'v5', blink: false, pose: 'shocked', fromPose: 'shocked', k: 1, look: -.35 });
+  };
+  window.seekTo(Number(new URLSearchParams(location.search).get('t')) || 0);
+})();
+</script>
+</body></html>

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layar Sentuh A · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VERSI A — Makro sinematik (Sinematik gelap). Style brief: ../style-options/brief.md
+   Jari, pena, sarung tangan = ASET SEMENTARA (Canvas 2D), diganti aset Higgsfield setelah kredit tersedia. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#020308;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#05070F}
+#world{position:absolute;inset:0}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.cap{position:absolute;left:0;width:870px;font-family:'Schibsted Grotesk',sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.035em;color:#EEF6FF;text-shadow:0 4px 22px rgba(0,0,0,.65)}
+.cap .w{display:inline-block;white-space:nowrap}
+.cap .k{color:#46E6FF}
+.lab{position:absolute;left:0;top:0;font:500 34px 'IBM Plex Mono',monospace;color:#D4ECF7;white-space:nowrap;opacity:0;text-shadow:0 2px 10px rgba(0,0,0,.85)}
+#credit{position:absolute;left:0;top:1222px;font:500 30px 'IBM Plex Mono',monospace;color:rgba(205,222,235,.66);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"><canvas id="cv" width="1080" height="1920"></canvas></div>
+  <div id="safe">
+    <div id="copy"></div>
+    <div class="lab" id="l-kaca">kaca</div>
+    <div class="lab" id="l-medan">medan listrik</div>
+    <div class="lab" id="l-elek">kawat bening</div>
+    <div class="lab" id="l-muatan">muatan</div>
+    <div id="credit">Ilustrasi diperbesar</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="../kerangka/kerangka.js"></script>
+<script>
+(() => {
+  /* ===================== timing (estimasi Tahap 2, ±2,5 kata/dtk + jeda 0,4) ===================== */
+  const DURATION = 34.4;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 4.30,  text: 'Pulpen cuek, jari nyala',      rama: { pos: 'kiri', size: 320, pose: 'point', look: 1 } },
+    { id: 's02', t0: 4.30, t1: 9.13,  text: 'Kawat bening di bawah kaca',   rama: { pos: 'sembunyi' } },
+    { id: 's03', t0: 9.13, t1: 16.56, text: 'Badanmu ngantar listrik',      rama: { pos: 'sembunyi' } },
+    { id: 's04', t0: 16.56, t1: 23.09, text: 'Pulpen & sarung tangan cuek',  rama: { pos: 'kanan', size: 360, pose: 'shocked', look: -1 } },
+    { id: 's05', t0: 23.09, t1: 28.78, text: 'Jaring kawat tahu titiknya',   rama: { pos: 'kiri', size: 340, pose: 'point', look: 1 } },
+    { id: 's06', t0: 28.78, t1: 34.40, text: 'Kirim ke temen + follow',      rama: { pos: 'tengah', size: 520, pose: 'thumbs', look: 0 } },
+  ];
+  const [S1, S2, S3, S4, S5, S6] = SCENES.map(s => s.t0);
+  const SFX = [
+    { t: S1 + 1.5, file: 'sfx_tap.wav', vol: 0.15 }, { t: S1 + 3.0, file: 'sfx_twinkle.wav', vol: 0.14 },
+    { t: S2 + 0.1, file: 'sfx_whoosh.wav', vol: 0.15 }, { t: S3 + 1.4, file: 'sfx_tap.wav', vol: 0.15 },
+    { t: S4, file: 'sfx_whoosh.wav', vol: 0.15 }, { t: S4 + 2.2, file: 'sfx_bonk.wav', vol: 0.15 }, { t: S4 + 4.0, file: 'sfx_bonk.wav', vol: 0.15 },
+    { t: S5, file: 'sfx_whoosh.wav', vol: 0.15 }, { t: S5 + 2.3, file: 'sfx_success.wav', vol: 0.15 }, { t: S6 + 0.3, file: 'sfx_pop.wav', vol: 0.15 }];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.001,0.004,0.607,0.816,0.245,0.016,0.005,0.393,0.511,0.029,0.399,0.749,0.335,0.029,0.009,0.565,0.797,0.704,0.125,0.013,0.285,0.824,0.696,0.394,0.259,0.228,0.154,0.115,0.13,0.249,0.656,0.677,0.609,0.686,0.803,0.787,0.373,0.277,0.217,0.184,0.536,0.851,0.779,0.37,0.014,0.005,0.128,0.649,0.418,0.054,0.423,0.658,0.317,0.359,0.427,0.359,0.034,0.108,0.218,0.578,0.785,0.746,0.526,0.027,0.008,0.021,0.003,0.001,0,0,0,0,0,0,0.001,0.002,0.002,0.003,0.744,0.521,0.025,0.458,0.791,0.694,0.402,0.424,1,1,1,0.674,0.799,0.709,0.479,0.587,0.61,0.405,0.2,0.114,0.36,0.394,0.477,0.513,0.662,0.74,0.731,0.629,0.708,0.663,0.369,0.124,0.018,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.053,0.164,0.558,0.929,0.801,0.734,0.826,0.732,0.492,0.533,0.677,0.549,0.466,0.596,0.468,0.384,0.59,0.926,0.942,0.985,0.939,0.464,0.147,0.031,0.011,0.217,0.618,0.398,0.179,0.013,0.015,0.072,0.613,0.802,0.492,0.365,0.595,0.276,0.416,0.54,0.088,0.06,0.212,0.625,0.731,0.539,0.755,0.766,0.106,0.017,0.055,0.155,0.196,0.221,0.017,0.008,0.37,0.219,0.186,0.012,0.011,0.336,0.322,0.029,0.009,0.006,0.466,0.545,0.162,0.248,0.248,0.221,0.196,0.169,0.08,0.014,0.001,0,0.001,0.001,0,0.001,0.16,0.692,0.815,0.532,0.438,0.438,0.472,0.637,0.466,0.505,0.743,1,0.692,0.549,0.302,0.332,0.473,0.428,0.293,0.639,0.706,0.41,0.406,0.446,0.678,0.363,0.144,0.068,0.012,0.268,0.358,0.545,0.14,0.014,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.005,0.193,0.648,0.673,0.682,0.777,0.507,0.453,0.265,0.267,0.797,0.662,0.408,0.456,0.508,0.508,0.14,0.237,0.444,0.127,0.069,0.516,0.299,0.246,0.379,0.652,0.46,0.286,0.201,0.766,0.412,0.392,0.501,0.583,0.326,0.134,0.066,0.008,0.222,0.342,0.502,0.113,0.011,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.002,0.101,0.864,0.306,0.12,0.124,0.033,0.428,0.748,1,0.946,0.932,0.601,0.814,0.7,0.399,0.531,0.664,0.591,0.512,0.441,0.1,0.013,0.015,0.73,0.797,0.774,0.563,0.517,0.338,0.089,0.012,0.003,0.001,0.001,0.023,0.1,0.087,0.289,0.331,0.768,0.22,0.068,0.654,0.143,0.032,0.364,0.482,0.701,0.436,0.022,0.594,0.61,0.384,0.192,0.015,0.168,0.519,0.448,0.465,0.501,0.849,0.425,0.109,0.045,0.356,0.425,0.247,0.375,0.845,0.843,1,0.633,0.752,0.777,0.488,0.319,0.156,0.022,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.002,0.055,0.225,0.781,0.798,0.418,0.285,0.368,0.752,0.732,0.059,0.013,0.517,0.691,0.553,0.719,0.51,0.192,0.128,0.287,0.31,0.232,0.076,0.261,0.803,0.581,0.208,0.269,0.524,0.299,0.033,0.38,0.28,0.028,0.229,0.189,0.018,0.006,0.101,0.212,0.231,0.071,0.014,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.005,0.477,0.649,0.345,0.03,0.639,0.656,0.431,0.386,0.103,0.283,0.69,0.893,0.577,0.147,0.113,0.103,0.011,0.016,0.514,0.419,0.033,0.007,0.002,0.031,0.106,0.17,0.097,0.541,0.667,0.447,0.451,0.497,0.743,0.421,0.142,0.132,0.22,0.592,0.622,0.444,0.461,0.315,0.208,0.219,0.078,0.147,0.598,0.521,0.302,0.181,0.363,0.48,0.218,0.14,0.047,0.007,0.002,0.001,0,0,0,0.001,0.001,0.001,0.003,0.166,0.26,0.587,0.66,0.721,0.345,0.265,0.549,0.754,0.109,0.016,0.306,0.382,0.694,0.384,0.159,0.219,0.408,0.404,0.251,0.033,0.556,0.387,0.308,0.346,0.411,0.349,0.102,0.093,0.018,0.018,0.418,0.727,0.358,0.042,0.008,0.002,0.001,0,0,0,0,0,0,0,0.001,0.012,0.345,0.79,0.578,0.426,0.781,0.394,0.188,0.519,0.782,0.424,0.392,0.757,0.613,0.553,0.757,0.775,0.645,0.571,0.639,0.786,0.913,0.408,0.256,0.282,0.357,0.422,0.259,0.343,0.441,0.247,0.242,0.254,0.886,0.757,0.09,0.011,0.003,0.001,0.001,0.003,0.062,0.143,0.306,0.547,0.414,0.668,0.788,0.507,0.331,0.258,0.698,0.681,0.489,0.065,0.006,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.028,0.359,0.79,0.837,0.732,0.885,0.92,0.644,0.039,0.008,0.044,0.36,0.479,0.487,0.514,0.53,0.611,0.395,0.185,0.206,0.396,0.44,0.384,0.337,0.441,0.734,0.788,0.548,0.617,0.319,0.347,0.382,0.51,0.574,0.553,0.493,0.427,0.743,0.645,0.135,0.108,0.019,0.286,0.499,0.322,0.295,0.194,0.06,0.174,0.632,0.686,0.52,0.552,0.75,0.46,0.22,0.182,0.111,0.04,0.008,0.001,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.002,0.245,0.691,0.821,0.302,0.111,0.423,0.67,0.691,0.565,0.611,0.675,0.662,0.064,0.009,0.551,0.693,0.318,0.189,0.272,0.588,0.26,0.174,0.563,0.574,0.393,0.265,0.77,0.9,0.666,0.687,0.451,0.049,0.333,0.824,0.663,0.525,0.567,0.542,0.065,0.153,0.317,0.019,0.395,0.687,0.243,0.257,0.609,0.696,0.35,0.248,0.098,0.213,0.233,0.196,0.129,0.181,0.177,0.475,0.21,0.128,0.178,0.222,0.211,0.185,0.116,0.056,0.014,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.034,0.506,0.935,0.765,0.607,0.716,0.521,0.48,0.371,0.141,0.47,0.354,0.018,0.244,0.503,0.411,0.45,0.543,0.33,0.31,0.172,0.209,0.647,0.75,0.565,0.432,0.455,0.529,0.589,0.591,0.611,0.542,0.315,0.261,0.113,0.011,0.259,0.301,0.238,0.487,0.543,0.198,0.085,0.104,0.268,0.657,0.72,0.504,0.688,0.581,0.311,0.122,0.097,0.062,0.034,0.006,0.001,0,0,0,0,0,0,0,0.001,0.001,0.002,0.437,0.63,0.953,0.564,0.3,0.274,0.278,0.216,0.169,0.185,0.143,0.088,0.036,0.014,0.007,0.015,0.385,0.931,0.985,0.941,0.892,0.948,0.966,0.933,0.551,0.335,0.398,0.668,0.676,0.17,0.017,0.005,0.153,0.226,0.23,0.281,0.375,0.468,0.644,0.386,0.13,0.115,0.169,0.326,0.203,0.15,0.136,0.068,0.131,0.151,0.199,0.269,0.372,0.408,0.404,0.465,0.56,0.529,0.415,0.286,0.175,0.165,0.141,0.145,0.05,0.029,0.005,0.001,0,0,0,0]/*ENV*/;
+
+  /* ===================== dunia: penampang makro → HP → jaring kawat ===================== */
+  const W = 1080, H = 1920, c = document.getElementById('cv').getContext('2d');
+  const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const K = (t, a, b) => cl((t - a) / (b - a)), fr = x => x - Math.floor(x);
+  const GT = 1060, GB = 1170, EY = 1196, PY = 1268, FX = 700, PX = 330;
+  const CY = '#46E6FF';
+
+  function dust(t, a) {
+    for (let i = 0; i < 70; i++) {
+      const sx = (i * 137.5) % W, sp = 16 + (i * 29) % 22, y = H - ((i * 263) % 1900 + t * sp) % 1900;
+      const al = (.06 + ((i * 53) % 10) / 70) * a, r = 1.2 + (i % 4) * .7;
+      c.fillStyle = `rgba(150,205,255,${al.toFixed(3)})`; c.beginPath(); c.arc(sx + Math.sin(t * .7 + i) * 8, y, r, 0, 7); c.fill();
+    }
+  }
+  function bgMacro(t) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = '#05070F'; c.fillRect(0, 0, W, H);
+    const gx = 560 + 60 * Math.sin(t * .25), g = c.createRadialGradient(gx, 880, 40, gx, 880, 1100);
+    g.addColorStop(0, `rgba(38,70,128,${(.5 + .08 * Math.sin(t * .9)).toFixed(3)})`); g.addColorStop(.6, 'rgba(12,20,42,.35)'); g.addColorStop(1, 'rgba(5,7,15,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    dust(t, 1);
+  }
+  function bgNight(t) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#070A1C'); g.addColorStop(.55, '#101536'); g.addColorStop(1, '#1B1A42');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    const r = c.createRadialGradient(540 + 80 * Math.sin(t * .3), 1500, 20, 540, 1500, 900);
+    r.addColorStop(0, 'rgba(70,230,255,.16)'); r.addColorStop(1, 'rgba(70,230,255,0)');
+    c.fillStyle = r; c.fillRect(0, 0, W, H);
+  }
+  function snow(t, a) {
+    if (a <= 0) return;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    for (let i = 0; i < 90; i++) {
+      const sp = 50 + (i % 7) * 18, x = ((i * 97.3) % 1180) - 50 + Math.sin(t * .8 + i) * 18;
+      const y = ((i * 211) % 2000 + t * sp) % 2000 - 40, r = 2 + (i % 5) * 1.1;
+      c.fillStyle = `rgba(235,242,255,${((.25 + ((i * 37) % 10) / 16) * a).toFixed(3)})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+    }
+  }
+
+  function stack(t) {
+    let g = c.createLinearGradient(0, GB, 0, H + 600); g.addColorStop(0, '#0E1422'); g.addColorStop(1, '#04060B');
+    c.fillStyle = g; c.fillRect(-700, GB, 2500, 1500);
+    c.save(); c.globalCompositeOperation = 'lighter';
+    const hg = c.createRadialGradient(540, PY + 20, 10, 540, PY + 20, 900);
+    hg.addColorStop(0, 'rgba(90,140,255,.22)'); hg.addColorStop(1, 'rgba(90,140,255,0)');
+    c.fillStyle = hg; c.fillRect(-700, PY - 600, 2500, 1200);
+    const cols = ['#FF4B5C', '#3DFF8F', '#4B7BFF'];
+    for (let i = 0, x = -700; x < 1800; i++, x += 13) {
+      const a = .55 + .2 * Math.sin(t * 1.6 + i * .45); c.fillStyle = cols[((i % 3) + 3) % 3];
+      c.globalAlpha = a * .22; c.fillRect(x - 4, PY - 6, 16, 56);   // glow murah, tanpa shadowBlur
+      c.globalAlpha = a; c.fillRect(x, PY, 8, 44);
+    }
+    c.restore();
+    c.fillStyle = 'rgba(160,190,230,.06)'; for (let y = PY + 90; y < H + 600; y += 30) c.fillRect(-700, y, 2500, 2);
+    g = c.createLinearGradient(0, GT, 0, GB); g.addColorStop(0, 'rgba(150,200,255,.20)'); g.addColorStop(1, 'rgba(90,140,210,.06)');
+    c.fillStyle = g; c.fillRect(-700, GT, 2500, GB - GT);
+    c.fillStyle = 'rgba(230,245,255,.7)'; c.fillRect(-700, GT, 2500, 2.5);
+    c.fillStyle = 'rgba(230,245,255,.12)'; c.fillRect(-700, GB, 2500, 2);
+    for (let k = -6; k <= 14; k++) {
+      const x = 60 + 120 * k, e = c.createLinearGradient(0, EY - 9, 0, EY + 9);
+      e.addColorStop(0, '#BFE9F5'); e.addColorStop(1, '#5C8FA3');
+      c.fillStyle = e; c.beginPath(); c.roundRect(x - 26, EY - 9, 52, 18, 5); c.fill();
+    }
+  }
+
+  // tanda tangan gerak: garis medan putus-putus mengalir, menekuk ke jari, tidak peduli pena
+  function field(t, tipY, touch, flow, glow) {
+    c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+    // batas terlihat dalam koordinat dunia (dari transform kamera saat ini) → segmen di luar layar dilewati
+    const m = c.getTransform(), vx0 = -m.e / m.a - 140, vx1 = (W - m.e) / m.a + 140;
+    c.setLineDash([26, 14]); c.lineDashOffset = -t * 40;
+    for (let k = -6; k < 14; k++) {
+      const a = 60 + 120 * k, b = a + 120, mid = a + 60;
+      if (b < vx0 || a > vx1) continue;
+      for (const [h, al] of [[70, .9], [120, .6], [175, .38]]) {
+        const pull = Math.exp(-(((mid - FX) / 150) ** 2)) * touch;
+        const cx = lerp(mid, FX, pull * .8), cy = lerp(EY - 2 * h, tipY + 20, pull * (h / 175));
+        const A = Math.min(1, al * glow);
+        c.beginPath(); c.moveTo(a + 20, EY - 9); c.quadraticCurveTo(cx, cy, b - 20, EY - 9);
+        c.strokeStyle = `rgba(70,230,255,${(A * .18).toFixed(3)})`; c.lineWidth = 12; c.stroke();   // glow
+        c.strokeStyle = `rgba(70,230,255,${A.toFixed(3)})`; c.lineWidth = 3; c.stroke();
+      }
+    }
+    c.setLineDash([]);
+    if (flow > 0) {
+      c.fillStyle = '#E8FDFF';
+      for (let k = -6; k <= 14; k++) {
+        const E = 60 + 120 * k; if (Math.abs(E - FX) > 330) continue;
+        for (let j = 0; j < 3; j++) {
+          const u = fr(t * .9 + j / 3 + k * .17), mx = (E + FX) / 2, my = EY - 160, ty = tipY + 8;
+          const x = (1 - u) * (1 - u) * E + 2 * (1 - u) * u * mx + u * u * FX, y = (1 - u) * (1 - u) * (EY - 9) + 2 * (1 - u) * u * my + u * u * ty;
+          const fa = flow * Math.sin(Math.PI * u);
+          c.globalAlpha = fa * .25; c.beginPath(); c.arc(x, y, 14, 0, 7); c.fill();
+          c.globalAlpha = fa; c.beginPath(); c.arc(x, y, 6, 0, 7); c.fill();
+        }
+      }
+      c.globalAlpha = 1;
+    }
+    const rg = c.createRadialGradient(FX, tipY + 4, 0, FX, tipY + 4, 150);
+    rg.addColorStop(0, `rgba(190,250,255,${(.75 * touch).toFixed(3)})`); rg.addColorStop(.4, `rgba(70,230,255,${(.3 * touch).toFixed(3)})`); rg.addColorStop(1, 'rgba(70,230,255,0)');
+    c.shadowBlur = 0; c.fillStyle = rg; c.fillRect(FX - 160, tipY - 150, 320, 320);
+    c.restore();
+  }
+
+  function finger(tx, ty, bx, by, s) {
+    const w = 150, len = 1400;
+    c.save(); c.translate(tx, ty); c.rotate(Math.atan2(ty - by, tx - bx)); c.scale(s, s);
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 40; c.shadowOffsetY = 20;
+    const g = c.createLinearGradient(0, -w / 2, 0, w / 2);
+    g.addColorStop(0, '#7c4733'); g.addColorStop(.2, '#cf8d6b'); g.addColorStop(.5, '#f1c3a3'); g.addColorStop(.78, '#dca07f'); g.addColorStop(1, '#8e563e');
+    c.fillStyle = g; c.beginPath(); c.roundRect(-len, -w / 2, len, w, w / 2); c.fill();
+    c.shadowColor = 'transparent';
+    const ng = c.createLinearGradient(-110, 0, -20, 60); ng.addColorStop(0, '#f8dccf'); ng.addColorStop(1, '#e7ae9b');
+    c.fillStyle = ng; c.beginPath(); c.ellipse(-64, 24, 52, 30, 0, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(140,80,60,.45)'; c.lineWidth = 2; c.stroke();
+    c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(-72, 36, 30, 7, 0, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(120,70,50,.35)'; c.lineWidth = 2.5;
+    for (const x of [-340, -362, -384]) { c.beginPath(); c.arc(x, 0, 60, -1.1, 1.1); c.stroke(); }
+    c.strokeStyle = 'rgba(140,230,255,.35)'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(-len, -w / 2 + 3); c.lineTo(-w / 2, -w / 2 + 3); c.stroke();
+    c.restore();
+  }
+  function pen(tx, ty, bx, by, s) {
+    c.save(); c.translate(tx, ty); c.rotate(Math.atan2(ty - by, tx - bx)); c.scale(s, s);
+    c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 36; c.shadowOffsetY = 18;
+    const bg = c.createLinearGradient(0, -37, 0, 37);
+    bg.addColorStop(0, '#0c111c'); bg.addColorStop(.32, '#2a3750'); bg.addColorStop(.42, '#4a5c7e'); bg.addColorStop(.55, '#1f2a3e'); bg.addColorStop(1, '#090d15');
+    c.fillStyle = bg; c.fillRect(-1300, -37, 1180, 74);
+    c.shadowColor = 'transparent';
+    c.fillStyle = '#9aa3b2'; c.fillRect(-126, -38, 16, 76);
+    const gg = c.createLinearGradient(0, -37, 0, 37);
+    gg.addColorStop(0, '#4b5260'); gg.addColorStop(.38, '#e6ebf2'); gg.addColorStop(.6, '#a3acb9'); gg.addColorStop(1, '#3a404b');
+    c.fillStyle = gg; c.beginPath(); c.moveTo(-110, -36); c.lineTo(-14, -7); c.lineTo(-14, 7); c.lineTo(-110, 36); c.closePath(); c.fill();
+    c.fillStyle = '#d4d8df'; c.beginPath(); c.arc(-8, 0, 7, 0, 7); c.fill();
+    c.restore();
+  }
+  function knit(path, x0, y0, x1, y1, base) {
+    c.save(); path(); c.fillStyle = base; c.fill(); c.clip();
+    c.strokeStyle = 'rgba(25,27,33,.38)'; c.lineWidth = 3;
+    for (let x = x0; x < x1; x += 24) for (let y = y0; y < y1; y += 20) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + 8, y + 10); c.lineTo(x + 16, y); c.stroke(); }
+    c.restore();
+  }
+  function gloveFinger(tx, ty, bx, by, s) {
+    const w = 170, len = 1500;
+    c.save(); c.translate(tx, ty); c.rotate(Math.atan2(ty - by, tx - bx)); c.scale(s, s);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 40; c.shadowOffsetY = 20;
+    c.fillStyle = '#5E6470'; c.beginPath(); c.roundRect(-len, -w / 2, len, w, w / 2); c.fill(); c.restore();
+    const g = c.createLinearGradient(0, -w / 2, 0, w / 2);
+    g.addColorStop(0, '#3b3f49'); g.addColorStop(.3, '#767c89'); g.addColorStop(.55, '#8f95a2'); g.addColorStop(1, '#33363e');
+    knit(() => { c.beginPath(); c.roundRect(-len, -w / 2, len, w, w / 2); }, -len, -w / 2, 0, w / 2, g);
+    c.fillStyle = '#A9AFBB'; c.fillRect(-760, -w / 2 - 6, 120, w + 12);
+    c.strokeStyle = 'rgba(40,42,50,.5)'; c.lineWidth = 4;
+    for (let x = -752; x < -640; x += 14) { c.beginPath(); c.moveTo(x, -w / 2 - 6); c.lineTo(x, w / 2 + 6); c.stroke(); }
+    c.restore();
+  }
+
+  // ---------- kamera makro ----------
+  function camMacro(t) {
+    const br = .015 * Math.sin(t * .9);
+    if (t < S2) { const a = eio(K(t, S1 + .2, S1 + 1.4)), b = eio(K(t, S1 + 2.0, S1 + 3.0));
+      return { x: lerp(lerp(540, 430, a), 650, b), y: lerp(990, 1020, a), z: lerp(1.02, 1.16, a) + br }; }
+    if (t < S3) { const a = eio(K(t, S2 + .3, S2 + 1.6));
+      return { x: lerp(650, 560, a), y: lerp(1020, 1160, a), z: lerp(1.16, 1.55, a) + br }; }
+    const a = eio(K(t, S3, S3 + 1.2)), b = eio(K(t, S3 + 1.6, S3 + 3.2));
+    return { x: lerp(560, 690, a), y: lerp(1160, 1070, a), z: lerp(1.55, 1.25, a) + .12 * b + br };
+  }
+  function stMacro(t) {
+    let penY, tipY, flow = 0, glow = 1;
+    if (t < S2) { penY = lerp(GT - 420, GT - 3, eo(K(t, S1 + .4, S1 + 1.5))); tipY = lerp(GT - 480, GT - 6, eo(K(t, S1 + 2.0, S1 + 3.0))); }
+    else if (t < S3) { const u = eio(K(t, S2, S2 + .7)); penY = lerp(GT - 3, GT - 1100, u); tipY = lerp(GT - 6, GT - 1100, u);
+      glow = 1 + .7 * Math.sin(Math.PI * K(t, S2 + 2.4, S2 + 3.6)); }
+    else { penY = GT - 1100; tipY = lerp(GT - 700, GT - 6, eo(K(t, S3 + .4, S3 + 1.4))); flow = K(t, S3 + 1.6, S3 + 2.2); }
+    return { penY, tipY, touch: cl((tipY - (GT - 66)) / 60), flow, glow };
+  }
+  function macro(t, cam, st) {
+    const sx = cam.sx ?? 540, sy = cam.sy ?? 960;
+    c.setTransform(cam.z, 0, 0, cam.z, sx - cam.x * cam.z, sy - cam.y * cam.z);
+    stack(t); field(t, st.tipY, st.touch, st.flow, st.glow);
+    if (st.penY > GT - 1090) pen(PX, st.penY, PX - 560, st.penY - 760, 1);
+    if (st.tipY > GT - 1090) finger(FX, st.tipY, FX + 620, st.tipY - 900, 1);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  // ---------- label dunia (di luar rig, mengikuti titik jangkar) ----------
+  const LAB = ['l-kaca', 'l-medan', 'l-elek', 'l-muatan'].map(id => document.getElementById(id));
+  function placeLab(el, cx, cy, op) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x = Math.max(0, Math.min(870 - w, cx - 80 - w / 2)), y = Math.max(0, Math.min(1290 - h, cy - 180 - h / 2));
+    el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; el.style.opacity = op.toFixed(3);
+    return [x + 80 + w / 2, y + 180 + h / 2, h];
+  }
+  function labels(t, cam, st) {
+    if (!cam) { LAB.forEach(el => { el.style.opacity = '0'; el.style.transform = 'translate(0px,0px)'; }); return; }
+    const P = (x, y) => [540 + (x - cam.x) * cam.z, 960 + (y - cam.y) * cam.z];
+    const L = [
+      [P(520, GT), [0, -100], K(t, S1 + 1.0, S1 + 1.4) * (1 - K(t, S3 - .2, S3 + .2))],
+      [P(480, EY - 78), [-190, -150], K(t, S2 + 2.4, S2 + 2.8) * (1 - K(t, S3 + .6, S3 + 1))],
+      [P(600, EY + 6), [60, 190], K(t, S2 + 1.4, S2 + 1.8) * (1 - K(t, S3 + .6, S3 + 1))],
+      [P(FX, st.tipY + 6), [-260, -210], K(t, S3 + 2.2, S3 + 2.6)],
+    ];
+    L.forEach(([a, off, op], i) => {
+      const [lx, ly, lh] = placeLab(LAB[i], a[0] + off[0], a[1] + off[1], op);
+      if (op < .01) return;
+      const y0 = a[1] > ly ? ly + lh / 2 + 8 : ly - lh / 2 - 8;
+      c.save(); c.globalAlpha = op; c.strokeStyle = 'rgba(212,236,247,.75)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(lx, y0); c.lineTo(a[0], a[1]); c.stroke();
+      c.fillStyle = '#D4ECF7'; c.beginPath(); c.arc(a[0], a[1], 6, 0, 7); c.fill(); c.restore();
+    });
+  }
+
+  // ---------- HP di tangan bersarung ----------
+  const PH = { x: 280, y: 540, w: 520, h: 1040 }, SC = { x: 296, y: 556, w: 488, h: 1008 };
+  const TP = { x: 610, y: 1130 }, TQ = { x: 420, y: 1260 }, TF = { x: 604, y: 1000 }, GD = 72;
+  function macroTipEnd() { const cm = camMacro(S4 - .001), st = stMacro(S4 - .001);
+    return [540 + (FX - cm.x) * cm.z, 960 + (st.tipY - cm.y) * cm.z]; }
+  function camPhone(t) {
+    if (t < S4 + 1.1) { const e = eio(K(t, S4, S4 + 1.1)), m = macroTipEnd();
+      return { px: TP.x, py: TP.y, sx: lerp(m[0], TP.x, e), sy: lerp(m[1], TP.y, e), z: lerp(5.5, 1, e), e }; }
+    if (t < S5) { const bump = .05 * Math.sin(Math.PI * K(t, S4 + 1.8, S4 + 2.8)) + .06 * Math.sin(Math.PI * K(t, S4 + 3.6, S4 + 4.8));
+      return { px: TP.x, py: TP.y, sx: TP.x, sy: TP.y, z: 1 + bump }; }
+    const z = lerp(1, 1.75, eio(K(t, S5, S5 + 1.1))) + .12 * eio(K(t, S6, S6 + 2.5));
+    return { px: 540, py: 1000, sx: 540, sy: 1000, z };
+  }
+  function wallpaper(t) {
+    const g = c.createLinearGradient(0, SC.y, 0, SC.y + SC.h);
+    g.addColorStop(0, '#0B1F3D'); g.addColorStop(.6, '#17405F'); g.addColorStop(1, '#3E6A84');
+    c.fillStyle = g; c.fillRect(SC.x, SC.y, SC.w, SC.h);
+    for (let i = 0; i < 26; i++) { const x = SC.x + (i * 73) % SC.w, y = SC.y + 120 + (i * 131) % 520;
+      c.fillStyle = `rgba(255,255,255,${(.25 + .25 * Math.sin(t * 2 + i)).toFixed(3)})`; c.fillRect(x, y, 3, 3); }
+    c.fillStyle = 'rgba(220,235,250,.85)';
+    c.beginPath(); c.moveTo(SC.x, SC.y + 880); c.quadraticCurveTo(SC.x + 160, SC.y + 760, SC.x + 300, SC.y + 850); c.quadraticCurveTo(SC.x + 420, SC.y + 790, SC.x + SC.w, SC.y + 830);
+    c.lineTo(SC.x + SC.w, SC.y + SC.h); c.lineTo(SC.x, SC.y + SC.h); c.fill();
+  }
+  function lockUI() {
+    c.fillStyle = 'rgba(255,255,255,.85)'; c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    c.font = '600 32px "Schibsted Grotesk"'; c.fillText('Minggu, 22 November', 540, 680);
+    c.font = '600 168px "Schibsted Grotesk"'; c.fillText('06.15', 540, 840);
+    for (const x of [380, 700]) { c.fillStyle = 'rgba(255,255,255,.18)'; c.beginPath(); c.arc(x, 1470, 40, 0, 7); c.fill(); }
+  }
+  function grid(t, g, lit, wave) {
+    const du = TF.x - TF.y, dv = TF.x + TF.y, x1 = SC.x - 60, x2 = SC.x + SC.w + 60, L = (x2 - x1) * 1.42;
+    c.save(); c.lineCap = 'round';
+    for (let k = -22; k <= 22; k++) for (const dir of [0, 1]) {
+      const dist = Math.abs(k) * GD / 1.414;
+      const wv = wave > 0 ? Math.max(0, Math.cos(dist / 110 - (t - S6) * 4)) * wave : 0;
+      const on = k === 0 ? lit : 0;
+      c.strokeStyle = `rgba(${on > .5 ? '200,250,255' : '70,230,255'},${(.2 + .5 * wv + .8 * on).toFixed(3)})`;
+      c.lineWidth = 3 + 4 * on; c.shadowColor = CY; c.shadowBlur = 8 + 20 * (on + wv);
+      c.setLineDash([L * g, L]);
+      c.beginPath();
+      if (dir === 0) { const u = du + k * GD; c.moveTo(x1, x1 - u); c.lineTo(x2, x2 - u); }
+      else { const v = dv + k * GD; c.moveTo(x1, v - x1); c.lineTo(x2, v - x2); }
+      c.stroke();
+    }
+    c.restore();
+    if (lit > 0) { c.save(); c.strokeStyle = `rgba(232,253,255,${lit.toFixed(3)})`; c.lineWidth = 5; c.shadowColor = CY; c.shadowBlur = 24;
+      c.beginPath(); c.arc(TF.x, TF.y, 26 + 10 * Math.sin(t * 5), 0, 7); c.stroke(); c.restore(); }
+  }
+  function holdHand() {
+    const base = c.createLinearGradient(200, 1300, 560, 1900); base.addColorStop(0, '#7A808C'); base.addColorStop(1, '#3A3E47');
+    knit(() => { c.beginPath(); c.ellipse(360, 1720, 280, 320, -.3, 0, 7); }, 60, 1380, 700, 2060, base);
+    knit(() => { c.beginPath(); c.roundRect(214, 1240, 104, 360, 52); }, 200, 1230, 330, 1610, base);
+  }
+  function fail(t, p, ta) {
+    const f = K(t, ta, ta + .8); if (f <= 0 || f >= 1) return;
+    c.save(); c.strokeStyle = `rgba(255,130,130,${(.9 * (1 - f)).toFixed(3)})`; c.lineWidth = 4;
+    c.beginPath(); c.arc(p.x, p.y, 26 + 70 * f, 0, 7); c.stroke();
+    c.lineWidth = 7; c.beginPath(); c.moveTo(p.x + 46, p.y - 92); c.lineTo(p.x + 86, p.y - 52); c.moveTo(p.x + 86, p.y - 92); c.lineTo(p.x + 46, p.y - 52); c.stroke();
+    c.restore();
+  }
+  function phoneScene(t, cam) {
+    c.setTransform(cam.z, 0, 0, cam.z, cam.sx - cam.px * cam.z, cam.sy - cam.py * cam.z);
+    c.save(); c.shadowColor = 'rgba(0,0,0,.6)'; c.shadowBlur = 60; c.shadowOffsetY = 30;
+    const bg = c.createLinearGradient(PH.x, 0, PH.x + PH.w, 0); bg.addColorStop(0, '#2A2F3A'); bg.addColorStop(.5, '#8B93A3'); bg.addColorStop(1, '#3A404D');
+    c.fillStyle = bg; c.beginPath(); c.roundRect(PH.x, PH.y, PH.w, PH.h, 74); c.fill(); c.restore();
+    c.fillStyle = '#07090D'; c.beginPath(); c.roundRect(PH.x + 8, PH.y + 8, PH.w - 16, PH.h - 16, 66); c.fill();
+    c.save(); c.beginPath(); c.roundRect(SC.x, SC.y, SC.w, SC.h, 58); c.clip();
+    wallpaper(t);
+    const lock = 1 - K(t, S5 + .4, S5 + 1.0);
+    if (lock > 0) { c.globalAlpha = lock; lockUI(); c.globalAlpha = 1; }
+    if (t >= S5) { c.fillStyle = `rgba(2,6,14,${(.84 * K(t, S5 + .3, S5 + 1.0)).toFixed(3)})`; c.fillRect(SC.x, SC.y, SC.w, SC.h);
+      grid(t, K(t, S5 + .8, S5 + 1.8), eo(K(t, S5 + 2.3, S5 + 2.8)), K(t, S6 + .3, S6 + 1)); }
+    c.fillStyle = '#000'; c.beginPath(); c.roundRect(480, 576, 120, 36, 18); c.fill();
+    c.restore();
+    holdHand();
+    if (t < S5) { const d = eo(K(t, S4 + 1.4, S4 + 2.2)), u = eio(K(t, S4 + 2.8, S4 + 3.4)), y = lerp(TQ.y - 600, TQ.y, d) - 700 * u;
+      pen(TQ.x, y, TQ.x - 420, y - 620, .55); }
+    if (t < S5 + .7) { const d = eo(K(t, S4 + 3.1, S4 + 4.0)), b = Math.sin(Math.PI * K(t, S4 + 4.5, S4 + 4.95)), u = eio(K(t, S5, S5 + .6));
+      const y = lerp(TP.y - 700, TP.y, d) - 40 * b - 900 * u; gloveFinger(TP.x, y, TP.x + 520, y - 760, .6); }
+    if (t >= S5 + 1.4) { const d = eo(K(t, S5 + 1.5, S5 + 2.3)), u = eio(K(t, S6 + .2, S6 + .9)), y = lerp(TF.y - 700, TF.y, d) - 900 * u;
+      finger(TF.x, y, TF.x + 560, y - 800, .5); }
+    fail(t, TQ, S4 + 2.2); fail(t, TP, S4 + 4.0); fail(t, TP, S4 + 4.95);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  }
+  // transisi s3 → s4: lensa makro menutup ke titik sentuh sementara kamera mundur ke HP
+  function pullback(t, cam) {
+    const e = cam.e, cm = camMacro(S4 - .001), st = stMacro(S4 - .001);
+    const R = lerp(1500, 40, e), a = 1 - cl((e - .55) / .45);
+    if (a <= 0) return;
+    c.save(); c.globalAlpha = a; c.beginPath(); c.arc(cam.sx, cam.sy, R, 0, 7); c.save(); c.clip();
+    bgMacro(t); c.globalAlpha = a;
+    macro(t, { x: FX, y: st.tipY, z: cm.z * cam.z / 5.5, sx: cam.sx, sy: cam.sy }, st);
+    c.restore();
+    c.strokeStyle = 'rgba(70,230,255,.85)'; c.lineWidth = 4; c.beginPath(); c.arc(cam.sx, cam.sy, R, 0, 7); c.stroke();
+    c.restore();
+  }
+
+  const credit = document.getElementById('credit');
+  function world(t) {
+    // reset penuh state kanvas tiap frame supaya hasil tidak bergantung riwayat seek
+    if (c.reset) c.reset(); else { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.setLineDash([]); c.lineDashOffset = 0; c.shadowBlur = 0; c.shadowColor = 'transparent'; }
+    if (t < S4) { bgMacro(t); const cam = camMacro(t), st = stMacro(t); macro(t, cam, st); labels(t, cam, st); }
+    else {
+      bgNight(t); const cam = camPhone(t); phoneScene(t, cam); snow(t, 1 - K(t, S5, S5 + 1)); labels(t, null, null);
+      if (t < S4 + 1.1) pullback(t, cam);
+      if (t >= S5 && t < S6) { const g = c.createLinearGradient(0, 1120, 0, 1500); g.addColorStop(0, 'rgba(3,6,14,0)'); g.addColorStop(.3, 'rgba(3,6,14,.78)'); g.addColorStop(1, 'rgba(3,6,14,.78)');
+        c.fillStyle = g; c.globalAlpha = K(t, S5 + .8, S5 + 1.2) * (1 - K(t, S6 - .4, S6)); c.fillRect(0, 1120, W, 380); c.globalAlpha = 1; }
+    }
+    credit.style.opacity = (t < S4 ? K(t, .3, .8) * (1 - K(t, S4 - .4, S4)) : 0).toFixed(3);
+  }
+
+  function build({ tl, caption, say }) {
+    const C = [
+      ['Pulpen? *cuek* / Jari? *nyala*', { top: '150px', fontSize: '104px', textAlign: 'left' }, S1, S2, { times: [.3, 1.6, 2.2, 3.0], dy: 70 }],
+      ['Ada kawat *bening* / di bawah kaca', { top: '210px', fontSize: '84px', textAlign: 'right' }, S2 + .5, S3, { dx: 90, dy: 0 }],
+      ['Badanmu / *ngantar* listrik', { top: '140px', fontSize: '100px', textAlign: 'left' }, S3 + .4, S4, { dy: -60 }],
+      ['Pulpen & sarung tangan / *dianggap* *nggak* *ada*', { top: '150px', fontSize: '74px', textAlign: 'center' }, S4 + 1.2, S5, { dy: 60 }],
+      ['Jaringnya tahu / titik *persis*', { top: '990px', fontSize: '90px', textAlign: 'left' }, S5 + 1.0, S6, { dx: -80, dy: 0 }],
+      ['Kirim ke temen / yang *penasaran*', { top: '200px', fontSize: '108px', textAlign: 'center' }, S6 + .4, null, { dy: 80 }],
+    ];
+    C.forEach(([txt, css, t0, t1, o]) => say(tl, caption(txt, css), t0, t1, o));
+  }
+
+  Kerangka.start({ DURATION, SCENES, SFX, AUDIO_ENV, build, world });
+})();
+</script>
+</body>
+</html>

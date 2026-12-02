@@ -1,0 +1,20 @@
+# Suara: OmniVoice, clone suara Bagas
+# Nada: bercerita, sedikit getir; hook cepat dan tegas, entri lain tenang
+# Perkiraan durasi: ± 53 detik · 7 scene (satu paragraf per scene) · --gap 0.6 --speed 1.1
+# Cara baca: "ef si" untuk FC (ditulis langsung; "ef cé" dari kamus terbaca "FCE" dengan suara Bagas), "pe es i es" untuk PSIS,
+#   tahun ditulis seperti diucapkan, "Liga Nusantara" dan "Liga empat" dibaca biasa
+# Sumber fakta: Wikipedia (List of Indonesian football champions, 2026–27 Super League, artikel tiap klub), diakses 24 Nov 2026
+
+Lima klub ini pernah juara liga Indonesia. Sekarang, nggak satu pun main di kasta tertinggi.
+
+Nomor lima, Semen Padang. Juara Liga Primer musim dua ribu sebelas, dua ribu dua belas. Sekarang, mereka turun ke kasta kedua.
+
+Nomor empat, pe es i es Semarang. Juara liga musim sembilan delapan, sembilan sembilan. Tahun dua ribu dua puluh lima, mereka turun kasta.
+
+Nomor tiga, Bandung Raya. Juara musim sembilan lima, sembilan enam. Setahun kemudian, klubnya bubar.
+
+Nomor dua, Persipura. Empat kali juara liga. Tapi tahun dua ribu dua puluh dua, mereka turun, setelah dua puluh sembilan tahun di kasta tertinggi.
+
+Nomor satu, Sriwijaya ef si. Satu-satunya klub yang juara liga dan piala di musim yang sama. Sekarang, mereka mundur dari Liga Nusantara. Musim depan, Liga empat.
+
+Persipura atau Sriwijaya, mana yang paling bikin nyesek? Tulis di komentar.

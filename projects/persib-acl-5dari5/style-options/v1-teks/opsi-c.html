@@ -1,0 +1,35 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi C · Lampu GBLA</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Instrument+Sans:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF C — "Lampu GBLA" · Poster color-block × Retro/analog
+   palet: biru Persib #0D2D8B, biru tua #06154A (turunan: langit malam stadion), cyan lampu #7FE3FF, putih #FFFFFF, kuning papan #FFC93C
+   font: Dela Gothic One (angka papan) + Instrument Sans 500/700 (kalimat)
+   gerak latar §7c #5 sapuan lampu sorot stadion sekali per segmen + halftone titik yang bernapas (#8)
+   permukaan §7d d spotlight + tint + halftone · render §7e flat + titik halftone
+   tanda tangan gerak: angka papan skor berganti seperti flip-board, per digit
+   transisi: lampu stadion menyala satu per satu dari kiri lalu flash putih menutup lensa
+   momen istimewa: papan klasemen flip dan baris Persib naik ke puncak, "15" menyala */
+*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden}#stage{position:absolute;inset:0;overflow:hidden}#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}#rsr-logo{height:85px}.handle{display:flex;flex-direction:column;gap:6px;font:700 22px "JetBrains Mono",monospace;padding:10px 18px 10px 12px;border-radius:18px;white-space:nowrap}.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px "Plus Jakarta Sans",sans-serif}#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4}.grain{position:absolute;inset:-60px;filter:url(#grain);pointer-events:none}
+#stage{background:radial-gradient(70% 50% at 50% 0%,#2E5BD8,#0D2D8B 45%,#06154A 100%)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(127,227,255,.22) 3px,transparent 3.5px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,transparent 30%,#000 75%)}
+.beam{position:absolute;top:-200px;width:300px;height:1700px;background:linear-gradient(180deg,rgba(127,227,255,.35),transparent 80%);transform-origin:50% 0;filter:blur(10px)}
+.board{position:absolute;left:0;top:430px;width:870px;background:#06154A;border:6px solid #7FE3FF;box-shadow:0 0 0 6px #06154A}
+.row{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:3px solid rgba(127,227,255,.25);font:700 40px 'Instrument Sans',sans-serif;color:#fff}
+.row b{font:400 64px 'Dela Gothic One',sans-serif;color:#fff;background:#0D2D8B;padding:2px 16px}
+.row.top{background:#FFC93C;color:#06154A}.row.top b{background:#06154A;color:#FFC93C}
+.handle{color:#fff;background:rgba(6,21,74,.55);border:1.5px solid rgba(127,227,255,.35)}
+.big{position:absolute;left:0;top:150px;width:870px;font:700 82px/1.04 'Instrument Sans',sans-serif;color:#fff;letter-spacing:-.03em}
+.lbl{position:absolute;right:0;top:980px;font:400 40px 'Dela Gothic One',sans-serif;color:#06154A;background:#7FE3FF;padding:8px 22px;white-space:nowrap}
+</style></head><body><div id="stage"><div class="dots"></div>
+<div class="beam" style="left:60px;transform:rotate(-18deg)"></div><div class="beam" style="left:760px;transform:rotate(16deg)"></div>
+<div class="grain" style="opacity:.16;mix-blend-mode:overlay"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="big">Lima belas poin. Sudah pasti juara grup</div>
+<div class="board"><div class="row top">1 · Persib<b>15</b></div><div class="row">2 · FC Seoul<b>6</b></div><div class="row">3 · Melbourne Victory<b>5</b></div><div class="row">4 · Thể Công–Viettel<b>2</b></div></div>
+<div class="lbl">masih sisa 1 laga</div></div>
+<div id="rama" style="left:-20px;top:1380px;transform:scale(.6)"></div></div>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'shocked',fromPose:'shocked',k:1,look:.5});</script></body></html>

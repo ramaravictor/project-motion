@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi A · Daun Emas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* STYLE BRIEF A — "Daun emas" · Mewah gelap × Sketsa vintage
+   palet: hijau tembakau gelap #0E2A1C (turunan hijau PSMS), emas daun #C9A24A (turunan bunga tembakau kering), krem tinta #EFE6CF
+   font: Cormorant Garamond 500/600 + Cinzel 600 (label tahun/nama)
+   gerak latar §7c #7 debu emas naik pelan · permukaan §7d d+f spotlight + grain
+   render objek §7e: garis ukiran emas (etsa) · tanda tangan: garis ukiran menggambar dirinya
+   transisi: kamera menyelam ke urat daun → adegan berikutnya · momen istimewa: 6 daun tumbuh membentuk lambang */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#06110B}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(60% 45% at 50% 42%,#1B4630 0%,#0E2A1C 45%,#06110B 100%)}
+.grain{position:absolute;inset:-60px;filter:url(#grain);opacity:.18;mix-blend-mode:overlay}
+.dust i{position:absolute;width:6px;height:6px;border-radius:50%;background:#C9A24A;filter:blur(1px)}
+#emblem{position:absolute;left:540px;top:820px}
+#emblem svg{position:absolute;left:-420px;top:-420px;width:840px;height:840px;overflow:visible}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#EFE6CF;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(239,230,207,.07);border:1.5px solid rgba(201,162,74,.35);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:0;top:150px;width:870px;font:500 132px/1 'Cormorant Garamond',serif;color:#EFE6CF;letter-spacing:-.01em}
+.big em{color:#E3C477;font-style:italic}
+.lbl{position:absolute;left:0;top:1120px;width:870px;text-align:center;font:600 40px 'Cinzel',serif;letter-spacing:.18em;color:#C9A24A}
+#rama{position:absolute;left:-40px;top:1460px;width:580px;height:580px;transform-origin:0 0;transform:scale(.66)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+<defs><g id="leaf"><path d="M0,0 C70,-70 74,-230 0,-330 C-74,-230 -70,-70 0,0 Z" fill="rgba(201,162,74,.08)" stroke="#C9A24A" stroke-width="4"/>
+<path d="M0,-8 L0,-318" stroke="#E3C477" stroke-width="3"/>
+<g stroke="#C9A24A" stroke-width="2" opacity=".8"><path d="M0,-60 Q30,-80 46,-110"/><path d="M0,-60 Q-30,-80 -46,-110"/><path d="M0,-120 Q30,-140 50,-170"/><path d="M0,-120 Q-30,-140 -50,-170"/><path d="M0,-180 Q26,-200 42,-228"/><path d="M0,-180 Q-26,-200 -42,-228"/><path d="M0,-240 Q18,-256 26,-276"/><path d="M0,-240 Q-18,-256 -26,-276"/></g></g></defs></svg>
+<div id="stage">
+  <div class="dust" id="dust"></div>
+  <div id="emblem"><svg viewBox="-420 -420 840 840">
+    <circle r="392" fill="none" stroke="#C9A24A" stroke-width="2" opacity=".5"/><circle r="378" fill="none" stroke="#C9A24A" stroke-width="1" stroke-dasharray="4 10" opacity=".6"/>
+    <g id="leaves"></g><circle r="34" fill="#0E2A1C" stroke="#E3C477" stroke-width="4"/><circle r="12" fill="#E3C477"/>
+  </svg></div>
+  <div class="grain"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Enam daun,<br><em>enam klub</em></div>
+    <div class="lbl">Tembakau Deli · 1950</div>
+  </div>
+  <div id="rama"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const L=document.getElementById('leaves');
+for(let i=0;i<6;i++){const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#leaf');u.setAttribute('transform',`rotate(${i*60}) translate(0,-40)`);L.appendChild(u);}
+const D=document.getElementById('dust');
+for(let i=0;i<34;i++){const e=document.createElement('i');e.style.left=((i*263)%1080)+'px';e.style.top=((i*571)%1920)+'px';e.style.opacity=(.12+((i*7)%10)/40).toFixed(2);D.appendChild(e);}
+const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);
+rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'point',fromPose:'point',k:1,look:.6});
+</script></body></html>

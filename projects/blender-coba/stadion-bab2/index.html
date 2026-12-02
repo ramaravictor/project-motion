@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stadion Bab 2</title>
+<style>
+  html, body { margin: 0; background: #0d0f14; overflow: hidden; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 0 0; background: #7cc4f0; }
+  #sky { position: absolute; inset: 0; }
+  #sun { position: absolute; left: 0; top: 0; width: 300px; height: 300px; border-radius: 50%;
+         background: radial-gradient(circle, #fffbe0 0 22%, #ffd23f 38%, rgba(255,210,63,0.35) 52%, rgba(255,210,63,0) 70%); }
+  .cloud { position: absolute; left: 0; top: 0; height: 90px; border-radius: 60px; background: #fff; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; background: #fff; border-radius: 50%; }
+  .cloud::before { width: 46%; height: 150%; left: 14%; top: -62%; }
+  .cloud::after  { width: 34%; height: 120%; left: 50%; top: -42%; }
+  #punch { position: absolute; inset: 0; transform-origin: 540px 900px; }
+  #world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #ov { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  .cap { position: absolute; left: 80px; width: 870px; top: 1250px; text-align: center;
+         font: 900 66px/1.18 "Arial Black", "Arial", sans-serif; color: #fff;
+         -webkit-text-stroke: 12px #000; paint-order: stroke fill; }
+  .cap span { visibility: hidden; display: inline-block; margin: 0 0.12em; }
+  .cap .warn { color: #ffb21a; }
+  .cap .good { color: #5dff7a; }
+  #title { position: absolute; left: 80px; width: 870px; top: 560px; text-align: center;
+           font: 900 250px/1 "Arial Black", "Arial", sans-serif; color: #ffc70d;
+           -webkit-text-stroke: 22px #000; paint-order: stroke fill; transform: scale(0); }
+  #ctl { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 8px; align-items: center;
+         font: 13px system-ui; color: #ddd; }
+  #ctl input { width: 320px; }
+  .render #ctl { display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="sky">
+    <div id="sun"></div>
+    <div class="cloud" id="c0" style="width:260px"></div>
+    <div class="cloud" id="c1" style="width:200px"></div>
+    <div class="cloud" id="c2" style="width:320px"></div>
+  </div>
+  <div id="punch">
+    <img id="world" alt="">
+    <svg id="ov" viewBox="0 0 1080 1920"></svg>
+  </div>
+  <div id="flash"></div>
+  <div class="cap" id="cap1"><span>empat</span><span>tribun</span><span>lurus</span></div>
+  <div class="cap" id="cap2"><span>sudutnya</span><span class="warn">kosong</span><span class="warn">melompong</span></div>
+  <div class="cap" id="cap3"><span>yang</span><span>di</span><span>pojok</span><span>nontonnya</span><span class="warn">dari</span><span class="warn">samping</span></div>
+  <div class="cap" id="cap4"><span>sambung</span><span>jadi</span><span>satu</span><span>cincin</span></div>
+  <div class="cap" id="cap5"><span>semua</span><span>menghadap</span><span>ke</span><span class="good">tengah</span></div>
+  <div class="cap" id="cap7"><span>sekarang</span><span>semua</span><span class="good">bisa</span><span class="good">lihat</span></div>
+  <div id="title">OVAL</div>
+</div>
+<div id="ctl"><button id="play">▶</button><input id="scrub" type="range" min="0" max="17" step="0.0333" value="0"><span id="tc">0.00</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="anchors.js"></script>
+<script>
+(() => {
+  const FPS = 30, W = 1080, H = 1920, NFRAMES = 510, DURATION = NFRAMES / FPS;
+  const RENDER = new URLSearchParams(location.search).has('render');
+  if (RENDER) document.body.classList.add('render');
+  const A = window.ANCHORS ? window.ANCHORS.anchors : null;
+  const F = (f) => (f - 1) / FPS;                 // nomor frame Blender -> detik
+
+  // ---------- satu timeline GSAP ----------
+  const tl = gsap.timeline({ paused: true });
+  // caption per kata, sinkron ke VO (waktu kata dari Whisper, digeser VO_OFF detik)
+  const VO_OFF = 0.5;
+  function captionsAt(list, lastEnd) {
+    list.forEach(([id, times], j) => {
+      const spans = [...document.querySelectorAll('#' + id + ' span')];
+      const ts = times.map(t => t + VO_OFF);
+      const next = j + 1 < list.length ? list[j + 1][1][0] + VO_OFF - 0.1 : lastEnd;
+      const end = Math.max(next, ts[ts.length - 1] + 0.4);
+      spans.forEach((s, k) => {
+        tl.set(s, { visibility: 'visible' }, ts[k]);
+        tl.set(s, { visibility: 'hidden' }, Math.max(ts[k] + 0.2, end - (spans.length - 1 - k) * 2 / FPS));
+      });
+    });
+  }
+  captionsAt([["cap1",[0.2,0.38,0.84]],["cap2",[1.77,2.38,2.86]],["cap3",[4.07,4.4,4.53,4.85,5.73,5.75]],["cap4",[7.16,8.01,8.18,8.73]],["cap5",[9.68,9.71,10.27,10.39]],["cap7",[12.13,13.28,13.33,13.65]]], 16.8);
+
+  const st = { corner: 0, side: 0, center: 0 };   // progres anotasi, dibaca drawOverlay
+
+  // caption per kata: step masuk 4 frame/kata, keluar kiri -> kanan 2 frame/kata
+  function caption(id, f0, f1) {
+    const spans = [...document.querySelectorAll('#' + id + ' span')];
+    spans.forEach((s, k) => {
+      tl.set(s, { visibility: 'visible' }, F(f0 + 4 * k));
+      tl.set(s, { visibility: 'hidden' }, F(f1 + 2 * k));
+    });
+  }
+
+  // kilatan + hentakan saat kamera snap
+  const SNAPS = [25, 157, 241, 391, 442];
+  SNAPS.forEach(f => {
+    tl.fromTo('#flash', { opacity: 0.5 }, { opacity: 0, duration: 0.2, ease: 'power2.out', immediateRender: false }, F(f));
+    tl.fromTo('#punch', { scale: 1.05 }, { scale: 1, duration: 0.27, ease: 'power3.out', immediateRender: false }, F(f));
+  });
+
+  // anotasi
+  tl.to(st, { corner: 1, duration: 0.3, ease: 'back.out(2)' }, F(96));
+  tl.to(st, { corner: 0, duration: 0.1, ease: 'power2.in' }, F(150));
+  tl.to(st, { side: 1, duration: 0.6, ease: 'power2.out' }, F(172));
+  tl.to(st, { side: 0, duration: 0.1 }, F(234));
+  tl.to(st, { center: 1, duration: 0.5, ease: 'power2.out' }, F(334));
+  tl.to(st, { center: 0, duration: 0.1 }, F(384));
+
+  // judul bab: pop ±0,25 s, diam ±1 s, keluar ±0,07 s
+  tl.set('#title', { scale: 0 }, 0);
+  tl.to('#title', { scale: 1.14, duration: 0.18, ease: 'power3.out' }, 12.1);
+  tl.to('#title', { scale: 1, duration: 0.08, ease: 'power1.inOut' }, 12.1 + 0.18);
+  tl.to('#title', { scale: 0, duration: 0.07, ease: 'power3.in' }, 13.4);
+
+  // langit: lebih cerah begitu oval tertutup
+  tl.fromTo('#stage', { backgroundColor: '#7cc4f0' }, { backgroundColor: '#5fb8ff', duration: 1.2, ease: 'none', immediateRender: false }, F(310));
+
+  // ---------- langit hidup (fungsi murni dari t) ----------
+  const sun = document.getElementById('sun');
+  const clouds = [['c0', 120, 18, 0], ['c1', 300, 26, 520], ['c2', 470, 12, 900]].map(([id, y, v, x0]) => ({ el: document.getElementById(id), y, v, x0 }));
+  function drawSky(t) {
+    sun.style.transform = `translate(${760 + Math.sin(t * 0.35) * 18}px, ${150 + Math.cos(t * 0.35) * 10}px) scale(${1 + Math.sin(t * 2.2) * 0.03})`;
+    for (const c of clouds) {
+      const span = W + 500, x = ((c.x0 + t * c.v) % span) - 350;
+      c.el.style.transform = `translate(${x}px, ${c.y + Math.sin(t * 0.8 + c.x0) * 6}px)`;
+    }
+  }
+
+  // ---------- lapisan anotasi yang menempel ke titik 3D ----------
+  const ov = document.getElementById('ov');
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); ov.appendChild(e); return e; }
+  const corners = [0, 1, 2, 3].map(() => el('circle', { fill: 'rgba(255,90,20,0.28)', stroke: '#ff5a14', 'stroke-width': 8, 'stroke-dasharray': '18 12' }));
+  const cornerQ = [0, 1, 2, 3].map(() => { const e = el('text', { 'font-family': 'Arial Black', 'font-size': 72, 'text-anchor': 'middle', fill: '#fff', stroke: '#000', 'stroke-width': 10, 'paint-order': 'stroke' }); e.textContent = '?'; return e; });
+  const sideLine = el('line', { stroke: '#1f7bff', 'stroke-width': 10, 'stroke-dasharray': '26 16', 'stroke-linecap': 'round' });
+  const sideEye = el('circle', { fill: '#fff', stroke: '#1f7bff', 'stroke-width': 8 });
+  const sideTip = el('circle', { fill: '#1f7bff' });
+  const arrows = Array.from({ length: 12 }, () => el('line', { stroke: '#5dff7a', 'stroke-width': 9, 'stroke-linecap': 'round', 'stroke-dasharray': '22 14' }));
+  const arrowHeads = Array.from({ length: 12 }, () => el('circle', { fill: '#5dff7a', stroke: '#0b3d14', 'stroke-width': 4 }));
+
+  function P(name, i) { const a = A && A[name]; return a ? a[Math.min(a.length - 1, i)] : null; }
+  function drawOverlay(i, t) {
+    const show = (e, v) => e.setAttribute('opacity', v ? 1 : 0);
+    for (let n = 0; n < 4; n++) {
+      const p = P('sudut' + n, i), s = st.corner;
+      const on = p && p[2] && s > 0.01;
+      show(corners[n], on); show(cornerQ[n], on);
+      if (!on) continue;
+      const r = (78 + Math.sin(t * 9 + n) * 8) * s;
+      corners[n].setAttribute('cx', p[0]); corners[n].setAttribute('cy', p[1]); corners[n].setAttribute('r', Math.max(0, r));
+      cornerQ[n].setAttribute('x', p[0]); cornerQ[n].setAttribute('y', p[1] + 26 * s); cornerQ[n].setAttribute('font-size', 72 * s);
+    }
+    const m = P('mata', i), c = P('tengah', i), s = st.side;
+    const onSide = m && c && m[2] && c[2] && s > 0.01;
+    show(sideLine, onSide); show(sideEye, onSide); show(sideTip, onSide);
+    if (onSide) {
+      const x2 = m[0] + (c[0] - m[0]) * s, y2 = m[1] + (c[1] - m[1]) * s;
+      sideLine.setAttribute('x1', m[0]); sideLine.setAttribute('y1', m[1]);
+      sideLine.setAttribute('x2', x2); sideLine.setAttribute('y2', y2);
+      sideLine.setAttribute('stroke-dashoffset', -t * 60);
+      sideEye.setAttribute('cx', m[0]); sideEye.setAttribute('cy', m[1]); sideEye.setAttribute('r', 20 * Math.min(1, s * 3));
+      sideTip.setAttribute('cx', x2); sideTip.setAttribute('cy', y2); sideTip.setAttribute('r', 16);
+    }
+    for (let k = 0; k < 12; k++) {
+      const p = P('cincin' + k, i), s2 = st.center;
+      const on = p && c && p[2] && c[2] && s2 > 0.01;
+      show(arrows[k], on); show(arrowHeads[k], on);
+      if (!on) continue;
+      const f = 0.62 * s2, x2 = p[0] + (c[0] - p[0]) * f, y2 = p[1] + (c[1] - p[1]) * f;
+      arrows[k].setAttribute('x1', p[0]); arrows[k].setAttribute('y1', p[1]);
+      arrows[k].setAttribute('x2', x2); arrows[k].setAttribute('y2', y2);
+      arrows[k].setAttribute('stroke-dashoffset', -t * 50);
+      arrowHeads[k].setAttribute('cx', x2); arrowHeads[k].setAttribute('cy', y2); arrowHeads[k].setAttribute('r', 14);
+    }
+  }
+
+  // ---------- seek ----------
+  const img = document.getElementById('world');
+  const src = (i) => `frames/f_${String(i + 1).padStart(4, '0')}.png`;
+  let shown = -1;
+  async function seekTo(sec) {
+    const t = Math.max(0, Math.min(DURATION - 1 / FPS, sec));
+    const i = Math.min(NFRAMES - 1, Math.round(t * FPS));
+    tl.seek(t, false);
+    drawSky(t);
+    drawOverlay(i, t);
+    if (i !== shown) {
+      shown = i; img.src = src(i);
+      try { await img.decode(); } catch (e) { /* frame belum ada */ }
+    }
+  }
+  window.seekTo = seekTo;
+
+  const SFX = SNAPS.map(f => ({ t: F(f), file: 'sfx_whoosh.wav', vol: 0.15 }))
+    .concat([{ t: 12.1, file: 'sfx_pop.wav', vol: 0.16 }, { t: F(96), file: 'sfx_glitch.wav', vol: 0.14 }, { t: F(452), file: 'sfx_success.wav', vol: 0.15 }]);
+
+  // ---------- preview ----------
+  const stage = document.getElementById('stage');
+  function fit() {
+    if (RENDER) { stage.style.transform = 'none'; return; }
+    const k = Math.min(innerWidth / W, (innerHeight - 50) / H);
+    stage.style.transform = `scale(${k})`;
+  }
+  addEventListener('resize', fit); fit();
+  const scrub = document.getElementById('scrub'), tc = document.getElementById('tc'), btn = document.getElementById('play');
+  scrub.max = DURATION;
+  let playing = false, startWall = 0, startT = 0;
+  scrub.addEventListener('input', () => { playing = false; btn.textContent = '▶'; seekTo(+scrub.value); tc.textContent = (+scrub.value).toFixed(2); });
+  btn.addEventListener('click', () => { playing = !playing; btn.textContent = playing ? '❚❚' : '▶'; startWall = performance.now(); startT = +scrub.value; if (playing) loop(); });
+  function loop() {
+    if (!playing) return;
+    let t = startT + (performance.now() - startWall) / 1000;
+    if (t >= DURATION) { t = 0; startT = 0; startWall = performance.now(); }
+    scrub.value = t; tc.textContent = t.toFixed(2); seekTo(t);
+    requestAnimationFrame(loop);
+  }
+
+  seekTo(0).then(() => {
+    window.OPENER = { ready: true, DURATION, FPS, WIDTH: W, HEIGHT: H, SCENES: [], SFX, seek: seekTo };
+  });
+})();
+</script>
+<!-- CHANNEL:START -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>window.CHANNEL = {"rama":[[0,"kanan",380,"present"],[2.2,"kiri",380,"shocked"],[7.5,"kanan",380,"point"],[12.4,"kanan",380,"thumbs"]]};
+window.AUDIO_ENV = /*ENV*/[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.001,0.011,0.34,0.484,0.494,0.206,0.034,0.68,0.609,0.116,0.028,0.029,0.407,0.44,0.632,0.378,0.259,0.595,0.634,0.547,0.639,0.728,0.737,0.757,0.702,0.356,0.48,0.514,0.344,0.115,0.12,0.121,0.107,0.068,0.045,0.013,0.002,0,0,0,0,0,0,0,0,0,0,0,0.051,0.601,0.645,0.471,0.072,0.021,0.045,0.362,0.404,0.365,0.151,0.169,0.126,0.42,0.542,0.224,0.197,0.557,0.543,0.298,0.024,0.006,0.014,0.302,0.478,0.488,0.496,0.299,0.025,0.02,0.201,0.479,0.306,0.148,0.184,0.124,0.374,0.286,0.268,0.265,0.315,0.337,0.351,0.35,0.472,0.522,0.461,0.316,0.257,0.123,0.055,0.251,0.307,0.229,0.122,0.082,0.07,0.016,0.006,0.001,0,0,0,0,0,0.003,0.096,0.338,0.62,0.588,0.534,0.523,0.73,0.622,0.557,0.518,0.614,0.585,0.331,0.276,0.578,0.66,0.342,0.255,0.234,0.484,0.574,0.273,0.016,0.051,0.196,0.583,0.442,0.041,0.011,0.166,0.489,0.574,0.441,0.197,0.181,0.58,0.556,0.141,0.023,0.141,0.419,0.547,0.535,0.465,0.468,0.193,0.086,0.534,0.53,0.451,0.535,0.499,0.457,0.42,0.45,0.344,0.228,0.381,0.415,0.367,0.147,0.329,0.183,0.152,0.144,0.138,0.293,0.321,0.277,0.289,0.289,0.103,0.014,0.239,0.219,0.112,0.082,0.066,0.041,0.012,0.012,0.009,0.002,0,0,0,0,0,0,0,0,0,0.002,0.097,0.162,0.285,0.634,0.588,0.406,0.393,0.547,0.357,0.239,0.265,0.486,0.598,0.539,0.423,0.395,0.349,0.454,0.629,0.42,0.375,0.194,0.197,0.105,0.382,0.422,0.442,0.52,0.46,0.46,0.425,0.459,0.541,0.482,0.505,0.348,0.248,0.575,0.428,0.231,0.393,0.22,0.181,0.218,0.387,0.211,0.021,0.115,0.311,0.119,0.016,0.154,0.288,0.268,0.266,0.23,0.113,0.043,0.153,0.387,0.524,0.427,0.336,0.311,0.194,0.008,0,0,0,0,0,0.017,0.174,0.202,0.457,0.547,0.489,0.436,0.238,0.155,0.182,0.131,0.332,0.469,0.485,0.516,0.519,0.471,0.408,0.39,0.468,0.442,0.302,0.176,0.172,0.247,0.409,0.384,0.233,0.367,0.615,0.239,0.038,0.022,0.091,0.315,0.28,0.025,0.011,0.443,0.421,0.425,0.429,0.376,0.339,0.217,0.09,0.092,0.06,0.04,0.016,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0.007,0.116,0.271,0.428,0.484,0.43,0.474,0.544,0.642,0.547,0.534,0.538,0.511,0.333,0.163,0.169,0.362,0.431,0.313,0.106,0.097,0.075,0.298,0.401,0.213,0.133,0.08,0.066,0.036,0.018,0.002,0,0,0.001,0.049,0.13,0.184,0.269,0.216,0.018,0.138,0.53,0.637,0.509,0.608,0.681,0.414,0.312,0.139,0.236,0.226,0.203,0.462,0.412,0.392,0.496,0.545,0.518,0.514,0.262,0.294,0.477,0.287,0.213,0.257,0.502,0.539,0.499,0.492,0.644,0.491,0.2,0.139,0.163,0.252,0.307,0.114,0.012,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]/*ENV*/;</script>
+<script src="../channel.js"></script>
+<!-- CHANNEL:END -->
+</body>
+</html>

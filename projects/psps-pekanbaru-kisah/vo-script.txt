@@ -1,0 +1,25 @@
+# VO PSPS Pekanbaru — kisah klub (Tahap 2, menunggu persetujuan)
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav)
+# Nada: pelan, bercerita; lebih berat di scene kebakaran, lega di scene 1999. Jeda antar-paragraf --gap 0.8 (cerita).
+# Perkiraan durasi: ± 68 detik · 9 paragraf = 9 scene
+# Cara baca: PSPS = "pe es pe es" · IPP = "i pe pe" · PU = "pe u" · Caltex = "Kaltex" · Pyongyang = "Piongyang"
+#            play-off = "pleh of" · Indocement = "Indosemen" · rap-rap tidak dipakai di video ini
+# Fakta: lihat assets/CREDITS.md (Wikipedia id & en "PSPS Pekanbaru")
+
+Ada klub yang butuh lebih dari empat puluh tahun, untuk bisa naik ke kasta tertinggi.
+
+Pe es pe es lahir tahun sembilan belas lima puluh lima. Awalnya cuma lima klub. I pe pe, Pelayaran, Kaltex, pe u, dan Elektra.
+
+Tahun enam puluhan, kipernya, Hamid, jadi idola Pekanbaru, dan membela timnas sampai ke Piongyang.
+
+Tahun sembilan belas enam puluh tiga, berdiri Stadion Dwikora, yang dibangun dari kayu.
+
+Tahun sembilan belas tujuh puluh dua, stadion itu terbakar. Lalu lama terbengkalai, sampai jadi lapangan ilalang.
+
+Stadion dibangun kembali, dan diresmikan tahun sembilan belas tujuh puluh tujuh. Lalu berganti nama jadi Stadion Hang Tuah.
+
+Tahun sembilan belas delapan puluh empat, pe es pe es nyaris naik, di pleh of Cimahi. Tapi pemainnya kelelahan, karena bolak-balik Bandung, Cimahi.
+
+Tahun sembilan belas sembilan puluh sembilan, di final Divisi Satu, pe es pe es menang dua satu atas Indosemen Cirebon. Penantiannya selesai.
+
+Askar Bertuah. Follow buat kisah klub berikutnya, dan tulis di komentar klub mana yang mau diceritakan.

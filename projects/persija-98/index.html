@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1080">
+<title>Persija 98</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* persija-98 · seri gaya atap-stadion (kartun garis, 5 sudut kamera, caption per kata, judul bab, rewind VHS) */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#85C664}
+#world{position:absolute;inset:0;overflow:hidden}
+#world svg{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#world svg text{font-family:'Rubik',sans-serif}
+#vig{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 45%,rgba(70,40,10,.72) 100%)}
+
+.cap{position:absolute;left:0;top:170px;width:870px;text-align:center;font:800 80px/1.06 'Rubik',sans-serif;color:#fff;letter-spacing:-.5px;-webkit-text-stroke:13px #111;paint-order:stroke fill}
+.cap span{display:inline-block;margin:0 .13em;opacity:0}
+.cap span.em{color:#FF7A1A}
+.chap{position:absolute;left:0;top:160px;width:870px;text-align:center;font:900 128px/.94 'Rubik',sans-serif;color:#111;letter-spacing:-1px;-webkit-text-stroke:20px #fff;paint-order:stroke fill;opacity:0}
+#year{position:absolute;left:0;top:360px;width:870px;text-align:center;font:900 210px/1 'Rubik',sans-serif;color:#FFE57A;-webkit-text-stroke:22px #111;paint-order:stroke fill;font-variant-numeric:tabular-nums;opacity:0}
+.sign{position:absolute;left:40px;top:470px;padding:14px 28px 16px;border-radius:22px;background:#fff;border:5px solid #111;box-shadow:0 8px 0 rgba(0,0,0,.2);display:flex;flex-direction:column;align-items:flex-start;gap:6px;opacity:0;white-space:nowrap}
+.sign b{font:800 52px/1.02 'Rubik',sans-serif;color:#111}
+.sign span{font:700 34px/1.1 'Rubik',sans-serif;color:#E85D0C}
+#cal{position:absolute;left:560px;top:470px;width:300px;height:330px;opacity:0}
+.calf{position:absolute;left:0;top:0;width:300px;background:#FBF7EC;border:6px solid #111;border-radius:18px;overflow:hidden;box-shadow:0 10px 0 rgba(0,0,0,.25);transform-origin:50% 0}
+.calf .m{background:#C62828;color:#fff;font:800 38px/1 'Rubik',sans-serif;text-align:center;padding:12px 0;border-bottom:6px solid #111}
+.calf .d{font:900 130px/1 'Rubik',sans-serif;color:#111;text-align:center;padding-top:12px}
+.calf .y{font:700 34px/1.2 'Rubik',sans-serif;color:#444;text-align:center}
+.calf .n{font:800 32px/1.2 'Rubik',sans-serif;color:#C62828;text-align:center;padding:4px 0 14px}
+#stamp{position:absolute;left:50px;top:470px;padding:10px 22px;border:7px solid #C62828;border-radius:14px;background:rgba(255,255,255,.88);color:#C62828;font:900 50px/1 'Rubik',sans-serif;white-space:nowrap;opacity:0}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(17,17,17,.4);border:1.5px solid rgba(255,255,255,.35)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama canvas{display:block;width:580px;height:580px}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"></div>
+  <div id="vig"></div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy">
+      <div id="year">2026</div>
+      <div id="cal">
+        <div class="calf" id="calA"><div class="m">OKTOBER</div><div class="d">28</div><div class="y">1928</div><div class="n">Sumpah Pemuda</div></div>
+        <div class="calf" id="calB"><div class="m">NOVEMBER</div><div class="d">28</div><div class="y">1928</div><div class="n">Batavia</div></div>
+      </div>
+      <div id="stamp">19 April 1930</div>
+      <div class="sign" id="y1997"><b>1997</b><span>suporter Persija</span></div>
+      <div class="sign" id="jisSign"><b>Jakarta International<br>Stadium</b><span>82.000 kursi</span></div>
+    </div>
+  </div>
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+  /* ===================== SCENE (batas dari jeda VO 69,62 s) ===================== */
+  const DURATION = 71.2;
+  const SCENES = [
+    { id: 's01', t0: 0.00,  t1: 9.96,  text: 'JIS penuh oranye → mundur ke 1928', rama: { pos: 'kanan', size: 360, pose: 'point' } },
+    { id: 's02', t0: 9.96,  t1: 19.83, text: 'Batavia 1928, lahir VIJ',        rama: { pos: 'kiri', size: 340, pose: 'present' } },
+    { id: 's03', t0: 19.83, t1: 29.33, text: 'PSSI 1930, juara 1931',          rama: { pos: 'kiri', size: 340, pose: 'point' } },
+    { id: 's04', t0: 29.33, t1: 36.10, text: 'merdeka, jadi Persija 1950',     rama: { pos: 'kiri', size: 340, pose: 'present' } },
+    { id: 's05', t0: 36.10, t1: 42.03, text: '9 gelar Perserikatan, Macan Kemayoran', rama: { pos: 'kanan', size: 360, pose: 'thumbs' } },
+    { id: 's06', t0: 42.03, t1: 49.63, text: 'The Jakmania 1997, juara 2001', rama: { pos: 'kiri', size: 340, pose: 'point' } },
+    { id: 's07', t0: 49.63, t1: 56.29, text: '17 tahun, juara 2018',          rama: { pos: 'kanan', size: 360, pose: 'present' } },
+    { id: 's08', t0: 56.29, t1: 62.40, text: 'JIS 82.000 kursi',              rama: { pos: 'kiri', size: 360, pose: 'point' } },
+    { id: 's09', t0: 62.40, t1: 71.20, text: '98 tahun, selamat ulang tahun', rama: { pos: 'tengah', size: 500, pose: 'thumbs' } },
+  ];
+  const CAPS = [
+    [0.05, 2.3, 'stadion *penuh *oranye'], [2.76, 6.6, 'ceritanya mulai *jauh *sebelumnya'], [6.93, 9.85, '⏪ kita *mundur'],
+    [10.45, 12.2, 'sebulan setelah *Sumpah *Pemuda'], [12.25, 14.2, '*28 *November'], [14.28, 17.2, 'klub bumiputera *bersatu'], [17.53, 18.4, 'dari situ *lahir'],
+    [20.26, 21.5, 'dua tahun *kemudian'], [21.63, 24.8, 'VIJ + 6 klub dirikan *PSSI'], [24.88, 26.05, 'setahun *setelahnya'], [26.12, 29.2, 'VIJ *juara *pertama'],
+    [29.83, 31.6, 'Indonesia *merdeka'], [31.75, 33.5, 'tahun *1950'], [33.57, 34.55, 'namanya *berganti'],
+    [36.62, 39.95, '*9 kali juara *Perserikatan'],
+    [42.52, 45.4, 'lahir *The *Jakmania'], [45.80, 47.0, '4 tahun *kemudian'], [47.05, 49.5, 'juara *Liga *Indonesia'],
+    [50.15, 51.6, 'lalu lama *nunggu'], [51.70, 53.4, '*17 tahun…'], [53.45, 56.2, '*2018 juara *lagi!'],
+    [56.78, 59.2, 'rumahnya *JIS'], [59.3, 62.3, '*82 ribu *kursi'],
+    [64.95, 67.5, 'tetap jadi *Jakarta'],
+  ];
+  const CHAPS = [[18.45, 19.78, 'VIJ', 170], [34.6, 36.0, 'PERSIJA', 140], [40.05, 41.95, 'MACAN<br>KEMAYORAN', 112], [62.93, 64.9, '98<br>TAHUN', 150], [67.63, 71.2, 'SELAMAT<br>ULANG TAHUN<br>PERSIJA!', 100]];
+  const VIEWS = [{ v: 'jis', t0: 0 }, { v: 'bat', t0: 9.96 }, { v: 'top', t0: 19.83 }, { v: 'bat', t0: 29.33 }, { v: 'board', t0: 36.10 },
+    { v: 'pov', t0: 42.03 }, { v: 'board', t0: 45.53 }, { v: 'jis', t0: 56.29 }];
+  const SFX = [
+    { t: 0.1, file: 'sfx_pop.wav', vol: 0.14 }, { t: 6.93, file: 'sfx_glitch.wav', vol: 0.16 },
+    ...VIEWS.slice(1).map(v => ({ t: v.t0, file: 'sfx_whoosh.wav', vol: 0.14 })),
+    { t: 12.15, file: 'sfx_click.wav', vol: 0.15 }, { t: 23.3, file: 'sfx_pop.wav', vol: 0.15 }, { t: 23.95, file: 'sfx_duk.wav', vol: 0.15 },
+    { t: 26.55, file: 'sfx_twinkle.wav', vol: 0.15 }, { t: 36.7, file: 'sfx_twinkle.wav', vol: 0.14 }, { t: 40.05, file: 'sfx_boing.wav', vol: 0.15 },
+    { t: 43.9, file: 'sfx_pop.wav', vol: 0.15 }, { t: 47.3, file: 'sfx_success.wav', vol: 0.14 }, { t: 53.55, file: 'sfx_success.wav', vol: 0.16 },
+    ...CHAPS.map(c => ({ t: c[0], file: 'sfx_pop.wav', vol: 0.15 })), { t: 62.4, file: 'sfx_whoosh.wav', vol: 0.14 },
+  ];
+  /* ============================================================================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.002,0.066,0.132,0.169,0.194,0.204,0.186,0.134,0.008,0.002,0.014,0.482,0.546,0.488,0.355,0.188,0.412,0.583,0.59,0.58,0.485,0.519,0.341,0.32,0.401,0.384,0.43,0.522,0.495,0.558,0.534,0.394,0.116,0.006,0.003,0.002,0.001,0.004,0.53,0.456,0.543,0.535,0.523,0.398,0.281,0.19,0.199,0.424,0.514,0.353,0.514,0.479,0.384,0.254,0.235,0.188,0.14,0.121,0.099,0.055,0.019,0.013,0.007,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.068,0.45,0.509,0.519,0.381,0.057,0.015,0.007,0.003,0.265,0.466,0.422,0.402,0.366,0.125,0.005,0.127,0.287,0.408,0.44,0.493,0.214,0.033,0.346,0.577,0.46,0.492,0.489,0.467,0.423,0.447,0.429,0.46,0.434,0.421,0.478,0.425,0.414,0.181,0.136,0.111,0.254,0.489,0.492,0.495,0.509,0.439,0.486,0.565,0.462,0.19,0.058,0.098,0.113,0.114,0.316,0.261,0.206,0.296,0.488,0.484,0.54,0.416,0.443,0.226,0.138,0.234,0.374,0.346,0.186,0.221,0.377,0.455,0.369,0.231,0.144,0.171,0.156,0.01,0.012,0.346,0.438,0.413,0.209,0.191,0.345,0.481,0.461,0.382,0.326,0.172,0.135,0.098,0.251,0.299,0.313,0.261,0.157,0.204,0.331,0.251,0.126,0.079,0.146,0.227,0.265,0.275,0.256,0.168,0.1,0.072,0.028,0.01,0.004,0,0,0,0,0,0,0,0,0,0,0.016,0.073,0.563,0.502,0.056,0.014,0.564,0.799,0.623,0.559,0.577,0.649,0.693,0.528,0.524,0.424,0.73,0.726,0.398,0.314,0.033,0.061,0.5,0.344,0.039,0.013,0.455,0.555,0.257,0.226,0.414,0.449,0.405,0.418,0.272,0.146,0.191,0.228,0.251,0.231,0.16,0.314,0.347,0.335,0.45,0.595,0.495,0.46,0.423,0.445,0.375,0.481,0.585,0.329,0.153,0.144,0.014,0.069,0.347,0.591,0.505,0.291,0.042,0.316,0.458,0.218,0.215,0.393,0.402,0.443,0.376,0.056,0.019,0.209,0.267,0.148,0.073,0.072,0.065,0.011,0.005,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.063,0.143,0.161,0.25,0.45,0.223,0.211,0.19,0.401,0.653,0.681,0.611,0.575,0.495,0.392,0.358,0.134,0.237,0.384,0.086,0.083,0.362,0.437,0.549,0.359,0.19,0.177,0.182,0.481,0.373,0.245,0.079,0.418,0.324,0.141,0.031,0.04,0.267,0.364,0.407,0.367,0.327,0.292,0.197,0.196,0.364,0.477,0.52,0.427,0.41,0.154,0.023,0.011,0.058,0.439,0.44,0.35,0.369,0.383,0.39,0.503,0.521,0.444,0.353,0.187,0.176,0.407,0.509,0.576,0.455,0.236,0.023,0.068,0.371,0.45,0.244,0.152,0.362,0.431,0.503,0.325,0.032,0.138,0.466,0.353,0.352,0.351,0.367,0.364,0.298,0.19,0.19,0.362,0.407,0.38,0.344,0.333,0.279,0.214,0.223,0.455,0.59,0.45,0.24,0.293,0.134,0.009,0.007,0,0,0,0.006,0.006,0.002,0.008,0.392,0.773,0.638,0.158,0.026,0.008,0.011,0.188,0.449,0.646,0.597,0.576,0.483,0.453,0.561,0.565,0.541,0.521,0.514,0.215,0.25,0.246,0.245,0.29,0.654,0.575,0.494,0.434,0.418,0.529,0.563,0.396,0.071,0.008,0.055,0.369,0.632,0.35,0.026,0.009,0.19,0.32,0.364,0.595,0.625,0.482,0.206,0.225,0.459,0.461,0.16,0.139,0.433,0.521,0.261,0.029,0.013,0.195,0.374,0.316,0.188,0.057,0.061,0.049,0.056,0.322,0.39,0.346,0.345,0.275,0.206,0.269,0.312,0.183,0.131,0.136,0.158,0.353,0.378,0.226,0.021,0.011,0.006,0.174,0.189,0.107,0.075,0.044,0.02,0.009,0.001,0,0,0,0,0,0.001,0.108,0.2,0.326,0.441,0.471,0.277,0.486,0.443,0.211,0.178,0.248,0.504,0.288,0.033,0.009,0.013,0.475,0.735,0.621,0.573,0.348,0.316,0.418,0.67,0.661,0.542,0.311,0.204,0.144,0.104,0.095,0.074,0.463,0.603,0.503,0.297,0.347,0.206,0.075,0.079,0.07,0.119,0.386,0.396,0.257,0.118,0.141,0.346,0.393,0.341,0.361,0.322,0.15,0.098,0.122,0.168,0.128,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.068,0.127,0.329,0.431,0.476,0.537,0.332,0.037,0.345,0.482,0.432,0.431,0.452,0.357,0.125,0.185,0.34,0.47,0.541,0.531,0.461,0.219,0.389,0.642,0.649,0.481,0.361,0.195,0.115,0.121,0.119,0.041,0.001,0,0,0,0,0,0,0,0.012,0.04,0.098,0.652,0.553,0.315,0.228,0.345,0.39,0.368,0.238,0.185,0.158,0.227,0.675,0.722,0.635,0.648,0.594,0.492,0.226,0.489,0.576,0.519,0.503,0.237,0.204,0.358,0.426,0.441,0.361,0.32,0.186,0.02,0.107,0.369,0.348,0.067,0.009,0.24,0.323,0.448,0.462,0.444,0.458,0.441,0.451,0.491,0.496,0.559,0.401,0.382,0.229,0.312,0.295,0.164,0.295,0.138,0.009,0.061,0.322,0.354,0.242,0.235,0.118,0.005,0.243,0.316,0.258,0.145,0.134,0.154,0.107,0.184,0.115,0.252,0.203,0.133,0.18,0.088,0.05,0.182,0.279,0.209,0.13,0.096,0.031,0.009,0.006,0.003,0,0,0,0,0,0,0,0,0.016,0.086,0.092,0.211,0.065,0.007,0.578,0.573,0.302,0.376,0.545,0.493,0.217,0.198,0.227,0.136,0.057,0.369,0.366,0.459,0.485,0.2,0.156,0.126,0.245,0.286,0.344,0.406,0.37,0.286,0.226,0.111,0.013,0,0,0,0.007,0.023,0.057,0.259,0.619,0.408,0.159,0.174,0.324,0.402,0.35,0.185,0.166,0.22,0.44,0.607,0.484,0.325,0.201,0.154,0.296,0.576,0.763,0.482,0.517,0.694,0.665,0.443,0.315,0.408,0.531,0.397,0.226,0.035,0.052,0.392,0.381,0.292,0.116,0.268,0.238,0.038,0.119,0.331,0.202,0.139,0.115,0.208,0.264,0.078,0.007,0.332,0.209,0.164,0.012,0.031,0.369,0.408,0.394,0.327,0.399,0.407,0.439,0.412,0.11,0.019,0.163,0.285,0.201,0.135,0.141,0.133,0.117,0.123,0.138,0.171,0.11,0.139,0.101,0.034,0.056,0.161,0.158,0.11,0.056,0.026,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.063,0.519,0.756,0.489,0.46,0.385,0.771,0.585,0.525,0.417,0.495,0.559,0.515,0.344,0.146,0.148,0.257,0.57,0.495,0.459,0.365,0.365,0.529,0.33,0.203,0.204,0.307,0.566,0.44,0.204,0.015,0.007,0.101,0.339,0.247,0.096,0.048,0.055,0.034,0.015,0.007,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.228,0.56,0.502,0.291,0.172,0.172,0.397,0.534,0.523,0.517,0.378,0.183,0.113,0.349,0.513,0.492,0.503,0.602,0.482,0.463,0.385,0.393,0.46,0.536,0.198,0.146,0.108,0.123,0.347,0.351,0.373,0.435,0.48,0.433,0.109,0.026,0.16,0.279,0.351,0.455,0.533,0.621,0.469,0.184,0.022,0.005,0,0,0,0,0,0,0,0,0.004,0.291,0.428,0.479,0.546,0.702,0.64,0.575,0.52,0.637,0.593,0.605,0.477,0.504,0.515,0.427,0.215,0.208,0.208,0.315,0.519,0.469,0.253,0.217,0.207,0.228,0.542,0.514,0.449,0.35,0.388,0.262,0.03,0.005,0.172,0.325,0.298,0.289,0.218,0.139,0.156,0.396,0.392,0.225,0.256,0.326,0.056,0.007,0.257,0.177,0.169,0.154,0.156,0.179,0.31,0.267,0.15,0.098,0.272,0.31,0.169,0.083,0.038,0.025,0.009,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0.003,0.098,0.157,0.388,0.308,0.195,0.243,0.346,0.465,0.425,0.28,0.366,0.445,0.415,0.242,0.025,0.049,0.241,0.187,0.123,0.151,0.103,0.294,0.168,0.309,0.138,0.011,0.065,0.364,0.498,0.507,0.181,0.031,0.015,0.382,0.603,0.569,0.345,0.314,0.294,0.29,0.267,0.142,0.018,0.003,0.002,0,0.039,0.401,0.255,0.188,0.153,0.127,0.415,0.395,0.199,0.348,0.62,0.436,0.214,0.161,0.124,0.377,0.486,0.364,0.49,0.423,0.43,0.425,0.359,0.365,0.172,0.187,0.432,0.376,0.29,0.381,0.402,0.244,0.115,0.158,0.313,0.351,0.346,0.366,0.361,0.298,0.186,0.165,0.112,0.071,0.045,0.037,0.024,0.001,0,0,0,0,0,0,0,0,0.004,0.108,0.14,0.167,0.512,0.938,0.813,0.62,0.923,0.333,0.073,0.502,0.648,0.44,0.367,0.389,0.465,0.385,0.402,0.48,0.395,0.214,0.107,0.41,0.418,0.457,0.511,0.352,0.072,0.081,0.379,0.459,0.479,0.451,0.409,0.361,0.362,0.362,0.384,0.333,0.25,0.233,0.185,0.127,0.071,0.073,0.063,0.021,0.011,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.14,0.229,0.137,0.174,0.257,0.322,0.284,0.138,0.131,0.173,0.286,0.303,0.248,0.318,0.317,0.379,0.313,0.288,0.216,0.029,0.118,0.329,0.312,0.312,0.109,0.006,0.123,0.708,0.675,0.22,0.146,0.356,0.36,0.208,0.096,0.023,0.016,0.007,0.001,0,0,0,0.001,0.005,0.158,0.349,0.563,0.454,0.181,0.126,0.172,0.404,0.502,0.32,0.342,0.151,0.22,0.322,0.468,0.211,0.113,0.083,0.283,0.475,0.39,0.167,0.019,0.009,0.094,0.395,0.445,0.511,0.455,0.481,0.518,0.555,0.523,0.451,0.301,0.237,0.12,0.094,0.066,0.034,0.028,0.017,0.006,0,0,0,0,0,0,0,0,0,0,0.001,0.035,0.308,0.474,0.419,0.485,0.288,0.055,0.245,0.753,0.66,0.14,0.03,0.019,0.009,0.502,0.626,0.413,0.318,0.336,0.474,0.507,0.508,0.317,0.073,0.362,0.485,0.458,0.467,0.618,0.535,0.245,0.276,0.638,0.703,0.586,0.506,0.475,0.482,0.422,0.399,0.17,0.005,0.059,0.486,0.29,0.254,0.152,0.152,0.136,0.467,0.474,0.259,0.167,0.27,0.573,0.482,0.439,0.338,0.148,0.121,0.314,0.413,0.457,0.454,0.53,0.548,0.229,0.476,0.546,0.428,0.403,0.405,0.424,0.554,0.501,0.293,0.192,0.267,0.464,0.397,0.284,0.195,0.248,0.347,0.306,0.295,0.329,0.268,0.396,0.404,0.42,0.337,0.176,0.196,0.16,0.253,0.335,0.247,0.126,0.085,0.046,0.026,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.006,0.121,0.293,0.606,0.664,0.492,0.562,0.637,0.634,0.61,0.591,0.595,0.536,0.408,0.445,0.544,0.555,0.428,0.44,0.46,0.48,0.435,0.455,0.451,0.327,0.224,0.469,0.43,0.302,0.161,0.041,0.011,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0.004,0.356,0.625,0.38,0.239,0.525,0.542,0.288,0.584,0.687,0.606,0.318,0.185,0.067,0.03,0.469,0.511,0.39,0.147,0.114,0.211,0.529,0.581,0.457,0.388,0.35,0.218,0.021,0.006,0.004,0.002,0.002,0.008,0.063,0.12,0.167,0.324,0.325,0.274,0.255,0.082,0.009,0.348,0.566,0.526,0.42,0.258,0.169,0.093,0.045,0.095,0.162,0.17,0.111,0.094,0.069,0.287,0.433,0.225,0.314,0.518,0.577,0.496,0.47,0.415,0.266,0.218,0.391,0.363,0.306,0.322,0.201,0.196,0.349,0.135,0.304,0.462,0.45,0.091,0.055,0.392,0.366,0.309,0.271,0.202,0.189,0.243,0.284,0.443,0.408,0.321,0.262,0.148,0.134,0.121,0.107,0.088,0.058,0.019,0.007,0.004,0.004,0.114,0.132,0.144,0.363,0.445,0.471,0.5,0.432,0.347,0.451,0.44,0.438,0.544,0.537,0.52,0.377,0.209,0.151,0.205,0.271,0.208,0.122,0.047,0.006,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.004,0.073,0.123,0.142,0.252,0.218,0.016,0.043,0.388,0.534,0.556,0.437,0.589,0.716,0.497,0.408,0.413,0.336,0.485,0.528,0.525,0.349,0.357,0.494,0.645,0.382,0.261,0.237,0.245,0.401,0.409,0.398,0.445,0.413,0.37,0.209,0.156,0.29,0.533,0.434,0.164,0.016,0.031,0.241,0.372,0.341,0.277,0.092,0.015,0.286,0.308,0.17,0.185,0.372,0.511,0.251,0.316,0.334,0.133,0.232,0.326,0.369,0.233,0.11,0.133,0.084,0.176,0.265,0.276,0.319,0.354,0.311,0.263,0.114,0.135,0.078,0.005,0.188,0.344,0.348,0.145,0.122,0.15,0.293,0.375,0.485,0.575,0.4,0.386,0.403,0.211,0.005,0,0,0,0.002,0.065,0.131,0.12,0.204,0.34,0.328,0.313,0.442,0.389,0.348,0.117,0.015,0.008,0.004,0.15,0.453,0.468,0.399,0.399,0.353,0.288,0.09,0.009,0.043,0.142,0.358,0.414,0.404,0.366,0.347,0.235,0.218,0.127,0.164,0.374,0.389,0.368,0.372,0.311,0.263,0.305,0.175,0.114,0.227,0.162,0.007,0.032,0.206,0.494,0.456,0.243,0.2,0.171,0.164,0.106,0.201,0.198,0.112,0.067,0.03,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.045,0.11,0.241,0.474,0.445,0.461,0.369,0.358,0.641,0.724,0.655,0.61,0.622,0.526,0.404,0.274,0.081,0.198,0.546,0.48,0.514,0.387,0.274,0.171,0.2,0.55,0.517,0.749,0.501,0.069,0.329,0.709,0.544,0.562,0.389,0.066,0.617,0.587,0.491,0.228,0.121,0.063,0.049,0.228,0.424,0.536,0.495,0.345,0.344,0.277,0.065,0.002,0,0,0,0.035,0.159,0.114,0.35,0.567,0.679,0.462,0.493,0.47,0.397,0.205,0.391,0.553,0.627,0.714,0.699,0.47,0.473,0.314,0.087,0.484,0.369,0.513,0.627,0.691,0.494,0.294,0.263,0.27,0.243,0.394,0.376,0.321,0.205,0.158,0.3,0.426,0.429,0.379,0.217,0.042,0.267,0.383,0.376,0.282,0.189,0.399,0.504,0.317,0.241,0.399,0.16,0.142,0.372,0.345,0.144,0.018,0.042,0.366,0.509,0.433,0.273,0.137,0.028,0.008,0.004,0.217,0.223,0.099,0.068,0.062,0.054,0.026,0.012,0,0,0,0,0,0,0,0,0,0,0,0.002,0.042,0.101,0.119,0.447,0.67,0.814,0.725,0.5,0.537,0.682,0.469,0.103,0.174,0.202,0.503,0.666,0.754,0.608,0.467,0.29,0.021,0.352,0.693,0.581,0.327,0.123,0.069,0.248,0.299,0.22,0.119,0.096,0.058,0.008,0.01,0.002,0,0,0,0.006,0.317,0.218,0.183,0.129,0.174,0.386,0.291,0.122,0.2,0.333,0.208,0.102,0.054,0.068,0.032,0.004,0,0,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- perkakas gambar ----------
+  const INK = '#111', CON = '#D5D0C8', CON2 = '#B8B4AC', CON3 = '#DEDAD3', STEEL = '#8D969B', ORA = '#FF7A1A', ORA2 = '#E85D0C';
+  const CROWD = ['#FF7A1A', '#E85D0C', '#FF7A1A', '#F4F1EA', '#E85D0C', '#1E2C5A'];
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const f1 = n => n.toFixed(1);
+  const pill = (x, y, c, s = 1, hair) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s.toFixed(3)})"><rect x="-7" y="-20" width="14" height="20" rx="7" fill="${c}" stroke="${INK}" stroke-width="2.2"/><circle cx="0" cy="-25" r="6.5" fill="${hair || (hash(x, y) > .5 ? '#E8C9A0' : '#3A2A22')}" stroke="${INK}" stroke-width="2.2"/></g>`;
+  const cloud = (x, y, s) => `<path transform="translate(${x} ${y}) scale(${s})" d="M-120 30 Q-140 -10 -95 -18 Q-90 -60 -40 -52 Q-15 -90 30 -62 Q80 -80 95 -30 Q140 -25 125 22 Q120 40 90 40 L-95 40 Q-120 42 -120 30 Z" fill="#fff" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+  const hills = (d1, d2) => `<path d="${d1}" fill="#9BC57A" stroke="${INK}" stroke-width="4"/>` + (d2 ? `<path d="${d2}" fill="#8CBF67" stroke="${INK}" stroke-width="4"/>` : '');
+  const T = (x, y, size, txt, fill = '#fff', extra = '') => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-weight="900" fill="${fill}" stroke="${INK}" stroke-width="${Math.round(size / 7)}" paint-order="stroke" stroke-linejoin="round" ${extra}>${txt}</text>`;
+  const trophy = (c = '#F2C230') => `<path d="M-33 -58 Q-60 -58 -55 -38 Q-50 -22 -28 -24" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M-33 -58 Q-60 -58 -55 -38 Q-50 -22 -28 -24" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>` +
+    `<path d="M33 -58 Q60 -58 55 -38 Q50 -22 28 -24" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/><path d="M33 -58 Q60 -58 55 -38 Q50 -22 28 -24" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>` +
+    `<path d="M-34 -70 H34 Q36 -14 0 -4 Q-36 -14 -34 -70 Z" fill="${c}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><rect x="-8" y="-6" width="16" height="22" fill="${c}" stroke="${INK}" stroke-width="4"/>` +
+    `<rect x="-27" y="14" width="54" height="18" rx="4" fill="#8B5A2B" stroke="${INK}" stroke-width="4"/><path d="M-20 -62 Q-19 -32 -8 -18" fill="none" stroke="#fff" stroke-width="5" opacity=".6" stroke-linecap="round"/>`;
+  const tiger = () => { const O = '#F28C28', W2 = '#FFF8EE', ear = x => `<circle cx="${x}" cy="-140" r="58" fill="${O}" stroke="${INK}" stroke-width="7"/><circle cx="${x}" cy="-140" r="28" fill="#F6B9A8"/>`;
+    const eye = s => `<ellipse cx="${78 * s}" cy="-40" rx="38" ry="34" fill="#fff" stroke="${INK}" stroke-width="6"/><circle cx="${70 * s}" cy="-36" r="17" fill="${INK}"/><circle cx="${64 * s + (s > 0 ? 12 : 0)}" cy="-42" r="6" fill="#fff"/>`;
+    return ear(-130) + ear(130) + `<ellipse rx="200" ry="178" fill="${O}" stroke="${INK}" stroke-width="8"/>` +
+      `<path d="M-8 -176 L0 -110 L8 -176 Z" fill="${INK}"/><path d="M-62 -168 L-44 -122 L-34 -172 Z" fill="${INK}"/><path d="M62 -168 L44 -122 L34 -172 Z" fill="${INK}"/>` +
+      `<path d="M-198 -20 L-130 -6 L-196 10 Z" fill="${INK}"/><path d="M-192 40 L-128 34 L-186 66 Z" fill="${INK}"/><path d="M198 -20 L130 -6 L196 10 Z" fill="${INK}"/><path d="M192 40 L128 34 L186 66 Z" fill="${INK}"/>` +
+      `<ellipse cx="0" cy="128" rx="54" ry="32" fill="${W2}" stroke="${INK}" stroke-width="6"/><ellipse cx="-50" cy="62" rx="64" ry="50" fill="${W2}" stroke="${INK}" stroke-width="6"/><ellipse cx="50" cy="62" rx="64" ry="50" fill="${W2}" stroke="${INK}" stroke-width="6"/>` +
+      `<path d="M-30 18 H30 Q24 44 0 50 Q-24 44 -30 18 Z" fill="#5A2A1E" stroke="${INK}" stroke-width="5"/><path d="M0 50 V76 M0 76 Q-26 98 -48 84 M0 76 Q26 98 48 84" fill="none" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>` +
+      eye(-1) + eye(1) + `<path d="M-118 -88 L-46 -74 M118 -88 L46 -74" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>`; };
+
+  function buildSky() {
+    return `<defs><linearGradient id="gSun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5EA9E6"/><stop offset="1" stop-color="#B4DEF6"/></linearGradient></defs>
+      <rect width="1080" height="1920" fill="url(#gSun)"/>
+      <g id="sun"><circle cx="880" cy="640" r="130" fill="#FFF3B0" opacity=".35"/><circle cx="880" cy="640" r="95" fill="#FFE57A" opacity=".5"/><circle cx="880" cy="640" r="62" fill="#FFD23F" stroke="${INK}" stroke-width="4"/></g>
+      <g id="clouds">${cloud(290, 600, 1.3)}${cloud(780, 500, .9)}</g>`;
+  }
+
+  // ---------- sudut 1: JIS isometrik dekat ----------
+  function buildJis() {
+    const cx = 540, cy = 1420; let s = hills('M0 800 Q180 710 380 790 Q560 730 760 790 Q930 720 1080 780 V960 H0 Z', 'M0 850 Q260 790 520 850 Q800 800 1080 840 V960 H0 Z');
+    s += `<rect y="940" width="1080" height="980" fill="#85C664"/><ellipse cx="${cx}" cy="${cy - 14}" rx="1100" ry="578" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    const N = 7, ring = k => ({ rx: 1080 - k * 55, ry: 560 - k * 30, dy: k * 18 });
+    for (let k = 0; k <= N; k++) { const r = ring(k); s += `<ellipse cx="${cx}" cy="${cy + r.dy}" rx="${r.rx}" ry="${r.ry}" fill="${k === N ? '#C9C4BB' : (k % 2 ? CON : CON3)}" stroke="${INK}" stroke-width="${k === 0 ? 4 : 2.5}"/>`; }
+    const ppl = [];
+    for (let k = 0; k < N; k++) { const r = ring(k), rm = r.rx - 27, rym = r.ry - 15, n = Math.round(2 * Math.PI * rm / 30);
+      for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n + k * .17, x = cx + rm * Math.cos(a), y = cy + r.dy + rym * Math.sin(a) + 10;
+        if (x < -30 || x > 1110 || y > 1960) continue; ppl.push({ x, y, c: CROWD[Math.floor(hash(k, i) * 6)] }); } }
+    s += `<g id="jisCrowd">` + ppl.sort((a, b) => a.y - b.y).map(p => pill(p.x, p.y, p.c, .95 + (p.y - 860) / 1000 * .7)).join('') + `</g>`;
+    s += `<g transform="translate(${cx} 1525) scale(1 .5) rotate(-28) scale(.92)">`;
+    for (let i = 0; i < 14; i++) s += `<rect x="${f1(-410 + i * 820 / 14)}" y="-280" width="${f1(820 / 14 + .5)}" height="560" fill="${i % 2 ? '#6FC04F' : '#5FB043'}"/>`;
+    s += `<rect x="-410" y="-280" width="820" height="560" fill="none" stroke="${INK}" stroke-width="6"/><g fill="none" stroke="#fff" stroke-width="5"><rect x="-395" y="-265" width="790" height="530"/><line x1="0" y1="-265" x2="0" y2="265"/><circle r="70"/><rect x="-395" y="-130" width="110" height="260"/><rect x="285" y="-130" width="110" height="260"/></g></g>`;
+    const goal = (x, y) => { let g = `<g transform="translate(${x - 12} ${y - 45})"><path d="M0 0 h24 v90 h-24 z" fill="rgba(255,255,255,.25)" stroke="${INK}" stroke-width="7"/><path d="M0 0 h24 v90 h-24 z" fill="none" stroke="#fff" stroke-width="3.5"/>`;
+      for (let j = 1; j < 6; j++) g += `<line x1="0" y1="${j * 15}" x2="24" y2="${j * 15}" stroke="#fff" stroke-width="1.5"/>`; return g + `</g>`; };
+    s += goal(207, 1613) + goal(873, 1437);
+    [[360, 1500, ORA], [500, 1440, '#F4F1EA'], [620, 1560, ORA], [700, 1470, '#F4F1EA'], [810, 1540, ORA], [450, 1600, '#F4F1EA'], [880, 1500, '#F2C230']]
+      .forEach(([x, y, c]) => s += `<ellipse cx="${x}" cy="${y + 3}" rx="14" ry="5" fill="#2E6B2A" opacity=".5"/>` + pill(x, y, c, 1.5));
+    // atap modern di atas tribun jauh
+    s += `<path fill="#F4F4F0" opacity=".94" stroke="${INK}" stroke-width="5" d="M${cx - 1110} 1376 A1110 584 0 0 1 ${cx + 1110} 1376 L${cx + 860} 1392 A860 452 0 0 0 ${cx - 860} 1392 Z"/>`;
+    for (let i = 1; i < 16; i++) { const a = Math.PI + Math.PI * i / 16;
+      s += `<line x1="${f1(cx + 1110 * Math.cos(a))}" y1="${f1(1376 + 584 * Math.sin(a))}" x2="${f1(cx + 860 * Math.cos(a))}" y2="${f1(1392 + 452 * Math.sin(a))}" stroke="${STEEL}" stroke-width="5"/>`; }
+    s += `<path d="M${cx - 860} 1392 A860 452 0 0 1 ${cx + 860} 1392" fill="none" stroke="${INK}" stroke-width="14"/><path d="M${cx - 860} 1392 A860 452 0 0 1 ${cx + 860} 1392" fill="none" stroke="${ORA}" stroke-width="7"/>`;
+    return s;
+  }
+
+  // ---------- sudut 2: Batavia 1928 (tampak samping) ----------
+  function buildBat() {
+    let s = hills('M0 1000 Q200 930 420 980 Q640 920 860 970 Q980 940 1080 960 V1180 H0 Z');
+    s += `<g><rect x="500" y="640" width="80" height="300" fill="#EDE3CC" stroke="${INK}" stroke-width="5"/><path d="M488 640 L540 560 L592 640 Z" fill="#8E4A35" stroke="${INK}" stroke-width="5"/>
+      <circle cx="540" cy="700" r="28" fill="#fff" stroke="${INK}" stroke-width="5"/><line id="clkM" x1="540" y1="700" x2="540" y2="678" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><line id="clkH" x1="540" y1="700" x2="554" y2="700" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g>`;
+    for (let i = 0; i < 5; i++) { const x = -40 + i * 232, w = 224, h = 260 + Math.round(hash(i, 3) * 90), yb = 1180, yt = yb - h, wall = ['#F1E7D3', '#E9DCC0', '#F4EEDF'][i % 3];
+      if (i % 2) s += `<path d="M${x} ${yt} V${yt - 40} H${x + 30} V${yt - 75} H${x + 60} V${yt - 105} H${x + w - 60} V${yt - 75} H${x + w - 30} V${yt - 40} H${x + w} V${yt} Z" fill="${wall}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+      else s += `<path d="M${x - 10} ${yt} L${x + w / 2} ${yt - 100} L${x + w + 10} ${yt} Z" fill="#B9533A" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+      s += `<rect x="${x}" y="${yt}" width="${w}" height="${h}" fill="${wall}" stroke="${INK}" stroke-width="5"/>`;
+      for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) { const wx = x + 32 + c * 64, wy = yt + 36 + r * 104; if (wy + 60 > yb - 92) continue;
+        s += `<rect x="${wx}" y="${wy}" width="40" height="60" fill="#2F5D4A" stroke="${INK}" stroke-width="4"/><line x1="${wx + 20}" y1="${wy}" x2="${wx + 20}" y2="${wy + 60}" stroke="${INK}" stroke-width="3"/><rect x="${wx - 6}" y="${wy - 8}" width="52" height="8" fill="${CON2}" stroke="${INK}" stroke-width="3"/>`; }
+      const dx = x + w / 2; s += `<path d="M${dx - 28} ${yb} V${yb - 80} Q${dx} ${yb - 116} ${dx + 28} ${yb - 80} V${yb} Z" fill="#6B4A2E" stroke="${INK}" stroke-width="4"/>`; }
+    s += `<rect x="-20" y="1175" width="1120" height="800" fill="#A9C066" stroke="${INK}" stroke-width="5"/>`;
+    [[220, 1260, 120, 26], [700, 1420, 160, 30], [430, 1520, 110, 22], [880, 1280, 90, 20]].forEach(([x, y, rx, ry]) => s += `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#C8A56A" opacity=".7"/>`);
+    s += `<line x1="-20" y1="1240" x2="1100" y2="1240" stroke="#fff" stroke-width="5" opacity=".55"/>`;
+    // lampu jalan + papan BATAVIA
+    s += `<rect x="64" y="900" width="12" height="290" fill="#3A3A3A" stroke="${INK}" stroke-width="3"/><path d="M50 900 h40 l-8 -40 h-24 z" fill="#FFE57A" stroke="${INK}" stroke-width="4"/>`;
+    s += `<rect x="200" y="1060" width="12" height="130" fill="#6B4A2E" stroke="${INK}" stroke-width="3"/><rect x="108" y="1010" width="200" height="62" rx="6" fill="#FBF7EC" stroke="${INK}" stroke-width="5"/>${T(208, 1056, 40, 'BATAVIA', '#2F5D4A', 'stroke-width="0"')}`;
+    // tiang bendera
+    s += `<rect x="914" y="760" width="12" height="430" fill="#9AA1AA" stroke="${INK}" stroke-width="3"/><circle cx="920" cy="756" r="10" fill="#F2C230" stroke="${INK}" stroke-width="3"/>
+      <g id="flagG" opacity="0"><path id="flagR" fill="#E2231A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path id="flagW" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>`;
+    // spanduk
+    s += `<g id="bnPoles" opacity="0"><rect x="294" y="1000" width="14" height="330" fill="#6B4A2E" stroke="${INK}" stroke-width="4"/><rect x="772" y="1000" width="14" height="330" fill="#6B4A2E" stroke="${INK}" stroke-width="4"/></g>
+      <g id="bnCloth" opacity="0"><path d="M300 1015 H780 V1110 Q540 1130 300 1110 Z" fill="#F4EBD6" stroke="${INK}" stroke-width="5"/>
+      <g id="bnVIJ">${T(540, 1094, 84, 'V.I.J.', '#B9533A', 'stroke-width="0"')}</g><g id="bnPJ" opacity="0">${T(540, 1094, 84, 'PERSIJA', ORA2, 'stroke-width="0"')}</g></g>`;
+    // empat klub bumiputera
+    const COLS = ['#EEEDE8', '#B9533A', '#2F5FD0', '#2B2B2B'], CEN = [[400, 1360], [540, 1330], [680, 1360], [540, 1425]];
+    CEN.forEach(([gx, gy], g) => { s += `<g class="grp"><g class="gin">`; [-42, 0, 42].forEach((d, j) => s += pill(gx + d, gy + (j === 1 ? -6 : 4), COLS[g], 2.0, j % 2 ? '#3A2A22' : '#5A3A22')); s += `</g></g>`; });
+    s += `<g id="ballG" opacity="0"><circle id="ball" r="16" fill="#fff" stroke="${INK}" stroke-width="4"/></g>`;
+    return s;
+  }
+
+  // ---------- sudut 3: denah atas, PSSI 1930 ----------
+  const TSL = [];
+  function buildTop() {
+    let s = `<rect width="1080" height="1920" fill="#85C664"/>`;
+    for (let i = 0; i < 9; i++) s += `<rect x="${i * 120}" width="60" height="1920" fill="#7BB95A" opacity=".55"/>`;
+    s += `<g fill="none" stroke="#fff" stroke-width="7" opacity=".55"><circle cx="540" cy="1010" r="420"/><line x1="-20" y1="1010" x2="1100" y2="1010"/></g>`;
+    const cx = 540, cy = 1010, COLS = ['#F4EBD6', '#2F5FD0', '#1FA34A', '#F2C230', '#6A4BC4', '#2B2B2B', '#C62828'];
+    const pos = i => { const a = (-30 + i * 360 / 7) * Math.PI / 180; return [cx + 310 * Math.cos(a), cy + 330 * Math.sin(a), Math.cos(a), Math.sin(a)]; };
+    for (let i = 0; i < 7; i++) { const [x, y] = pos(i), L = Math.hypot(x - cx, y - cy) - 150; TSL.push(L);
+      s += `<line class="topSp" x1="${f1(x)}" y1="${f1(y)}" x2="${f1(cx + (x - cx) * 150 / (L + 150))}" y2="${f1(cy + (y - cy) * 150 / (L + 150))}" stroke="${INK}" stroke-width="7" stroke-dasharray="${f1(L)}" stroke-dashoffset="${f1(L)}"/>`; }
+    s += `<g id="pssi"><circle cx="${cx}" cy="${cy}" r="158" fill="#000" opacity=".2" transform="translate(0 8)"/><circle cx="${cx}" cy="${cy}" r="150" fill="#fff" stroke="${INK}" stroke-width="8"/>
+      <circle id="pssiRing" cx="${cx}" cy="${cy}" r="124" fill="none" stroke="#C62828" stroke-width="14" stroke-dasharray="40 16"/>${T(cx, cy + 28, 80, 'PSSI', INK, 'stroke-width="0"')}</g>`;
+    for (let i = 0; i < 7; i++) { const [x, y] = pos(i), c = COLS[i];
+      s += `<g class="shw" data-x="${f1(x)}" data-y="${f1(y)}"><g transform="translate(${f1(x)} ${f1(y)})"><path d="M-75 -90 H75 V10 Q75 70 0 95 Q-75 70 -75 10 Z" fill="#000" opacity=".2" transform="translate(0 8)"/>
+        <path d="M-75 -90 H75 V10 Q75 70 0 95 Q-75 70 -75 10 Z" fill="${c}" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M-75 -40 H75" stroke="#fff" stroke-width="16" opacity=".6"/>` +
+        (i === 0 ? T(0, 30, 54, 'VIJ', '#B9533A', 'stroke="#fff" stroke-width="8"') : `<circle cy="14" r="26" fill="#fff" stroke="${INK}" stroke-width="5"/><path d="M0 -4 L6 8 L19 9 L9 17 L12 30 L0 23 L-12 30 L-9 17 L-19 9 L-6 8 Z" fill="${INK}" transform="translate(0 2) scale(.8)"/>`) + `</g></g>`; }
+    const [vx, vy] = pos(0);
+    s += `<g id="cup1931"><g transform="translate(${f1(vx)} 720) scale(1.3)">${trophy()}</g></g>
+      <g id="rib1931" opacity="0"><rect x="${f1(vx - 80)}" y="948" width="160" height="56" rx="10" fill="#F2C230" stroke="${INK}" stroke-width="5"/>${T(vx.toFixed(1), 990, 40, '1931', INK, 'stroke-width="0"')}</g>`;
+    return s;
+  }
+
+  // ---------- sudut 4: papan gelar ----------
+  function buildBoard() {
+    let s = hills('M0 760 Q200 690 420 740 Q640 680 860 730 Q980 700 1080 720 V900 H0 Z');
+    s += `<rect x="-20" y="700" width="1120" height="440" fill="${CON}" stroke="${INK}" stroke-width="5"/>`;
+    for (let r = 0; r < 4; r++) { s += `<rect x="-20" y="${740 + r * 100}" width="1120" height="14" fill="${CON2}"/>`;
+      for (let x = 10; x < 1080; x += 30) s += `<circle cx="${x + (r % 2) * 15}" cy="${728 + r * 100}" r="10" fill="${CROWD[Math.floor(hash(x, r + 7) * 6)]}" stroke="${INK}" stroke-width="2"/>`; }
+    s += `<rect x="-20" y="1135" width="1120" height="800" fill="#74C766" stroke="${INK}" stroke-width="5"/>`;
+    s += `<rect x="250" y="1370" width="32" height="220" fill="#6B4A2E" stroke="${INK}" stroke-width="5"/><rect x="798" y="1370" width="32" height="220" fill="#6B4A2E" stroke="${INK}" stroke-width="5"/>`;
+    s += `<rect x="120" y="560" width="840" height="820" rx="26" fill="#1F5A3F" stroke="${INK}" stroke-width="8"/><rect x="140" y="580" width="800" height="780" rx="16" fill="none" stroke="#E8D9A8" stroke-width="4"/>`;
+    s += T(540, 668, 56, 'GELAR JUARA', '#FFE57A') + T(540, 750, 40, 'PERSERIKATAN ×9', '#fff');
+    for (let i = 0; i < 9; i++) { const x = 193 + i * 86.7; s += `<g class="bt" data-x="${f1(x)}" data-y="903"><g transform="translate(${f1(x)} 880) scale(.72)">${trophy()}</g></g>`; }
+    s += `<line x1="160" y1="962" x2="920" y2="962" stroke="#E8D9A8" stroke-width="4"/>` + T(540, 1040, 40, 'LIGA INDONESIA', '#fff');
+    s += `<line id="rul" x1="330" y1="1150" x2="750" y2="1150" stroke="#E8D9A8" stroke-width="7" stroke-dasharray="420" stroke-dashoffset="420" stroke-linecap="round"/>`;
+    for (let k = 0; k < 17; k++) { const x = 330 + (k + 1) * 420 / 18; s += `<line class="rtk" x1="${f1(x)}" y1="1132" x2="${f1(x)}" y2="1168" stroke="#E8D9A8" stroke-width="5" opacity="0"/>`; }
+    s += `<g id="bt2001"><g transform="translate(250 1180) scale(1.05)">${trophy()}</g></g><g id="y2001" opacity="0">${T(250, 1262, 44, '2001', '#FFE57A')}</g>`;
+    s += `<g id="glow18" opacity="0"><circle cx="830" cy="1140" r="110" fill="#FFE57A" opacity=".35"/></g><g id="bt2018"><g transform="translate(830 1180) scale(1.05)">${trophy('#FFD23F')}</g></g><g id="y2018" opacity="0">${T(830, 1262, 44, '2018', '#FFE57A')}</g>`;
+    s += `<g id="tiger"><g transform="translate(540 1000)">${tiger()}</g></g>`;
+    return s;
+  }
+
+  // ---------- sudut 5: mata pemain ke tribun Jakmania ----------
+  const PVF = [];
+  function buildPov() {
+    let s = `<path d="M-20 -20 H1100 V420 Q540 470 -20 440 Z" fill="#9C978F" stroke="${INK}" stroke-width="5"/><path d="M-20 440 Q540 470 1100 420 L1100 384 Q540 432 -20 404 Z" fill="${ORA}" stroke="${INK}" stroke-width="5"/>`;
+    for (let r = 0; r < 10; r++) { const y = 600 + r * 92, sc = .9 + r * .26, gap = 30 * sc;
+      s += `<g class="pvRow"><rect x="-20" y="${y + 2}" width="1120" height="${f1(40 + r * 6)}" fill="${r % 2 ? CON : CON3}" stroke="${INK}" stroke-width="3"/>`;
+      for (let x = -10 + (r % 2) * gap / 2; x < 1100; x += gap) s += pill(x, y + 4, ['#FF7A1A', '#E85D0C', '#FF7A1A', '#F4F1EA'][Math.floor(hash(x, r) * 4)], sc, hash(r, x) > .4 ? '#2A1E18' : '#5A3A22');
+      s += `</g>`; }
+    [[150, 980], [340, 900], [560, 960], [760, 880], [930, 990]].forEach(([x, y], i) => { PVF.push([x, y - 260, i % 2 ? '#fff' : ORA]);
+      s += `<rect x="${x - 5}" y="${y - 260}" width="10" height="260" fill="#555" stroke="${INK}" stroke-width="2"/><path class="pvFlag" fill="${i % 2 ? '#fff' : ORA}" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`; });
+    s += `<rect x="-20" y="1470" width="1120" height="470" fill="${CON2}" stroke="${INK}" stroke-width="5"/>`;
+    s += `<g id="pvBan"><rect x="120" y="1250" width="840" height="150" rx="10" fill="${ORA2}" stroke="${INK}" stroke-width="7"/><rect x="138" y="1266" width="804" height="118" rx="6" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="20 12"/>${T(540, 1360, 92, 'THE JAKMANIA', '#fff')}</g>`;
+    return s;
+  }
+
+  const W = $('#world');
+  W.innerHTML = `<svg id="skyL" viewBox="0 0 1080 1920">${buildSky()}</svg>
+    <svg id="vJis" viewBox="0 0 1080 1920"><g class="cam">${buildJis()}</g></svg>
+    <svg id="vBat" viewBox="0 0 1080 1920"><g class="cam">${buildBat()}</g></svg>
+    <svg id="vTop" viewBox="0 0 1080 1920"><g class="cam">${buildTop()}</g></svg>
+    <svg id="vBoard" viewBox="0 0 1080 1920"><g class="cam">${buildBoard()}</g></svg>
+    <svg id="vPov" viewBox="0 0 1080 1920"><g class="cam">${buildPov()}</g></svg>
+    <svg id="fx" viewBox="0 0 1080 1920"><g id="cfG"></g><g id="scrG" stroke="#3A2A1A" stroke-width="2" opacity="0"></g><g id="vhsG" opacity="0"></g></svg>`;
+  const VEL = { jis: $('#vJis'), bat: $('#vBat'), top: $('#vTop'), board: $('#vBoard'), pov: $('#vPov') };
+  const CAMEL = {}; for (const k in VEL) CAMEL[k] = VEL[k].querySelector('.cam');
+  const NS = 'http://www.w3.org/2000/svg';
+  const bars = [], scr = [], cf = [];
+  for (let i = 0; i < 10; i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', -20); r.setAttribute('width', 1120); r.setAttribute('fill', i % 2 ? '#38d6ff' : '#ff3d6e'); $('#vhsG').appendChild(r); bars.push(r); }
+  for (let i = 0; i < 4; i++) { const l = document.createElementNS(NS, 'line'); l.setAttribute('y1', 0); l.setAttribute('y2', 1920); $('#scrG').appendChild(l); scr.push(l); }
+  for (let i = 0; i < 90; i++) { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', -8); r.setAttribute('y', -5); r.setAttribute('width', 16); r.setAttribute('height', 10);
+    r.setAttribute('fill', ['#FF7A1A', '#FFFFFF', '#F2C230', '#E85D0C'][i % 4]); r.setAttribute('stroke', INK); r.setAttribute('stroke-width', 1.5); $('#cfG').appendChild(r); cf.push(r); }
+
+  // ---------- proxy transform SVG (titik pusat ditulis langsung, tanpa svgOrigin) ----------
+  const XF = [];
+  function xf(sel, ox, oy) { return $$(sel).map(el => { const o = typeof ox === 'function' ? ox(el) : [ox, oy];
+    const p = { el, ox: o[0], oy: o[1], s: 1, sx: 1, sy: 1, x: 0, y: 0, r: 0 }; XF.push(p); return p; }); }
+  function xfApply() { XF.forEach(p => p.el.setAttribute('transform',
+    `translate(${(p.x + p.ox).toFixed(2)} ${(p.y + p.oy).toFixed(2)}) rotate(${p.r.toFixed(3)}) scale(${(p.s * p.sx).toFixed(4)} ${(p.s * p.sy).toFixed(4)}) translate(${-p.ox} ${-p.oy})`)); }
+  const dataXY = el => [+el.getAttribute('data-x'), +el.getAttribute('data-y')];
+  const P = {
+    grp: xf('.grp', 540, 1360), poles: xf('#bnPoles', 540, 1330), cloth: xf('#bnCloth', 540, 1015),
+    sh: xf('.shw', dataXY), pssi: xf('#pssi', 540, 1010), cup: xf('#cup1931', 808, 752),
+    bt: xf('.bt', dataXY), tiger: xf('#tiger', 540, 1000), b01: xf('#bt2001', 250, 1213), b18: xf('#bt2018', 830, 1213),
+    ban: xf('#pvBan', 540, 1325),
+  };
+
+  // ---------- timeline ----------
+  gsap.defaults({ lazy: false });
+  const tl = gsap.timeline({ paused: true });
+  const copy = $('#copy');
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  CAPS.forEach(c => {
+    const [a, b, txt] = c, el = document.createElement('div'); el.className = 'cap';
+    el.innerHTML = txt.split(' ').map(w => w.startsWith('*') ? `<span class="em">${w.slice(1)}</span>` : `<span>${w}</span>`).join(' ');
+    copy.appendChild(el);
+    const ws = [...el.querySelectorAll('span')], n = ws.length, step = Math.min(0.32, (b - a) * 0.55 / n);
+    ws.forEach((w, i) => tl.fromTo(w, { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .12, ease: 'back.out(3)' }, a + i * step));
+    ws.forEach((w, i) => tl.set(w, { opacity: 0 }, b - (n - i) * .035));
+  });
+  CHAPS.forEach(([a, b, html, size]) => {
+    const el = document.createElement('div'); el.className = 'chap'; el.innerHTML = html; el.style.fontSize = size + 'px'; copy.appendChild(el);
+    tl.fromTo(el, { opacity: 0, scale: .4 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, a);
+    if (b < DURATION - .01) tl.to(el, { opacity: 0, scale: .85, duration: .08 }, b - .08);
+  });
+
+  const ERA = { a: 0 }, YEAR = { v: 2026 }, FLAG = { y: 1190, a: 0 };
+  const C0 = { s: 1, x: 540, y: 960 }, CAMS = {}; for (const k in VEL) CAMS[k] = { ...C0 };
+  tl.set(ERA, { a: 0 }, 0).set(YEAR, { v: 2026 }, 0).set(FLAG, { y: 1190, a: 0 }, 0);
+  for (const k in CAMS) tl.set(CAMS[k], C0, 0);
+  const OFF = [[-330, -40], [330, -40], [330, 70], [-330, 40]];
+  tl.set(P.grp, { x: i => OFF[i][0], y: i => OFF[i][1] }, 0).set(P.cloth, { sy: 0 }, 0).set(P.poles, { y: 380 }, 0)
+    .set(P.sh, { x: i => Math.cos((-30 + i * 360 / 7) * Math.PI / 180) * 760, y: i => Math.sin((-30 + i * 360 / 7) * Math.PI / 180) * 760, s: .5 }, 0)
+    .set([...P.pssi, ...P.cup, ...P.bt, ...P.tiger, ...P.b01, ...P.b18], { s: 0 }, 0).set(P.ban, { y: 420 }, 0)
+    .set(['#bnPJ', '#y2001', '#y2018', '#rib1931', '#glow18'], { opacity: 0 }, 0).set('#bnVIJ', { opacity: 1 }, 0).set('.rtk', { opacity: 0 }, 0)
+    .set('#calB', { scaleY: 0 }, 0).set('#calA', { scaleY: 1 }, 0);
+
+  // s01 JIS → rewind VHS
+  tl.set(CAMS.jis, { s: 1.3, x: 540, y: 1250 }, 0)
+    .to(CAMS.jis, { s: 1, y: 960, duration: 2.1, ease: 'power2.out' }, 0.1)
+    .to(CAMS.jis, { s: 1.06, y: 1020, duration: 4.5, ease: 'sine.inOut' }, 2.3)
+    .to(CAMS.jis, { s: 1.2, y: 1100, duration: 2.9, ease: 'power1.in' }, 6.95)
+    .fromTo('#year', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .25, ease: 'back.out(2)' }, 7.05)
+    .to(YEAR, { v: 1928, duration: 2.1, ease: 'power2.inOut' }, 7.2)
+    .to('#year', { opacity: 0, duration: .1 }, 9.85)
+    .to(ERA, { a: 1, duration: 2.4, ease: 'power1.in' }, 7.4);
+  // s02 Batavia
+  tl.set(CAMS.bat, { s: 1.12, x: 540, y: 1150 }, 9.9)
+    .to(CAMS.bat, { s: 1, y: 960, duration: 1.2, ease: 'power2.out' }, 9.96)
+    .fromTo('#cal', { opacity: 0, y: -80, rotation: -8 }, { opacity: 1, y: 0, rotation: -3, duration: .45, ease: 'back.out(2)' }, 10.5)
+    .to('#calA', { scaleY: 0, duration: .12, ease: 'power2.in' }, 12.08)
+    .to('#calB', { scaleY: 1, duration: .16, ease: 'back.out(2)' }, 12.2)
+    .to(CAMS.bat, { s: 1.05, y: 1100, duration: 3.2, ease: 'sine.inOut' }, 14.2)
+    .to(P.grp, { x: 0, y: 0, duration: 1.6, stagger: .22, ease: 'power1.inOut' }, 14.35)
+    .to('#cal', { opacity: 0, x: 220, duration: .3, ease: 'power2.in' }, 17.25)
+    .set('#bnPoles', { opacity: 1 }, 17.45).to(P.poles, { y: 0, duration: .4, ease: 'back.out(1.6)' }, 17.45)
+    .set('#bnCloth', { opacity: 1 }, 17.75).to(P.cloth, { sy: 1, duration: .35, ease: 'back.out(2)' }, 17.75)
+    .to(CAMS.bat, { s: 1.12, y: 1180, duration: 2.2, ease: 'sine.inOut' }, 17.55);
+  // s03 PSSI
+  tl.to(CAMS.top, { s: 1.04, duration: 6, ease: 'sine.inOut' }, 19.9)
+    .to(P.sh, { x: 0, y: 0, s: 1, duration: .5, stagger: .2, ease: 'back.out(1.4)' }, 21.65)
+    .fromTo('.topSp', { strokeDashoffset: i => TSL[i] }, { strokeDashoffset: 0, duration: .35, stagger: .04, ease: 'power2.out' }, 23.1)
+    .to(P.pssi, { s: 1, duration: .45, ease: 'back.out(2.2)' }, 23.3)
+    .fromTo('#stamp', { opacity: 0, scale: 2.2, rotation: -14 }, { opacity: 1, scale: 1, rotation: -6, duration: .25, ease: 'power3.in' }, 23.95)
+    .to(CAMS.top, { s: 1.35, x: 780, y: 880, duration: .8, ease: 'power2.inOut' }, 26.15)
+    .to(P.cup, { s: 1, duration: .45, ease: 'back.out(2.5)' }, 26.55)
+    .to('#rib1931', { opacity: 1, duration: .2 }, 26.85)
+    .to(P.sh[0], { s: 1.1, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 26.6)
+    .to('#stamp', { opacity: 0, duration: .2 }, 29.1);
+  // s04 merdeka → Persija
+  tl.set(CAMS.bat, C0, 29.3).set(ERA, { a: .7 }, 29.3)
+    .to(FLAG, { a: 1, duration: .2 }, 29.8).to(FLAG, { y: 790, duration: 1.4, ease: 'power1.inOut' }, 29.9)
+    .to(CAMS.bat, { s: 1.1, x: 760, y: 960, duration: 1.2, ease: 'power2.inOut' }, 29.85)
+    .to(ERA, { a: .45, duration: 1.2 }, 31.75)
+    .to(CAMS.bat, { s: 1.12, x: 540, y: 1150, duration: .9, ease: 'power2.inOut' }, 32.7)
+    .to('#bnVIJ', { opacity: 0, duration: .1 }, 33.6).to('#bnPJ', { opacity: 1, duration: .1 }, 33.65)
+    .to(P.cloth, { s: 1.08, duration: .12, yoyo: true, repeat: 1 }, 33.6);
+  // s05 papan gelar + Macan Kemayoran
+  tl.set(ERA, { a: .3 }, 36.08)
+    .to(CAMS.board, { s: 1.05, duration: 5.5, ease: 'sine.inOut' }, 36.15)
+    .to(P.bt, { s: 1, duration: .3, stagger: .3, ease: 'back.out(2.5)' }, 36.7)
+    .to(P.tiger, { s: 1.15, duration: .4, ease: 'back.out(2)' }, 40.05)
+    .to(P.tiger, { s: .3, x: 340, y: -320, duration: .45, ease: 'power2.inOut' }, 41.95);
+  // s06 Jakmania → Liga 2001
+  tl.set(ERA, { a: 0 }, 42.0).set(CAMS.pov, { s: 1.08, x: 540, y: 1050 }, 42.0)
+    .to(CAMS.pov, { s: 1, y: 960, duration: 1.3, ease: 'power2.out' }, 42.03)
+    .fromTo('#y1997', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 42.6)
+    .to(P.ban, { y: 0, duration: .45, ease: 'back.out(1.6)' }, 43.9)
+    .to(CAMS.pov, { s: 1.08, y: 1150, duration: 1.5, ease: 'sine.inOut' }, 43.95)
+    .set('#y1997', { opacity: 0 }, 45.5)
+    .set(CAMS.board, { s: 1.25, x: 540, y: 1150 }, 45.5)
+    .to(P.b01, { s: 1, duration: .4, ease: 'back.out(2.5)' }, 47.3).to('#y2001', { opacity: 1, duration: .15 }, 47.45);
+  // s07 17 tahun → 2018
+  tl.to(CAMS.board, { s: 1.32, x: 600, y: 1170, duration: 4, ease: 'sine.inOut' }, 49.7)
+    .to('#rul', { strokeDashoffset: 0, duration: 1.6, ease: 'none' }, 51.75)
+    .to('.rtk', { opacity: 1, duration: .05, stagger: .09 }, 51.75)
+    .to(CAMS.board, { s: 1.25, x: 700, y: 1160, duration: .5, ease: 'power2.out' }, 53.45)
+    .to(P.b18, { s: 1.15, duration: .45, ease: 'back.out(2.5)' }, 53.55).to('#y2018', { opacity: 1, duration: .15 }, 53.7)
+    .to('#glow18', { opacity: 1, duration: .3 }, 53.6);
+  // s08–s09 kembali ke JIS
+  tl.set(CAMS.jis, C0, 56.25)
+    .to(CAMS.jis, { s: 1.08, y: 1050, duration: 5.8, ease: 'sine.inOut' }, 56.35)
+    .fromTo('#jisSign', { opacity: 0, scale: .5 }, { opacity: 1, scale: 1, duration: .35, ease: 'back.out(2.4)' }, 56.85)
+    .set('#jisSign', { opacity: 0 }, 62.35)
+    .to(CAMS.jis, { s: 1, y: 960, duration: .8, ease: 'power2.out' }, 62.4)
+    .to(CAMS.jis, { s: 1.05, y: 1020, duration: 7.5, ease: 'sine.inOut' }, 63.3);
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- render per frame ----------
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const vig = $('#vig'), vhsG = $('#vhsG'), scrG = $('#scrG'), clouds = $('#clouds'), yearEl = $('#year');
+  function skyApply(t) {
+    clouds.setAttribute('transform', `translate(${(Math.sin(t * .15) * 30).toFixed(1)} 0)`);
+    const a = ERA.a, kf = Math.floor(t * 30);
+    W.style.filter = a > 0.001 ? `sepia(${(a * .85).toFixed(3)}) saturate(${(1 - a * .25).toFixed(3)}) contrast(${(1 - a * .05).toFixed(3)})` : '';
+    vig.style.opacity = (a * .8).toFixed(3);
+    scrG.setAttribute('opacity', (a * .4).toFixed(3));
+    scr.forEach((l, i) => { const x = f1(hash(i, kf) * 1080); l.setAttribute('x1', x); l.setAttribute('x2', x); l.setAttribute('opacity', hash(i + 9, kf) > .55 ? 1 : 0); });
+    const on = t >= 6.93 && t < 9.9;
+    vhsG.setAttribute('opacity', on ? .38 : 0);
+    if (on) bars.forEach((r, i) => { r.setAttribute('y', f1(hash(i, kf) * 1920)); r.setAttribute('height', f1(4 + hash(i + 20, kf) * 20)); });
+    W.style.transform = on ? `translateX(${((hash(99, kf) - .5) * 22).toFixed(1)}px)` : '';
+    yearEl.textContent = String(Math.round(YEAR.v));
+    const win = t >= 53.6 && t < 56.29 ? 53.6 : t >= 62.4 ? 62.4 : -1;
+    cf.forEach((r, i) => { if (win < 0) { r.setAttribute('opacity', 0); return; }
+      const tt = t - win, y = -80 + tt * (420 + hash(i, 4) * 380) - hash(i, 5) * 1100, x = hash(i, 6) * 1100 - 10 + Math.sin(t * 2 + i) * 30;
+      if (y < -60 || y > 1960) { r.setAttribute('opacity', 0); return; }
+      r.setAttribute('opacity', 1); r.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) rotate(${f1(t * (120 + hash(i, 7) * 260))}) scale(1 ${(.4 + .6 * Math.abs(Math.cos(t * 5 + i))).toFixed(2)})`); });
+  }
+  function viewApply(t) {
+    let cur = VIEWS[0]; VIEWS.forEach(v => { if (t >= v.t0) cur = v; });
+    for (const k in VEL) VEL[k].style.display = k === cur.v ? '' : 'none';
+    const e = clamp01((t - cur.t0) / (cur.d || .22)), zoom = cur.t0 === 0 ? 1 : 1 + .12 * (1 - easeOut(e));
+    for (const k in CAMS) { const c = CAMS[k], S = c.s * (k === cur.v ? zoom : 1) * (1.008 + .008 * Math.sin(t * .6));
+      CAMEL[k].setAttribute('transform', `translate(540 960) scale(${S.toFixed(4)}) translate(${(-c.x).toFixed(3)} ${(-c.y).toFixed(3)})`); }
+    return cur.v;
+  }
+  const jisCrowd = $('#jisCrowd'), gin = $$('.gin'), ball = $('#ball'), ballG = $('#ballG'), flagG = $('#flagG'), flagR = $('#flagR'), flagW = $('#flagW');
+  const clkM = $('#clkM'), clkH = $('#clkH'), pssiRing = $('#pssiRing'), pvRow = $$('.pvRow'), pvFlag = $$('.pvFlag');
+  function flagPath(x0, y0, w, h, t, ph) { const top = [], bot = [];
+    for (let u = 0; u <= 6; u++) { const k = u / 6, x = x0 + k * w, wv = Math.sin(t * 6 - u * 1.1 + ph) * 9 * k; top.push(`${f1(x)} ${f1(y0 + wv)}`); bot.unshift(`${f1(x)} ${f1(y0 + h + wv)}`); }
+    return 'M' + top.join(' L') + ' L' + bot.join(' L') + ' Z'; }
+  function detailApply(t, v) {
+    jisCrowd.setAttribute('transform', `translate(0 ${(Math.sin(t * 7) * 2.5).toFixed(2)})`);
+    if (v === 'bat') {
+      const m = t * 30 * (t < 12 ? -6 : 1);
+      clkM.setAttribute('transform', `rotate(${f1(m)} 540 700)`); clkH.setAttribute('transform', `rotate(${f1(m / 12)} 540 700)`);
+      const walk = t > 14.35 && t < 16.9; gin.forEach((g, i) => g.setAttribute('transform', `translate(0 ${walk ? (-Math.abs(Math.sin(t * 12 + i)) * 7).toFixed(2) : 0})`));
+      const bOn = (t > 17.2 && t < 19.83) || (t > 29.33 && t < 36.1);
+      ballG.setAttribute('opacity', bOn ? 1 : 0);
+      if (bOn) { ball.setAttribute('cx', f1(540 + Math.sin(t * 1.6) * 70)); ball.setAttribute('cy', f1(1250 - Math.abs(Math.sin(t * 5)) * 80)); }
+      flagG.setAttribute('opacity', FLAG.a.toFixed(3));
+      if (FLAG.a > 0) { flagR.setAttribute('d', flagPath(926, FLAG.y, 150, 50, t, 0)); flagW.setAttribute('d', flagPath(926, FLAG.y + 50, 150, 50, t, 0)); }
+    }
+    if (v === 'top') pssiRing.setAttribute('transform', `rotate(${f1(t * 25)} 540 1010)`);
+    if (v === 'pov') {
+      pvRow.forEach((g, r) => g.setAttribute('transform', `translate(0 ${(-Math.abs(Math.sin(t * 6 + r * .6)) * (4 + r * 1.2)).toFixed(2)})`));
+      pvFlag.forEach((f, i) => f.setAttribute('d', flagPath(PVF[i][0] + 5, PVF[i][1], 130, 80, t, i)));
+    }
+  }
+
+  // ---------- Rama voxel (kerangka v2) ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const rv = RamaVoxel.create(580);
+  $('#rama-body').appendChild(rv.canvas);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
+    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    xfApply(); skyApply(curT); const v = viewApply(curT); detailApply(curT, v);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) { const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s }; }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('#safe *')].filter(el => [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 61) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+  const numSnap = o => Object.keys(o).filter(k => typeof o[k] === 'number').map(k => k + ':' + o[k].toFixed(4)).join(',');
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr')), hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    const probesT = SCENES.flatMap(s => [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]).concat(CAPS.map(c => (c[0] + c[1]) / 2), CHAPS.map(c => c[0] + .5), [8.5, 13.0, 25.0, 44.5, 59.0]);
+    probesT.forEach(t => { seekTo(t); const i = sceneIdx(t), R = RAMA[i], rb = ramaBox();
+      textEls().forEach(el => { const r = rectIn(el);
+        if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${SCENES[i].id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+        if (!R.hidden && hit(r, rb)) cover.push(`${SCENES[i].id} "${el.textContent.trim().slice(0, 22)}"`); }); });
+    RAMA.forEach((R, i) => { if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${SCENES[i].id}: ${R.size}px`); });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene` : 'tidak ada section yang di-toggle');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()), numSnap(ERA), numSnap(YEAR), numSnap(FLAG),
+      ...Object.keys(CAMS).map(k => numSnap(CAMS[k]) + CAMEL[k].getAttribute('transform')), W.style.filter, W.style.transform, yearEl.textContent,
+      ...XF.map(p => p.el.getAttribute('transform')), ...$$('#copy *, .hdr').map(e => e.style.transform + e.style.opacity),
+      ...$$('.topSp, #rul, .rtk, #bnVIJ, #bnPJ, #y2001, #y2018, #rib1931').map(e => e.style.strokeDashoffset + e.style.opacity + (e.getAttribute('opacity') || ''))].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2]), 8.2, 23.6, 41.0, 53.9, 66.0].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(DURATION); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const vset = new Set();
+    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
+    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

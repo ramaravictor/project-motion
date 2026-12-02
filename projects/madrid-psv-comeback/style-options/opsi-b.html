@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi B Papan Taktik</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Patrick+Hand&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* OPSI B · Papan taktik kapur (Kertas & cetak × Jurnalisme visual) — gol digambar ulang sebagai diagram kapur
+   Palet: hijau papan #15302A (turunan: papan taktik ruang ganti) · kapur #EEEBE1 · emas #E3A92B (lencana Madrid) · merah PSV #E2001A (jersey kandang PSV) */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(60% 40% at 45% 45%,#1E3F37 0%,#15302A 60%,#0C1F1A 100%)}
+.chalk{position:absolute;inset:0;filter:url(#c);opacity:.22;mix-blend-mode:screen}
+.pitch{position:absolute;left:40px;top:300px;width:1000px;height:1300px;opacity:.55}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+.hdr img{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono';color:#EEEBE1;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(0,0,0,.25);border:1.5px solid rgba(238,235,225,.25);white-space:nowrap}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans'}
+.score{position:absolute;left:0;top:160px;display:flex;align-items:center;gap:22px;font:800 150px/1 'Unbounded';color:#EEEBE1}
+.score i{font-style:normal;font:600 46px 'Unbounded';padding:10px 18px;border-radius:12px}
+.score .rm{background:#EEEBE1;color:#15302A}.score .psv{background:#E2001A;color:#fff}
+.note{position:absolute;font:400 64px/1 'Patrick Hand';color:#E3A92B;transform:rotate(-4deg)}
+.tok{position:absolute;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;font:600 30px 'Unbounded'}
+.tok.w{background:#EEEBE1;color:#15302A;box-shadow:0 8px 0 #A9A595}
+.tok.r{background:#E2001A;color:#fff;box-shadow:0 8px 0 #8A0010}
+.big{position:absolute;left:0;top:1010px;font:600 96px/1 'Unbounded';color:#EEEBE1;letter-spacing:-.04em}
+.big span{color:#E3A92B}
+#rama{position:absolute;left:650px;top:1440px;width:580px;height:580px;transform:scale(.7);transform-origin:0 0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="c"><feTurbulence type="fractalNoise" baseFrequency=".9 .04" numOctaves="2"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <svg class="pitch" viewBox="0 0 1000 1300" fill="none" stroke="#EEEBE1" stroke-width="6" stroke-linecap="round">
+    <rect x="60" y="40" width="880" height="1220" rx="6"/><path d="M60 1000h880"/><circle cx="500" cy="1000" r="150"/>
+    <rect x="270" y="40" width="460" height="260"/><rect x="380" y="40" width="240" height="100"/><path d="M420 300a110 110 0 0 0 160 0"/>
+  </svg>
+  <div id="safe">
+    <div class="hdr"><img src="../../_shared/brand/monogram/rsr-header.png"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" width="28" height="28"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" width="26" height="26"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="score"><i class="rm">RMA</i>1–1<i class="psv">PSV</i></div>
+    <svg style="position:absolute;left:0;top:300px" width="870" height="760" fill="none" stroke-linecap="round">
+      <path d="M140 700C220 560 300 470 470 430" stroke="#EEEBE1" stroke-width="8" stroke-dasharray="22 18"/>
+      <path d="M470 430C560 400 600 330 520 250" stroke="#E3A92B" stroke-width="10"/>
+      <path d="M505 262l12-22 18 22" stroke="#E3A92B" stroke-width="10"/>
+      <path d="M540 230C520 160 470 130 420 110" stroke="#EEEBE1" stroke-width="7"/>
+    </svg>
+    <div class="tok w" style="left:100px;top:960px">VJ</div>
+    <div class="tok w" style="left:430px;top:690px">FV</div>
+    <div class="tok r" style="left:600px;top:560px">PSV</div>
+    <div class="tok r" style="left:300px;top:470px">PSV</div>
+    <div class="note" style="left:560px;top:820px">backheel!</div>
+    <div class="big">Tumit <span>Valverde</span></div>
+  </div>
+  <div id="rama"></div>
+  <div class="chalk"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);rv.render({t:0,vol:0,viseme:'v0',blink:false,pose:'present',fromPose:'present',k:1,look:-0.7});</script>
+</body></html>

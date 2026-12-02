@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi B · Poster color-block</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html,body{background:#0d0f14}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#C8452E}
+/* medan warna: merah tartan (Indonesia) menabrak hijau rumput gelap (Eropa) secara diagonal */
+#green{position:absolute;left:-200px;top:1130px;width:1600px;height:1200px;background:#1F5E3A;transform:rotate(-9deg);transform-origin:0 0}
+/* tekstur butiran tartan, 2 lapis */
+#grain{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 3px,transparent 3px 9px),radial-gradient(circle at 20% 15%,rgba(255,200,150,.25),transparent 55%)}
+#ghost{position:absolute;left:-40px;top:240px;font:400 520px/0.82 Anton,sans-serif;color:rgba(0,0,0,.14);letter-spacing:-6px;white-space:nowrap}
+svg{position:absolute;left:0;top:0}
+#big{position:absolute;left:80px;top:300px;width:870px;font:400 168px/0.9 Anton,sans-serif;color:#FFF4E6;letter-spacing:-1px}
+#big em{font-style:normal;color:#1d1d1b}
+#small{position:absolute;left:80px;top:980px;width:620px;font:600 50px/1.15 'Plus Jakarta Sans',sans-serif;color:#FFF4E6}
+</style></head><body>
+<div id="stage">
+  <div id="grain"></div>
+  <div id="ghost">8 LAJUR</div>
+  <div id="green"></div>
+  <!-- diagram stadion flat tampak atas, miring: lapangan + lintasan + tribun -->
+  <svg width="1080" height="1920" viewBox="0 0 1080 1920">
+    <g transform="translate(560 1520) rotate(-9) scale(1.05)">
+      <ellipse rx="470" ry="300" fill="#3a3a38"/>
+      <ellipse rx="410" ry="245" fill="#C8452E"/>
+      <g fill="none" stroke="#FFF4E6" stroke-width="3" opacity=".8">
+        <ellipse rx="395" ry="232"/><ellipse rx="372" ry="212"/><ellipse rx="349" ry="192"/><ellipse rx="326" ry="172"/>
+      </g>
+      <rect x="-230" y="-140" width="460" height="280" fill="#2E8B4E"/>
+      <g fill="none" stroke="#FFF4E6" stroke-width="5"><rect x="-230" y="-140" width="460" height="280"/><line x1="0" y1="-140" x2="0" y2="140"/><circle r="42"/></g>
+      <!-- jarak lapangan ke tribun -->
+      <line x1="0" y1="140" x2="0" y2="300" stroke="#1d1d1b" stroke-width="12"/>
+      <circle cy="140" r="14" fill="#1d1d1b"/><circle cy="300" r="14" fill="#1d1d1b"/>
+    </g>
+  </svg>
+  <div id="big">kenapa ada <em>lintasan</em> lari?</div>
+  <div id="small">stadion kita dibangun buat pesta olahraga</div>
+</div>
+<script>window.seekTo=()=>{};window.OPENER={ready:true};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>window.CHANNEL={rama:[[0,'kanan',380,'shocked']]};window.AUDIO_ENV=[];</script>
+<script src="../../blender-coba/channel.js"></script>
+</body></html>

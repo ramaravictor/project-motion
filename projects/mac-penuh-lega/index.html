@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac Penuh Lega · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Sometype+Mono:wght@500;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* Mac penuh lega — Opsi C Pastel ceria (style-options/brief.md).
+   Palet: lilac #EEE8FF, tinta #2A2350, peach #FFC9A8, mint #B8F0DC, coral #FF7A59 (+ sky #C9DBFF, mint tua #1E9E73 untuk teks).
+   Font: Fredoka 600 + Sometype Mono 500. Gerak latar: blob mengambang (§7c #3). Permukaan: mesh terang (§7d c).
+   Tanda tangan: kardus sampah keluar dari layar laptop lalu meletup kenyal. Momen istimewa: s05 kardus meletup, laptop menghela napas, 18 → 37 GB. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#EEE8FF}
+
+/* ===== dunia / panggung ===== */
+:root{--lilac:#EEE8FF;--ink:#2A2350;--peach:#FFC9A8;--mint:#B8F0DC;--coral:#FF7A59;--sky:#C9DBFF;--mintd:#1E9E73;--mute:#6D64A8}
+#world{position:absolute;inset:0;overflow:hidden}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#copy .cap{position:absolute;left:0;width:870px;font-family:'Fredoka',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.02em;color:var(--ink)}
+#copy .cap.light{color:var(--lilac)}
+#copy .cap .w{display:inline-block;margin-right:.24em}
+#copy .k{color:var(--coral)}
+.ui{position:absolute;opacity:0}
+#toast{left:250px;top:470px;width:620px;display:flex;gap:22px;align-items:center;padding:24px 28px;background:rgba(255,255,255,.94);border-radius:28px;box-shadow:0 22px 46px rgba(42,35,80,.16)}
+#toast .ico{width:72px;height:72px;border-radius:20px;background:var(--coral);flex:none;display:flex;align-items:center;justify-content:center;font:600 50px 'Fredoka',sans-serif;color:#fff}
+#toast b{display:block;font:600 38px/1.1 'Fredoka',sans-serif;color:var(--ink)}
+#toast span{display:block;font:500 30px 'Sometype Mono',monospace;color:var(--mute);margin-top:6px}
+#chat{left:0;top:240px;width:870px;background:#fff;border-radius:34px;padding:26px 34px 34px;box-shadow:0 24px 50px rgba(42,35,80,.16)}
+#chat .who{display:flex;align-items:center;gap:14px;font:600 34px 'Fredoka',sans-serif;color:var(--mute)}
+#chat .who i{width:22px;height:22px;border-radius:50%;background:var(--coral)}
+#chat p{margin-top:16px;font:500 40px/1.35 'Sometype Mono',monospace;color:var(--ink);min-height:162px}
+#chat .cur{display:inline-block;width:20px;height:44px;background:var(--coral);vertical-align:-8px;margin-left:4px}
+#list{left:60px;top:260px;width:750px;background:#fff;border-radius:34px;padding:12px 32px;box-shadow:0 24px 50px rgba(42,35,80,.16)}
+#list .row{display:flex;align-items:center;gap:20px;padding:20px 0;border-top:3px dashed #E4DEF7}
+#list .row:first-child{border-top:0}
+#list .row b{flex:1;font:600 44px 'Fredoka',sans-serif;color:var(--ink)}
+#list .row span{font:700 36px 'Sometype Mono',monospace;color:var(--mute)}
+#list .tick{width:48px;height:48px;border-radius:50%;background:var(--mintd);flex:none;position:relative}
+#list .tick::after{content:"";position:absolute;left:16px;top:9px;width:12px;height:22px;border:solid #fff;border-width:0 6px 6px 0;transform:rotate(45deg)}
+#count{left:0;top:130px;width:870px;text-align:center}
+#count .num{font:600 240px/1 'Fredoka',sans-serif;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#count .num small{font-size:110px;margin-left:14px}
+#count .lab{font:500 38px 'Sometype Mono',monospace;color:var(--mute);margin-top:8px}
+#dlg{left:175px;top:690px;width:520px;background:#fff;border-radius:30px;padding:30px 30px 26px;box-shadow:0 26px 54px rgba(42,35,80,.22);text-align:center}
+#dlg .q{font:600 42px/1.15 'Fredoka',sans-serif;color:var(--ink)}
+#dlg .btns{display:flex;gap:16px;margin-top:24px}
+#dlg .btns span{flex:1;padding:16px 0;border-radius:18px;font:600 36px 'Fredoka',sans-serif;background:var(--lilac);color:var(--ink)}
+#dlg .btns .go{background:var(--coral);color:#fff}
+#follow{left:0;top:600px;width:870px;text-align:center}
+#follow span{display:inline-block;padding:22px 40px;border-radius:999px;background:var(--mint);color:var(--ink);font:600 52px 'Fredoka',sans-serif;white-space:nowrap}
+/* ===== akhir dunia ===== */
+
+/* safe zone: top 180, left 80, right 130, bottom 450 */
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#2A2350;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.6);border:1.5px solid rgba(42,35,80,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+/* Rama voxel: kanvas 580px, diskalakan per scene */
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 20px 22px rgba(42,35,80,.3));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama canvas{display:block;width:580px;height:580px}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"><canvas id="cv" width="1080" height="1920"></canvas></div>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy">
+      <div class="ui" id="toast"><div class="ico">!</div><div><b>Penyimpanan hampir penuh</b><span>sisa 18 GB dari 245 GB</span></div></div>
+      <div class="ui" id="chat"><div class="who"><i></i>Claude · Antigravity</div><p id="typed"></p></div>
+      <div class="ui" id="list">
+        <div class="row"><b>Docker</b><span>9 GB</span><i class="tick"></i></div>
+        <div class="row"><b>Homebrew</b><span>4,1 GB</span><i class="tick"></i></div>
+        <div class="row"><b>node_modules</b><span>7,2 GB</span><i class="tick"></i></div>
+      </div>
+      <div class="ui" id="count"><div class="num"><span id="gb">18</span><small>GB</small></div><div class="lab">sisa penyimpanan</div></div>
+      <div class="ui" id="dlg"><div class="q">Hapus yang aman?</div><div class="btns"><span>Nanti</span><span class="go" id="go">Gas</span></div></div>
+      <div class="ui" id="follow"><span>Follow buat tips selanjutnya</span></div>
+    </div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q);
+
+  /* ===================== EDIT DI SINI ===================== */
+  // Tahap 3: t0/t1 dari jeda VO (envelope.mjs, titik tengah jeda antar-paragraf).
+  const DURATION = 49.79;
+  const SCENES = [
+    { id: 's01', t0: 0.00,  t1: 8.64,  text: 'Storage MacBook lo penuh?',    rama: { pos: 'kanan', size: 340, pose: 'shocked' } },
+    { id: 's02', t0: 8.64,  t1: 15.73, text: 'Sampahnya nggak kelihatan',    rama: { pos: 'kiri', size: 320, pose: 'point' } },
+    { id: 's03', t0: 15.73, t1: 25.16, text: 'Cukup satu prompt',            rama: { pos: 'kanan', size: 320, pose: 'present' } },
+    { id: 's04', t0: 25.16, t1: 32.96, text: 'Dia kasih daftar aman',        rama: { pos: 'kiri', size: 320, pose: 'point' } },
+    { id: 's05', t0: 32.96, t1: 39.81, text: '18 jadi 37 GB',                rama: { pos: 'tengah', size: 420, pose: 'thumbs' } },
+    { id: 's06', t0: 39.81, t1: 44.71, text: 'Nanya dulu sebelum hapus',     rama: { pos: 'kanan', size: 340, pose: 'present' } },
+    { id: 's07', t0: 44.71, t1: 49.79, text: 'Share ke temen, follow',       rama: { pos: 'tengah', size: 520, pose: 'thumbs' } },
+  ];
+  // Beat visual dirancang di timeline VT (batas scene versi estimasi). toV memetakan waktu VO → VT per scene (linear),
+  // toN kebalikannya. Dunia + teks memakai toV(curT); Rama & lip-sync memakai curT asli.
+  const VT = [0, 5.4, 12.6, 20.2, 27.0, 32.6, 36.6, 42.5], VDUR = VT[VT.length - 1];
+  const NT = [...SCENES.map(s => s.t0), DURATION];
+  const pw = (a, b) => t => { let i = 0; while (i < a.length - 2 && t >= a[i + 1]) i++; return b[i] + (t - a[i]) * (b[i + 1] - b[i]) / (a[i + 1] - a[i]); };
+  const toV = pw(NT, VT), toN = pw(VT, NT);
+  const SFX = [
+    { t: 1.40, file: 'sfx_pop.wav', vol: 0.15 },
+    { t: 5.40, file: 'sfx_whoosh.wav', vol: 0.15 },
+    ...[7.0, 7.6, 9.3, 9.8, 10.5].map(t => ({ t, file: 'sfx_pop.wav', vol: 0.14 })),
+    { t: 12.30, file: 'sfx_whoosh.wav', vol: 0.16 },
+    ...[14.0, 15.4, 16.8].map(t => ({ t, file: 'sfx_click.wav', vol: 0.14 })),
+    { t: 20.70, file: 'sfx_twinkle.wav', vol: 0.14 },
+    ...[24.2, 24.8, 25.5].map(t => ({ t, file: 'sfx_tap.wav', vol: 0.15 })),
+    { t: 28.00, file: 'sfx_boing.wav', vol: 0.15 },
+    { t: 28.30, file: 'sfx_pop.wav', vol: 0.15 },
+    { t: 31.40, file: 'sfx_success.wav', vol: 0.15 },
+    { t: 32.60, file: 'sfx_whoosh.wav', vol: 0.14 },
+    { t: 34.60, file: 'sfx_click.wav', vol: 0.15 },
+    { t: 36.50, file: 'sfx_whoosh.wav', vol: 0.15 },
+    { t: 39.30, file: 'sfx_pop.wav', vol: 0.15 },
+  ].map(s => ({ ...s, t: +toN(s.t).toFixed(2) }));
+  /* =================== akhir bagian EDIT =================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.001,0.006,0.064,0.115,0.079,0.039,0.502,0.618,0.517,0.668,0.484,0.058,0.128,0.16,0.526,0.69,0.548,0.089,0.022,0.059,0.289,0.532,0.268,0.013,0.324,0.522,0.364,0.051,0.049,0.367,0.408,0.472,0.409,0.353,0.283,0.169,0.05,0.036,0.027,0.021,0.017,0.011,0.002,0,0,0,0,0,0,0.316,0.468,0.472,0.183,0.415,0.643,0.598,0.258,0.17,0.306,0.528,0.589,0.594,0.559,0.396,0.299,0.247,0.207,0.163,0.099,0.026,0.031,0.039,0.305,0.681,0.596,0.631,0.483,0.434,0.47,0.463,0.142,0.044,0.259,0.602,0.537,0.308,0.173,0.167,0.316,0.32,0.265,0.273,0.345,0.323,0.254,0.408,0.442,0.233,0.008,0.006,0.075,0.119,0.424,0.353,0.199,0.018,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0.005,0.375,0.536,0.491,0.419,0.595,0.591,0.146,0.078,0.239,0.496,0.608,0.439,0.523,0.531,0.336,0.044,0.013,0.135,0.554,0.57,0.518,0.466,0.433,0.466,0.484,0.587,0.436,0.084,0.029,0.227,0.33,0.03,0.006,0.002,0,0,0,0,0,0,0,0.172,0.647,0.045,0.019,0.009,0.191,0.261,0.461,0.251,0.303,0.177,0.166,0.134,0.35,0.258,0.161,0.255,0.443,0.399,0.405,0.263,0.179,0.166,0.19,0.361,0.419,0.338,0.375,0.302,0.082,0.05,0.515,0.365,0.224,0.161,0.196,0.359,0.308,0.283,0.288,0.314,0.259,0.316,0.354,0.186,0.078,0.019,0.035,0.136,0.298,0.319,0.354,0.389,0.398,0.383,0.099,0.014,0.047,0.391,0.463,0.386,0.376,0.304,0.181,0.292,0.243,0.235,0.271,0.333,0.225,0.036,0.009,0.003,0.075,0.139,0.221,0.247,0.129,0.013,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.004,0.007,0.064,0.134,0.309,0.672,0.717,0.528,0.347,0.107,0.512,0.662,0.366,0.347,0.399,0.503,0.488,0.552,0.28,0.028,0.221,0.619,0.436,0.46,0.556,0.678,0.51,0.369,0.207,0.025,0.006,0.327,0.536,0.265,0.029,0.011,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.007,0.149,0.596,0.492,0.235,0.141,0.273,0.263,0.25,0.217,0.183,0.122,0.058,0.015,0.008,0,0,0,0,0.01,0.065,0.135,0.131,0.482,0.431,0.221,0.232,0.453,0.69,0.483,0.138,0.291,0.51,0.492,0.558,0.303,0.207,0.148,0.009,0.036,0.427,0.604,0.617,0.553,0.497,0.337,0.2,0.147,0.45,0.578,0.523,0.511,0.534,0.456,0.376,0.447,0.538,0.615,0.495,0.101,0.027,0.012,0.066,0.446,0.546,0.47,0.473,0.419,0.226,0.153,0.146,0.264,0.644,0.659,0.537,0.505,0.509,0.4,0.158,0.155,0.034,0.006,0.159,0.356,0.498,0.412,0.266,0.125,0.408,0.352,0.026,0.013,0.034,0.021,0.017,0.047,0.164,0.308,0.573,0.617,0.53,0.396,0.431,0.463,0.643,0.531,0.496,0.466,0.36,0.362,0.352,0.216,0.38,0.304,0.222,0.217,0.227,0.29,0.144,0.021,0.077,0.141,0.023,0.14,0.42,0.32,0.176,0.02,0.009,0.053,0.169,0.129,0.089,0.032,0.027,0.014,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.003,0.01,0.214,0.227,0.333,0.192,0.225,0.237,0.155,0.151,0.24,0.228,0.182,0.139,0.151,0.174,0.196,0.515,0.508,0.437,0.437,0.432,0.235,0.036,0.082,0.404,0.473,0.415,0.362,0.257,0.058,0.047,0.037,0.355,0.406,0.421,0.43,0.419,0.252,0.242,0.513,0.528,0.338,0.314,0.234,0.11,0.118,0.137,0.136,0.388,0.351,0.055,0.061,0.231,0.171,0.125,0.095,0.252,0.248,0.225,0.073,0.012,0.004,0.069,0.182,0.126,0.077,0.039,0.017,0.008,0,0,0,0,0,0,0,0,0,0,0,0.002,0.109,0.17,0.304,0.371,0.202,0.02,0.251,0.59,0.474,0.196,0.018,0.012,0.046,0.232,0.446,0.7,0.747,0.34,0.035,0.016,0.047,0.124,0.344,0.233,0.019,0.291,0.402,0.296,0.419,0.342,0.284,0.123,0.407,0.171,0.118,0.327,0.437,0.415,0.218,0.057,0.328,0.338,0.096,0.012,0.123,0.48,0.505,0.372,0.287,0.12,0.009,0.003,0,0,0,0,0,0,0,0.043,0.284,0.365,0.585,0.413,0.186,0.168,0.026,0.16,0.471,0.361,0.227,0.18,0.241,0.419,0.251,0.237,0.258,0.225,0.169,0.374,0.37,0.243,0.029,0.011,0.202,0.572,0.265,0.043,0.008,0.211,0.331,0.412,0.331,0.238,0.136,0.099,0.072,0.046,0.01,0,0,0,0,0,0,0.001,0.211,0.439,0.718,0.759,0.16,0.035,0.018,0.009,0.042,0.029,0.051,0.063,0.052,0.427,0.58,0.584,0.585,0.397,0.338,0.612,0.403,0.57,0.564,0.573,0.674,0.6,0.487,0.37,0.515,0.496,0.466,0.618,0.553,0.404,0.251,0.077,0.008,0.003,0.481,0.523,0.463,0.404,0.391,0.39,0.416,0.448,0.524,0.525,0.565,0.58,0.257,0.021,0.198,0.414,0.305,0.252,0.086,0.074,0.322,0.325,0.249,0.081,0.088,0.307,0.197,0.093,0.008,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.001,0.016,0.172,0.51,0.818,0.659,0.581,0.512,0.289,0.266,0.148,0.044,0.335,0.58,0.49,0.522,0.339,0.173,0.14,0.391,0.392,0.372,0.318,0.473,0.563,0.55,0.608,0.673,0.569,0.524,0.391,0.099,0.018,0.056,0.428,0.327,0.525,0.302,0.149,0.097,0.033,0.21,0.525,0.474,0.218,0.169,0.208,0.474,0.272,0.432,0.563,0.419,0.237,0.06,0.022,0.066,0.452,0.464,0.4,0.465,0.483,0.514,0.524,0.422,0.429,0.448,0.472,0.473,0.497,0.387,0.243,0.132,0.141,0.28,0.44,0.368,0.434,0.471,0.473,0.375,0.355,0.199,0.309,0.177,0.122,0.143,0.293,0.38,0.22,0.023,0.011,0.105,0.159,0.101,0.052,0.102,0.115,0.108,0.075,0.02,0,0,0,0,0,0.004,0.096,0.156,0.485,0.459,0.396,0.255,0.037,0.01,0.004,0.046,0.163,0.38,0.54,0.453,0.46,0.269,0.215,0.102,0.005,0.003,0.069,0.336,0.553,0.362,0.195,0.245,0.144,0.111,0.291,0.43,0.358,0.39,0.402,0.355,0.23,0.276,0.397,0.569,0.563,0.627,0.427,0.316,0.247,0.089,0.004,0,0,0,0.003,0.136,0.439,0.614,0.778,0.609,0.132,0.033,0.012,0.115,0.335,0.489,0.529,0.61,0.601,0.387,0.25,0.256,0.474,0.727,0.755,0.614,0.497,0.389,0.19,0.135,0.155,0.109,0.369,0.216,0.272,0.225,0.427,0.329,0.036,0.08,0.299,0.593,0.367,0.038,0.029,0.01,0.041,0.436,0.283,0.03,0.01,0.051,0.207,0.267,0.169,0.103,0.055,0.021,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.003,0.007,0.297,0.548,0.497,0.545,0.539,0.48,0.39,0.367,0.537,0.606,0.57,0.407,0.379,0.254,0.19,0.183,0.328,0.503,0.413,0.326,0.333,0.338,0.245,0.144,0.119,0.149,0.142,0.126,0.057,0.147,0.19,0.142,0.091,0.049,0.097,0.117,0.11,0.108,0.09,0.083,0.045,0.012,0.002,0,0,0,0,0,0,0,0,0,0,0,0.173,0.599,0.744,0.646,0.449,0.662,0.683,0.601,0.497,0.227,0.196,0.217,0.403,0.518,0.709,0.714,0.501,0.372,0.323,0.589,0.532,0.407,0.539,0.339,0.179,0.434,0.526,0.565,0.252,0.041,0.366,0.478,0.454,0.432,0.274,0.397,0.451,0.364,0.15,0.166,0.078,0.134,0.213,0.337,0.304,0.187,0.157,0.149,0.395,0.502,0.349,0.228,0.114,0.061,0.052,0.046,0.038,0.025,0.018,0.017,0.022,0.218,0.477,0.538,0.403,0.335,0.258,0.115,0.127,0.098,0.488,0.438,0.455,0.34,0.226,0.535,0.541,0.435,0.192,0.473,0.424,0.049,0.011,0.027,0.297,0.33,0.18,0.149,0.145,0.489,0.43,0.394,0.095,0.054,0.206,0.403,0.376,0.361,0.252,0.015,0.162,0.361,0.219,0.094,0.24,0.31,0.151,0.106,0.186,0.346,0.322,0.211,0.152,0.126,0.342,0.41,0.257,0.115,0.068,0.035,0.024,0.011,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.007,0.019,0.018,0.015,0.009,0.003,0.001,0.06,0.512,0.463,0.553,0.559,0.587,0.407,0.218,0.138,0.086,0.029,0,0,0,0,0,0,0.002,0.104,0.186,0.225,0.664,0.723,0.658,0.577,0.472,0.688,0.666,0.484,0.44,0.533,0.618,0.446,0.257,0.457,0.704,0.516,0.47,0.59,0.334,0.189,0.133,0.304,0.181,0.337,0.395,0.38,0.366,0.2,0.134,0.232,0.408,0.263,0.026,0.015,0.123,0.198,0.141,0.054,0.108,0.128,0.125,0.103,0.073,0.034,0.009,0.003,0,0,0,0,0,0,0,0.114,0.329,0.555,0.448,0.077,0.071,0.562,0.423,0.066,0.167,0.356,0.384,0.34,0.159,0.014,0.304,0.572,0.361,0.398,0.269,0.053,0.337,0.217,0.023,0.411,0.592,0.202,0.029,0.096,0.226,0.399,0.453,0.399,0.449,0.593,0.49,0.331,0.197,0.157,0.1,0.03,0.01,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.008,0.047,0.102,0.153,0.138,0.321,0.522,0.577,0.585,0.552,0.346,0.294,0.035,0.065,0.289,0.033,0.008,0.331,0.459,0.552,0.613,0.568,0.467,0.488,0.41,0.369,0.395,0.43,0.62,0.476,0.384,0.397,0.414,0.457,0.427,0.297,0.343,0.344,0.302,0.231,0.019,0.008,0.059,0.284,0.377,0.099,0.014,0.019,0.293,0.358,0.305,0.087,0.009,0.237,0.18,0.156,0.15,0.163,0.208,0.318,0.463,0.427,0.23,0.033,0.017,0.008,0,0,0,0,0,0,0.001,0.028,0.193,0.317,0.234,0.249,0.188,0.074,0.057,0.107,0.341,0.412,0.489,0.415,0.474,0.651,0.54,0.319,0.195,0.328,0.433,0.419,0.167,0.014,0.006,0.003,0.057,0.504,0.57,0.173,0.013,0.009,0.066,0.128,0.152,0.156,0.18,0.142,0.131,0.329,0.294,0.394,0.406,0.322,0.252,0.265,0.17,0.128,0.384,0.382,0.103,0.008,0.013,0.075,0.305,0.246,0.154,0.107,0.065,0.046,0.032,0.01,0.002,0,0,0,0]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- timeline GSAP (teks & UI) ----------
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  const CAPS = {
+    s01: { top: 150, size: 100, align: 'left', dir: 'L', lines: [[['Storage MacBook', 0]], [['lo penuh?', 1]]] },
+    s02: { top: 150, size: 104, align: 'right', dir: 'R', lines: [[['Sampahnya', 0]], [['nggak kelihatan', 1]]] },
+    s03: { top: 130, size: 92, align: 'left', dir: 'U', lines: [[['Cukup', 0], ['satu prompt', 1]]] },
+    s04: { top: 140, size: 80, align: 'center', dir: 'D', lines: [[['Dia kasih', 0], ['daftar aman', 1]]] },
+    s06: { top: 150, size: 100, align: 'left', dir: 'L', lines: [[['Nanya dulu', 0]], [['sebelum hapus', 1]]] },
+    s07: { top: 200, size: 66, align: 'center', dir: 'U', lines: [[['Share ke temen lo', 0]], [['yang MacBook-nya penuh', 1]]], light: true, at: 37.1 },
+  };
+  const FROM = { L: { x: -90 }, R: { x: 90 }, U: { y: 70 }, D: { y: -60 } };
+  const copy = $('#copy');
+  SCENES.forEach((s, i) => {
+    const C = CAPS[s.id]; if (!C) return;
+    const el = document.createElement('div');
+    el.className = 'cap' + (C.light ? ' light' : '');
+    Object.assign(el.style, { top: C.top + 'px', fontSize: C.size + 'px', textAlign: C.align });
+    el.innerHTML = C.lines.map(line => '<div>' + line.map(([tx, k]) => tx.split(' ').map(w => `<span class="w${k ? ' k' : ''}">${w}</span>`).join('')).join('') + '</div>').join('');
+    copy.appendChild(el);
+    const words = el.querySelectorAll('.w'), f = FROM[C.dir];
+    tl.fromTo(words, { ...f, opacity: 0, filter: 'blur(10px)' }, { x: 0, y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, stagger: 0.07, ease: 'power4.out' }, C.at ?? VT[i] + 0.15);
+    if (i < SCENES.length - 1) tl.to(words, { x: -(f.x || 0) * 1.3, y: -(f.y || 0) * 1.3, opacity: 0, filter: 'blur(8px)', duration: 0.3, stagger: 0.03, ease: 'power2.in' }, VT[i + 1] - 0.4);
+  });
+  const pop = (sel, at, from = { y: 40, scale: 0.92 }) => tl.fromTo(sel, { ...from, opacity: 0 }, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.7)' }, at);
+  const out = (sel, at, to = { y: -40 }) => tl.to(sel, { ...to, opacity: 0, duration: 0.32, ease: 'power2.in' }, at);
+  pop('#toast', 1.4, { y: -40, scale: 0.9 }); out('#toast', 5.0, { y: -30 });
+  pop('#chat', 13.0, { y: 60, scale: 0.92 }); out('#chat', 19.8, { y: -40, scale: 0.95 });
+  pop('#list', 22.5, { y: 50, scale: 0.92 });
+  [24.2, 24.8, 25.5].forEach((t, i) => tl.fromTo(`#list .row:nth-child(${i + 1})`, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out' }, t));
+  out('#list', 26.6, { y: -40, scale: 0.95 });
+  pop('#count', 27.3, { scale: 0.6, y: 0 });
+  tl.to('#count .num', { color: '#1E9E73', duration: 0.3 }, 31.4).fromTo('#count', { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: 'power2.out' }, 31.4);
+  out('#count', 32.25, { y: -50 });
+  pop('#dlg', 33.0, { scale: 0.85, y: 0 });
+  tl.to('#go', { scale: 0.9, duration: 0.1, yoyo: true, repeat: 1 }, 34.6);
+  out('#dlg', 35.0, { scale: 0.9, y: 0 });
+  tl.to('.handle', { color: '#EEE8FF', backgroundColor: 'rgba(255,255,255,0.1)', borderColor: 'rgba(238,232,255,0.3)', duration: 0.3 }, 36.9);
+  pop('#follow', 39.3, { y: 50, scale: 0.9 });
+  tl.to({}, { duration: 0.01 }, VDUR);
+
+  // ---------- Rama voxel ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const rv = RamaVoxel.create(580);
+  $('#rama-body').appendChild(rv.canvas);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
+    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    return R;
+  }
+
+  // ---------- dunia canvas: fungsi murni dari t ----------
+  const c = $('#cv').getContext('2d'), W = 1080, H = 1920;
+  const P = { lilac: '#EEE8FF', ink: '#2A2350', peach: '#FFC9A8', mint: '#B8F0DC', coral: '#FF7A59', sky: '#C9DBFF', mintd: '#1E9E73' };
+  const seg = (t, a, b) => clamp01((t - a) / (b - a));
+  const backOut = x => { const s = 1.7; x -= 1; return x * x * ((s + 1) * x + s) + 1; };
+  const LX = 540, LY = 890, LW = 600, LH = 380;            // laptop: pusat x, atas layar, ukuran layar (koordinat dunia)
+  // kamera: [t, skala, titik dunia yang jatuh di (540,1000)]
+  const K = [[0, 1.0, 540, 1080], [5.0, 1.06, 540, 1080], [5.4, 1.06, 540, 1080], [6.3, 1.45, 540, 1060], [12.3, 1.5, 540, 1060],
+    [12.6, 0.82, 540, 900], [19.9, 0.85, 540, 900], [20.4, 0.86, 540, 900], [26.7, 0.9, 540, 920], [27.2, 1.15, 540, 1050],
+    [32.3, 1.2, 540, 1050], [32.9, 1.05, 540, 1060], [36.4, 1.08, 540, 1060], [37.2, 1.25, 540, 1080], [VDUR, 1.25, 540, 1080]];
+  function cam(t) {
+    let i = 0; while (i < K.length - 2 && t >= K[i + 1][0]) i++;
+    const a = K[i], b = K[i + 1], e = ease3(clamp01((t - a[0]) / ((b[0] - a[0]) || 1)));
+    return { s: lerp(a[1], b[1], e) * (1 + 0.008 * Math.sin(t * 0.6)), x: lerp(a[2], b[2], e), y: lerp(a[3], b[3], e) };
+  }
+  const toScr = (C, wx, wy) => [(wx - C.x) * C.s + 540, (wy - C.y) * C.s + 1000];
+  const freeGB = t => lerp(18, 37, ease3(seg(t, 29.2, 31.4)));
+
+  function blob(x, y, r, col) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(238,232,255,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2); }
+  function bg(t) {
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.fillStyle = P.lilac; c.fillRect(0, 0, W, H);
+    blob(170 + Math.sin(t * 0.5) * 60, 430 + Math.cos(t * 0.4) * 50, 540, 'rgba(255,201,168,.55)');
+    blob(930 + Math.cos(t * 0.45) * 60, 980 + Math.sin(t * 0.35) * 40, 560 + 480 * easeOut(seg(t, 28.3, 29.6)), 'rgba(184,240,220,.9)');
+    blob(230 + Math.sin(t * 0.3) * 50, 1620 + Math.sin(t * 0.55) * 50, 620, 'rgba(201,219,255,.9)');
+    blob(860 + Math.sin(t * 0.6) * 40, 1800, 420, 'rgba(255,201,168,.6)');
+  }
+
+  function laptop(t, C) {
+    c.setTransform(C.s, 0, 0, C.s, 540 - C.x * C.s, 1000 - C.y * C.s);
+    const ex = Math.sin(Math.PI * seg(t, 29.0, 30.4));                 // menghela napas
+    const shake = t < 12.4 ? Math.sin(t * 31) * 2.4 * (t < 5.4 ? 1 : 0.4) : 0;
+    const by = LY + LH + 46;
+    c.save(); c.translate(LX + shake, by); c.scale(1 + 0.035 * ex, 1 - 0.07 * ex); c.translate(-LX, -by);
+    c.fillStyle = 'rgba(42,35,80,.12)'; c.beginPath(); c.ellipse(LX, by + 40, 430, 34, 0, 0, 7); c.fill();
+    c.save(); c.shadowColor = 'rgba(42,35,80,.22)'; c.shadowBlur = 44; c.shadowOffsetY = 22;
+    c.fillStyle = P.ink; c.beginPath(); c.roundRect(LX - LW / 2 - 24, LY - 24, LW + 48, LH + 48, 34); c.fill(); c.restore();
+    const sg = c.createLinearGradient(0, LY, 0, LY + LH); sg.addColorStop(0, '#433A7D'); sg.addColorStop(1, '#2F2860');
+    c.fillStyle = sg; c.beginPath(); c.roundRect(LX - LW / 2, LY, LW, LH, 18); c.fill();
+    c.fillStyle = '#D9D2F5'; c.beginPath(); c.roundRect(LX - 400, LY + LH + 24, 800, 46, [0, 0, 30, 30]); c.fill();
+    c.fillStyle = '#B8AEE6'; c.fillRect(LX - 80, LY + LH + 24, 160, 10);
+    // pengukur penyimpanan di layar
+    const gx = LX, gy = LY + LH / 2, r = 118, v = freeGB(t), used = 1 - v / 245, ok = t >= 31.4;
+    c.lineCap = 'round'; c.lineWidth = 30; c.strokeStyle = 'rgba(255,255,255,.14)';
+    c.beginPath(); c.arc(gx, gy, r, 0, 7); c.stroke();
+    if (!ok && t < 27) { const p = 0.5 + 0.5 * Math.sin(t * 6); c.strokeStyle = `rgba(255,122,89,${(0.18 + 0.22 * p).toFixed(3)})`; c.lineWidth = 54; c.beginPath(); c.arc(gx, gy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * used); c.stroke(); c.lineWidth = 30; }
+    c.strokeStyle = t >= 30.2 ? '#3DDCA0' : P.coral; c.beginPath(); c.arc(gx, gy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * used); c.stroke();
+    c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = "600 64px 'Fredoka'"; c.fillText(Math.round(v) + ' GB', gx, gy + 14);
+    c.fillStyle = 'rgba(238,232,255,.7)'; c.font = "500 26px 'Sometype Mono'"; c.fillText('sisa', gx, gy + 52);
+    // tetes keringat (cemas)
+    if (t < 12.6) { const yy = LY - 6 + ((t * 0.9) % 1) * 30; c.globalAlpha = 1 - ((t * 0.9) % 1);
+      c.fillStyle = '#8EC9FF'; c.beginPath(); c.moveTo(LX + LW / 2 + 40, yy - 26); c.quadraticCurveTo(LX + LW / 2 + 58, yy, LX + LW / 2 + 40, yy + 10); c.quadraticCurveTo(LX + LW / 2 + 22, yy, LX + LW / 2 + 40, yy - 26); c.fill(); c.globalAlpha = 1; }
+    c.restore();
+    c.setTransform(1, 0, 0, 1, 0, 0);
+  }
+
+  // kardus sampah: muncul dari layar (s02), berbaris (s03–s04), meletup (s05)
+  const BX = [{ l: 'Docker', col: P.sky, te: 7.0 }, { l: 'Homebrew', col: P.peach, te: 7.6 }, { l: 'cache', col: P.mint, te: 9.3 },
+    { l: 'sisa install', col: '#FFE3A8', te: 9.8 }, { l: 'node_modules', col: '#FFB59E', te: 10.5 }];
+  const T2 = [[250, 690], [800, 700], [300, 890], [760, 900], [530, 780]];
+  const ROW = [2, 3, 4, 0, 1], RS = 0.72, BH = 96;
+  function drawBox(x, y, w, s, rot, col, label, tick) {
+    c.save(); c.translate(x, y); c.rotate(rot); c.scale(s, s);
+    c.fillStyle = col; c.strokeStyle = P.ink; c.lineWidth = 5;
+    c.beginPath(); c.roundRect(-w / 2, -BH / 2, w, BH, 18); c.fill(); c.stroke();
+    c.globalAlpha = 0.35; c.lineWidth = 4; c.beginPath(); c.moveTo(-w / 2 + 12, -BH / 2 + 26); c.lineTo(w / 2 - 12, -BH / 2 + 26); c.stroke(); c.globalAlpha = 1;
+    c.fillStyle = P.ink; c.textAlign = 'center'; c.font = "700 30px 'Sometype Mono'"; c.fillText(label, 0, 22);
+    if (tick > 0) { const k = backOut(tick); c.save(); c.translate(w / 2 - 6, -BH / 2 + 4); c.scale(k, k);
+      c.fillStyle = P.mintd; c.beginPath(); c.arc(0, 0, 26, 0, 7); c.fill();
+      c.strokeStyle = '#fff'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(-11, 1); c.lineTo(-3, 9); c.lineTo(12, -8); c.stroke(); c.restore(); }
+    c.restore();
+  }
+  function boxes(t, C) {
+    c.font = "700 30px 'Sometype Mono'";
+    const ws = BX.map(b => c.measureText(b.l).width + 56);
+    let rx = 540 - (ROW.reduce((a, i) => a + ws[i] * RS, 0) + 14 * (ROW.length - 1)) / 2;
+    const rowPos = []; ROW.forEach(i => { rowPos[i] = rx + ws[i] * RS / 2; rx += ws[i] * RS + 14; });
+    const beamX = lerp(60, 1020, ease3(seg(t, 20.7, 22.3)));
+    const [sx, sy] = toScr(C, LX, LY + LH / 2);
+    BX.forEach((b, i) => {
+      if (t < b.te) return;
+      const k = seg(t, b.te, b.te + 0.7), m = ease3(seg(t, 12.6, 13.3));
+      let x = lerp(lerp(sx, T2[i][0], easeOut(k)), rowPos[i], m);
+      let y = lerp(lerp(sy, T2[i][1], easeOut(k)) - 120 * Math.sin(Math.PI * k), 900, m);
+      let s = (0.25 + 0.75 * backOut(k)) * lerp(1, RS, m);
+      x += Math.sin(t * 1.7 + i * 2.1) * 6; y += Math.sin(t * 2 + i * 1.7) * 8;
+      const tb = 28.0 + ROW.indexOf(i) * 0.12;
+      if (t >= tb + 0.16) {                                       // meletup jadi titik
+        const q = seg(t, tb + 0.16, tb + 0.8); if (q >= 1) return;
+        c.fillStyle = b.col; c.strokeStyle = P.ink; c.lineWidth = 3;
+        for (let j = 0; j < 10; j++) { const a = j * 0.628 + i * 0.4, d = 30 + 260 * easeOut(q), rr = 14 * (1 - q);
+          c.beginPath(); c.arc(x + Math.cos(a) * d, y + Math.sin(a) * d, rr, 0, 7); c.fill(); c.stroke(); }
+        return;
+      }
+      if (t >= tb) s *= 1 + 0.35 * seg(t, tb, tb + 0.16);
+      const tick = t >= 20.7 ? clamp01((beamX - (x - ws[i] * RS / 2)) / 160) : 0;
+      drawBox(x, y, ws[i], s, Math.sin(t * 1.5 + i) * 0.07, b.col, b.l, tick);
+    });
+    // sinar scan
+    if (t > 20.6 && t < 22.5) {
+      c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 - seg(t, 22.2, 22.5);
+      const g = c.createLinearGradient(beamX - 70, 0, beamX + 70, 0);
+      g.addColorStop(0, 'rgba(184,240,220,0)'); g.addColorStop(0.5, 'rgba(120,230,190,.55)'); g.addColorStop(1, 'rgba(184,240,220,0)');
+      c.fillStyle = g; c.fillRect(beamX - 70, 820, 140, 640); c.restore();
+      c.fillStyle = P.mintd; c.fillRect(beamX - 2, 820, 4, 640);
+    }
+  }
+
+  function shield(t, C) {                                       // s06: data penting aman
+    const k = seg(t, 35.1, 35.6); if (k <= 0 || t > 36.7) return;
+    const [x, y] = toScr(C, LX, LY + LH / 2), s = backOut(k) * C.s;
+    c.save(); c.translate(x, y); c.scale(s, s);
+    c.fillStyle = P.mintd; c.strokeStyle = P.ink; c.lineWidth = 6;
+    c.beginPath(); c.moveTo(0, -120); c.lineTo(100, -80); c.quadraticCurveTo(100, 60, 0, 120); c.quadraticCurveTo(-100, 60, -100, -80); c.closePath(); c.fill(); c.stroke();
+    c.strokeStyle = '#fff'; c.lineWidth = 16; c.lineCap = 'round'; c.beginPath(); c.moveTo(-40, 0); c.lineTo(-10, 32); c.lineTo(46, -32); c.stroke();
+    c.restore();
+  }
+  function cursor(t) {                                          // s06: klik "Gas"
+    if (t < 33.6 || t > 35.2) return;
+    const k = ease3(seg(t, 33.7, 34.5)), x = lerp(920, 690, k), y = lerp(1420, 1100, k), s = t >= 34.6 && t < 34.8 ? 0.85 : 1;
+    c.save(); c.translate(x, y); c.scale(s * 1.5, s * 1.5);
+    c.fillStyle = '#fff'; c.strokeStyle = P.ink; c.lineWidth = 3; c.lineJoin = 'round';
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 40); c.lineTo(10, 30); c.lineTo(18, 46); c.lineTo(25, 43); c.lineTo(17, 27); c.lineTo(30, 27); c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  }
+  function inkField(t, C) {                                     // s07: medan tinta mekar dari layar laptop
+    const k = ease3(seg(t, 36.5, 37.3)); if (k <= 0) return;
+    const [x, y] = toScr(C, LX, LY + LH / 2);
+    c.save(); c.beginPath(); c.arc(x, y, 60 + 2300 * k, 0, 7); c.clip();
+    c.fillStyle = P.ink; c.fillRect(0, 0, W, H);
+    c.globalAlpha = 0.35;
+    blob(200 + Math.sin(t * 0.6) * 50, 500, 480, 'rgba(255,122,89,.9)');
+    blob(900 + Math.cos(t * 0.5) * 50, 1250, 520, 'rgba(184,240,220,.8)');
+    c.globalAlpha = 1;
+    for (let i = 0; i < 26; i++) {                               // kardus mini pastel naik pelan
+      const px = 60 + (i * 137) % 960, sp = 40 + (i * 23) % 50, py = 1900 - ((i * 211 + (t - 36.5) * sp) % 1950), sz = 18 + (i % 4) * 8;
+      c.globalAlpha = 0.28; c.fillStyle = [P.peach, P.mint, P.sky, P.coral][i % 4];
+      c.save(); c.translate(px, py); c.rotate(t * 0.4 + i); c.beginPath(); c.roundRect(-sz / 2, -sz / 2, sz, sz, 6); c.fill(); c.restore();
+    }
+    c.restore(); c.globalAlpha = 1;
+  }
+  function wipe(t) {                                            // s02 → s03: kardus raksasa melewati lensa
+    const k = seg(t, 12.3, 12.9); if (k <= 0 || k >= 1) return;
+    const e = ease3(k), x = lerp(1700, -700, e), y = lerp(2700, -800, e);
+    c.save(); c.translate(x, y); c.rotate(-0.35);
+    c.fillStyle = P.coral; c.strokeStyle = P.ink; c.lineWidth = 22;
+    c.beginPath(); c.roundRect(-1150, -1050, 2300, 2100, 90); c.fill(); c.stroke();
+    c.lineWidth = 16; c.globalAlpha = 0.4; c.beginPath(); c.moveTo(-1100, -700); c.lineTo(1100, -700); c.stroke();
+    c.fillStyle = P.peach; c.globalAlpha = 1; c.fillRect(-160, -1050, 320, 2100);
+    c.restore();
+  }
+  const PROMPT = 'Cek folder mana yang paling makan tempat di MacBook gue', typed = $('#typed'), gbEl = $('#gb');
+  function drawWorld(t) {
+    const C = cam(t);
+    // reset penuh state kanvas tiap frame supaya tidak ada state (font, alpha, garis) yang terbawa dari frame sebelumnya
+    if (c.reset) c.reset(); else { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.lineWidth = 1; c.lineCap = 'butt'; c.lineJoin = 'miter'; c.textAlign = 'start'; c.shadowColor = 'transparent'; }
+    c.save();
+    bg(t); laptop(t, C); boxes(t, C); shield(t, C); cursor(t); inkField(t, C); wipe(t);
+    c.restore();
+    const n = Math.floor(seg(t, 14.0, 18.4) * PROMPT.length);
+    typed.innerHTML = PROMPT.slice(0, n) + `<span class="cur" style="opacity:${Math.floor(t * 2.5) % 2 ? 0.2 : 1}"></span>`;
+    gbEl.textContent = Math.round(freeGB(t));
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    const vt = toV(curT);
+    tl.seek(vt, false);
+    drawWorld(vt);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+  const hashStr = s => { let h = 0; for (let i = 0; i < s.length; i += 61) h = (h * 31 + s.charCodeAt(i)) | 0; return h; };
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada (#world / #copy)` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene: pastikan adegan berganti karena dunia/kamera, bukan fade section` : 'tidak ada section yang di-toggle');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()), hashStr($('#cv').toDataURL()),
+      ...[...stage.querySelectorAll('#world *, #copy *, .hdr')].map(e => e.style.transform + e.style.opacity)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const vset = new Set();
+    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
+    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  document.fonts.ready.then(() => seekTo(Number(Q.get('t')) || 0));
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

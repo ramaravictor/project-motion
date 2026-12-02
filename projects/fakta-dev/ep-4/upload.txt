@@ -1,0 +1,16 @@
+JUDUL
+Password kamu bisa jebol 2 minggu 🔐
+
+DESKRIPSI
+Password 8 huruf kecil semua? Bisa dijebol cuma dalam sekitar 2 minggu.
+
+Itu hitungan tabel password Hive Systems 2026, pakai 16 kartu grafis RTX 5090 (hash bcrypt). Kalau 8 karakternya dicampur angka, huruf besar, huruf kecil, dan simbol, waktunya naik jadi sekitar 132 tahun. Tapi yang paling ngaruh itu panjangnya: tiap nambah satu karakter, kombinasinya naik jauh lebih banyak daripada nambah jenis simbol. Jadi pakai kalimat panjang yang gampang diinget, dan jangan dipakai ulang di akun lain.
+
+Sumber: Hive Systems, "Are Your Passwords in the Green?" (tabel 2026).
+
+Kirim ke temen yang passwordnya masih tanggal lahir, dan follow buat fakta dev berikutnya.
+
+#faktadev #password #keamanan #shorts
+
+TAG
+password aman, cara bikin password kuat, password ditebak, brute force, hive systems, keamanan akun, fakta dev, edukasi teknologi

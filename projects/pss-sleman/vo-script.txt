@@ -1,0 +1,36 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.8 (cerita sendu)
+# Nada: bola kisah, pelan dan bercerita; makin berat di bagian sedih, ditutup dengan harapan. Target ± 70 detik, 10 scene.
+# Gaya: seri atap-stadion / persija-98. Disetujui user 28 Nov 2026 dengan dua perubahan (scene 6 dan 7).
+# Cara baca: PSS dieja "pe es es"; angka ditulis seperti diucapkan.
+#
+# Sumber (dicek 28 Nov 2026):
+#   - https://id.wikipedia.org/wiki/PSS_Sleman : berdiri 20 Mei 1976, Super Elang Jawa, musim 2006 tidak selesai (gempa),
+#     pindah Tridadi -> Maguwoharjo 2007, Slemania + Brigata Curva Sud, juara Divisi Utama 2013 + Liga 2 2018,
+#     degradasi 2024-25 (peringkat 16), 2025-26 peringkat 1 grup timur Championship, promosi
+#   - https://en.wikipedia.org/wiki/2024%E2%80%9325_Liga_1_(Indonesia) : "PSS was deducted three points by the PSSI
+#     Disciplinary Committee due to the match fixing case in the 2018 Liga 2"
+#   - https://bola.kompas.com/read/2026/11/24/14110518/resmi-pss-sleman-diganjar-3-sanksi-berat-imbas-kerusuhan-lawan-arema-fc : kalah 0-3 dari Arema FC
+#   - https://www.bola.com/indonesia/read/8341492/pss-dihukum-main-tanpa-penonton-hingga-akhir-musim-bri-super-league-20262027-total-denda-tembus-rp190-juta :
+#     laga 20 Nov 2026, keputusan Komdis 22 Nov, tanpa penonton di kandang + suporter dilarang tandang sampai akhir musim, denda Rp190 juta
+#   - https://www.bola.com/indonesia/read/8340449/buntut-ricuh-di-maguwoharjo-pssi-ancam-pss-sleman-dengan-pengurangan-poin :
+#     "PSS kini terbenam di zona degradasi, tepatnya di peringkat ke-17 ... dengan koleksi lima poin"
+
+Stadion Maguwoharjo biasanya nggak pernah sepi. Tapi sampai akhir musim ini, tribunnya bakal kosong. Kok bisa? Kita mundur dulu.
+
+Dua puluh Mei, seribu sembilan ratus tujuh puluh enam, lahir pe es es Sleman. Julukannya Super Elang Jawa.
+
+Tahun dua ribu enam, gempa mengguncang Yogyakarta. Kompetisi berhenti, dan musim pe es es nggak pernah selesai.
+
+Setahun kemudian, pe es es pindah dari Tridadi ke rumah baru, Stadion Maguwoharjo. Tribunnya diisi Slemania dan Brigata Curva Sud.
+
+Lalu juara. Divisi Utama dua ribu tiga belas, dan Liga dua dua ribu delapan belas. Pe es es naik ke kasta tertinggi.
+
+Tapi kasus pengaturan skor dari musim itu terbongkar. Poinnya dipotong tiga. Di akhir musim, pe es es turun kasta.
+
+Mereka bangkit, puncak grup, dan langsung promosi lagi.
+
+Musim ini, pe es es justru tertahan di zona degradasi. Lalu kalah nol tiga dari Arema, dan suporter turun ke lapangan.
+
+Hukumannya berat: tanpa penonton sampai akhir liga. Sekarang Elang Jawa harus terbang sendirian.
+
+Tribun boleh kosong, tapi ceritanya belum selesai. Ayo, pe es es, bertahan!

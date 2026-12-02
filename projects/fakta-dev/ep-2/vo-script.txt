@@ -1,0 +1,18 @@
+# Fakta dev ep 2 — "Bug" dan ngengat di komputer 1947
+# Suara: OmniVoice, clone suara A (projects/_shared/voices/ref-suara-a.wav), sama dengan ep 1
+# Nada: Gen-Z Jakarta santai, ada plot twist di paragraf 4
+# Perkiraan durasi: ± 33 detik, 6 scene (satu paragraf = satu scene, --gap 0.6)
+# Cara baca: "Mark Two" ditulis "mark tu"; "relay" = "rilei"; tahun & tanggal ditulis seperti diucapkan
+# Sumber fakta: ../sumber.md (NHHC NH 96566-KN)
+
+Programmer nyebut error itu bug. Dan dulu, bug-nya beneran serangga.
+
+Sembilan September sembilan belas empat puluh tujuh, komputer raksasa Harvard Mark tu lagi dites.
+
+Operatornya nemu ngengat nyangkut di rilei nomor tujuh puluh.
+
+Ngengatnya ditempel di buku log, dengan catatan: kasus bug beneran pertama yang ditemukan. Plot twist-nya, kata bug udah dipakai buat gangguan mesin sejak zaman Edison.
+
+Jadi tiap kali kamu debugging, kamu lagi ngelanjutin lelucon insinyur hampir delapan puluh tahun lalu.
+
+Kirim ke temen kamu yang lagi pusing benerin bug, terus follow buat fakta dev berikutnya.

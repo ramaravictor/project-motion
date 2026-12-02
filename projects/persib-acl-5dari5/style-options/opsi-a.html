@@ -1,0 +1,77 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi A · Malam di GBLA</title><link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@75..125,800;75..125,900&family=Geologica:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#040A24}#stage{position:absolute;inset:0;overflow:hidden}#gl{position:absolute;inset:0}#gl canvas{display:block}
+.pocket{position:absolute;left:0;right:0;top:0;height:820px;background:linear-gradient(180deg,rgba(3,8,30,.92),rgba(3,8,30,.6) 55%,transparent)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px "JetBrains Mono",monospace;padding:10px 18px 10px 12px;border-radius:18px;white-space:nowrap;color:#fff;background:rgba(5,14,50,.55);border:1.5px solid rgba(255,255,255,.28)}.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px "Plus Jakarta Sans",sans-serif}
+#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4}
+.big{position:absolute;left:0;top:150px;width:870px;font:700 78px/1.05 Geologica,sans-serif;color:#fff;letter-spacing:-.03em;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.lbl{position:absolute;left:0;font:700 38px Geologica,sans-serif;color:#0D2D8B;background:#FFD23F;padding:8px 22px;white-space:nowrap}
+</style></head><body>
+<!-- STYLE BRIEF A — "Malam di GBLA" · Sinematik gelap × 3D realistis
+   dunia: stadion malam 3D dari sudut kamera rendah di lapangan; bola biru-putih di depan lensa, gawang di ujung, 4 menara lampu, tribun penuh lampu HP dan asap flare biru bobotoh
+   palet: biru Persib #0D2D8B (jersey kandang 2026–27), malam #040A24, rumput #1F6B34/#257A3C, lampu #EAF3FF, flare #2E6BFF, kuning aksen #FFD23F
+   font: Anybody 900 (angka) + Geologica 500/700 (kalimat)
+   gerak latar §7c #1 kamera dolly bernapas + #7 asap flare dan kilat lampu HP · permukaan: kabut biru + cahaya sorot volumetrik
+   render objek §7e realistis PBR (rumput, bola, tiang, lampu) · tanda tangan gerak: kamera mengikuti bola tiap gol, lalu bola menghantam jaring
+   transisi: bola melesat melewati lensa → kamera sudah di sudut lain lapangan (whip lewat objek)
+   momen istimewa: gol ke-5 — jaring menggembung, lampu stadion berkedip biru, papan "5/5" menyala di tribun -->
+<div id="stage"><div id="gl"></div><div class="pocket"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="big">Lima laga di Asia. Lima kali menang</div>
+<div style="position:absolute;left:0;top:340px;font:900 230px/.9 Anybody,sans-serif;font-stretch:115%;color:#fff;text-shadow:0 10px 40px rgba(46,107,255,.7)">5<span style="color:#FFD23F">/</span>5</div></div>
+<div id="rama" style="left:-30px;top:1390px;transform:scale(.6)"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="_kit.js"></script><script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const { hash, renderer, tex, glow, ballTex, W, H } = KIT;
+const R = renderer('gl'), S = new THREE.Scene();
+S.background = new THREE.Color('#040A24'); S.fog = new THREE.FogExp2('#0B1C52', 0.0055);
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 500);
+const pitchT = tex(1024, 1536, (g, w, h) => { for (let i = 0; i < 18; i++) { g.fillStyle = i % 2 ? '#1E6631' : '#267B3D'; g.fillRect(0, i * h / 18, w, h / 18); }
+  g.strokeStyle = 'rgba(255,255,255,.9)'; g.lineWidth = 7; g.strokeRect(30, 30, w - 60, h - 60); g.beginPath(); g.moveTo(30, h / 2); g.lineTo(w - 30, h / 2); g.stroke();
+  g.beginPath(); g.arc(w / 2, h / 2, 130, 0, 7); g.stroke(); g.strokeRect(w / 2 - 240, 30, 480, 240); g.strokeRect(w / 2 - 110, 30, 220, 90);
+  g.beginPath(); g.arc(w / 2, 270, 90, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); });
+const pitch = new THREE.Mesh(new THREE.PlaneGeometry(70, 105), new THREE.MeshStandardMaterial({ map: pitchT, roughness: .92 }));
+pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; S.add(pitch);
+const outer = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: '#123C22', roughness: 1 })); outer.rotation.x = -Math.PI / 2; outer.position.y = -.02; S.add(outer);
+// gawang
+const white = new THREE.MeshStandardMaterial({ color: '#F4F7FF', roughness: .35, metalness: .1 });
+const goal = new THREE.Group(); S.add(goal); goal.position.set(0, 0, -52.2);
+[[-3.66, 1.22, 0, .12, 2.44, .12], [3.66, 1.22, 0, .12, 2.44, .12], [0, 2.44, 0, 7.44, .12, .12]].forEach(([x, y, z, a, b, c]) => { const m = new THREE.Mesh(new THREE.BoxGeometry(a, b, c), white); m.position.set(x, y, z); m.castShadow = true; goal.add(m); });
+const net = new THREE.Mesh(new THREE.PlaneGeometry(7.3, 2.4, 30, 10), new THREE.MeshBasicMaterial({ color: '#DDE6FF', wireframe: true, transparent: true, opacity: .35 })); net.position.set(0, 1.2, -1.6); goal.add(net);
+// tribun + lampu HP bobotoh
+const standM = new THREE.MeshStandardMaterial({ color: '#0A1440', roughness: .9 });
+[[0, -100, 170, 0], [-82, 0, 190, Math.PI / 2], [82, 0, 190, -Math.PI / 2], [0, 100, 170, Math.PI]].forEach(([x, z, w, ry]) => { const st = new THREE.Mesh(new THREE.BoxGeometry(w, 30, 22), standM);
+  st.position.set(x, 12, z); st.rotation.y = ry; st.rotation.x = 0; S.add(st); });
+const N = 5200, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), palette = [[.55, .75, 1], [1, 1, 1], [.18, .42, 1], [1, .85, .3]];
+for (let i = 0; i < N; i++) { const side = i % 4, u = hash(i) * 2 - 1, v = hash(i + 9e3);
+  let x, z; const y = 2 + v * 26, depth = 10 + v * 14;
+  if (side === 0) { x = u * 72; z = -66 - depth; } else if (side === 1) { x = -48 - depth; z = u * 80; } else if (side === 2) { x = 48 + depth; z = u * 80; } else { x = u * 72; z = 66 + depth; }
+  pos.set([x, y, z], i * 3); const p = palette[hash(i + 77) < .62 ? 0 : hash(i + 5) < .5 ? 1 : hash(i + 3) < .85 ? 2 : 3]; col.set(p, i * 3); }
+const crowdG = new THREE.BufferGeometry(); crowdG.setAttribute('position', new THREE.BufferAttribute(pos, 3)); crowdG.setAttribute('color', new THREE.BufferAttribute(col, 3));
+const crowd = new THREE.Points(crowdG, new THREE.PointsMaterial({ size: .9, vertexColors: true, transparent: true, opacity: .9, blending: THREE.AdditiveBlending, depthWrite: false })); S.add(crowd);
+// asap flare biru
+const smokeT = glow('rgba(60,110,255,1)'), SMOKE = [];
+for (let i = 0; i < 26; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeT, transparent: true, opacity: .35, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const a = hash(i + 400); s.position.set((a * 2 - 1) * 60, 14 + hash(i + 401) * 10, -70 - hash(i + 402) * 8); s.scale.setScalar(16 + hash(i + 403) * 18); S.add(s); SMOKE.push(s); }
+// menara lampu
+const lampT = glow('rgba(234,243,255,1)');
+[[-44, -62], [44, -62], [-44, 62], [44, 62]].forEach(([x, z], k) => { const tw = new THREE.Mesh(new THREE.BoxGeometry(1.2, 44, 1.2), standM); tw.position.set(x, 22, z); S.add(tw);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(9, 4, .6), new THREE.MeshBasicMaterial({ color: '#F2F7FF' })); head.position.set(x, 45, z); head.lookAt(0, 0, 0); S.add(head);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: lampT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.position.copy(head.position); sp.scale.setScalar(34); S.add(sp);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(16, 60, 32, 1, true), new THREE.MeshBasicMaterial({ color: '#BFD4FF', transparent: true, opacity: .05, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  cone.position.set(x * .55, 22, z * .55); cone.lookAt(x, 45, z); cone.rotateX(-Math.PI / 2); S.add(cone);
+  const L = new THREE.SpotLight('#EAF3FF', 2.2, 220, .55, .6, 1.2); L.position.copy(head.position); L.target.position.set(0, 0, 0); L.castShadow = k < 2; L.shadow.mapSize.set(1024, 1024); S.add(L, L.target); });
+S.add(new THREE.HemisphereLight('#3A5BCC', '#0A1A12', .45));
+// bola di depan lensa
+const ball = new THREE.Mesh(new THREE.SphereGeometry(.34, 64, 48), new THREE.MeshPhysicalMaterial({ map: ballTex(), roughness: .28, clearcoat: 1, clearcoatRoughness: .15 }));
+ball.castShadow = true; S.add(ball);
+const rim = new THREE.PointLight('#2E6BFF', 3, 6); S.add(rim);
+window.seekTo = t => {
+  cam.position.set(-1.2 + Math.sin(t * .3) * .3, 2.4 + Math.sin(t * .8) * .03, 9 - t * .4); cam.lookAt(1.2, 11, -40);
+  ball.position.set(.9, .34 + Math.abs(Math.sin(t * 2.2)) * .05, 5.4 - t * .4); ball.rotation.set(-t * 2.4, .4, .2);
+  rim.position.set(-.6, 1, ball.position.z + .6);
+  SMOKE.forEach((s, i) => { s.position.y = 14 + hash(i + 401) * 10 + Math.sin(t * .5 + i) * 1.5; });
+  R.render(S, cam); };
+seekTo(0);
+</script>
+<script>const rv=RamaVoxel.create(580);document.getElementById('rama').appendChild(rv.canvas);rv.render({t:1,vol:0,viseme:'v0',blink:false,pose:'thumbs',fromPose:'thumbs',k:1,look:.5});</script></body></html>

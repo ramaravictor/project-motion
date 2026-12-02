@@ -1,0 +1,3 @@
+# nama | sumber (source/<x>.mp4 tanpa .mp4) | mulai (dtk di dalam potongan) | durasi (dtk)
+# Isi dari keluaran cari-momen.mjs, lalu rapikan setelah menonton: mulai dari setup, akhiri tepat setelah punchline/reaksi.
+# 01-nama-momen|k02925|15|55

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi C maket clay</title>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@600;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:radial-gradient(55% 35% at 50% 62%,#F6E7D2,rgba(246,231,210,0) 70%),linear-gradient(180deg,#E7CFB0 0%,#D9B892 55%,#C79E74 100%)}
+svg.w{position:absolute;inset:0}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#3B2A20;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.4);border:1.5px solid rgba(59,42,32,.2)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.ttl{position:absolute;left:0;top:190px;width:870px;text-align:center;font:400 104px/1.02 'Bagel Fat One',sans-serif;color:#3B2A20}
+.ttl em{font-style:normal;color:#FF5500}
+.tag{position:absolute;left:300px;top:500px;width:270px;text-align:center;font:700 36px 'Figtree',sans-serif;color:#3B2A20;background:#FFF4E4;border-radius:40px;padding:10px 0;box-shadow:0 8px 0 rgba(59,42,32,.18)}
+#rama{position:absolute;left:600px;top:1240px;width:580px;height:580px;transform:scale(.74);transform-origin:0 0}
+</style></head><body>
+<div id="stage">
+<svg class="w" viewBox="0 0 1080 1920">
+  <defs>
+    <radialGradient id="trib" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#FAD0BF"/><stop offset=".7" stop-color="#E9A58C"/><stop offset="1" stop-color="#C97E66"/></radialGradient>
+    <radialGradient id="pitch" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#BDE6AE"/><stop offset="1" stop-color="#7DBE6C"/></radialGradient>
+    <radialGradient id="ring" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#B9D0F4"/><stop offset="1" stop-color="#6E93D6"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <!-- bayangan maket -->
+  <ellipse cx="540" cy="1190" rx="430" ry="150" fill="#7A5638" opacity=".35" filter="url(#soft)"/>
+  <!-- tribun oval -->
+  <ellipse cx="540" cy="1110" rx="420" ry="230" fill="#B86E58"/>
+  <ellipse cx="540" cy="1080" rx="420" ry="230" fill="url(#trib)"/>
+  <ellipse cx="540" cy="1100" rx="250" ry="128" fill="#A8604C"/>
+  <ellipse cx="540" cy="1110" rx="236" ry="118" fill="url(#pitch)"/>
+  <ellipse cx="540" cy="1110" rx="70" ry="34" fill="none" stroke="#F4FBEF" stroke-width="5" opacity=".8"/>
+  <line x1="540" y1="993" x2="540" y2="1227" stroke="#F4FBEF" stroke-width="5" opacity=".8"/>
+  <!-- cincin atap + kabel ke pusat -->
+  <g stroke="#3B4A6B" stroke-width="5" opacity=".75">
+    <line x1="160" y1="1010" x2="440" y2="1000"/><line x1="250" y1="900" x2="470" y2="960"/><line x1="420" y1="852" x2="520" y2="948"/>
+    <line x1="660" y1="852" x2="560" y2="948"/><line x1="830" y1="900" x2="610" y2="960"/><line x1="920" y1="1010" x2="640" y2="1000"/>
+  </g>
+  <ellipse cx="540" cy="975" rx="110" ry="46" fill="none" stroke="#FF5500" stroke-width="16"/>
+  <path d="M120 1030 A420 200 0 0 1 960 1030" fill="none" stroke="url(#ring)" stroke-width="38" stroke-linecap="round"/>
+  <path d="M120 1030 A420 200 0 0 1 960 1030" fill="none" stroke="#fff" stroke-width="6" opacity=".45" transform="translate(0 -10)"/>
+  <!-- penonton clay -->
+  <g><circle cx="230" cy="1150" r="16" fill="#FFD23F"/><circle cx="300" cy="1220" r="16" fill="#6E93D6"/><circle cx="820" cy="1170" r="16" fill="#FF7A3D"/><circle cx="760" cy="1240" r="16" fill="#FFD23F"/><circle cx="420" cy="1290" r="16" fill="#FF7A3D"/></g>
+</svg>
+<div id="safe">
+  <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+    <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+  <div class="ttl">atap tanpa<br><em>satu tiang</em></div>
+  <div class="tag">ditarik kabel</div>
+</div>
+<div id="rama"><div id="rama-body"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+try { const rv = RamaVoxel.create(580); document.getElementById('rama-body').appendChild(rv.canvas);
+  rv.render({ t: .6, vol: 0, viseme: 'v0', blink: false, pose: 'thumbs', fromPose: 'thumbs', k: 1, look: -.3 }); } catch (e) { console.error(e); }
+</script>
+</body></html>

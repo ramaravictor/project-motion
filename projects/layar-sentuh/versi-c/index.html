@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layar Sentuh C · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VERSI C — Kartun panggung (explainer gaya 6). Style brief: ../style-options/brief.md
+   Nol caption: cerita dibawa elektron bermuka + label dunia. Satu panggung per adegan, cut/geser 96 px. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#2a1e36;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#FFE3BF;
+  --pill-fg:#2A1E36;--pill-bg:rgba(255,255,255,.5);--pill-bd:rgba(42,30,54,.18)}
+#world{position:absolute;inset:0}
+#sv{position:absolute;left:0;top:0}
+#sv text{font-family:'Fredoka',sans-serif;font-weight:600}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"><svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="dyn"></g></svg></div>
+  <div id="safe"><div id="copy"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="../kerangka/kerangka.js"></script>
+<script>
+(() => {
+  /* ===================== timing (estimasi Tahap 2, sama dengan versi A dan B) ===================== */
+  const DURATION = 34.4;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 4.30,  text: 'Pulpen: elektron tidur. Jari: heboh', rama: { pos: 'kiri', size: 340, pose: 'present', look: 1 } },
+    { id: 's02', t0: 4.30, t1: 9.13,  text: 'Kawat di bawah kaca',                rama: { pos: 'kanan', size: 340, pose: 'point', look: -1 } },
+    { id: 's03', t0: 9.13, t1: 16.56, text: 'Muatan pindah ke jari',              rama: { pos: 'kiri', size: 340, pose: 'point', look: 1 } },
+    { id: 's04', t0: 16.56, t1: 23.09, text: 'Sarung tangan: cuma dilirik',        rama: { pos: 'kiri', size: 360, pose: 'shocked', look: 1 } },
+    { id: 's05', t0: 23.09, t1: 28.78, text: 'Baris × kolom = titik',              rama: { pos: 'sembunyi' } },
+    { id: 's06', t0: 28.78, t1: 34.40, text: 'Kirim ke temen + follow',            rama: { pos: 'tengah', size: 520, pose: 'thumbs', look: 0 } },
+  ];
+  const [S1, S2, S3, S4, S5, S6] = SCENES.map(s => s.t0);
+  const SFX = [
+    { t: S1 + 1.4, file: 'sfx_tap.wav', vol: 0.14 }, { t: S1 + 3.0, file: 'sfx_boing.wav', vol: 0.15 },
+    { t: S2, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S3, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S3 + 1.4, file: 'sfx_boing.wav', vol: 0.15 },
+    { t: S4, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S4 + 1.6, file: 'sfx_squeak.wav', vol: 0.15 }, { t: S4 + 3.0, file: 'sfx_wobble.wav', vol: 0.14 },
+    { t: S5, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S5 + 2.4, file: 'sfx_twinkle.wav', vol: 0.15 },
+    { t: S6, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S6 + 0.5, file: 'sfx_pop.wav', vol: 0.15 }];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.001,0.004,0.607,0.816,0.245,0.016,0.005,0.393,0.511,0.029,0.399,0.749,0.335,0.029,0.009,0.565,0.797,0.704,0.125,0.013,0.285,0.824,0.696,0.394,0.259,0.228,0.154,0.115,0.13,0.249,0.656,0.677,0.609,0.686,0.803,0.787,0.373,0.277,0.217,0.184,0.536,0.851,0.779,0.37,0.014,0.005,0.128,0.649,0.418,0.054,0.423,0.658,0.317,0.359,0.427,0.359,0.034,0.108,0.218,0.578,0.785,0.746,0.526,0.027,0.008,0.021,0.003,0.001,0,0,0,0,0,0,0.001,0.002,0.002,0.003,0.744,0.521,0.025,0.458,0.791,0.694,0.402,0.424,1,1,1,0.674,0.799,0.709,0.479,0.587,0.61,0.405,0.2,0.114,0.36,0.394,0.477,0.513,0.662,0.74,0.731,0.629,0.708,0.663,0.369,0.124,0.018,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.053,0.164,0.558,0.929,0.801,0.734,0.826,0.732,0.492,0.533,0.677,0.549,0.466,0.596,0.468,0.384,0.59,0.926,0.942,0.985,0.939,0.464,0.147,0.031,0.011,0.217,0.618,0.398,0.179,0.013,0.015,0.072,0.613,0.802,0.492,0.365,0.595,0.276,0.416,0.54,0.088,0.06,0.212,0.625,0.731,0.539,0.755,0.766,0.106,0.017,0.055,0.155,0.196,0.221,0.017,0.008,0.37,0.219,0.186,0.012,0.011,0.336,0.322,0.029,0.009,0.006,0.466,0.545,0.162,0.248,0.248,0.221,0.196,0.169,0.08,0.014,0.001,0,0.001,0.001,0,0.001,0.16,0.692,0.815,0.532,0.438,0.438,0.472,0.637,0.466,0.505,0.743,1,0.692,0.549,0.302,0.332,0.473,0.428,0.293,0.639,0.706,0.41,0.406,0.446,0.678,0.363,0.144,0.068,0.012,0.268,0.358,0.545,0.14,0.014,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.005,0.193,0.648,0.673,0.682,0.777,0.507,0.453,0.265,0.267,0.797,0.662,0.408,0.456,0.508,0.508,0.14,0.237,0.444,0.127,0.069,0.516,0.299,0.246,0.379,0.652,0.46,0.286,0.201,0.766,0.412,0.392,0.501,0.583,0.326,0.134,0.066,0.008,0.222,0.342,0.502,0.113,0.011,0.003,0.001,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.002,0.101,0.864,0.306,0.12,0.124,0.033,0.428,0.748,1,0.946,0.932,0.601,0.814,0.7,0.399,0.531,0.664,0.591,0.512,0.441,0.1,0.013,0.015,0.73,0.797,0.774,0.563,0.517,0.338,0.089,0.012,0.003,0.001,0.001,0.023,0.1,0.087,0.289,0.331,0.768,0.22,0.068,0.654,0.143,0.032,0.364,0.482,0.701,0.436,0.022,0.594,0.61,0.384,0.192,0.015,0.168,0.519,0.448,0.465,0.501,0.849,0.425,0.109,0.045,0.356,0.425,0.247,0.375,0.845,0.843,1,0.633,0.752,0.777,0.488,0.319,0.156,0.022,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.002,0.055,0.225,0.781,0.798,0.418,0.285,0.368,0.752,0.732,0.059,0.013,0.517,0.691,0.553,0.719,0.51,0.192,0.128,0.287,0.31,0.232,0.076,0.261,0.803,0.581,0.208,0.269,0.524,0.299,0.033,0.38,0.28,0.028,0.229,0.189,0.018,0.006,0.101,0.212,0.231,0.071,0.014,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.005,0.477,0.649,0.345,0.03,0.639,0.656,0.431,0.386,0.103,0.283,0.69,0.893,0.577,0.147,0.113,0.103,0.011,0.016,0.514,0.419,0.033,0.007,0.002,0.031,0.106,0.17,0.097,0.541,0.667,0.447,0.451,0.497,0.743,0.421,0.142,0.132,0.22,0.592,0.622,0.444,0.461,0.315,0.208,0.219,0.078,0.147,0.598,0.521,0.302,0.181,0.363,0.48,0.218,0.14,0.047,0.007,0.002,0.001,0,0,0,0.001,0.001,0.001,0.003,0.166,0.26,0.587,0.66,0.721,0.345,0.265,0.549,0.754,0.109,0.016,0.306,0.382,0.694,0.384,0.159,0.219,0.408,0.404,0.251,0.033,0.556,0.387,0.308,0.346,0.411,0.349,0.102,0.093,0.018,0.018,0.418,0.727,0.358,0.042,0.008,0.002,0.001,0,0,0,0,0,0,0,0.001,0.012,0.345,0.79,0.578,0.426,0.781,0.394,0.188,0.519,0.782,0.424,0.392,0.757,0.613,0.553,0.757,0.775,0.645,0.571,0.639,0.786,0.913,0.408,0.256,0.282,0.357,0.422,0.259,0.343,0.441,0.247,0.242,0.254,0.886,0.757,0.09,0.011,0.003,0.001,0.001,0.003,0.062,0.143,0.306,0.547,0.414,0.668,0.788,0.507,0.331,0.258,0.698,0.681,0.489,0.065,0.006,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.028,0.359,0.79,0.837,0.732,0.885,0.92,0.644,0.039,0.008,0.044,0.36,0.479,0.487,0.514,0.53,0.611,0.395,0.185,0.206,0.396,0.44,0.384,0.337,0.441,0.734,0.788,0.548,0.617,0.319,0.347,0.382,0.51,0.574,0.553,0.493,0.427,0.743,0.645,0.135,0.108,0.019,0.286,0.499,0.322,0.295,0.194,0.06,0.174,0.632,0.686,0.52,0.552,0.75,0.46,0.22,0.182,0.111,0.04,0.008,0.001,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.002,0.245,0.691,0.821,0.302,0.111,0.423,0.67,0.691,0.565,0.611,0.675,0.662,0.064,0.009,0.551,0.693,0.318,0.189,0.272,0.588,0.26,0.174,0.563,0.574,0.393,0.265,0.77,0.9,0.666,0.687,0.451,0.049,0.333,0.824,0.663,0.525,0.567,0.542,0.065,0.153,0.317,0.019,0.395,0.687,0.243,0.257,0.609,0.696,0.35,0.248,0.098,0.213,0.233,0.196,0.129,0.181,0.177,0.475,0.21,0.128,0.178,0.222,0.211,0.185,0.116,0.056,0.014,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.034,0.506,0.935,0.765,0.607,0.716,0.521,0.48,0.371,0.141,0.47,0.354,0.018,0.244,0.503,0.411,0.45,0.543,0.33,0.31,0.172,0.209,0.647,0.75,0.565,0.432,0.455,0.529,0.589,0.591,0.611,0.542,0.315,0.261,0.113,0.011,0.259,0.301,0.238,0.487,0.543,0.198,0.085,0.104,0.268,0.657,0.72,0.504,0.688,0.581,0.311,0.122,0.097,0.062,0.034,0.006,0.001,0,0,0,0,0,0,0,0.001,0.001,0.002,0.437,0.63,0.953,0.564,0.3,0.274,0.278,0.216,0.169,0.185,0.143,0.088,0.036,0.014,0.007,0.015,0.385,0.931,0.985,0.941,0.892,0.948,0.966,0.933,0.551,0.335,0.398,0.668,0.676,0.17,0.017,0.005,0.153,0.226,0.23,0.281,0.375,0.468,0.644,0.386,0.13,0.115,0.169,0.326,0.203,0.15,0.136,0.068,0.131,0.151,0.199,0.269,0.372,0.408,0.404,0.465,0.56,0.529,0.415,0.286,0.175,0.165,0.141,0.145,0.05,0.029,0.005,0.001,0,0,0,0]/*ENV*/;
+
+  /* ===================== dunia ===================== */
+  const $ = s => document.querySelector(s);
+  const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const K = (t, a, b) => cl((t - a) / (b - a)), fr = x => x - Math.floor(x), f1 = n => (+n).toFixed(1);
+  const mixC = (a, b, k) => '#' + [0, 2, 4].map(i => Math.round(lerp(parseInt(a.substr(1 + i, 2), 16), parseInt(b.substr(1 + i, 2), 16), k)).toString(16).padStart(2, '0')).join('');
+  const INK = '#1F1B3A', YEL = '#FFD23F', BLU = '#1E4FC2';
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+
+  // ---------- pemeran ----------
+  function electron(x, y, r, mode, hop, look) {
+    const ex = r * .32, ey = -r * .12, er = r * .13, sw = f1(r * .1);
+    let eyes, mouth, extra = '';
+    if (mode === 'sleep') {
+      eyes = `<path d="M${f1(-ex - er)} ${f1(ey)} h${f1(2 * er)} M${f1(ex - er)} ${f1(ey)} h${f1(2 * er)}" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`;
+      mouth = `<circle cx="0" cy="${f1(r * .38)}" r="${f1(r * .09)}" fill="${INK}"/>`;
+      const zs = r * .42, zx = r * .75, zy = -r * 1.2;
+      extra = `<path d="M${f1(zx)} ${f1(zy)} h${f1(zs)} l${f1(-zs)} ${f1(zs)} h${f1(zs)}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`;
+    } else if (mode === 'hype') {
+      eyes = `<path d="M${f1(-ex - er)} ${f1(ey + er * .6)} l${f1(er)} ${f1(-er * 1.3)} l${f1(er)} ${f1(er * 1.3)} M${f1(ex - er)} ${f1(ey + er * .6)} l${f1(er)} ${f1(-er * 1.3)} l${f1(er)} ${f1(er * 1.3)}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      mouth = `<path d="M${f1(-r * .32)} ${f1(r * .18)} Q0 ${f1(r * .78)} ${f1(r * .32)} ${f1(r * .18)} Z" fill="${INK}"/>`;
+    } else {
+      const lk = mode === 'look' ? look * er * 1.1 : look * er * .5;
+      eyes = `<circle cx="${f1(-ex + lk)}" cy="${f1(ey - (mode === 'look' ? er * .4 : 0))}" r="${f1(er)}" fill="${INK}"/><circle cx="${f1(ex + lk)}" cy="${f1(ey - (mode === 'look' ? er * .4 : 0))}" r="${f1(er)}" fill="${INK}"/>`;
+      mouth = mode === 'look' ? `<path d="M${f1(-r * .18)} ${f1(r * .38)} h${f1(r * .36)}" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`
+        : `<path d="M${f1(-r * .22)} ${f1(r * .32)} Q0 ${f1(r * .5)} ${f1(r * .22)} ${f1(r * .32)}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`;
+    }
+    return `<g transform="translate(${f1(x)} ${f1(y)})"><ellipse cy="${f1(r * .15)}" rx="${f1(r * .85)}" ry="${f1(r * .24)}" fill="#1E3F9A" opacity=".35"/>
+      <g transform="translate(0 ${f1(-r - hop)})"><circle r="${f1(r)}" fill="${YEL}" stroke="${INK}" stroke-width="${sw}"/><circle cx="${f1(-r * .38)}" cy="${f1(-r * .42)}" r="${f1(r * .18)}" fill="#FFF3B8"/>${eyes}${mouth}${extra}</g></g>`;
+  }
+  const ang = (tx, ty, bx, by) => Math.atan2(ty - by, tx - bx) * 180 / Math.PI;
+  function finger(tx, ty, bx, by, s = 1) {
+    const W = 170, L = 1900;
+    return `<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(ang(tx, ty, bx, by))}) scale(${s})">
+      <rect x="${-L}" y="${-W / 2}" width="${L}" height="${W}" rx="${W / 2}" fill="#F5B793" stroke="#5B2C1A" stroke-width="7"/>
+      <rect x="${-L}" y="${W * .12}" width="${L - W * .5}" height="${W * .3}" rx="${W * .15}" fill="#E89C74" opacity=".8"/>
+      <ellipse cx="${-W * .55}" cy="${W * .14}" rx="${W * .36}" ry="${W * .22}" fill="#FCE0D0" stroke="#5B2C1A" stroke-width="5"/>
+      <path d="M${-W * 2.5} ${-W * .38} q${-W * .16} ${W * .38} 0 ${W * .76} M${-W * 2.72} ${-W * .36} q${-W * .16} ${W * .36} 0 ${W * .72}" fill="none" stroke="#5B2C1A" stroke-width="5" stroke-linecap="round"/></g>`;
+  }
+  function glove(tx, ty, bx, by) {
+    const W = 200, L = 1900;
+    let knit = ''; for (let x = -L + 30; x < -40; x += 40) knit += `<path d="M${x} ${-W / 2 + 22} l14 18 l14 -18 M${x} ${-W / 2 + 70} l14 18 l14 -18 M${x} ${-W / 2 + 118} l14 18 l14 -18" fill="none" stroke="#3B3550" stroke-width="5" stroke-linecap="round" opacity=".5"/>`;
+    return `<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(ang(tx, ty, bx, by))})">
+      <rect x="${-L}" y="${-W / 2}" width="${L}" height="${W}" rx="${W / 2}" fill="#D9485F" stroke="${INK}" stroke-width="7"/>${knit}
+      <rect x="-760" y="${-W / 2 - 10}" width="130" height="${W + 20}" rx="18" fill="#F4F1E9" stroke="${INK}" stroke-width="7"/></g>`;
+  }
+  function pen(tx, ty, bx, by) {
+    return `<g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(ang(tx, ty, bx, by))})">
+      <rect x="-1500" y="-42" width="1360" height="84" rx="10" fill="#3346B8" stroke="${INK}" stroke-width="7"/>
+      <rect x="-1500" y="-30" width="1360" height="18" fill="#5C70E0"/>
+      <path d="M-140 -42 L-22 -10 L-22 10 L-140 42Z" fill="#F2C94C" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/>
+      <circle cx="-14" cy="0" r="11" fill="#C9CED8" stroke="${INK}" stroke-width="5"/></g>`;
+  }
+  function tag(x, y, txt, op = 1, fs = 44) {
+    const w = txt.length * fs * .56 + 44;
+    return `<g opacity="${op.toFixed(2)}" transform="translate(${f1(x)} ${f1(y)})"><rect x="${f1(-w / 2)}" y="${-fs * .78}" width="${f1(w)}" height="${fs * 1.3}" rx="${fs * .4}" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/>
+      <text text-anchor="middle" y="${f1(fs * .18)}" font-size="${fs}" fill="${INK}">${txt}</text></g>`;
+  }
+  function sky(t, cold) {
+    const a = mixC('#FFE9C9', '#DCEBFA', cold), b = mixC('#FFC2A1', '#9FC3E6', cold);
+    let g = `<defs><linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+      <rect x="-300" y="-300" width="1680" height="1400" fill="url(#skyD)"/>`;
+    const sunC = mixC('#FFF3D9', '#FFFFFF', cold);
+    g += `<circle cx="320" cy="560" r="120" fill="${sunC}" opacity="${(1 - .6 * cold).toFixed(2)}"/><g transform="rotate(${f1(t * 8)} 320 560)" stroke="${sunC}" stroke-width="14" stroke-linecap="round" opacity="${(1 - .6 * cold).toFixed(2)}">`;
+    for (let i = 0; i < 12; i++) { const q = i * Math.PI / 6; g += `<line x1="${f1(320 + Math.cos(q) * 150)}" y1="${f1(560 + Math.sin(q) * 150)}" x2="${f1(320 + Math.cos(q) * 190)}" y2="${f1(560 + Math.sin(q) * 190)}"/>`; }
+    const cloud = (x, y, k) => `<g transform="translate(${f1(x)} ${y}) scale(${k})" fill="#FFFFFF"><ellipse rx="120" ry="46"/><circle cx="-50" cy="-34" r="52"/><circle cx="34" cy="-48" r="64"/></g>`;
+    return g + '</g>' + cloud(620 + t * 10 % 400, 440, 1) + cloud(200 - t * 7 % 300, 860, .8) + cloud(900 + t * 6 % 300, 960, .6);
+  }
+
+  // ---------- panggung 1: kota elektron (s01, s03, s04) ----------
+  const P = (X, z) => { const y = 700 + 1520 / z; return [540 + X * (y - 700) * .57, y, (y - 700) / 724]; };
+  const ROWS = [4, 3.2, 2.6, 2.1, 1.75, 1.45, 1.25], COLS = [];
+  for (let X = -3; X <= 3.01; X += .5) COLS.push(+X.toFixed(2));
+  const FT = { X: .63, z: 2.1 }, PT = { X: -.9, z: 2.6 };
+  let floorWires = '';
+  for (const X of COLS) { const a = P(X, 4), b = P(X, 1.15);
+    floorWires += `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${BLU}" stroke-width="7"/>`; }
+  for (const z of ROWS) { const [, y, s] = P(0, z); floorWires += `<line x1="-300" y1="${f1(y)}" x2="1380" y2="${f1(y)}" stroke="${BLU}" stroke-width="${f1(3 + 6 * s)}"/>`; }
+
+  function floorStage(t, sc) {
+    const cold = sc === 3 ? K(t, S4, S4 + .5) : 0;
+    let g = sky(t, cold) + `<rect x="-300" y="1080" width="1680" height="1100" fill="${mixC('#5DB8F2', '#7FB2DA', cold)}"/>
+      <rect x="-300" y="1080" width="1680" height="260" fill="#9BE0FF" opacity=".55"/>` + floorWires + `<rect x="-300" y="1074" width="1680" height="10" fill="#FFFFFF" opacity=".8"/>`;
+    const [fx, fy] = P(FT.X, FT.z), [px, py] = P(PT.X, PT.z);
+    let penTip = null, finTip = null, glvTip = null, fTouch = 0, gTouch = 0;
+    if (sc === 0) {
+      penTip = lerp(py - 800, py - 4, eo(K(t, S1 + .4, S1 + 1.4))) + Math.sin(t * 1.4) * 3;
+      finTip = lerp(fy - 900, fy - 14, eo(K(t, S1 + 2.0, S1 + 3.0))); fTouch = K(t, S1 + 2.8, S1 + 3.0);
+    } else if (sc === 2) {
+      finTip = lerp(fy - 900, fy - 14, eo(K(t, S3 + .4, S3 + 1.4))); fTouch = K(t, S3 + 1.2, S3 + 1.4);
+    } else {
+      const tap = 30 * Math.sin(Math.PI * K(t, S4 + 2.4, S4 + 2.9)) + 30 * Math.sin(Math.PI * K(t, S4 + 3.6, S4 + 4.1));
+      glvTip = lerp(fy - 1000, fy - 20, eo(K(t, S4 + .8, S4 + 1.7))) - tap; gTouch = K(t, S4 + 1.5, S4 + 1.7);
+    }
+    if (fTouch > 0) g += `<ellipse cx="${f1(fx)}" cy="${f1(fy)}" rx="${f1((130 + 12 * Math.sin(t * 6)) * fTouch)}" ry="${f1(40 * fTouch)}" fill="#FFE45C" opacity=".6"/><ellipse cx="${f1(fx)}" cy="${f1(fy)}" rx="${f1(80 * fTouch)}" ry="${f1(24 * fTouch)}" fill="#FFF6B0"/>`;
+    if (penTip != null) g += `<ellipse cx="${f1(px)}" cy="${f1(py + 4)}" rx="60" ry="16" fill="#1E3F9A" opacity="${(.3 * K(t, S1 + 1.2, S1 + 1.4)).toFixed(2)}"/>`;
+    const list = [];
+    ROWS.slice(1, 6).forEach((z, ri) => COLS.forEach((X, ci) => {
+      if (Math.abs(X) > 2.2) return;
+      const [x, y, k] = P(X, z), r = 46 * k, i = ri * 13 + ci;
+      const df = Math.hypot(X - FT.X, (z - FT.z) * .8), dp = Math.hypot(X - PT.X, (z - PT.z) * .8);
+      let mode = 'idle', ox = x, oy = y, hop = Math.abs(Math.sin(t * 2 + i)) * r * .15, look = Math.sign(fx - x);
+      if (fTouch > 0 && df < (sc === 2 ? 1.2 : .85)) {
+        mode = 'hype'; const m = (sc === 2 ? .55 : .38) * fTouch + .06 * Math.sin(t * 5 + i);
+        ox = lerp(x, fx, m); oy = lerp(y, fy, m); hop = Math.abs(Math.sin(t * 5 + i)) * r * .9;
+      } else if (penTip != null && dp < .7 && K(t, S1 + 1.3, S1 + 1.5) > 0) { mode = 'sleep'; hop = 0; }
+      else if (gTouch > 0 && df < 1.1) { mode = t < S4 + 2.2 ? 'look' : 'sleep'; hop = mode === 'look' ? Math.abs(Math.sin(t * 3 + i)) * r * .25 : 0; }
+      list.push({ y: oy, svg: electron(ox, oy, r, mode, hop, look) });
+    }));
+    list.sort((a, b) => a.y - b.y).forEach(e => g += e.svg);
+    // s03: muatan mengalir naik lewat jari (tanda tangan gerak)
+    if (sc === 2 && fTouch > 0) {
+      const dl = Math.hypot(1150 - fx, -100 - fy), ux = (1150 - fx) / dl, uy = (-100 - fy) / dl;
+      for (let j = 0; j < 9; j++) { const u = fr(t * .7 + j / 9), d = 40 + u * 640;
+        g += `<circle cx="${f1(fx + ux * d - 30 * uy)}" cy="${f1(fy - 14 + uy * d + 30 * ux)}" r="${f1(13 * (1 - u * .5))}" fill="${YEL}" stroke="${INK}" stroke-width="4" opacity="${(fTouch * (1 - u)).toFixed(2)}"/>`; }
+    }
+    if (penTip != null) g += pen(px, penTip, -150, penTip - 1280);
+    if (finTip != null) g += finger(fx, finTip, 1150, finTip - 1400);
+    if (glvTip != null) g += glove(fx, glvTip, 1150, glvTip - 1400);
+    if (sc === 2) g += tag(640, 1000, 'muatan pindah!', K(t, S3 + 2.0, S3 + 2.4));
+    if (sc === 3) {
+      for (let i = 0; i < 80; i++) { const x = (i * 97.3) % 1300 - 110 + Math.sin(t * .8 + i) * 18, y = ((i * 211) % 2100 + t * (60 + (i % 6) * 18)) % 2100 - 200;
+        g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${4 + (i % 4) * 2}" fill="#FFFFFF" stroke="#9FC3E6" stroke-width="2" opacity="${(cold * .9).toFixed(2)}"/>`; }
+      g += tag(540, 1010, '...nggak kerasa', K(t, S4 + 2.4, S4 + 2.8));
+    }
+    return g;
+  }
+
+  // ---------- panggung 2: potongan samping (s02) ----------
+  function sideStage(t) {
+    let g = sky(t, 0) + `<rect x="-300" y="900" width="1680" height="150" fill="#BFEAFF" stroke="${INK}" stroke-width="7"/>
+      <path d="M40 930 h220 M700 930 h140" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity=".9"/>
+      <rect x="-300" y="1050" width="1680" height="220" fill="#5DB8F2"/>`;
+    const glow = 1 + .9 * Math.sin(Math.PI * K(t, S2 + 2.4, S2 + 3.6));
+    const WX = [-90, 90, 270, 450, 630, 810, 990, 1170];
+    g += `<g fill="none" stroke="#FFB800" stroke-linecap="round" stroke-dasharray="22 14" stroke-dashoffset="${f1(-t * 40)}">`;
+    WX.slice(0, -1).forEach((x, i) => { for (const [h, w] of [[90, 7], [170, 5], [250, 3.5]]) {
+      const grow = eo(K(t, S2 + .6 + i * .08, S2 + 1.4 + i * .08));
+      g += `<path d="M${x + 24} 1120 Q${x + 90} ${f1(1120 - 2 * h * grow)} ${x + 156} 1120" stroke-width="${f1(w * glow)}" opacity="${(.9 * grow).toFixed(2)}"/>`; } });
+    g += '</g>';
+    WX.forEach((x, i) => { g += `<circle cx="${x}" cy="1150" r="34" fill="${BLU}" stroke="${INK}" stroke-width="7"/><circle cx="${x - 10}" cy="1140" r="10" fill="#8FC4FF"/>`;
+      g += electron(x + 16 * Math.sin(t * 2 + i), 1112, 26, 'idle', Math.abs(Math.sin(t * 3 + i * .8)) * 12, 1); });
+    const pc = ['#FF5A6E', '#4BD98A', '#4F7BFF'];
+    for (let i = 0, x = -280; x < 1380; i++, x += 46) g += `<rect x="${x}" y="1290" width="38" height="70" rx="8" fill="${pc[i % 3]}" stroke="${INK}" stroke-width="5" opacity="${(.8 + .2 * Math.sin(t * 2 + i)).toFixed(2)}"/>`;
+    g += `<rect x="-300" y="1380" width="1680" height="800" fill="#2A2350"/>`;
+    for (let y = 1420; y < 2100; y += 46) g += `<line x1="-300" y1="${y}" x2="1380" y2="${y}" stroke="#3F3770" stroke-width="6"/>`;
+    g += tag(700, 860, 'kaca', K(t, S2 + .3, S2 + .7)) + tag(300, 1010, 'kawat bening', K(t, S2 + 1.0, S2 + 1.4)) + tag(720, 760, 'medan listrik', K(t, S2 + 2.2, S2 + 2.6));
+    return g;
+  }
+
+  // ---------- panggung 3: peta jaring dari atas (s05, s06) ----------
+  const GX = [], GY = []; for (let x = 60; x <= 1020; x += 120) GX.push(x); for (let y = 420; y <= 1620; y += 120) GY.push(y);
+  const TX = 660, TY = 1020;
+  function gridStage(t, cta) {
+    let g = `<rect x="-300" y="-300" width="1680" height="2500" fill="#3D9DEB"/><rect x="-300" y="-300" width="1680" height="2500" fill="#9BE0FF" opacity="${(.25 + .08 * Math.sin(t * .9)).toFixed(2)}"/>`;
+    const rowOn = cta ? 0 : eo(K(t, S5 + 2.0, S5 + 2.3)), colOn = cta ? 0 : eo(K(t, S5 + 2.4, S5 + 2.7));
+    GY.forEach(y => { const on = y === TY ? rowOn : 0, wv = cta ? Math.max(0, Math.sin(t * 4 - y / 120)) : 0;
+      g += `<line x1="-300" y1="${y}" x2="1380" y2="${y}" stroke="${on > .3 || wv > .7 ? YEL : BLU}" stroke-width="${f1(8 + 8 * on + 4 * wv)}"/>`; });
+    GX.forEach(x => { const on = x === TX ? colOn : 0;
+      g += `<line x1="${x}" y1="-300" x2="${x}" y2="2200" stroke="${on > .3 ? '#FF7A3D' : BLU}" stroke-width="${f1(8 + 8 * on)}"/>`; });
+    const lit = rowOn * colOn;
+    GY.forEach((y, ri) => GX.forEach((x, ci) => { const i = ri * 9 + ci, near = Math.hypot(x - TX, y - TY) < 130;
+      if (cta) { g += electron(x, y + 14, 30, 'hype', Math.abs(Math.sin(t * 5 - (x + y) / 160)) * 26, 0); return; }
+      const mode = near && lit > .5 ? 'hype' : 'idle';
+      g += electron(x, y + 14, 30, mode, (mode === 'hype' ? Math.abs(Math.sin(t * 6 + i)) * 26 : Math.abs(Math.sin(t * 2 + i)) * 5), Math.sign(TX - x)); }));
+    if (!cta) {
+      if (lit > 0) g += `<circle cx="${TX}" cy="${TY}" r="${f1(60 + 30 * fr(t * 1.5))}" fill="none" stroke="${YEL}" stroke-width="8" opacity="${(lit * (1 - fr(t * 1.5))).toFixed(2)}"/>`;
+      const fy = lerp(TY - 900, TY - 30, eo(K(t, S5 + 1.0, S5 + 1.8)));
+      g += finger(TX + 10, fy, TX + 600, fy - 1300, .8);
+      g += tag(380, 990, 'baris', rowOn) + tag(560, 720, 'kolom', colOn);
+    } else {
+      const pop = eo(K(t, S6 + .4, S6 + 1.0)), sw = 2 * Math.sin(t * 2);
+      g += `<g transform="translate(540 560) rotate(${f1(sw)}) scale(${f1(.6 + .4 * pop)})" opacity="${pop.toFixed(2)}">
+        <rect x="-30" y="80" width="60" height="420" fill="#8A5A3B" stroke="${INK}" stroke-width="7"/>
+        <rect x="-380" y="-150" width="760" height="260" rx="34" fill="#FFF3D9" stroke="${INK}" stroke-width="9"/>
+        <text text-anchor="middle" y="-38" font-size="78" fill="${INK}">Kirim ke temen</text>
+        <text text-anchor="middle" y="58" font-size="62" fill="#D9485F">yang penasaran</text></g>`;
+    }
+    return g;
+  }
+
+  // ---------- kamera per panggung: zoom ≥ 1,08, masuk dengan geser 96 px ----------
+  const CAM = [
+    t => ({ x: 560, y: 1150, z: 1.1 + .03 * eio(K(t, S1 + 2, S1 + 3.2)) }),
+    t => ({ x: 560, y: 1060, z: 1.1 + .04 * eio(K(t, S2 + 2.2, S2 + 3.4)) }),
+    t => ({ x: lerp(600, 700, eio(K(t, S3 + 1.2, S3 + 2.4))), y: lerp(1150, 1230, eio(K(t, S3 + 1.2, S3 + 2.4))), z: lerp(1.12, 1.3, eio(K(t, S3 + 1.2, S3 + 2.4))) }),
+    t => ({ x: 600, y: 1120, z: 1.1 + .05 * eio(K(t, S4 + 2.2, S4 + 3.2)) }),
+    t => ({ x: lerp(540, 600, eio(K(t, S5 + 1.6, S5 + 2.6))), y: lerp(1000, 1010, eio(K(t, S5 + 1.6, S5 + 2.6))), z: lerp(1.12, 1.25, eio(K(t, S5 + 1.6, S5 + 2.6))) }),
+    t => ({ x: 540, y: 1000, z: 1.1 }),
+  ];
+  function world(t) {
+    const i = sceneIdx(t), c = CAM[i](t), br = .006 * Math.sin(t * 1.3);
+    const slide = i ? 96 * (1 - eo(K(t, SCENES[i].t0, SCENES[i].t0 + .35))) * (i % 2 ? 1 : -1) : 0;
+    const z = c.z + br;
+    let g = i === 1 ? sideStage(t) : i === 4 ? gridStage(t, false) : i === 5 ? gridStage(t, true) : floorStage(t, i);
+    $('#dyn').setAttribute('transform', `translate(${f1(540 - c.x * z + slide)} ${f1(960 - c.y * z)}) scale(${z.toFixed(4)})`);
+    $('#dyn').innerHTML = g;
+  }
+
+  Kerangka.start({ DURATION, SCENES, SFX, AUDIO_ENV, world });
+})();
+</script>
+</body>
+</html>

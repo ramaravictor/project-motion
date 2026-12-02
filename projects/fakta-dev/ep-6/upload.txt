@@ -1,0 +1,14 @@
+JUDUL
+Satu kabel putus, internet satu negara lemot? 🌊
+
+DESKRIPSI
+18 November 2026, kabel bawah laut SEA-ME-WE 5 (SMW5) rusak sekitar 11 km dari pantai Pakistan. Menurut Cloudflare Radar, lalu lintas internet di Pakistan turun sampai 36%. Datanya dialihkan ke kabel lain, tapi jalurnya jadi padat. Target perbaikan: 6 Desember 2026. Penyebabnya masih diselidiki, dan menurut otoritas telekomunikasi Pakistan (PTA) belum ada bukti sabotase.
+
+Sumber: pengumuman PTA, Cloudflare Radar, Transworld Associates (via pemberitaan).
+
+Menurutmu internet Indonesia aman atau rawan kalau satu kabel putus? Tulis di komentar, terus follow buat fakta dev berikutnya.
+
+#faktadev #kabelbawahlaut #internet #shorts
+
+TAG
+kabel bawah laut putus, internet pakistan lemot, smw5, sea-me-we 5, kabel internet bawah laut, fakta internet, fakta dev, edukasi teknologi

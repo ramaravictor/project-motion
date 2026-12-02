@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>64 GB Kebaca 59 · ChillDev</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=Fragment+Mono&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Seri "fakta dev" ep 5 — Cetak biru (style brief: ../style-options/brief.md, opsi C).
+   Fakta: ../sumber.md (Wikipedia, Gigabyte). Satu gambar teknik panjang, kamera turun. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#071634;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:linear-gradient(165deg,#163E86 0%,#0F2E66 55%,#0B2350 100%)}
+#world{position:absolute;inset:0}
+#grid{position:absolute;inset:-120px;background-image:linear-gradient(rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.10) 2px,transparent 2px),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+#vig{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 55%,rgba(5,16,40,.55) 100%)}
+#sv{position:absolute;left:0;top:0}
+.cap{position:absolute;left:0;width:870px;font-family:'Familjen Grotesk',sans-serif;font-weight:600;line-height:1.04;letter-spacing:-.035em;color:#F4F7FF;text-shadow:0 4px 18px rgba(5,16,40,.55)}
+.cap .w{display:inline-block;white-space:nowrap}
+.cap .k{color:#FFD447}
+.lab{position:absolute;left:0;top:0;font:400 34px 'Fragment Mono',monospace;color:#DCE6FF;white-space:nowrap;opacity:0;padding:4px 10px;background:rgba(15,46,102,.82)}
+.big{position:absolute;left:0;top:0;font-family:'Familjen Grotesk',sans-serif;font-weight:600;color:#FFD447;letter-spacing:-.04em;font-variant-numeric:tabular-nums;white-space:nowrap;opacity:0}
+#gb64{font-size:96px;color:#0F2E66}
+#gb59{font-size:110px;min-width:420px;text-align:center}
+#div{font:400 56px/1.15 'Fragment Mono',monospace;color:#F4F7FF;letter-spacing:0;text-align:center}
+#res{font-size:130px;min-width:420px;text-align:center}
+#tb{font-size:100px}
+#credit{position:absolute;left:0;top:1250px;font:400 30px 'Fragment Mono',monospace;color:rgba(220,230,255,.66);opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <div id="grid"></div>
+    <svg id="sv" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="cam"></g><g id="lead"></g></svg>
+    <div id="vig"></div>
+  </div>
+  <div id="safe">
+    <div id="copy"></div>
+    <div class="big" id="gb64">64 GB</div>
+    <div class="big" id="gb59">59,6 GB</div>
+    <div class="big" id="div">64.000.000.000<br>÷ 1.073.741.824</div>
+    <div class="big" id="res">59,6</div>
+    <div class="big" id="tb">1 TB → 931 GB</div>
+    <div class="lab" id="l-pabrik">pabrik: 1.000</div>
+    <div class="lab" id="l-win">Windows: 1.024</div>
+    <div class="lab" id="l-si">10⁹ byte</div>
+    <div class="lab" id="l-gib">2³⁰ byte</div>
+    <div class="lab" id="l-court">pengadilan AS, 2019</div>
+    <div id="credit">Ilustrasi, tidak berskala</div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script src="../kerangka/kerangka.js"></script>
+<script>
+(() => {
+  /* ===================== timing (estimasi Tahap 2, ±2,5 kata/dtk + jeda 0,4) ===================== */
+  const DURATION = 44.5;
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 5.70,  text: '64 GB kebaca 59',            rama: { pos: 'kiri', size: 320, pose: 'shocked', look: 1 } },
+    { id: 's02', t0: 5.70, t1: 12.84, text: 'Pabrik: 1 miliar byte',      rama: { pos: 'kanan', size: 340, pose: 'present', look: -1 } },
+    { id: 's03', t0: 12.84, t1: 20.01, text: 'Windows: pangkat dua',       rama: { pos: 'kiri', size: 340, pose: 'point', look: 1 } },
+    { id: 's04', t0: 20.01, t1: 31.02, text: '59,6 dan 931 GB',            rama: { pos: 'sembunyi' } },
+    { id: 's05', t0: 31.02, t1: 38.22, text: 'Digugat, pengadilan: sah',   rama: { pos: 'kanan', size: 360, pose: 'point', look: -1 } },
+    { id: 's06', t0: 38.22, t1: 44.50, text: 'Kirim ke temen + follow',    rama: { pos: 'tengah', size: 500, pose: 'thumbs', look: 0 } },
+  ];
+  const [S1, S2, S3, S4, S5, S6] = SCENES.map(s => s.t0);
+  const T4B = S4 + 6.5;   // beat kedua s04: hardisk 1 TB
+  const SFX = [
+    { t: S1 + 0.5, file: 'sfx_click.wav', vol: 0.14 }, { t: S1 + 2.6, file: 'sfx_glitch.wav', vol: 0.15 },
+    { t: S2, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S2 + 1.6, file: 'sfx_pop.wav', vol: 0.14 },
+    { t: S3, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S3 + 1.6, file: 'sfx_pop.wav', vol: 0.14 },
+    { t: S4, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S4 + 3.0, file: 'sfx_success.wav', vol: 0.15 },
+    { t: T4B, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: T4B + 1.4, file: 'sfx_pop.wav', vol: 0.15 },
+    { t: S5, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S5 + 2.2, file: 'sfx_duk.wav', vol: 0.16 },
+    { t: S6, file: 'sfx_whoosh.wav', vol: 0.14 }, { t: S6 + 0.5, file: 'sfx_pop.wav', vol: 0.15 }];
+  const AUDIO_ENV = /*ENV*/[0,0,0,0,0.001,0.004,0.186,0.762,0.752,0.752,0.817,0.811,0.217,0.033,0.031,0.457,0.823,0.575,0.173,0.22,0.196,0.106,0.305,0.581,0.758,0.41,0.192,0.22,0.245,0.23,0.181,0.125,0.085,0.032,0.004,0.001,0.002,0.107,0.27,0.717,0.567,0.506,0.178,0.203,0.566,0.701,0.502,0.431,0.112,0.625,0.751,0.068,0.016,0.084,0.184,0.296,0.399,0.299,0.269,0.264,0.735,0.977,1,1,0.91,0.642,0.359,0.104,0.01,0.003,0.001,0,0,0,0,0,0,0,0.001,0.001,0.022,0.679,1,1,0.743,0.235,0.086,0.048,0.022,0.118,0.226,0.257,0.384,0.671,0.727,0.884,0.559,0.662,0.708,0.806,0.585,0.039,0.01,0.003,0.001,0.036,0.907,0.784,0.13,0.016,0.005,0.002,0.088,0.518,0.4,0.554,0.921,0.825,0.395,0.055,0.293,0.637,0.586,0.43,0.67,0.637,0.072,0.12,0.293,0.346,0.414,0.695,0.611,0.454,0.461,0.412,0.587,0.673,0.166,0.023,0.214,0.361,0.198,0.141,0.256,0.398,0.317,0.462,0.531,0.544,0.641,0.66,0.438,0.205,0.16,0.09,0.03,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.482,0.818,0.778,0.619,0.443,0.473,0.685,0.771,0.544,0.299,0.174,0.149,0.118,0.082,0.046,0.01,0.002,0.001,0,0,0,0,0.002,0.158,0.234,0.733,0.677,0.605,0.787,0.672,0.426,0.81,0.848,0.838,0.78,0.435,0.223,0.128,0.198,0.402,0.406,0.534,0.643,0.737,0.586,0.278,0.207,0.178,0.132,0.064,0.01,0.468,0.795,0.682,0.266,0.348,0.544,0.481,0.032,0.014,0.267,0.467,0.457,0.069,0.016,0.011,0.678,0.496,0.463,0.378,0.177,0.203,0.681,0.28,0.02,0.219,0.461,0.266,0.206,0.259,0.403,0.281,0.231,0.226,0.805,0.75,0.526,0.318,0.356,0.111,0.011,0.002,0.075,0.563,0.62,0.53,0.18,0.015,0.007,0.005,0.008,0.003,0.002,0.002,0.079,0.169,0.167,0.185,0.702,0.7,0.142,0.011,0.005,0.581,0.941,0.537,0.596,0.677,0.756,0.74,0.747,0.771,0.814,0.88,0.809,0.54,0.325,0.383,0.463,0.801,0.767,0.625,0.515,0.342,0.033,0.004,0.001,0.001,0,0,0,0.004,0.064,0.119,0.172,0.231,0.22,0.205,0.338,0.806,0.995,0.477,0.255,0.315,0.757,0.457,0.034,0.045,0.468,0.719,0.465,0.147,0.127,0.195,0.196,0.086,0.303,0.269,0.308,0.232,0.444,0.507,0.186,0.158,0.162,0.236,0.449,0.443,0.266,0.284,0.489,0.495,0.391,0.266,0.144,0.034,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.003,0.341,0.707,0.436,0.026,0.011,0.448,0.544,0.515,0.519,0.658,0.602,0.681,0.541,0.951,0.809,0.305,0.221,0.126,0.542,0.667,0.768,0.869,0.326,0.028,0.011,0.033,0.565,0.376,0.267,0.193,0.063,0.014,0.777,0.532,0.03,0.051,0.634,0.532,0.031,0.008,0.577,0.672,0.308,0.168,0.075,0.342,0.54,0.044,0.008,0.01,0.145,0.296,0.437,0.557,0.782,0.868,0.75,0.589,0.144,0.025,0.009,0.002,0.001,0,0,0,0,0.019,0.137,0.209,0.202,0.813,0.871,0.676,0.054,0.01,0.005,0.062,0.636,0.612,0.392,0.323,0.409,0.438,0.233,0.499,0.885,0.644,0.103,0.04,0.463,0.778,0.676,0.4,0.141,0.146,0.139,0.388,0.432,0.341,0.386,0.587,0.897,0.813,0.523,0.443,0.437,0.046,0.028,0.305,0.433,0.215,0.239,0.2,0.633,0.776,0.503,0.031,0.008,0.003,0.242,0.47,0.385,0.382,0.388,0.531,0.498,0.491,0.614,0.71,1,0.861,0.252,0.133,0.03,0.006,0.001,0,0,0,0,0,0,0.001,0.043,0.559,0.729,0.476,0.315,0.569,0.478,0.095,0.129,0.375,0.618,0.473,0.037,0.057,0.317,0.241,0.487,0.948,0.973,0.484,0.279,0.295,0.554,0.238,0.011,0.238,0.848,0.635,0.239,0.268,0.776,0.513,0.435,0.042,0.041,0.288,0.386,0.23,0.186,0.417,0.456,0.191,0.03,0.01,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.041,0.31,0.761,0.537,0.466,0.745,0.336,0.344,0.371,0.6,0.741,0.483,0.26,0.158,0.625,0.591,0.416,0.244,0.663,0.755,0.066,0.02,0.268,0.366,0.422,0.453,0.799,0.793,0.415,0.381,0.325,0.467,0.79,0.793,0.889,0.873,0.384,0.025,0.008,0.007,0.193,0.565,0.4,0.347,0.753,0.849,0.622,0.316,0.294,0.486,0.47,0.322,0.51,0.313,0.21,0.125,0.219,0.242,0.1,0.131,0.158,0.152,0.126,0.162,0.313,0.116,0.012,0.003,0.103,0.381,0.529,0.661,0.766,0.599,0.313,0.037,0.009,0.002,0,0,0,0,0,0.001,0.004,0.053,0.237,0.515,0.315,0.13,0.166,0.521,0.876,0.719,0.593,0.557,0.691,0.851,0.581,0.119,0.145,0.112,0.015,0.023,0.375,0.259,0.014,0.003,0.611,0.902,0.8,0.408,0.373,0.451,0.446,0.491,0.397,0.325,0.445,0.598,0.402,0.026,0.005,0.214,0.486,0.538,0.494,0.145,0.143,0.12,0.164,0.247,0.248,0.463,0.453,0.539,0.755,0.93,0.667,0.36,0.297,0.209,0.106,0.025,0.007,0.001,0.062,0.686,0.935,0.747,0.324,0.392,0.619,0.729,0.464,0.117,0.017,0.08,0.198,0.252,0.456,0.538,0.336,0.297,0.193,0.094,0.034,0.006,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.003,0.027,0.08,0.438,0.708,0.478,0.57,0.329,0.353,0.681,0.739,0.129,0.219,0.226,0.207,0.472,0.885,0.595,0.038,0.173,0.792,0.45,0.02,0.068,0.767,0.772,0.78,0.603,0.43,0.653,0.804,0.818,0.66,0.469,0.465,0.578,0.664,0.59,0.688,0.376,0.098,0.025,0.135,0.45,0.325,0.326,0.803,0.758,0.589,0.199,0.012,0.032,0.123,0.538,0.841,0.787,0.566,0.161,0.135,0.173,0.101,0.252,0.281,0.304,0.41,0.21,0.156,0.265,0.326,0.204,0.022,0.061,0.361,0.214,0.097,0.01,0.022,0.193,0.123,0.269,0.522,0.416,0.032,0.017,0.2,0.325,0.323,0.116,0.126,0.114,0.192,0.074,0.008,0.059,0.197,0.104,0.107,0.117,0.175,0.196,0.117,0.123,0.119,0.434,0.606,0.535,0.317,0.05,0.008,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.004,0.686,0.912,0.637,0.302,0.394,0.688,0.553,0.087,0.084,0.257,0.665,0.742,0.385,0.211,0.283,0.446,0.75,0.318,0.202,0.02,0.023,0.105,0.172,0.128,0.412,0.499,0.472,0.209,0.022,0.035,0.842,0.613,0.031,0.01,0.005,0.168,0.34,0.372,0.198,0.237,0.492,0.487,0.323,0.447,1,0.853,0.049,0.02,0.089,0.546,0.877,0.685,0.919,0.578,0.298,0.447,0.819,0.673,0.659,0.777,0.325,0.239,0.397,0.36,0.291,0.293,0.342,0.284,0.137,0.015,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.003,0.509,0.656,0.077,0.013,0.415,0.872,0.528,0.036,0.012,0.633,0.256,0.388,0.668,0.552,0.315,0.389,0.462,0.724,0.617,0.314,0.373,0.4,0.352,0.357,0.437,0.589,0.421,0.605,0.204,0.055,0.522,0.54,0.215,0.226,0.425,0.437,0.533,0.686,0.85,0.728,0.322,0.265,0.162,0.023,0.005,0.001,0,0,0,0,0,0,0,0.001,0.007,0.324,0.452,0.039,0.038,0.75,0.427,0.603,0.705,0.581,0.469,0.653,0.226,0.195,0.204,0.491,0.543,0.731,0.428,0.027,0.594,0.824,0.538,0.229,0.318,0.471,0.05,0.082,0.374,0.095,0.016,0.365,0.354,0.158,0.194,0.201,0.752,0.33,0.165,0.124,0.084,0.056,0.022,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.051,0.353,0.832,0.578,0.802,0.719,0.516,0.471,0.108,0.018,0.169,0.121,0.011,0.004,0.001,0.007,0.637,0.336,0.337,0.531,0.425,0.342,0.28,0.056,0.351,0.747,0.726,0.506,0.31,0.361,0.429,0.441,0.425,0.435,0.507,0.853,0.794,0.563,0.354,0.313,0.331,0.349,0.419,0.497,0.577,0.776,0.467,0.765,0.9,0.548,0.052,0.023,0.129,0.44,0.688,0.274,0.164,0.182,0.056,0.29,0.614,0.179,0.133,0.054,0.126,0.412,0.529,0.115,0.084,0.696,0.668,0.52,0.199,0.078,0.13,0.097,0.193,0.205,0.138,0.04,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.001,0.036,0.603,0.648,0.635,0.305,0.268,0.124,0.039,0.031,0.829,0.989,0.998,0.76,0.897,0.912,1,0.508,0.45,0.422,0.546,0.82,0.922,0.56,0.029,0.036,0.014,0.028,0.788,0.317,0.016,0.008,0.002,0.343,0.7,0.674,0.269,0.341,0.862,0.47,0.134,0.032,0.031,0.282,0.378,0.534,0.694,0.28,0.022,0.258,0.401,0.038,0.008,0.095,0.216,0.252,0.178,0.04,0.004,0.001,0,0,0,0]/*ENV*/;
+
+  /* ===================== dunia ===================== */
+  const $ = s => document.querySelector(s);
+  const cl = x => Math.max(0, Math.min(1, x)), lerp = (a, b, k) => a + (b - a) * k;
+  const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const K = (t, a, b) => cl((t - a) / (b - a)), f = n => (+n).toFixed(1), o = n => (+n).toFixed(3);
+  const W = '#F4F7FF', Y = '#FFD447', B = '#0F2E66', R = '#E4572E';
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+
+  const FD = { x: 540, y: 900 }, RUL = { y: 1700 }, DIV = { y: 2500 }, HDD = { y: 3300 }, GAV = { y: 4100 }, TERM = { x: 540, y: 4800 };
+  const C = { s1: { x: 540, y: 900, z: 1 }, s2: { x: 540, y: 1700, z: .95 }, s3: { x: 540, y: 1700, z: .95 },
+    s4a: { x: 540, y: 2500, z: 1 }, s4b: { x: 540, y: 3300, z: 1 }, s5: { x: 540, y: 4100, z: 1 }, s6: { x: 540, y: 4800, z: 1 } };
+  const mix = (a, b, e) => ({ x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e), z: Math.exp(lerp(Math.log(a.z), Math.log(b.z), e)) });
+  function camAt(t) {
+    if (t < S2) return C.s1;
+    if (t < S3) return C.s2;
+    if (t < S4) return { x: 540, y: 1700 + 80 * eio(K(t, S3 + 2.6, S3 + 4.4)), z: .95 + .12 * eio(K(t, S3 + 2.6, S3 + 4.4)) };
+    if (t < S5) return mix(C.s4a, C.s4b, eio(K(t, T4B - .2, T4B + 1.0)));
+    if (t < S6) return C.s5;
+    return C.s6;
+  }
+  function cam(t) {
+    const i = sceneIdx(t);
+    let c = camAt(t);
+    if (i) { const t0 = SCENES[i].t0, e = eio(K(t, t0, t0 + 1.0)); if (e < 1) c = mix(camAt(t0 - .001), camAt(Math.max(t, t0)), e); }
+    return { x: c.x, y: c.y, z: c.z * (1 + .012 * Math.sin(t * .9)) + (i === 0 ? .05 * K(t, 0, S2) : 0) };
+  }
+
+  // ---------- s01: flashdisk dicolok ke laptop, jendela penyimpanan ----------
+  function flash(t) {
+    const plug = eo(K(t, S1 + .3, S1 + 1.2)), fx = lerp(-120, 250, plug);
+    let g = `<rect x="380" y="${FD.y - 180}" width="560" height="360" rx="20" fill="${B}" stroke="${W}" stroke-width="4"/>
+      <rect x="380" y="${FD.y - 180}" width="560" height="54" rx="20" fill="#123572" stroke="${W}" stroke-width="4"/>`;
+    for (let i = 0; i < 3; i++) g += `<circle cx="${410 + i * 30}" cy="${FD.y - 153}" r="8" fill="${i ? 'none' : Y}" stroke="${W}" stroke-width="2"/>`;
+    // bar kapasitas: dari "64" menyusut ke "59,6"
+    const shrink = eo(K(t, S1 + 2.4, S1 + 3.2)), bw = lerp(480, 480 * 59.6 / 64, shrink);
+    g += `<rect x="420" y="${FD.y + 60}" width="480" height="46" rx="10" fill="none" stroke="${W}" stroke-width="3" stroke-dasharray="8 6"/>
+      <rect x="420" y="${FD.y + 60}" width="${f(bw)}" height="46" rx="10" fill="${shrink > .5 ? R : Y}"/>`;
+    // flashdisk
+    g += `<g transform="translate(${f(fx)} ${FD.y})"><rect x="-150" y="-70" width="250" height="140" rx="22" fill="${Y}" stroke="${W}" stroke-width="4"/>
+      <rect x="100" y="-40" width="70" height="80" fill="${B}" stroke="${W}" stroke-width="4"/><rect x="120" y="-24" width="14" height="14" fill="${W}"/><rect x="140" y="10" width="14" height="14" fill="${W}"/>
+      <circle cx="-110" cy="0" r="14" fill="${B}"/></g>`;
+    return g;
+  }
+  // ---------- s02–s03: dua penggaris 1000 vs 1024 (tanda tangan: panah dimensi) ----------
+  function rulers(t) {
+    const x0 = 140, L1 = 760, L2 = 760 * 1.073741824;
+    const k1 = eo(K(t, S2 + 1.0, S2 + 2.4)), k2 = eo(K(t, S3 + 1.0, S3 + 2.4)), y1 = RUL.y - 120, y2 = RUL.y + 120;
+    let g = '';
+    for (const [y, L, k, col, n] of [[y1, L1, k1, W, 10], [y2, L2, k2, Y, 10]]) {
+      if (k <= 0) continue;
+      g += `<rect x="${x0}" y="${y - 36}" width="${f(L * k)}" height="72" rx="8" fill="${col === Y ? '#2A4A8A' : B}" stroke="${col}" stroke-width="4"/>`;
+      for (let i = 1; i < n; i++) { const tx = x0 + L * i / n; if (tx > x0 + L * k) break; g += `<line x1="${f(tx)}" y1="${y - 36}" x2="${f(tx)}" y2="${y - 6}" stroke="${col}" stroke-width="3"/>`; }
+      g += `<g stroke="${col}" stroke-width="3"><line x1="${x0}" y1="${y + 56}" x2="${f(x0 + L * k)}" y2="${y + 56}"/><line x1="${x0}" y1="${y + 42}" x2="${x0}" y2="${y + 70}"/>${k > .98 ? `<line x1="${f(x0 + L)}" y1="${y + 42}" x2="${f(x0 + L)}" y2="${y + 70}"/>` : ''}</g>`;
+    }
+    // selisih ±7% disorot di ujung penggaris bawah
+    const d = K(t, S3 + 2.6, S3 + 3.2);
+    if (d > 0) g += `<rect x="${f(x0 + L1)}" y="${y2 - 46}" width="${f(L2 - L1)}" height="92" fill="${R}" opacity="${o(.45 * d)}"/>`;
+    return g;
+  }
+  // ---------- s04a: pembagian ----------
+  function division(t) {
+    let g = `<rect x="120" y="${DIV.y - 200}" width="840" height="400" rx="20" fill="#123572" stroke="${W}" stroke-width="4"/>
+      <line x1="200" y1="${DIV.y}" x2="880" y2="${DIV.y}" stroke="${W}" stroke-width="5"/>`;
+    // 64 balok kuning dibagi jadi kelompok lebih besar (1 GiB)
+    const k = eo(K(t, S4 + 1.0, S4 + 2.8));
+    for (let i = 0; i < 64; i++) { const c = i % 16, r = Math.floor(i / 16), x = 220 + c * 40, y = DIV.y - 170 + r * 36;
+      g += `<rect x="${x}" y="${y}" width="32" height="28" rx="4" fill="${Y}" opacity="${o(i < 64 - 4.4 * k ? 1 : .25)}"/>`; }
+    return g;
+  }
+  // ---------- s04b: hardisk 1 TB ----------
+  function hdd(t) {
+    const spin = t * 240, shrink = eo(K(t, T4B + .8, T4B + 1.6));
+    let g = `<rect x="240" y="${HDD.y - 260}" width="600" height="420" rx="26" fill="${B}" stroke="${W}" stroke-width="4"/>
+      <circle cx="540" cy="${HDD.y - 60}" r="160" fill="#123572" stroke="${W}" stroke-width="4"/>
+      <g transform="rotate(${f(spin % 360)} 540 ${HDD.y - 60})">${[50, 90, 130].map(r => `<circle cx="540" cy="${HDD.y - 60}" r="${r}" fill="none" stroke="${W}" stroke-width="2" stroke-dasharray="20 14" opacity=".55"/>`).join('')}</g>
+      <circle cx="540" cy="${HDD.y - 60}" r="22" fill="${Y}"/>
+      <line x1="780" y1="${HDD.y + 100}" x2="${f(620 + 10 * Math.sin(t * 3))}" y2="${HDD.y - 20}" stroke="${W}" stroke-width="10" stroke-linecap="round"/>`;
+    g += `<rect x="260" y="${HDD.y + 200}" width="560" height="40" rx="10" fill="none" stroke="${W}" stroke-width="3" stroke-dasharray="8 6"/>
+      <rect x="260" y="${HDD.y + 200}" width="${f(lerp(560, 560 * .9313, shrink))}" height="40" rx="10" fill="${shrink > .5 ? R : Y}"/>`;
+    return g;
+  }
+  // ---------- s05: palu sidang ----------
+  function gavel(t) {
+    const hit = Math.sin(Math.PI * K(t, S5 + 1.6, S5 + 2.3)), ang = -35 * (1 - hit) + 10 * hit;
+    let g = `<rect x="300" y="${GAV.y + 120}" width="480" height="60" rx="14" fill="${B}" stroke="${W}" stroke-width="4"/>
+      <rect x="360" y="${GAV.y + 90}" width="360" height="40" rx="10" fill="#123572" stroke="${W}" stroke-width="4"/>
+      <g transform="rotate(${f(ang)} 720 ${GAV.y - 140})"><rect x="420" y="${GAV.y - 40}" width="360" height="34" rx="12" fill="${B}" stroke="${W}" stroke-width="4" transform="rotate(-30 600 ${GAV.y - 23})"/>
+      <rect x="360" y="${GAV.y - 90}" width="200" height="100" rx="20" fill="${Y}" stroke="${W}" stroke-width="4" transform="rotate(-30 460 ${GAV.y - 40})"/></g>`;
+    const ring = K(t, S5 + 2.2, S5 + 3.0);
+    if (ring > 0 && ring < 1) g += `<ellipse cx="540" cy="${GAV.y + 100}" rx="${f(120 + 260 * ring)}" ry="${f(30 + 60 * ring)}" fill="none" stroke="${Y}" stroke-width="5" opacity="${o(1 - ring)}"/>`;
+    return g;
+  }
+  function terminal(t) {
+    let g = `<rect x="${TERM.x - 360}" y="${TERM.y - 240}" width="720" height="480" rx="20" fill="#0B2350" stroke="${W}" stroke-width="4"/>
+      <line x1="${TERM.x - 360}" y1="${TERM.y - 186}" x2="${TERM.x + 360}" y2="${TERM.y - 186}" stroke="${W}" stroke-width="3"/>`;
+    for (let i = 0; i < 3; i++) g += `<circle cx="${TERM.x - 320 + i * 34}" cy="${TERM.y - 213}" r="9" fill="${i ? 'none' : Y}" stroke="${W}" stroke-width="2"/>`;
+    const typed = K(t, S6 + .3, S6 + 2.4);
+    [420, 300, 520, 260, 380].forEach((w, i) => { const k = cl(typed * 5 - i);
+      if (k > 0) g += `<rect x="${TERM.x - 310}" y="${TERM.y - 140 + i * 66}" width="${f(w * k)}" height="22" rx="11" fill="${i === 2 ? Y : W}" opacity="${i === 2 ? 1 : .45}"/>`; });
+    return g;
+  }
+  const link = (y1, y2) => `<line x1="540" y1="${y1}" x2="540" y2="${y2}" stroke="${W}" stroke-width="3" stroke-dasharray="10 8" opacity=".6"/>`;
+  const draw = t => flash(t) + link(FD.y + 190, RUL.y - 200) + rulers(t) + link(RUL.y + 200, DIV.y - 210) + division(t)
+    + link(DIV.y + 210, HDD.y - 270) + hdd(t) + link(HDD.y + 250, GAV.y - 160) + gavel(t) + link(GAV.y + 190, TERM.y - 250) + terminal(t);
+
+  // ---------- label & angka (di luar rig kamera) ----------
+  const L = id => document.getElementById(id);
+  function place(el, cx, cy, op) {
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const x = Math.max(0, Math.min(870 - w, cx - 80 - w / 2)), y = Math.max(0, Math.min(1290 - h, cy - 180 - h / 2));
+    el.style.transform = `translate(${f(x)}px,${f(y)}px)`; el.style.opacity = o(op);
+    return [x + 80 + w / 2, y + 180 + h / 2, h];
+  }
+  function world(t) {
+    $('#grid').style.transform = `translate(${f(-20 * Math.sin(t * .3))}px,${f(14 * Math.cos(t * .25))}px)`;
+    const c = cam(t);
+    $('#cam').setAttribute('transform', `translate(${f(540 - c.x * c.z)} ${f(1060 - c.y * c.z)}) scale(${c.z.toFixed(4)})`);
+    $('#cam').innerHTML = draw(t);
+    const P = (x, y) => [540 + (x - c.x) * c.z, 1060 + (y - c.y) * c.z];
+
+    // label "64 GB" di badan flashdisk, mengikuti flashdisk
+    const plug = eo(K(t, S1 + .3, S1 + 1.2)), [gx, gy] = P(lerp(-120, 250, plug) - 25, FD.y);
+    place(L('gb64'), gx, gy, K(t, S1 + .2, S1 + .5) * (1 - K(t, S2 - .3, S2)));
+    const g59 = L('gb59'), [wx, wy] = P(660, FD.y - 40);
+    g59.textContent = (K(t, S1 + 2.4, S1 + 3.2) > .5 ? '59,6' : '64') + ' GB';
+    place(g59, wx, wy, K(t, S1 + 1.4, S1 + 1.8) * (1 - K(t, S2 - .3, S2)));
+    g59.style.color = K(t, S1 + 2.4, S1 + 3.2) > .5 ? R : Y;
+
+    const dv = L('div');
+    place(dv, 540, 700, K(t, S4 + .4, S4 + .8) * (1 - K(t, T4B - .3, T4B)));
+    const rs = L('res'), rk = eo(K(t, S4 + 1.0, S4 + 2.8));
+    rs.textContent = (64 - 4.4 * rk).toFixed(1).replace('.', ',');
+    place(rs, 540, 1380, K(t, S4 + 1.0, S4 + 1.3) * (1 - K(t, T4B - .3, T4B)));
+    place(L('tb'), 540, 1380, K(t, T4B + 1.2, T4B + 1.6) * (1 - K(t, S5 - .3, S5)));
+
+    const LABS = [
+      ['l-pabrik', P(140, RUL.y - 160), [190, -60], K(t, S2 + 1.0, S2 + 1.4) * (1 - K(t, S4 - .3, S4))],
+      ['l-si', P(900, RUL.y - 120), [-60, -110], K(t, S2 + 2.4, S2 + 2.8) * (1 - K(t, S4 - .3, S4))],
+      ['l-win', P(140, RUL.y + 160), [200, 80], K(t, S3 + 1.0, S3 + 1.4) * (1 - K(t, S4 - .3, S4))],
+      ['l-gib', P(955, RUL.y + 120), [-90, 130], K(t, S3 + 2.4, S3 + 2.8) * (1 - K(t, S4 - .3, S4))],
+      ['l-court', P(540, GAV.y + 180), [0, 110], K(t, S5 + 2.4, S5 + 2.8) * (1 - K(t, S6 - .3, S6))],
+    ];
+    let lead = '';
+    LABS.forEach(([id, a, off, op]) => {
+      const [lx, ly, lh] = place(L(id), a[0] + off[0], a[1] + off[1], op);
+      if (op < .01) return;
+      const y0 = a[1] > ly ? ly + lh / 2 : ly - lh / 2;
+      lead += `<g opacity="${o(op)}"><line x1="${f(lx)}" y1="${f(y0)}" x2="${f(a[0])}" y2="${f(a[1])}" stroke="${W}" stroke-width="2"/><circle cx="${f(a[0])}" cy="${f(a[1])}" r="6" fill="${Y}"/></g>`;
+    });
+    $('#lead').innerHTML = lead;
+    $('#credit').style.opacity = o(K(t, S2 + .6, S2 + 1.0) * (1 - K(t, S6, S6 + .4)));
+  }
+
+  function build({ tl, caption, say }) {
+    const C = [
+      ['Beli *64* GB, / kebaca *59*?', { top: '150px', fontSize: '108px', textAlign: 'left' }, S1 + .2, S2, { dy: 60 }],
+      ['Pabrik: 1 giga = / *1* *miliar* byte', { top: '150px', fontSize: '92px', textAlign: 'right' }, S2 + .3, S3, { dx: 90, dy: 0 }],
+      ['Windows pakai / pangkat *dua*', { top: '150px', fontSize: '100px', textAlign: 'left' }, S3 + .3, S4, { dx: -80, dy: 0 }],
+      ['Nggak ada / yang *ilang*', { top: '150px', fontSize: '108px', textAlign: 'center' }, S4 + .3, T4B, { dy: -60 }],
+      ['Hardisk 1 tera / jadi *931* *giga*', { top: '150px', fontSize: '96px', textAlign: 'right' }, T4B + .3, S5, { dy: 60 }],
+      ['Pengadilan: / hitungan pabrik *sah*', { top: '150px', fontSize: '92px', textAlign: 'left' }, S5 + .3, S6, { dx: -80, dy: 0 }],
+      ['Kirim ke temen / yang ngira / flashdisknya *palsu*', { top: '160px', fontSize: '92px', textAlign: 'center' }, S6 + .4, null, { dy: 80 }],
+    ];
+    C.forEach(([txt, css, t0, t1, o]) => say(tl, caption(txt, css), t0, t1, o));
+  }
+
+  Kerangka.start({ DURATION, SCENES, SFX, AUDIO_ENV, build, world });
+})();
+</script>
+</body>
+</html>

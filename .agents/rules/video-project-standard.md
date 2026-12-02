@@ -10,7 +10,7 @@ Aturan ini wajib untuk setiap video vertikal (`9:16`) baru di repo ini. Ini satu
 
 ## Alur Kerja Wajib: Bang Motion → HTML → VO → Render
 
-Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-motion/SKILL.md`) dan melewati 3 tahap. **Berhenti di akhir Tahap 1 dan Tahap 2**, lalu tunggu jawaban user. Jangan render sebelum user memberi audio VO.
+Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-motion/SKILL.md`) dan melewati 3 tahap. **Berhenti di akhir Tahap 1 dan Tahap 2**, lalu tunggu jawaban user. VO dibuat dengan **OmniVoice** (bagian 5.2) setelah user menyetujui script VO; jangan generate VO atau render sebelum itu.
 
 ### Tahap 1 — Pilih style (BERHENTI, tunggu konfirmasi)
 1. Baca `SKILL.md`, `references/anti-ppt.md`, `references/techniques.md` §7c–7e, dan referensi sesuai jenis video (`explainer.md`, `opener-konsep.md`, atau `kartun-panggung.md`).
@@ -23,18 +23,18 @@ Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-moti
      `node projects/_shared/scripts/still.mjs projects/<nama>/style-options/opsi-a.html 0 projects/<nama>/style-options/opsi-a.png`
 4. Tampilkan ketiganya dan minta user memilih (boleh gabungan). **Jangan lanjut sebelum user konfirmasi.**
 
-### Tahap 2 — Bangun HTML + script VO (BERHENTI, tunggu audio)
+### Tahap 2 — Bangun HTML + script VO (BERHENTI, tunggu persetujuan script)
 1. Bangun `projects/<nama>/index.html`: dunia/panggung visual sesuai style terpilih, SCENES, Rama voxel, SFX. Mulai dari starter Bang Motion yang sesuai gayanya (`assets/starter-*.html`) untuk arsitektur, lalu terapkan kontrak bagian 6 (kanvas, `seekTo`, `window.OPENER`, Rama, lip-sync).
-2. Karena VO belum ada, `t0/t1` memakai **estimasi** (± 2,5 kata per detik + jeda 0,4 detik antar-scene). Envelope dikosongkan (`/*ENV*/[]/*ENV*/`), mulut Rama tertutup. Itu normal.
+2. Karena VO belum ada, `t0/t1` memakai **estimasi** (± 2,5 kata per detik + jeda 0,4 detik antar-scene). Hapus VO demo bawaan template (`vo.mp3`, `audio_envelope.json`) dan kosongkan envelope (`/*ENV*/[]/*ENV*/`), supaya preview tidak memakai suara demo. Mulut Rama tertutup. Itu normal.
 3. Ambil style frame tiap scene untuk ditunjukkan ke user, dan jalankan cek manual bagian 7 (kecuali envelope).
-4. Tulis `projects/<nama>/vo-script.txt` untuk ElevenLabs:
-   - satu paragraf per scene, dipisah satu baris kosong;
-   - bahasa sesuai jenis konten (bagian 5.1), angka dan simbol ditulis seperti diucapkan;
-   - di atasnya cantumkan voice (samakan dengan video sebelumnya di seri yang sama), perkiraan durasi, jumlah scene, dan cara baca istilah.
-5. **Jangan render.** Serahkan path `index.html`, style frame per scene, dan isi script VO di chat. Tunggu file audio dari user.
+4. Tulis `projects/<nama>/vo-script.txt` untuk OmniVoice (bagian 5.2):
+   - satu paragraf per scene, dipisah satu baris kosong (tiap paragraf digenerate terpisah lalu disambung dengan jeda);
+   - bahasa sesuai jenis konten (bagian 5.1); angka, simbol, dan istilah asing ditulis **seperti diucapkan** (`dua ribu dua puluh enam`, `dot env`, `Naik` untuk Nike, `Kamp Nu`). Singkatan yang dieja per huruf ditulis terpisah (`es ka`, `pe el te`) atau ditambahkan ke kamus `PRONOUNCE` di script;
+   - baris komentar `#` di atasnya (dilewati OmniVoice): suara (`OmniVoice, clone suara Bagas`), nada, perkiraan durasi, jumlah scene, dan cara baca istilah.
+5. **Jangan render dan jangan generate VO dulu.** Serahkan path `index.html`, style frame per scene, dan isi script VO di chat. Tunggu user menyetujui atau merevisi script.
 
 ### Tahap 3 — Pasang VO, sinkronkan, render
-1. Simpan audio sebagai `projects/<nama>/vo.mp3` (VO bersih, tanpa SFX). File mentah ElevenLabs tidak disimpan di repo setelah dipindah jadi `vo.mp3`.
+1. Generate VO dengan OmniVoice dari `vo-script.txt` yang sudah disetujui, lalu ubah jadi `projects/<nama>/vo.mp3` (VO bersih, tanpa SFX). Perintah di bagian 5.2. Dengarkan hasilnya (cek salah ucap); paragraf yang salah dibaca diperbaiki ejaannya di script lalu digenerate ulang. Kalau user mengirim audio sendiri, pakai audio itu.
 2. Jalankan `node projects/_shared/scripts/envelope.mjs projects/<nama>`. Pakai titik tengah jeda yang dicetak sebagai `t0/t1` baru.
 3. Sesuaikan timing beat visual, posisi Rama, dan SFX dengan kalimat VO sebenarnya.
 4. Cek manual bagian 7 harus lolos semua. Cek cepat `--seconds 3`, lalu render penuh dengan `render.mjs`.
@@ -91,13 +91,17 @@ Aset bersama dirujuk dengan path relatif `../_shared/...` (atau `../../_shared/.
 
 ## 2. Header Ramping (wajib konsisten)
 
-Satu baris di atas `#safe` (`top: 0`, tinggi ± 56px):
+Satu baris flex di dalam `#safe` dengan `top: -60px` (mulai **y 120** di kanvas), `left: 0; right: -50px` → header terbentang **x 80–1000**, jarak kiri dan kanan sama-sama 80px dari tepi layar. Ini pengecualian safe zone khusus header (x sampai 1000, y mulai 120); konten scene tetap di safe zone biasa.
 
-1. **Kiri — pill topik**: topik scene/seri tanpa nomor slide (contoh: `CONTEXT7 MCP`, `● PIALA ASIA FUTSAL`, `SRIWIJAYA FC · PART 4`). `JetBrains Mono` 22–26px 800, `white-space: nowrap`. **Warna pill mengikuti palet style** (tidak wajib `#FF5500`).
-2. **Kanan — handle**: logo Instagram (`_shared/brand/logo-instagram.svg`, 24–28px) + **`ChillDev`** (Plus Jakarta Sans 800) + **`@ramarvctr_`** (JetBrains Mono 700), dalam pill tipis semi-transparan yang kontras dengan latar.
-3. Dilarang nomor slide (`01 / …`) dan progress bar bersegmen.
-4. Header boleh masuk dengan gerak di awal video, lalu diam; tidak ikut transisi scene.
-5. Nama channel bisa berubah (calon: DEV UNITED). Kalau berubah, ganti teks `ChillDev` di sini dan di semua template sekaligus.
+1. **Kiri — logo RSR** (menggantikan judul/topik video): `#rsr-logo`, monogram `_shared/brand/monogram/rsr-header.png` (sumber 320px, tampil setinggi 85px = sama dengan tinggi pill brand, merah `#E2231A`). **Header tidak memuat pill topik/judul video.**
+2. **Kanan — pill brand dua baris** (`flex-direction: column`, sudut 18px), tipis semi-transparan dan kontras dengan latar:
+   - baris 1: logo YouTube mono (isi `_shared/brand/logo-youtube-mono.svg`, 28px) + **`ChillDev`** (Plus Jakarta Sans 800);
+   - baris 2: logo Instagram mono (isi `_shared/brand/logo-instagram-mono.svg`, 26px) + **`@ramarvctr_`** (JetBrains Mono 700).
+   - Kedua logo mono ditanam inline sebagai `<svg>` supaya `currentColor` mengikuti warna teks pill. Logo YouTube/Instagram berwarna tidak dipakai di video v2.
+3. Logo RSR dan pill **sejajar tengah vertikal** (`align-items: center`). Konten scene pertama dimulai paling cepat `top: 150px` di dalam `#safe`.
+4. Dilarang nomor slide (`01 / …`) dan progress bar bersegmen.
+5. Header boleh masuk dengan gerak di awal video, lalu diam; tidak ikut transisi scene.
+6. Nama channel bisa berubah (calon: DEV UNITED). Kalau berubah, ganti teks `ChillDev` di sini dan di semua template sekaligus.
 
 ---
 
@@ -191,8 +195,22 @@ Sumber: komponen `projects/_shared/rama/voxel/rama-voxel.js` (Three.js r128, kot
    - Bola berita/drama: gaya komentator santai.
    - Bola kisah: pelan, bercerita, tanpa slang berlebihan.
    - CTA: "Ketik `<KATA>` di kolom komentar" + "Gas!" untuk konten dev; konten cerita boleh tanpa kata kunci.
-2. **VO & envelope**: satu `vo.mp3` bersih per video/part. Batas scene dari `silencedetect=noise=-32dB:d=0.22` (dicetak `envelope.mjs`), pakai titik tengah jeda. Envelope 30fps dari PCM 44.1kHz s16le mono VO sebelum SFX, **`vol = min(1, 2.265 × RMS^0.78)`**. Jalankan ulang `envelope.mjs` setiap VO diganti.
-3. **SFX**: array `SFX` (`{ t, file, vol }`) diekspos lewat `window.OPENER.SFX`, dicampur oleh `render.mjs`. File dari `_shared/sfx/`, volume `0.14–0.16`. Musik latar boleh (`assets/bgm.*`) bila style memintanya, volume jauh di bawah VO.
+2. **Generate VO: OmniVoice (default semua video baru)**
+   - Model lokal `k2-fsa/OmniVoice`, terpasang di `~/omnivoice/.venv` (gratis, offline, Apple GPU `mps`). Dipakai di futsal-ffi-pssi (part 3 shorts, part 4, part 5, prequel), arafs-sfc-jersey, dan nike-ucl-matchball.
+   - **Suara default: "suara Bagas"** (clone, sejak 24 Nov 2026; cowok muda, dalam, kalem), acuan `projects/_shared/voices/ref-suara-bagas.wav` (9,1 detik pertama sampel ElevenLabs "Bagas - Deep & Relaxed", pertama dipakai di capcut-pro-resmi). Seri wajib memakai acuan yang sama di semua part, jadi seri lama yang sudah memakai suara A (`ref-suara-a.wav`, futsal part 4/5/prequel) tetap memakai suara A. Sampel lain (B, C) ada di `futsal-ffi-pssi/part-3/shorts/sampel/`; ganti suara hanya kalau user minta.
+   - Perintah (dari root repo):
+     ```bash
+     ~/omnivoice/.venv/bin/python projects/_shared/scripts/omnivoice-clone.py \
+       --ref projects/_shared/voices/ref-suara-bagas.wav \
+       --script projects/<nama>/vo-script.txt --out projects/<nama>/vo.wav [--gap 0.6] [--speed 1.0]
+     ffmpeg -y -i projects/<nama>/vo.wav -ar 44100 -ac 1 -b:a 192k projects/<nama>/vo.mp3
+     ```
+     `--gap` = jeda antar-paragraf (0,6 dtk default; cerita sendu 0,8). `--speed` mengatur tempo; jangan memotong jeda atau `atempo` sesudahnya karena merusak batas scene. ± 30 detik per kalimat pendek di Mac ini; muat model ± 20 detik sekali.
+   - Kamus `PRONOUNCE` di `omnivoice-clone.py` mengeja singkatan (PSSI, FFI, Plt, APBN, KLB). Tambahkan entri baru di sana, bukan di tiap script.
+   - Setelah `vo.mp3` jadi, `vo.wav` dan file mentah lain (`_vo-raw.wav`, `_beat*.wav`) dihapus; repo hanya menyimpan `vo.mp3`.
+   - Generate langsung di ElevenLabs (Putra/Dhani/Bagas) hanya untuk project lama atau bila user mengirim audio sendiri. Suara Bagas untuk video baru dibuat lewat clone OmniVoice di atas.
+3. **VO & envelope**: satu `vo.mp3` bersih per video/part. Batas scene dari `silencedetect=noise=-32dB:d=0.22` (dicetak `envelope.mjs`), pakai titik tengah jeda. Envelope 30fps dari PCM 44.1kHz s16le mono VO sebelum SFX, **`vol = min(1, 2.265 × RMS^0.78)`**. Jalankan ulang `envelope.mjs` setiap VO diganti.
+4. **SFX**: array `SFX` (`{ t, file, vol }`) diekspos lewat `window.OPENER.SFX`, dicampur oleh `render.mjs`. File dari `_shared/sfx/`, volume `0.14–0.16`. Musik latar boleh (`assets/bgm.*`) bila style memintanya, volume jauh di bawah VO.
 
 ---
 
@@ -212,7 +230,7 @@ Panel **Cek Aturan Video v2** (di `index.html` atau lewat `check.mjs`) wajib **0
 
 - [ ] Kanvas 1080 × 1920, `#safe` = x80 y180 870×1290.
 - [ ] Semua teks/angka/lencana di dalam `x 80–950`, `y 180–1470` di setiap scene (cek screenshot akhir tiap scene dengan garis bantu).
-- [ ] Header ramping lengkap: pill topik (nowrap, tidak terpotong) + `ChillDev` + `@ramarvctr_`; tanpa nomor slide/progress bar.
+- [ ] Header lengkap: logo RSR di kiri + pill `ChillDev` | `@ramarvctr_` di kanan (nowrap, tidak terpotong); tanpa pill topik, nomor slide, atau progress bar.
 - [ ] Lolos 8 larangan struktural anti-PPT Bang Motion.
 - [ ] Style brief tertulis di `style-options/` dan berbeda dari video non-seri sebelumnya (3 dari 4).
 - [ ] Rama voxel: ciri wajib lengkap, ukuran sesuai, tidak menutupi teks/objek utama, perpindahan posisi bergerak.
