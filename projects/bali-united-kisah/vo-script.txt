@@ -1,0 +1,21 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: bola kisah, pelan bercerita, sedih di paragraf 3, bangkit di paragraf 4. Perkiraan ± 65 detik, 7 scene.
+# Cara baca: "Piter" = Pieter Tanuri; "a, ef, ce" = AFC; "hed tu hed" = head-to-head; "Trefoyl" = Trefoil; "trening senter" = training center.
+# Naskah disetujui user 4 Des 2026. STATUS FAKTA: BELUM DICEK ke sumber. Alat riset belum pernah mengembalikan hasil di sesi ini.
+#   Semua angka & klaim masih dari ingatan. Wajib dicek sebelum VO digenerate:
+#   2015/Putra Samarinda/Tanuri/Gianyar, 2017 (68 poin, head-to-head, 76 gol), juara 2019 & 2021-22 + juara beruntun pertama,
+#   Asia (ACL & AFC Cup), training center (lokasi, fasilitas), adidas/Trefoil (jersey mana, desain).
+
+Pernah gagal juara, padahal poinnya sama. Sekarang, bajunya dibikin adidas, lengkap dengan logo klasik Trefoyl. Ini kisah Bali United.
+
+Ceritanya mulai tahun dua ribu lima belas. Pengusaha Piter Tanuri membeli Putra Samarinda, lalu memindahkannya ke Gianyar. Lahirlah Bali United, bermarkas di Stadion Kapten, Iwayan Dipta.
+
+Dua ribu tujuh belas jadi musim paling pahit. Bali United mencetak tujuh puluh enam gol, terbanyak di liga. Poinnya enam puluh delapan, sama persis dengan Bhayangkara. Tapi gelar melayang, kalah aturan hed tu hed.
+
+Luka itu dibayar lunas. Dua ribu sembilan belas, Bali United juara Liga satu. Musim berikutnya batal karena pandemi, lalu musim dua ribu dua puluh satu dua puluh dua, mereka juara lagi. Klub pertama yang juara Liga satu dua kali beruntun.
+
+Gelar itu membuka pintu Asia. Bali United tampil di Liga Champions Asia dan Piala a, ef, ce. Mereka juga punya trening senter sendiri.
+
+Dan musim ini, Bali United memakai adidas. Jersey tandangnya memakai logo klasik Trefoyl.
+
+Dari juara tanpa mahkota, jadi juara dua kali beruntun, dan kini berbaju merek dunia. Share ke temen suporter kamu, dan follow buat kisah klub berikutnya.

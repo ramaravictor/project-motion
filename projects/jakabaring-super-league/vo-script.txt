@@ -1,0 +1,19 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: bola berita, santai ala komentator; paragraf 3-4 pelan dan nostalgia; penutup logat Palembang, menantang.
+# Perkiraan +- 45 detik, 7 scene.
+# Cara baca: "Super Lig" = Super League; "Ha Em I" = HMI; "Es Men" = S-Man; "Wong Kito" = Wong Kito.
+# Fakta: dikonfirmasi user 4 Des 2026 ("udah benar narasinya, semua fakta"), bukan dicek ke sumber oleh agen.
+
+Malam ini, Jakabaring kembali menggelar laga besar Super Lig. Tapi bukan untuk Sriwijaya, ef ce.
+
+Bhayangkara melawan Persija, pukul tujuh malam. Laganya dipindah dari Lampung, karena bentrok dengan Kongres Ha Em I.
+
+Dulu, stadion ini lautan kuning. Singa Mania, Es Men, Ultras Palembang. Semua untuk Laskar Wong Kito.
+
+Sekarang, Sriwijaya terdegradasi. Lalu dicoret dari Liga Nusantara, karena larangan registrasi pemain.
+
+Tribunnya tetap hidup. Tapi yang bertanding, klub dari luar Palembang.
+
+Persija datang sebagai pemuncak klasemen. Bhayangkara ingin bangkit, setelah kalah nol empat.
+
+Payo kamu wong Palembang, nonton apo idak, dan dukung siapo?

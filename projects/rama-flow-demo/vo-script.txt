@@ -1,0 +1,11 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Demo Rama Flow: 4 paragraf = 4 pose (present, point, thumbs, shocked). Perkiraan ± 18 detik.
+# Cara baca: "Gugel Flo" = Google Flow; "Wef tu lip" = Wav2Lip.
+
+Halo, gue Rama. Sekarang gue punya versi baru, dibikin dari Gugel Flo.
+
+Satu hal penting. Gerak bibir gue sekarang dibikin langsung dari suara, pakai Wef tu lip.
+
+Jadi mulut gue ikut kata-kata yang gue omongin. Mantap, kan?
+
+Dan semuanya jalan di laptop sendiri. Serius, nggak pakai server!

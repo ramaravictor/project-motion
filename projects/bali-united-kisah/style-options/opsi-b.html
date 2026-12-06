@@ -1,0 +1,39 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi B Emas</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Manrope:wght@600&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4;filter:drop-shadow(0 26px 28px rgba(0,0,0,.45))}
+#rama canvas{width:580px;height:580px;display:block}
+#stage{background:radial-gradient(60% 40% at 50% 46%,#3A2A10 0%,#170F06 55%,#07050A 100%)}
+.sweep{position:absolute;left:-300px;top:0;width:1700px;height:1920px;background:linear-gradient(105deg,transparent 42%,rgba(255,220,140,.16) 50%,transparent 58%)}
+.dust{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(230,190,110,.5) 1.5px,transparent 2px);background-size:90px 130px;opacity:.25}
+.handle{color:#F4E6C6;background:rgba(255,230,170,.07);border:1.5px solid rgba(230,190,110,.3)}
+.t{position:absolute;left:50%;transform:translateX(-50%);top:120px;font:500 150px/0.95 'Bodoni Moda',serif;color:#F7EBD0;text-align:center;letter-spacing:-.02em;width:870px}
+.t em{font-style:italic;color:#E2B455}
+.yr{position:absolute;top:1120px;font:600 40px 'Manrope',sans-serif;letter-spacing:.35em;color:#E2B455}
+.cup{position:absolute;top:560px;width:300px;height:520px}
+.red{position:absolute;left:0;right:0;top:1230px;text-align:center;font:600 36px 'Manrope';color:#C9302C;letter-spacing:.2em}
+</style></head><body><div id="stage">
+<div class="dust"></div><div class="sweep"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="t">Dua kali <em>beruntun</em></div>
+<svg class="cup" style="left:110px" viewBox="0 0 300 520"><defs><linearGradient id="au" x1="0" x2="1"><stop offset="0" stop-color="#7A5518"/><stop offset=".45" stop-color="#F7D98A"/><stop offset="1" stop-color="#8A6220"/></linearGradient></defs><path d="M60 20h180c0 150-40 220-90 240-50-20-90-90-90-240z" fill="url(#au)"/><path d="M60 50C0 50 10 160 80 170M240 50c60 0 50 110-20 120" stroke="url(#au)" stroke-width="14" fill="none"/><rect x="130" y="260" width="40" height="120" fill="url(#au)"/><rect x="70" y="380" width="160" height="60" rx="6" fill="#1D1408" stroke="url(#au)" stroke-width="6"/></svg>
+<svg class="cup" style="left:460px" viewBox="0 0 300 520"><use href="#x"/><path d="M60 20h180c0 150-40 220-90 240-50-20-90-90-90-240z" fill="url(#au)"/><path d="M60 50C0 50 10 160 80 170M240 50c60 0 50 110-20 120" stroke="url(#au)" stroke-width="14" fill="none"/><rect x="130" y="260" width="40" height="120" fill="url(#au)"/><rect x="70" y="380" width="160" height="60" rx="6" fill="#1D1408" stroke="url(#au)" stroke-width="6"/></svg>
+<div class="yr" style="left:175px">2019</div><div class="yr" style="left:505px">2021–22</div>
+<div class="red">klub pertama di Liga 1</div>
+</div>
+<div id="rama" data-o='{"cx":220,"size":380,"pose":"thumbs","look":0.6}'></div>
+</div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const R=document.getElementById('rama'),o=JSON.parse(R.dataset.o);
+const rv=RamaVoxel.create(580);R.appendChild(rv.canvas);
+R.style.transform=`translate(${o.cx-o.size/2}px,${1815-o.size}px) scale(${o.size/580})`;
+rv.render({t:0.4,vol:0,viseme:'v0',blink:false,pose:o.pose,fromPose:o.pose,k:1,look:o.look});
+</script></body></html>

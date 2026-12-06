@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi A Jakabaring</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Barlow+Condensed:wght@700;800;900&family=Inter:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#05070d}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;color:#fff;background:rgba(10,14,24,.45);border:1.5px solid rgba(255,255,255,.25)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.kick{position:absolute;left:0;top:170px;font:800 40px 'Inter';color:#FFD23F;letter-spacing:.02em}
+.big{position:absolute;left:0;top:225px;width:870px;font:900 150px/.88 'Barlow Condensed';color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+.big i{font-style:normal;color:#FFD23F}
+.cap{position:absolute;left:0;top:1150px;width:870px;text-align:center;font:800 64px/1.15 'Inter';color:#fff;text-shadow:0 3px 0 #0007,0 6px 22px #000a}
+.pill{display:inline-block;background:#FFD23F;color:#1a1200;border-radius:22px;padding:0 22px;text-shadow:none}
+#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4;filter:drop-shadow(0 26px 28px rgba(0,0,0,.55))}
+#rama canvas{width:580px;height:580px;display:block}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div id="safe">
+  <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+  <div class="kick">JAKABARING · MALAM INI</div>
+  <div class="big">Laga besar,<br><i>bukan</i> untuk<br>Sriwijaya</div>
+  <div class="cap">Bhayangkara <span class="pill">vs</span> Persija</div>
+</div>
+<div id="rama"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+(() => {
+  const W = 1080, H = 1920;
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(1); R.setSize(W, H, false);
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.1; R.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2('#0a1020', 0.00022);
+
+  // langit malam Palembang: gradien + kabut cahaya kota
+  scene.add(new THREE.Mesh(new THREE.SphereGeometry(9000, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color('#03050c') }, hor: { value: new THREE.Color('#2a2238') } },
+    vertexShader: 'varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}',
+    fragmentShader: 'uniform vec3 top,hor;varying vec3 vP;void main(){float h=normalize(vP).y;gl_FragColor=vec4(mix(hor,top,smoothstep(-.02,.35,h)),1.);}'
+  })));
+
+  scene.add(new THREE.HemisphereLight('#4a5a8a', '#0b0d12', .35));
+  const MAT = (c, r = .8, m = 0, e) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, emissive: e || '#000' });
+  const conc = MAT('#8d8a86', .9);
+
+  // tanah + jalan lingkar
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), MAT('#10160f', 1));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(470, 540, 96), MAT('#1d1f24', .95));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = .5; ring.scale.set(1, .78, 1); scene.add(ring);
+
+  // lintasan merah + lapangan bergaris
+  const oval = (rx, rz, y, mat) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 96), mat); m.rotation.x = -Math.PI / 2; m.scale.set(rx, rz, 1); m.position.y = y; m.receiveShadow = true; scene.add(m); return m; };
+  oval(300, 210, .8, MAT('#9b3a2a', 1));
+  const pc = document.createElement('canvas'); pc.width = 1200; pc.height = 780; const p = pc.getContext('2d');
+  for (let i = 0; i < 18; i++) { p.fillStyle = i % 2 ? '#3f9a3a' : '#338a2f'; p.fillRect(i * 66.7, 0, 66.7, 780); }
+  p.strokeStyle = '#f2f2ea'; p.lineWidth = 7; p.strokeRect(25, 25, 1150, 730);
+  p.beginPath(); p.moveTo(600, 25); p.lineTo(600, 755); p.stroke(); p.beginPath(); p.arc(600, 390, 95, 0, 7); p.stroke();
+  p.strokeRect(25, 200, 170, 380); p.strokeRect(1005, 200, 170, 380);
+  const pt = new THREE.CanvasTexture(pc); pt.encoding = THREE.sRGBEncoding; pt.anisotropy = 16;
+  const pitch = new THREE.Mesh(new THREE.PlaneGeometry(400, 260), MAT('#ffffff', .95)); pitch.material.map = pt;
+  pitch.rotation.x = -Math.PI / 2; pitch.position.y = 1.2; pitch.receiveShadow = true; scene.add(pitch);
+
+  // mangkuk tribun oval: kursi mosaik merah-putih (InstancedMesh)
+  const ROWS = 40, RX0 = 318, RZ0 = 228;
+  const seats = [], crowd = [];
+  for (let k = 0; k < ROWS; k++) {
+    const rx = RX0 + k * 5.2, rz = RZ0 + k * 5.2, y = 6 + k * 3.6 + (k > 22 ? 14 : 0);
+    const n = Math.floor((rx + rz) * Math.PI / 4.6);
+    for (let i = 0; i < n; i++) {
+      const a = i / n * Math.PI * 2, x = Math.cos(a) * rx, z = Math.sin(a) * rz;
+      // mosaik piksel merah-putih-abu seperti foto udara
+      const cell = Math.floor(i / 6) + Math.floor(k / 3) * 7;
+      const v = hash(cell, 3.1);
+      const col = v < .62 ? '#c4202b' : v < .86 ? '#f2f0ec' : '#6b6f78';
+      seats.push([x, y, z, a, col]);
+      // penonton malam ini: hijau (Bhayangkara) di barat, oranye (Persija) di timur, tapi tribun tidak penuh
+      if (hash(i, k) < .42) crowd.push([x, y + 3, z, a, Math.cos(a) < -0.1 ? (hash(i, 9) < .8 ? '#1f8a4c' : '#e9e6df') : (hash(i, 9) < .82 ? '#f0701e' : '#e9e6df')]);
+    }
+    // anak tangga beton per baris
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 3.6, 96, 1, true), conc);
+    st.scale.set(rx + 2, 1, rz + 2); st.position.y = y - 1.8; st.receiveShadow = true; scene.add(st);
+    const tread = new THREE.Mesh(new THREE.RingGeometry(1, 1 + 5.4 / rx, 96), conc);
+    tread.rotation.x = -Math.PI / 2; tread.scale.set(rx, rz, 1); tread.position.y = y; tread.receiveShadow = true; scene.add(tread);
+  }
+  // celah antara tingkat bawah & atas (dinding beton)
+  const midWall = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 16, 96, 1, true), MAT('#d8c06a', .7));
+  midWall.scale.set(RX0 + 23 * 5.2, 1, RZ0 + 23 * 5.2); midWall.position.y = 6 + 23 * 3.6 + 6; scene.add(midWall);
+  const makeInst = (list, geo, rough) => { const im = new THREE.InstancedMesh(geo, MAT('#fff', rough), list.length);
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    list.forEach((s, i) => { o.position.set(s[0], s[1], s[2]); o.rotation.set(0, -s[3] + Math.PI / 2, 0); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, c.set(s[4])); });
+    im.castShadow = true; im.receiveShadow = true; scene.add(im); };
+  makeInst(seats, new THREE.BoxGeometry(3.8, 2.2, 2.6), .55);
+  makeInst(crowd, new THREE.BoxGeometry(2.2, 4.6, 1.6), .9);
+
+  // atap layar putih besar (barat) + kanopi rangka (timur)
+  const outerX = RX0 + ROWS * 5.2, outerZ = RZ0 + ROWS * 5.2, topY = 6 + ROWS * 3.6 + 14;
+  const sailGeo = new THREE.BufferGeometry(); { const pos = [], idx = [], SU = 48, SV = 10;
+    for (let u = 0; u <= SU; u++) for (let v = 0; v <= SV; v++) {
+      const a = Math.PI * (.62 + u / SU * .76), fv = v / SV;
+      const r = 1 - fv * .32, lift = Math.sin(u / SU * Math.PI);
+      pos.push(Math.cos(a) * outerX * r, topY + 26 + lift * 46 * (1 - fv * .5) + fv * 8, Math.sin(a) * outerZ * r); }
+    for (let u = 0; u < SU; u++) for (let v = 0; v < SV; v++) { const a = u * (SV + 1) + v, b = a + SV + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    sailGeo.setIndex(idx); sailGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); sailGeo.computeVertexNormals(); }
+  const sailM = new THREE.Mesh(sailGeo, new THREE.MeshStandardMaterial({ color: '#f4f6f8', roughness: .4, side: THREE.DoubleSide }));
+  sailM.castShadow = true; scene.add(sailM);
+  const steel = MAT('#cfd5dc', .35, .5);
+  const tube = (a, b, r) => { const d = new THREE.Vector3().subVectors(b, a), len = d.length();
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 6), steel); m.position.copy(a).addScaledVector(d, .5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); m.castShadow = true; scene.add(m); };
+  for (let i = 0; i <= 26; i++) { const a = -Math.PI * (.36 - i / 26 * .72);
+    const o = new THREE.Vector3(Math.cos(a) * outerX, topY, Math.sin(a) * outerZ), q = new THREE.Vector3(Math.cos(a) * outerX * .8, topY + 30, Math.sin(a) * outerZ * .8);
+    const arch = new THREE.Vector3(Math.cos(a) * outerX * .9, topY + 52, Math.sin(a) * outerZ * .9);
+    tube(o, arch, 1.6); tube(arch, q, 1.4); tube(o, q, 1);
+    if (i < 26) { const a2 = -Math.PI * (.36 - (i + 1) / 26 * .72);
+      tube(arch, new THREE.Vector3(Math.cos(a2) * outerX * .9, topY + 52, Math.sin(a2) * outerZ * .9), 1.2); } }
+
+  // menara tangga kotak-kotak merah-putih di fasad
+  const ck = document.createElement('canvas'); ck.width = 128; ck.height = 256; const cg = ck.getContext('2d');
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 8; x++) { cg.fillStyle = (x + y) % 2 ? '#c4202b' : '#f3efe8'; cg.fillRect(x * 16, y * 16, 16, 16); }
+  const ckT = new THREE.CanvasTexture(ck); ckT.encoding = THREE.sRGBEncoding;
+  for (let i = 0; i < 14; i++) { const a = Math.PI * (.6 + i / 13 * .8);
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(9, 9, topY + 20, 20), new THREE.MeshStandardMaterial({ map: ckT, roughness: .7, emissive: '#3a0a0a', emissiveIntensity: .25 }));
+    t.position.set(Math.cos(a) * (outerX + 16), (topY + 20) / 2, Math.sin(a) * (outerZ + 16)); t.castShadow = true; scene.add(t); }
+  // dinding luar beton berlantai
+  const shell = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, topY, 96, 1, true), MAT('#5d5d62', .9));
+  shell.scale.set(outerX + 4, 1, outerZ + 4); shell.position.y = topY / 2; scene.add(shell);
+
+  // lampu sorot: 4 tiang + sorotan berkas cahaya
+  const glow = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,245,1)'); gr.addColorStop(.25, 'rgba(255,244,214,.55)'); gr.addColorStop(1, 'rgba(255,240,200,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz], i) => {
+    const x = sx * (outerX + 40), z = sz * (outerZ + 30), y = topY + 120;
+    tube(new THREE.Vector3(x, 0, z), new THREE.Vector3(x, y, z), 4);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(46, 22, 4), MAT('#fff', .3, 0, '#fffbe8')); head.material.emissiveIntensity = 2.2;
+    head.position.set(x, y + 10, z); head.lookAt(0, 0, 0); scene.add(head);
+    const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    fl.position.set(x, y + 10, z); fl.scale.set(260, 260, 1); scene.add(fl);
+    const L = new THREE.SpotLight('#fff3dc', 2.4, 2600, .55, .5, 1); L.position.set(x, y, z); L.target.position.set(sx * -40, 0, sz * -30);
+    L.castShadow = i < 2; L.shadow.mapSize.set(2048, 2048); scene.add(L); scene.add(L.target);
+  });
+  // kerucut cahaya volumetrik palsu
+  const beamM = new THREE.MeshBasicMaterial({ color: '#fff0cc', transparent: true, opacity: .05, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+
+  // papan skor
+  const sc = document.createElement('canvas'); sc.width = 1024; sc.height = 300; const g = sc.getContext('2d');
+  g.fillStyle = '#071226'; g.fillRect(0, 0, 1024, 300); g.strokeStyle = '#FFD23F'; g.lineWidth = 8; g.strokeRect(8, 8, 1008, 284);
+  g.font = "900 110px 'Barlow Condensed'"; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const DRAW = () => { g.fillStyle = '#071226'; g.fillRect(12, 12, 1000, 276);
+    g.fillStyle = '#2fd07a'; g.fillText('BHY', 230, 150); g.fillStyle = '#fff'; g.fillText('0 - 0', 512, 150); g.fillStyle = '#ff8a3a'; g.fillText('PSJ', 794, 150); scT.needsUpdate = true; };
+  const scT = new THREE.CanvasTexture(sc); scT.encoding = THREE.sRGBEncoding;
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(130, 38), new THREE.MeshBasicMaterial({ map: scT, toneMapped: false }));
+  board.position.set(0, topY - 6, -(outerZ - 8)); scene.add(board);
+
+  // kota Palembang di kejauhan + Ampera samar
+  const winM = new THREE.MeshStandardMaterial({ color: '#202634', roughness: .9, emissive: '#e0b070', emissiveIntensity: .0 });
+  for (let i = 0; i < 90; i++) { const w = 40 + hash(i, 4) * 90, h = 30 + hash(i, 5) * 160, a = hash(i, 6) * Math.PI * 2, r = 1500 + hash(i, 7) * 1800;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), MAT('#141a26', .95, 0, hash(i, 8) < .5 ? '#5a3c18' : '#141a26'));
+    b.position.set(Math.cos(a) * r, h / 2, Math.sin(a) * r); scene.add(b); }
+
+  // kamera: dari luar atas tribun timur, menatap mangkuk & atap layar
+  const cam = new THREE.PerspectiveCamera(50, W / H, 1, 20000);
+  const CAM = { x: 420, y: 380, z: 700, lx: -40, ly: 40, lz: -60 };
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(CAM, { x: 470, y: 420, z: 760 }, { x: 360, y: 340, z: 640, duration: 6, ease: 'sine.inOut' }, 0);
+
+  const ramaEl = document.getElementById('rama'); const rv = RamaVoxel.create(580); ramaEl.appendChild(rv.canvas);
+  const RS = 400, RCX = 790;
+  ramaEl.style.transform = `translate(${RCX - RS / 2}px,${1815 - RS}px) scale(${RS / 580})`;
+
+  function seekTo(t) {
+    t = Math.max(0, Math.min(6, +t || 0)); tl.seek(t, false);
+    cam.position.set(CAM.x, CAM.y, CAM.z); cam.lookAt(CAM.lx, CAM.ly, CAM.lz);
+    R.render(scene, cam);
+    rv.render({ t: t + .4, vol: 0, viseme: 'v0', blink: false, pose: 'point', fromPose: 'point', k: 1, look: -0.7 });
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 6, FPS: 30, WIDTH: W, HEIGHT: H, SCENES: [], SFX: [], seek: seekTo };
+  DRAW(); seekTo(3);
+  document.fonts.load("900 110px 'Barlow Condensed'").then(() => { DRAW(); seekTo(3); });
+})();
+</script>
+</body></html>

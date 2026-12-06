@@ -1,0 +1,44 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi A Tridatu</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+#rama{position:absolute;width:580px;height:580px;transform-origin:0 0;z-index:4;filter:drop-shadow(0 26px 28px rgba(0,0,0,.45))}
+#rama canvas{width:580px;height:580px;display:block}
+#stage{background:radial-gradient(70% 50% at 40% 35%,#EFE6D2,#D9CBB0 70%,#BFAE8C)}
+.paper{position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;filter:url(#g)}
+.rain{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 38px,rgba(70,60,50,.08) 38px 40px)}
+.handle{color:#2A221B;background:rgba(255,250,240,.55);border:1.5px solid rgba(42,34,27,.25)}
+.thread{position:absolute;left:-40px;width:1160px;height:14px;border-radius:7px}
+.big{position:absolute;left:0;top:300px;font:700 250px/0.9 'Fraunces',serif;color:#2A221B;letter-spacing:-.04em}
+.big i{font-style:normal;color:#B3261E}
+.lab{position:absolute;left:10px;top:600px;font:600 64px 'Caveat',cursive;color:#B3261E;transform:rotate(-3deg)}
+.stamp{position:absolute;right:20px;top:760px;border:6px solid #B3261E;color:#B3261E;font:700 54px 'Fraunces',serif;padding:10px 26px;transform:rotate(8deg);opacity:.85}
+.card{position:absolute;left:30px;top:880px;width:420px;height:300px;background:#F6EFDF;box-shadow:0 14px 30px rgba(0,0,0,.2);transform:rotate(-4deg);padding:26px;font:500 44px/1.15 'Fraunces',serif;color:#2A221B}
+.card small{display:block;font:600 40px 'Caveat';color:#6B5A48;margin-top:16px}
+</style></head><body><div id="stage">
+<svg width="0" height="0"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div class="paper" style="background:#fff"></div><div class="rain"></div>
+<div class="thread" style="top:1240px;background:#B3261E;transform:rotate(-6deg)"></div>
+<div class="thread" style="top:1272px;background:#1C1714;transform:rotate(-6deg);width:640px"></div>
+<div class="thread" style="top:1304px;background:#FBF7EE;transform:rotate(-6deg);width:560px;box-shadow:0 0 0 2px #cdbfa5"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="big">68 <i>=</i> 68</div>
+<div class="lab">poin sama, gelar melayang</div>
+<div class="stamp">RUNNER-UP</div>
+<div class="card">Liga 1 2017<small>kalah head-to-head</small></div>
+</div>
+<div id="rama" data-o='{"cx":790,"size":400,"pose":"shocked","look":-0.8}'></div>
+</div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../../_shared/rama/voxel/rama-voxel.js"></script>
+<script>
+const R=document.getElementById('rama'),o=JSON.parse(R.dataset.o);
+const rv=RamaVoxel.create(580);R.appendChild(rv.canvas);
+R.style.transform=`translate(${o.cx-o.size/2}px,${1815-o.size}px) scale(${o.size/580})`;
+rv.render({t:0.4,vol:0,viseme:'v0',blink:false,pose:o.pose,fromPose:o.pose,k:1,look:o.look});
+</script></body></html>

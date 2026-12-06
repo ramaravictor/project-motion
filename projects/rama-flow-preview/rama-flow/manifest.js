@@ -1,0 +1,1 @@
+window.RAMA_FLOW_FRAMES = {"fps": 30, "w": 588, "h": 416, "segments": [{"pose": "present", "t0": 0, "t1": 5, "n": 159}, {"pose": "point", "t0": 5, "t1": 10, "n": 159}, {"pose": "thumbs", "t0": 10, "t1": 15, "n": 159}, {"pose": "shocked", "t0": 15, "t1": 20, "n": 159}]};

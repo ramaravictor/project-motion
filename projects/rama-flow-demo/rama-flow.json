@@ -1,0 +1,8 @@
+{
+  "segments": [
+    { "pose": "present", "t0": 0, "t1": 5.03 },
+    { "pose": "point", "t0": 5.03, "t1": 11.8 },
+    { "pose": "thumbs", "t0": 11.8, "t1": 16.5 },
+    { "pose": "shocked", "t0": 16.5, "t1": 21.43 }
+  ]
+}

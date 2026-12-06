@@ -1,0 +1,38 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.8 (bola kisah)
+# Nada: pelan, bercerita; panas di 5-6, berat di 7, hangat di 8, bangkit di 9, tegang di 10, haru di 11. Target ± 105 detik, 11 scene.
+# Gaya: seri pss-sleman / persebaya-99 / arema-singo-edan (kartun garis + rewind VHS 2026 -> 1929). Rivalitas ditonjolkan (permintaan user 2 Des 2026).
+# Cara baca: PSIM = "pe es i em"; PSS = "pe es es"; VIJ = "ve i je"; BCS = "be ce es"; The Maident = "de Meiden"; Mataram is love = "Mataram is lov".
+# Rivalitas: tanpa menyalahkan satu kubu; kekerasan disebut umum, tanpa detail korban.
+#
+# Sumber (2 Des 2026):
+#   - DIBACA LANGSUNG https://id.wikipedia.org/wiki/PSIM_Yogyakarta : berdiri 5 Sep 1929 sebagai Persatuan Sepakraga Mataram (nama dari Kesultanan Mataram);
+#     satu dari 7 bond pendiri PSSI 19 April 1930; juara Perserikatan 1932 kalahkan VIJ di final (tanggal tertulis 6 & 16 Mei -> naskah hanya "1932");
+#     juara Liga 2 26 Feb 2025 (2-1 aet vs Bhayangkara FC, Manahan); suporter Brajamusti & The Maident; Laskar Mataram
+#   - PSS berdiri 1976 (id.wikipedia PSS_Sleman, dibaca di proyek pss-sleman)
+#   - web search 3 Des (hasil tampil): derby 10 Des 2026 Stadion Sultan Agung Bantul; Mataram Islah Selasa malam 4 Okt 2022 Mandala Krida, rivalitas > satu dekade;
+#     peringkat PSIM/PSS bertentangan antar-sumber -> DIHAPUS dari naskah (3 Des). Sisa catatan lama:
+#     klasemen PSIM 16 / PSS 17; Mataram Islah 4 Okt 2022 di Mandala Krida; permusuhan suporter > satu dekade
+#   - JANGAN render/upload sebelum butir di atas dicek ke sumber yang benar-benar dibaca.
+#   (link berita asli untuk caption dicari sebelum upload)
+
+Sepuluh Desember nanti, derby DIY. PSIM melawan PSS. Dua tetangga, sama-sama di zona merah. Kita mundur dulu.
+
+Lima September, seribu sembilan ratus dua puluh sembilan. Di Yogyakarta lahir Persatuan Sepakraga Mataram. Namanya diambil dari Kesultanan Mataram.
+
+Setahun kemudian, sembilan belas April seribu sembilan ratus tiga puluh, PSIM jadi satu dari tujuh perserikatan yang mendirikan PSSI, di Yogyakarta.
+
+Tahun tiga puluh dua, PSIM juara Perserikatan, setelah mengalahkan VIJ di final.
+
+Lalu tahun tujuh puluh enam, lahir tetangga dari Sleman. PSS.
+
+Gengsi pun memanas. Siapa yang terbaik di DIY? Brajamusti dan The Maident, melawan Slemania dan BCS.
+
+Sayangnya, rivalitas ini sempat jadi kelam. Lebih dari satu dekade, permusuhan antarsuporter memanas.
+
+Empat Oktober dua ribu dua puluh dua, setelah Tragedi Kanjuruhan, ribuan suporter kedua kubu datang ke Mandala Krida tanpa atribut, dan berdoa bersama. Lahirlah Mataram Islah. Mataram is love.
+
+Di lapangan, PSIM terus berjuang. Dua puluh enam Februari dua ribu dua puluh lima, juara Liga dua, kalahkan Bhayangkara dua satu di Manahan, dan naik kasta.
+
+Kini dua tetangga bertemu di kasta tertinggi, tapi sama-sama terancam turun. Kamis, sepuluh Desember, di Sultan Agung, Bantul.
+
+Rivalitas sembilan puluh menit, saudara selamanya. Ayo, Laskar Mataram!

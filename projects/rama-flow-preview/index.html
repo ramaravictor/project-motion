@@ -1,0 +1,36 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Rama Flow Demo</title>
+<style>*{margin:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#0b1512}
+#stage{position:absolute;inset:0;overflow:hidden;background:linear-gradient(180deg,#0b1512,#12261f 60%,#0b1512)}
+.blob{position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(90px);opacity:.55}
+#b1{background:#1f6b4f}#b2{background:#c9b37a;opacity:.25}
+#lab{position:absolute;left:80px;top:330px;width:870px;font:800 96px/1.05 'Plus Jakarta Sans',sans-serif;color:#f3ecd6}
+#rama{position:absolute;left:158px;top:1380px;width:764px;height:540px;transform-origin:50% 100%}</style></head><body>
+<div id="stage"><div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="lab"></div><div id="rama"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="rama-flow/manifest.js"></script>
+<script src="../_shared/rama/flow/rama-flow.js"></script>
+<script>
+const FPS = 30, DURATION = 20;
+const LABEL = { present: 'Ini Rama, versi Flow', point: 'Satu hal penting', thumbs: 'Mantap, kan?', shocked: 'Hah, serius?' };
+const LOOK = { present: 0.3, point: -0.3, thumbs: 0.3, shocked: 0 };
+const rf = RamaFlow.create(764); document.getElementById('rama').appendChild(rf.canvas);
+// GSAP: tiap ganti segmen Rama meluncur ke posisi baru dengan lompatan kecil
+const tl = gsap.timeline({ paused: true }); gsap.set('#rama', { x: -150 });
+[[5, 170], [10, -170], [15, 0]].forEach(([t, x]) => {
+  tl.to('#rama', { x, duration: 0.6, ease: 'power3.inOut' }, t - 0.3)
+    .to('#rama', { y: -60, duration: 0.3, ease: 'power2.out' }, t - 0.3).to('#rama', { y: 0, duration: 0.3, ease: 'bounce.out' }, t)
+    .to('#rama', { scale: 0.94, duration: 0.15, ease: 'power2.in' }, t - 0.15).to('#rama', { scale: 1, duration: 0.45, ease: 'back.out(3)' }, t);
+});
+tl.fromTo('#b1', { x: -300, y: 200 }, { x: 300, y: 1100, duration: DURATION, ease: 'sine.inOut', immediateRender: true }, 0)
+  .fromTo('#b2', { x: 500, y: 1300 }, { x: -200, y: 300, duration: DURATION, ease: 'sine.inOut', immediateRender: true }, 0);
+const lab = document.getElementById('lab');
+function seekTo(t) {
+  t = Math.max(0, Math.min(DURATION, t)); tl.seek(t);
+  const pose = rf.poseAt(t); lab.textContent = LABEL[pose];
+  rf.render({ t, look: LOOK[pose] });
+}
+window.seekTo = seekTo;
+window.OPENER = { ready: false, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES: [], SFX: [], seek: seekTo };
+rf.ready.then(() => { seekTo(0); window.OPENER.ready = true; });
+</script></body></html>

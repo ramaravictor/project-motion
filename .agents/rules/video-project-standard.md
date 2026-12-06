@@ -157,7 +157,13 @@ Dilarang menyalin dunia/panggung dari project lain lalu mengganti teksnya. Yang 
 
 Sumber: komponen `projects/_shared/rama/voxel/rama-voxel.js` (Three.js r128, kotak bergaris tepi hitam). Pratinjau: `voxel.html` (`?pose=...`). Pakai: `const rv = RamaVoxel.create(ukuran); rv.render({ t, vol, viseme, blink, pose, fromPose, k, look })`. PNG 3D Rama di `_shared/rama/*.png` hanya untuk project v1 dan thumbnail.
 
-1. **Ciri wajib (harga mati)**: rambut hitam, kacamata bingkai hitam tebal, alis tebal, kumis tipis, kulit sawo terang, **jersey putih** dengan strip bahu emas, kerah navy, lencana emas di dada kiri. Tidak berganti baju di tengah video.
+1. **Ciri wajib (harga mati)**: rambut hitam, kacamata bingkai hitam tebal, alis tebal, kumis tipis, kulit sawo terang, **jersey hijau tua lengan panjang** (motif halus, kerah dan tiga garis lengan krem, logo Trefoil di dada kanan, lambang klub di dada kiri, tulisan sponsor di tengah) sesuai karakter Flow `projects/_shared/rama/flow/` (sejak 5 Des 2026). Tidak berganti baju di tengah video.
+   - Project lama dan Rama voxel (`rama-voxel.js`) masih memakai jersey putih dengan strip bahu emas, kerah navy, lencana emas; tidak wajib diubah.
+   - **Rama Flow (karakter jersey hijau + lip-sync Wav2Lip)**, dipakai setelah `vo.mp3` final ada (Tahap 3):
+     1. Tulis `projects/<nama>/rama-flow.json`: `{"segments": [{"pose": "present", "t0": 0, "t1": 5.2}, ...]}`. Pose `present | point | thumbs | shocked`; `t0/t1` dari batas scene `envelope.mjs`. Pecah segmen > 20 detik.
+     2. `~/lipsync/.venv/bin/python projects/_shared/rama/flow/rama-flow-build.py projects/<nama> [--only 0,2]` → `rama-flow/<i>/*.png` + `rama-flow/manifest.js`. Cek wajah di `/tmp/rama-flow-cek-<i>.jpg`. Ulang skrip setiap VO diganti.
+     3. Di `index.html`: muat `rama-flow/manifest.js` dan `../_shared/rama/flow/rama-flow.js`, lalu `const rf = RamaFlow.create(lebar); await rf.ready;` dan di `seekTo` panggil `rf.render({ t, look })`. Pose dan bibir sudah ada di frame; posisi/ukuran digerakkan GSAP pada elemen pembungkus. Rumus viseme bagian 4.5 tidak dipakai untuk Rama Flow.
+     4. Sumber badan: klip Flow `_shared/rama/flow/klip/raw-*.mp4` (rentang pose di `POSE` dalam skrip). Wav2Lip terpasang di `~/lipsync/` (ditambal untuk GPU Apple). Contoh lengkap: `projects/rama-flow-preview/`.
 2. **Ukuran**: default **300–440px**; CTA atau momen penekanan boleh sampai **580px**.
 3. **Posisi per scene** (field di `SCENES`): `kiri bawah`, `kanan bawah`, `tengah bawah`, atau `sembunyi`. Kepala dan badan menoleh ke arah objek yang sedang dijelaskan (rotasi Y ± 0,35 rad).
    - Rama boleh di luar safe zone, tetapi tidak boleh menutupi teks atau objek utama scene.
