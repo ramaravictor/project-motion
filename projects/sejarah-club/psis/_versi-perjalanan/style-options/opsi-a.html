@@ -1,0 +1,39 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Papan flip</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Big+Shoulders+Display:wght@800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.rama{position:absolute;z-index:4;filter:drop-shadow(0 24px 26px rgba(0,0,0,.45))}
+
+body{background:#071A3D}
+#bg{position:absolute;inset:0;background:radial-gradient(80% 40% at 50% 100%,rgba(20,70,160,.55),transparent 70%),linear-gradient(180deg,#0A2456,#071A3D 60%,#040E24)}
+#scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 5px)}
+#vig{position:absolute;inset:0;background:radial-gradient(70% 55% at 50% 45%,transparent 55%,rgba(0,0,0,.55))}
+.handle{color:#F2F4F8;background:rgba(7,26,61,.6);border:1.5px solid rgba(255,255,255,.25)}
+.kick{position:absolute;top:160px;left:0;font:700 26px 'Space Mono',monospace;color:#FFD23F;letter-spacing:.12em}
+.board{position:absolute;left:0;width:870px;padding:22px;background:#0C0F16;border:3px solid #1E2635;border-radius:14px;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 6px #141A26}
+.rowf{display:flex;gap:8px;margin:10px 0}
+.f{position:relative;display:inline-flex;align-items:center;justify-content:center;width:72px;height:104px;background:linear-gradient(180deg,#1B2130 0 49%,#0E121B 51%);border-radius:7px;font:900 84px 'Big Shoulders Display',sans-serif;color:#F2F4F8;font-style:normal}
+.f:after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#05070B}
+.f.y{color:#FFD23F}.f.r{color:#FF5A4E}.f.b{color:#6FA8FF}
+.lab{font:700 22px 'Space Mono',monospace;color:#8EA3C7;margin:4px 0 0 4px;letter-spacing:.08em}
+.sub{position:absolute;top:900px;left:0;width:870px;font:700 44px/1.15 'Space Mono',monospace;color:#F2F4F8}
+.sub em{font-style:normal;color:#FFD23F}
+.en{margin-top:14px;font:400 24px 'Space Mono',monospace;color:#8EA3C7}
+.rama{right:40px;bottom:120px;height:420px}
+</style></head><body><div id="stage"><div id="bg"></div><div id="scan"></div><div id="vig"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="kick">KISAH KLUB #16 · PSIS SEMARANG</div>
+<div class="board" style="top:230px">
+ <div class="lab">1998/99 · LIGA INDONESIA</div><div class="rowf"><i class="f b">1</i><i class="f b">9</i><i class="f b">9</i><i class="f b">9</i><i class="f">&nbsp;</i><i class="f y">J</i><i class="f y">U</i><i class="f y">A</i><i class="f y">R</i><i class="f y">A</i></div>
+ <div class="lab">1999/2000 · MUSIM BERIKUTNYA</div><div class="rowf"><i class="f b">2</i><i class="f b">0</i><i class="f b">0</i><i class="f b">0</i><i class="f">&nbsp;</i><i class="f r">T</i><i class="f r">U</i><i class="f r">R</i><i class="f r">U</i><i class="f r">N</i></div>
+ <div class="lab">PERTAMA DI INDONESIA</div>
+</div>
+<div class="sub">Juara liga, semusim kemudian <em>degradasi</em>.<div class="en">Champions, then relegated a season later.</div></div>
+</div>
+<img class="rama" src="../../../_shared/rama/stiker/rama-shocked.png"></div></body></html>

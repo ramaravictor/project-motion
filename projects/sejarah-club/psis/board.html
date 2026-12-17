@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSIS video board</title>
+<style>
+:root{--bg:#F3EBD8;--ink:#2B2118;--mut:#6B5A44;--card:#FBF7EC;--line:#D9CBA8;--red:#B3261E;--blue:#1446A0;--gold:#C9A45C;--new:#1446A0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14110C;--ink:#EFE6D2;--mut:#A99A80;--card:#1E1A13;--line:#3A3226;--red:#E05A4F;--blue:#6C93E6;--gold:#D9B66C;--new:#6C93E6}}
+:root[data-theme="dark"]{--bg:#14110C;--ink:#EFE6D2;--mut:#A99A80;--card:#1E1A13;--line:#3A3226;--red:#E05A4F;--blue:#6C93E6;--gold:#D9B66C;--new:#6C93E6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:24px 16px 60px;max-width:1500px;margin:0 auto}
+h1{font:700 26px/1.2 Georgia,serif}
+.meta{color:var(--mut);margin:6px 0 18px}
+.meta b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;font-size:13px}
+.legend span{padding:3px 10px;border-radius:99px;border:1.5px solid var(--line)}
+.legend .old{border-color:var(--mut)}.legend .nw{border-color:var(--new);color:var(--new);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:120px 1fr;gap:12px}
+.card.nw{border-color:var(--new)}
+.sk{width:120px;height:213px;border-radius:6px;overflow:hidden;background:#000}
+.sk svg{width:100%;height:100%;display:block}
+.id{font:700 12px ui-monospace,monospace;color:var(--mut)}
+.babak{display:inline-block;font:700 11px ui-monospace,monospace;letter-spacing:.06em;padding:2px 7px;border-radius:5px;background:var(--line);margin-left:6px}
+.card.nw .babak{background:var(--new);color:#fff}
+.vo{font-style:italic;margin:6px 0;font-size:14px}
+.row{font-size:12.5px;color:var(--mut);margin-top:3px}
+.row b{color:var(--ink);font-weight:600}
+.notes{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.notes h2{font:700 18px Georgia,serif;margin-bottom:8px}
+.notes li{margin:4px 0 4px 18px}
+@media (max-width:420px){.card{grid-template-columns:1fr}.sk{width:150px;height:267px}}
+</style>
+</head>
+<body>
+<h1>PSIS Semarang · Kisah Klub #16 · video board</h1>
+<p class="meta">Asal-usul utuh + perjalanan liga · <b>19 scene</b> · estimasi <b>± 118 detik</b> (asal-usul 75,7 dtk dari VO jadi + liga ± 42 dtk) · latar 3D Blender Stadion Jatidiri</p>
+<div class="legend"><span class="old">Scene asal-usul: isi dan visual tetap, latar 3D ditambahkan di bawahnya</span><span class="nw">BARU: perjalanan liga</span></div>
+<div class="grid" id="grid"></div>
+
+<div class="notes">
+<h2>Dunia 3D (Blender)</h2>
+<ul>
+<li><b>Satu dunia: Stadion Jatidiri, Semarang</b> (low-poly realistis, mangkuk oval terbuka dengan lintasan atletik, kursi biru-putih, lampu menara). Dibangun prosedural dari <code>stadion.py</code> skill, bentuknya disesuaikan foto Jatidiri di assets/foto (atap hanya di tribun barat).</li>
+<li><b>Babak asal-usul (s01–s10)</b>: stadion <b>senja, sepi, berkabut</b>. Kertas arsip, foto sepia, dan badge tetap di depan seperti di video; 3D jadi latar yang tampak di tepi dan di sela, digelapkan supaya teks tetap terbaca. Kamera keliling pelan: drone tinggi, tribun kosong, lorong pemain, lapangan berkabut.</li>
+<li><b>Babak liga (s11–s18)</b>: stadion <b>malam, lampu menyala</b>. Di tengah lapangan berdiri <b>tangga kasta 3D</b> (seperti Kediri): anak tangga Perserikatan/Liga, Divisi Utama. Bola/penanda PSIS naik-turun anak tangga sesuai VO. Trofi low-poly buatan sendiri (bukan replika trofi asli) untuk 1987 dan 1999.</li>
+<li><b>s19 CTA</b>: drone mundur keluar stadion, kota Semarang malam.</li>
+<li>Render: 1 frame kunci per scene + sekuens 15 fps untuk 3 momen (bola naik tangga 1987/1999, jatuh 2000, jatuh 2025). Gerak lain kamera virtual di HTML.</li>
+</ul>
+<h2>Catatan jujur</h2>
+<ul>
+<li>Durasi ± 118 detik, di atas target rencana konten 60–75 detik (keputusan user: tidak ada yang dikurangi).</li>
+<li>Bentuk 3D Jatidiri adalah ilustrasi, tidak akurat per kursi. Trofi juga ilustrasi.</li>
+<li>Tidak ada foto berlisensi bebas untuk Saiful Amri, Tugiyo, final 1987 dan 1999. Gol mereka digambarkan dengan animasi bola di 3D, bukan foto.</li>
+<li>Logo Persebaya, Persik, PSS, Martapura dipakai sebagai identifikasi (fair use, sama seperti seri sebelumnya). Martapura FC: logonya tidak dipakai karena klub kini berganti identitas; ditampilkan sebagai nama saja.</li>
+<li>Fakta babak liga dari script versi perjalanan yang sudah diriset (id/en.wikipedia PSIS Semarang).</li>
+</ul>
+</div>
+
+<script>
+const S = [
+ ['s01','Hook','Sebelum bernama PSIS, anak kampung Semarang main bola pakai nama Belanda: Tots Ons Dul.','Meja arsip: foto bola kolonial + stempel TOTS ONS DOEL','Drone senja turun ke atap tribun Jatidiri, meja arsip melayang di depan','kanan · think',0],
+ ['s02','Pembuka','Kisah Klub nomor enam belas. Dari mana PSIS lahir? Kita buka arsip Semarang.','Peta 1741, pin, polaroid jalan Semarang','Tilt dari kota ke stadion berkabut','kiri · present',0],
+ ['s03','Asal 1','Tahun sembilan belas sebelas, bola di Semarang ramai, tapi terpisah…','Foto sepia "1911", UNION · TIONGHOA vs BOND BELANDA','Tribun kosong dari bawah, kabut tipis','kanan · shrug',0],
+ ['s04','Asal 2','Dua puluh tiga Mei sembilan belas dua puluh delapan, warga pribumi mendirikan Tots Ons Dul…','Stempel 23 MEI 1928, Kali Baroe, benang merah','Pojok lapangan, setinggi mata','kiri · point',0],
+ ['s05','Asal 3','Namanya berganti jadi es es es, lalu … ve i es, berlatih di lapangan Karimata.','Stempel TOD → SSS → VIS, kartu Lapangan Karimata','Top-down lapangan (marka menggambar)','kanan · present-2',0],
+ ['s06','Asal 4','Sembilan belas April sembilan belas tiga puluh, PSSI lahir di Yogyakarta…','Foto pengurus PSSI 1930, VIS → PSIS','Lorong pemain (one-point), cahaya di ujung','kiri · phone',0],
+ ['s07','Puncak asal','Sembilan klub kampung bersatu… dari Romeo, Naga, sampai es es es.','9 badge melebur ke logo PSIS','Tengah lapangan, kamera mendongak ke cincin tribun','kanan · cheer',0],
+ ['s08','Asal 5','Tanggal lahir resminya: delapan belas Mei sembilan belas tiga puluh dua.','Kalender disobek, 18 MEI 1932','Sepanjang baris kursi (tele)','kiri · point',0],
+ ['s09','Identitas','Julukannya Laskar Mahesa Jenar… Warak Ngendog…','Gambar garis Warak + kartu novel','Bibir tribun atas, siluet terhadap langit senja','kanan · heart',0],
+ ['s10','Jembatan','Es es es masih ada… lahir juara delapan tujuh dan sembilan sembilan.','Foto klub kolonial → Jatidiri kini','Lampu stadion MENYALA satu per satu (senja → malam)','kiri · arms-crossed',0],
+ ['s11','Liga 1 · BARU','Sembilan belas delapan puluh tujuh, sundulan Saiful Amri bikin PSIS juara Perserikatan.','[1987] · bola melengkung masuk gawang 3D, trofi naik ke anak tangga teratas · logo PSIS vs Persebaya','Lapangan malam, kamera dari belakang gawang','kanan · cheer',1],
+ ['s12','Liga 2 · BARU','Dua belas tahun kemudian, gol Tugiyo di menit delapan puluh sembilan bikin PSIS juara Liga Indonesia.','[1999] · papan skor 3D "89′", trofi kedua · logo Persebaya','Push-in ke papan skor, lalu ke tangga','kiri · cheer',1],
+ ['s13','Liga 3 · BARU','Tapi semusim kemudian, sang juara malah terdegradasi. Klub pertama di Indonesia yang begitu.','[TERDEGRADASI] · penanda PSIS jatuh satu anak tangga, lampu berkedip mati sebagian','Top-down tangga, guncang','kanan · facepalm',1],
+ ['s14','Liga 4 · BARU','Mereka naik lagi, sampai final dua ribu enam, tapi kalah dari Persik di perpanjangan waktu.','[2006] · naik lagi, lalu "0–1 · perpanjangan" · logo PSIS vs Persik · foto Manahan (venue final)','Pojok lapangan, kamera menyamping','kiri · sad',1],
+ ['s15','Liga 5 · BARU','Turun lagi di dua ribu sembilan, lalu dua ribu empat belas datang skandal sepak bola gajah. PSIS didiskualifikasi.','[2009] turun · [2014] stempel merah DISKUALIFIKASI · logo PSIS vs PSS','Mendongak ke tribun gelap, lampu merah','kanan · angry',1],
+ ['s16','Liga 6 · BARU','Dua ribu tujuh belas, PSIS menang enam-empat atas Martapura dan kembali ke kasta tertinggi.','[6–4] · penanda melompat naik ke anak tangga atas · foto Bruno Silva (Liga 1 2019)','Drone mengitari tangga','kiri · cheer',1],
+ ['s17','Liga 7 · BARU','Tujuh musim bertahan, sampai dua ribu dua puluh lima jadi juru kunci dan turun lagi.','[7 MUSIM] hitungan musim · [JURU KUNCI] · jatuh lagi','Kamera turun mengikuti penanda jatuh','kanan · shrug',1],
+ ['s18','Punchline · BARU','Juara dua kali, jatuh berkali-kali, tapi Panser Biru dan Sneks nggak pernah pergi.','Tribun penuh siluet suporter biru, bendera berkibar (ilustrasi, tanpa logo kelompok suporter)','Tribun dari lapangan, wide','kanan · heart',1],
+ ['s19','CTA','Kamu baru tahu PSIS lahir dari klub kampung? Tulis klub kampung di kotamu di kolom komentar.','Kartu catatan KLUB KAMPUNG DI KOTAMU? (seperti video)','Drone mundur keluar stadion, kota malam','tengah · point-down',0],
+];
+const sketch = (st, nw, i) => {
+  const night = i >= 9, bg = night ? '#0D1626' : '#3A3226';
+  const sky = night ? '#1B2A48' : '#8A6A48';
+  let mid = '';
+  if (nw) mid = `<g fill="#C9A45C">${[0,1,2,3].map(k=>`<rect x="${70+k*22}" y="${330-k*30}" width="22" height="${30+k*30}" opacity=".9"/>`).join('')}</g><circle cx="${i%2?95:180}" cy="${i===12||i===16?320:230}" r="12" fill="#1446A0" stroke="#fff" stroke-width="3"/>`;
+  else mid = `<rect x="60" y="190" width="150" height="120" fill="#EDE0C2" transform="rotate(-4 135 250)"/><rect x="70" y="200" width="130" height="90" fill="#9B8A70" transform="rotate(-4 135 250)"/>`;
+  return `<svg viewBox="0 0 270 480"><rect width="270" height="480" fill="${bg}"/>
+  <path d="M0 150 Q135 110 270 150 L270 0 L0 0Z" fill="${sky}"/>
+  <path d="M-20 300 Q135 230 290 300 L290 360 Q135 300 -20 360Z" fill="${night?'#1F3B6E':'#5A4A36'}" opacity=".9"/>
+  <ellipse cx="135" cy="390" rx="160" ry="48" fill="${night?'#245A2E':'#4B5A35'}"/>
+  ${night?'<g fill="#FFF3C4"><circle cx="20" cy="70" r="6"/><circle cx="250" cy="70" r="6"/></g>':''}
+  ${mid}
+  <rect x="20" y="45" width="230" height="40" fill="#F3EAD5" opacity=".9"/>
+  <rect x="${st.startsWith('kiri')?30:st.startsWith('tengah')?95:160}" y="380" width="80" height="100" rx="30" fill="#E8DCC4"/>
+  <rect x="20" y="45" width="217" height="323" fill="none" stroke="#33CCFF" stroke-dasharray="4 4"/></svg>`;
+};
+document.getElementById('grid').innerHTML = S.map(([id,b,vo,vis,cam,rama,nw],i)=>`<div class="card ${nw?'nw':''}"><div class="sk">${sketch(rama,nw,i)}</div><div>
+<span class="id">${id}</span><span class="babak">${b}</span>
+<p class="vo">"${vo}"</p>
+<p class="row"><b>Visual:</b> ${vis}</p><p class="row"><b>Kamera 3D:</b> ${cam}</p><p class="row"><b>Rama:</b> ${rama}</p></div></div>`).join('');
+</script>
+</body>
+</html>

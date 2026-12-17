@@ -1,0 +1,39 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Warak color-block</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Dela+Gothic+One&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.rama{position:absolute;z-index:4;filter:drop-shadow(0 24px 26px rgba(0,0,0,.45))}
+
+body{background:#0F4FC4}
+#f1{position:absolute;inset:0;background:#0F4FC4}
+#f2{position:absolute;left:-200px;top:1050px;width:1600px;height:1200px;background:#FFC400;transform:rotate(-9deg)}
+#f3{position:absolute;left:640px;top:-300px;width:700px;height:900px;background:#E5322D;transform:rotate(-9deg)}
+#grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+#ghost{position:absolute;left:-90px;top:520px;font:400 560px/0.8 'Dela Gothic One',sans-serif;color:#FFF7E0;letter-spacing:-.04em;white-space:nowrap}
+#warak{position:absolute;left:560px;top:1010px;width:520px;height:520px}
+.handle{color:#fff;background:rgba(10,30,90,.45);border:1.5px solid rgba(255,255,255,.35)}
+.kick{position:absolute;top:150px;left:0;display:inline-block;background:#111;color:#FFC400;font:800 28px 'Outfit',sans-serif;padding:8px 16px;letter-spacing:.04em}
+.big{position:absolute;top:240px;left:0;font:400 104px/1 'Dela Gothic One',sans-serif;color:#fff}
+.big span{color:#111;background:#FFC400;padding:0 .1em}
+.sub{position:absolute;top:1080px;left:0;width:560px;font:700 42px/1.15 'Outfit',sans-serif;color:#111}
+.en{margin-top:10px;font:500 24px 'Outfit',sans-serif;color:#3A2A00}
+.rama{left:20px;bottom:110px;height:400px}
+</style></head><body><div id="stage"><div id="f1"></div><div id="f3"></div><div id="ghost">1999</div><div id="f2"></div><div id="grain"></div>
+<svg id="warak" viewBox="0 0 200 200"><g fill="none" stroke="#111" stroke-width="7" stroke-linejoin="round">
+<path d="M40 130 L70 95 L110 98 L140 70 L158 40 L170 62 L150 92 L150 130 Z" fill="#E5322D"/>
+<path d="M55 130 L50 170 M80 130 L80 172 M120 130 L118 172 M145 130 L150 170"/>
+<path d="M70 95 L62 72 L80 88 L86 66 L96 92 L106 68 L112 96" fill="#fff"/>
+<circle cx="158" cy="52" r="5" fill="#111"/><path d="M40 130 Q18 120 22 96" /></g>
+<ellipse cx="100" cy="186" rx="22" ry="12" fill="#fff" stroke="#111" stroke-width="6"/></svg>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="kick">KISAH KLUB #16</div>
+<div class="big">PSIS juara,<br>lalu <span>turun</span></div>
+<div class="sub">Juara liga, semusim kemudian degradasi.<div class="en">Champions, then relegated a season later.</div></div>
+</div>
+<img class="rama" src="../../../_shared/rama/stiker/rama-shocked.png"></div></body></html>

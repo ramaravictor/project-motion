@@ -1,0 +1,43 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Grafik naik-turun</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Instrument+Serif:ital@0;1&family=Bricolage+Grotesque:wght@500;700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.rama{position:absolute;z-index:4;filter:drop-shadow(0 24px 26px rgba(0,0,0,.45))}
+
+body{background:#F4F1EA}
+#bg{position:absolute;inset:0;background:radial-gradient(60% 40% at 80% 10%,rgba(20,70,160,.14),transparent 70%),radial-gradient(50% 35% at 10% 90%,rgba(226,64,47,.10),transparent 70%),#F4F1EA}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(20,40,80,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(20,40,80,.07) 1px,transparent 1px);background-size:54px 54px}
+.handle{color:#0B1B3A;background:rgba(255,255,255,.6);border:1.5px solid rgba(11,27,58,.2)}
+.kick{position:absolute;top:150px;left:0;font:700 24px 'Bricolage Grotesque',sans-serif;color:#1446A0;letter-spacing:.1em}
+.big{position:absolute;top:195px;left:0;font:400 92px/1 'Instrument Serif',serif;color:#0B1B3A}
+.big i{color:#E2402F}
+.chart{position:absolute;left:0;top:420px;width:870px;height:560px}
+.axis{position:absolute;left:0;font:500 20px 'Bricolage Grotesque',sans-serif;color:#6B7487}
+.pt{position:absolute;width:120px;text-align:center;font:500 20px/1.2 'Bricolage Grotesque',sans-serif;color:#0B1B3A}
+.pt b{display:block;font:400 40px/1 'Instrument Serif',serif}
+.sub{position:absolute;top:1030px;left:0;width:870px;font:700 40px/1.2 'Bricolage Grotesque',sans-serif;color:#0B1B3A}
+.sub em{font-style:normal;color:#E2402F}
+.en{margin-top:10px;font:500 24px 'Bricolage Grotesque',sans-serif;color:#6B7487}
+.rama{right:30px;bottom:110px;height:400px}
+</style></head><body><div id="stage"><div id="bg"></div><div id="grid"></div>
+<div id="safe"><div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+<div class="kick">KISAH KLUB #16 · PSIS SEMARANG</div>
+<div class="big">Juara, lalu <i>jatuh</i></div>
+<div class="chart">
+ <div class="axis" style="top:108px">KASTA 1</div><div class="axis" style="top:408px">KASTA 2</div>
+ <svg width="870" height="560" style="position:absolute;inset:0;overflow:visible">
+  <line x1="0" x2="870" y1="120" y2="120" stroke="#1446A0" stroke-opacity=".25" stroke-dasharray="6 8" stroke-width="2"/>
+  <line x1="0" x2="870" y1="420" y2="420" stroke="#E2402F" stroke-opacity=".25" stroke-dasharray="6 8" stroke-width="2"/>
+  <path d="M40,120 L289,120 L310,420 L435,120 L601,420 L684,120 L830,420" fill="none" stroke="#0B1B3A" stroke-width="7" stroke-linejoin="round" stroke-dasharray="1400" stroke-dashoffset="760"/>
+  <circle cx="40" cy="120" r="13" fill="#1446A0" stroke="#F4F1EA" stroke-width="5"/><circle cx="289" cy="120" r="13" fill="#1446A0" stroke="#F4F1EA" stroke-width="5"/><circle cx="310" cy="420" r="13" fill="#E2402F" stroke="#F4F1EA" stroke-width="5"/><circle cx="435" cy="120" r="13" fill="#1446A0" stroke="#F4F1EA" stroke-width="5"/><circle cx="601" cy="420" r="13" fill="#E2402F" stroke="#F4F1EA" stroke-width="5"/><circle cx="684" cy="120" r="13" fill="#1446A0" stroke="#F4F1EA" stroke-width="5"/><circle cx="830" cy="420" r="13" fill="#E2402F" stroke="#F4F1EA" stroke-width="5"/>
+ </svg><div class="pt" style="left:-20px;top:28px"><b>1987</b>Juara Perserikatan</div><div class="pt" style="left:229px;top:28px"><b>1999</b>Juara Liga</div><div class="pt" style="left:250px;top:446px"><b>2000</b>Degradasi</div>
+</div>
+<div class="sub">Juara liga, semusim kemudian <em>degradasi</em>.<div class="en">Champions, then relegated a season later.</div></div>
+</div>
+<img class="rama" src="../../../_shared/rama/stiker/rama-point.png"></div></body></html>

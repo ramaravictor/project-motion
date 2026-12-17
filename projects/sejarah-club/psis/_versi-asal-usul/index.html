@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSIS Semarang · Asal-usul</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Libre+Franklin:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* PSIS Semarang · ASAL-USUL · campuran 3 gaya per momen (style-options/brief.md):
+   A Meja arsip (satu meja, kamera meluncur antar-stasiun) · B Foto sepia bercoret · C Arsip gelap.
+   Pergantian gaya = iris. Benang merah: meja arsip yang sama dibuka-tutup sepanjang cerita. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0B0F17}
+.L{position:absolute;inset:0;overflow:hidden}
+.grain{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== A · meja arsip ===== */
+#LA{background:#C9AE7E}
+#desk{position:absolute;left:0;top:0;transform-origin:0 0}
+.deskbg{position:absolute;left:-2600px;top:-1600px;width:6800px;height:9800px;
+  background:radial-gradient(ellipse 700px 520px at 50% 50%,rgba(255,244,215,.42),rgba(255,244,215,0) 70%) 0 0/1400px 1100px,
+  radial-gradient(ellipse 500px 380px at 50% 50%,rgba(110,78,40,.16),rgba(110,78,40,0) 70%) 700px 550px/1400px 1100px,
+  repeating-linear-gradient(87deg,rgba(120,90,50,.06) 0 2px,transparent 2px 9px),#D2B98A}
+.stn{position:absolute;width:1080px;height:1920px}
+.stn>*,.decor{position:absolute}
+.dsvg{left:0;top:0;overflow:visible}
+.dsvg path{fill:none;stroke-dasharray:1;stroke-linecap:round}
+.decor img,.pol img,.map img{display:block;width:100%;height:100%;object-fit:cover}
+.decor{background:#F3EBD8;padding:12px;box-shadow:0 18px 30px rgba(50,30,10,.35)}
+.decor img{filter:grayscale(1) sepia(.4) contrast(1.05)}
+.ring{border-radius:50%;border:14px solid rgba(110,70,30,.18);background:none;box-shadow:none;padding:0}
+.clip{width:34px;height:110px;border:6px solid #8C8C8C;border-radius:18px;background:none;box-shadow:none;padding:0}
+.pencil{width:620px;height:30px;background:linear-gradient(90deg,#2B2118 0 4%,#E8C58A 4% 12%,#D49A2A 12% 94%,#C9A0A0 94%);border-radius:4px;box-shadow:0 10px 16px rgba(50,30,10,.3);padding:0}
+.map{background:#EDE0C2;padding:14px;box-shadow:0 20px 40px rgba(60,40,10,.35)}
+.map img{filter:sepia(.5) contrast(1.05)}
+.pol{background:#F7F1E3;padding:16px 16px 58px;box-shadow:0 24px 40px rgba(50,30,10,.4)}
+.pol img{filter:grayscale(1) sepia(.35) contrast(1.1)}
+.pol i{position:absolute;left:20px;bottom:16px;font:400 24px 'Courier Prime',monospace;color:#4A3B2A;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(246,236,200,.78);box-shadow:0 2px 4px rgba(0,0,0,.12)}
+.stamp{border:7px double #B3261E;color:#B3261E;padding:10px 26px;font:400 70px/1 'Special Elite',monospace;letter-spacing:.04em;background:rgba(247,241,227,.9);white-space:nowrap;text-align:center}
+.stamp small{display:block;font-size:28px;letter-spacing:.28em;margin-top:8px}
+.stamp.blue{border-color:#1446A0;color:#1446A0}
+.stamp.big{font-size:96px}
+.pin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F06A5E,#9E1B12);box-shadow:0 4px 6px rgba(0,0,0,.4)}
+.dtag{font:700 26px 'Courier Prime',monospace;letter-spacing:.1em;color:#2B2118;background:#F7F1E3;padding:8px 16px;box-shadow:0 8px 14px rgba(50,30,10,.25);white-space:nowrap}
+.field{background:#4E6B3A;padding:16px;box-shadow:0 18px 30px rgba(50,30,10,.35);border:8px solid #F3EBD8}
+.field svg{display:block;width:100%;height:132px}
+.flab{position:absolute;left:-8px;bottom:-30px;font:700 26px 'Courier Prime',monospace;color:#2B2118;background:#F7F1E3;padding:6px 14px;white-space:nowrap}
+.cal{background:#F7F1E3;box-shadow:0 26px 44px rgba(50,30,10,.42)}
+.cpage{position:absolute;inset:0;background:#F7F1E3;text-align:center;border-bottom:3px solid #E2D6BC}
+.cband{height:120px;background:#B3261E;color:#F7F1E3;font:400 64px/120px 'Special Elite',monospace;letter-spacing:.2em}
+.cnum{font:400 330px/1 'IM Fell English',serif;color:#2B2118;margin-top:24px}
+.cnum.c2{font-size:190px;margin-top:120px;color:#6B5A44}
+.cyr{font:700 60px 'Courier Prime',monospace;color:#2B2118;letter-spacing:.2em;margin-top:6px}
+.icard{background:#FBF7EC;box-shadow:0 24px 40px rgba(50,30,10,.38);padding:34px 40px;background-image:repeating-linear-gradient(180deg,transparent 0 78px,rgba(20,70,160,.28) 78px 80px);background-position:0 70px}
+.icard:before{content:'';position:absolute;left:96px;top:0;bottom:0;width:3px;background:rgba(179,38,30,.5)}
+.ih{font:400 52px/80px 'Special Elite',monospace;color:#2B2118;padding:0 150px 0 80px}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(70,45,20,0) 45%,rgba(60,38,16,.5) 100%);pointer-events:none}
+
+/* ===== B · foto sepia bercoret ===== */
+#LB{background:#F0E4CC}
+.grp{position:absolute;inset:0}
+.bph{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden}
+.bph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.75) contrast(1.15) brightness(.92)}
+.bph img.color{filter:saturate(.9) contrast(1.05)}
+.bph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,42,26,.55) 0,rgba(58,42,26,0) 28%,rgba(240,228,204,0) 66%,#F0E4CC 100%)}
+.ann{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 2px 6px rgba(30,20,10,.55))}
+.ann path,.ann line,.ann circle{fill:none;stroke:#F4EAD5;stroke-width:5;stroke-linecap:round;stroke-dasharray:1}
+.ann .yr{font:900 270px 'Playfair Display',serif;fill:none;stroke:#F4EAD5;stroke-width:4;stroke-dasharray:2600;letter-spacing:-.02em}
+.btag{position:absolute;font:600 26px 'Libre Franklin',sans-serif;letter-spacing:.14em;color:#3A2A1A;background:#F4EAD5;padding:6px 12px;white-space:nowrap}
+.btag.blue{background:#1446A0;color:#F4EAD5}
+.ink{position:absolute;font:italic 400 42px 'Playfair Display',serif;color:#F4EAD5;text-shadow:0 2px 8px rgba(30,20,10,.7);white-space:nowrap}
+.bcap{position:absolute;font:italic 400 28px 'Playfair Display',serif;color:#5A4630;white-space:nowrap}
+.wedge{position:absolute;left:-8px;top:0;width:6px;height:1180px;background:#F4EAD5;box-shadow:0 0 18px rgba(255,240,200,.8)}
+
+/* ===== C · arsip gelap ===== */
+#LC{background:#0B0F17}
+.spot{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(201,164,92,.22) 0,rgba(11,15,23,0) 45%),radial-gradient(ellipse at 50% 0,#1A2233 0,#0B0F17 60%)}
+.cph{position:absolute;overflow:hidden}
+.cph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.cph:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(11,15,23,0) 20%,#0B0F17 75%)}
+.csvg{position:absolute;left:0;top:0;overflow:visible}
+.csvg line,.csvg path,.csvg circle{fill:none;stroke:#C9A45C;stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+.badge{position:absolute;width:124px;height:124px;border-radius:50%;border:3px solid #C9A45C;background:#121826;color:#EFE6D2;display:flex;align-items:center;justify-content:center;font:600 30px 'Cormorant Garamond',serif;letter-spacing:.04em;box-shadow:0 0 0 8px rgba(201,164,92,.08);white-space:nowrap}
+.core{position:absolute;left:420px;top:860px;width:240px;height:300px;display:flex;align-items:center;justify-content:center}
+.core img{height:270px;filter:drop-shadow(0 0 40px rgba(59,111,216,.7))}
+.burst{position:absolute;left:390px;top:860px;width:300px;height:300px;border-radius:50%;border:4px solid #3B6FD8;opacity:0}
+.ctag{position:absolute;font:600 24px 'Inter Tight',sans-serif;letter-spacing:.12em;color:#0B0F17;background:#C9A45C;padding:6px 12px;white-space:nowrap}
+.book{position:absolute;background:#141B2A;border:2px solid rgba(201,164,92,.6);padding:18px 24px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.book small{display:block;font:600 20px 'Inter Tight',sans-serif;letter-spacing:.22em;color:#C9A45C}
+.book b{display:block;font:italic 600 40px/1.1 'Cormorant Garamond',serif;color:#EFE6D2;margin-top:6px}
+.book span{display:block;font:500 22px 'Inter Tight',sans-serif;color:#A9B3C7;margin-top:6px}
+
+#iris{position:absolute;left:0;top:0;overflow:visible;z-index:3;pointer-events:none}
+
+/* ===== teks scene per gaya ===== */
+#copy .blk{position:absolute;left:0;width:870px}
+#copy .head span{display:inline-block;margin-right:.22em}
+#copy .l{text-align:left}#copy .r{text-align:right}#copy .c{text-align:center}
+.blk.A .kick{display:inline-block;font:700 26px 'Courier Prime',monospace;letter-spacing:.12em;color:#1446A0;background:rgba(243,234,213,.94);padding:6px 14px;margin-bottom:14px}
+.blk.A .head{display:inline-block;font-family:'IM Fell English',serif;font-weight:400;line-height:1.02;color:#2B2118;background:#F3EAD5;padding:14px 28px 22px;box-shadow:0 14px 26px rgba(60,40,10,.3)}
+.blk.A .head .em{font-style:italic;color:#B3261E}
+.blk.A .sub{display:inline-block;font:700 34px/1.3 'Courier Prime',monospace;color:#2B2118;background:rgba(247,241,227,.94);padding:12px 18px}
+.blk.B .kick{font:600 24px 'Libre Franklin',sans-serif;letter-spacing:.14em;color:#1446A0;margin-bottom:12px}
+.blk.B .head{font-family:'Playfair Display',serif;font-weight:700;line-height:1.02;color:#3A2A1A}
+.blk.B .head .em{font-style:italic;color:#1446A0}
+.blk.B .sub{font:500 34px/1.3 'Libre Franklin',sans-serif;color:#5A4630;margin-top:18px}
+.blk.C .kick{font:600 24px 'Inter Tight',sans-serif;letter-spacing:.22em;color:#C9A45C;margin-bottom:12px}
+.blk.C .head{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.0;color:#EFE6D2}
+.blk.C .head .em{font-style:italic;color:#C9A45C}
+.blk.C .sub{font:500 32px/1.3 'Inter Tight',sans-serif;color:#A9B3C7}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:5}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#2B2118;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(247,241,227,.78);border:1.5px solid rgba(43,33,24,.25)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama-body img{position:absolute;bottom:0;left:50%;height:100%;width:auto;display:block;opacity:0;transform:translateX(-50%);transform-origin:50% 100%}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ================= A · MEJA ARSIP ================= -->
+  <div id="LA" class="L">
+    <div id="desk">
+      <div class="deskbg"></div>
+      <!-- dekor di sela stasiun (tanpa teks), terlewati saat kamera meluncur -->
+      <div class="decor" style="left:1110px;top:820px;width:270px;height:360px;transform:rotate(-8deg)"><img src="assets/arsip/tawang.jpg" alt=""></div>
+      <div class="decor" style="left:280px;top:2040px;width:470px;height:330px;transform:rotate(6deg)"><img src="assets/arsip/bodjong.jpg" alt=""></div>
+      <div class="decor ring" style="left:1700px;top:2160px;width:240px;height:240px"></div>
+      <div class="decor pencil" style="left:1000px;top:3500px;transform:rotate(78deg)"></div>
+      <div class="decor" style="left:-1050px;top:2350px;width:420px;height:300px;transform:rotate(-5deg)"><img src="assets/arsip/kali-baroe.jpg" alt=""></div>
+      <div class="decor clip" style="left:-700px;top:4950px;transform:rotate(20deg)"></div>
+      <div class="decor ring" style="left:-200px;top:4880px;width:260px;height:260px"></div>
+      <div class="decor" style="left:2000px;top:4300px;width:380px;height:280px;transform:rotate(7deg)"><img src="assets/arsip/bodjong-kereta.jpg" alt=""></div>
+
+      <!-- s01 · hook -->
+      <div class="stn" data-st="s01">
+        <div class="pol it" data-in="drop" data-d="0.35" data-r="-3" style="left:150px;top:660px;width:780px;height:560px"><img src="assets/arsip/voetbal-java.jpg" alt=""><i>Sepak bola di Jawa, masa kolonial</i>
+          <b class="tape" style="left:-40px;top:-14px;transform:rotate(-30deg)"></b><b class="tape" style="right:-40px;top:-10px;transform:rotate(28deg)"></b></div>
+        <div class="stamp it" data-in="slam" data-d="4.0" data-r="-8" data-sfx="sfx_duk.wav" style="left:210px;top:1030px">TOTS ONS DOEL<small>SEMARANG · 1928</small></div>
+      </div>
+
+      <!-- s02 · peta -->
+      <div class="stn" data-st="s02">
+        <div class="map it" data-in="drop" data-d="0.2" data-r="3" style="left:110px;top:600px;width:860px;height:640px"><img src="assets/arsip/peta-1741.jpg" alt=""></div>
+        <div class="pol it" data-in="drop" data-d="2.8" data-r="-5" data-sfx="sfx_tap.wav" style="left:520px;top:1030px;width:400px;height:320px"><img src="assets/arsip/jalan-semarang.jpg" alt=""><i>Semarang, masa kolonial</i>
+          <b class="tape" style="left:130px;top:-18px;transform:rotate(-4deg)"></b></div>
+        <div class="pin it" data-in="pin" data-d="3.4" data-sfx="sfx_tap.wav" style="left:430px;top:830px"></div>
+        <div class="dtag it" data-in="pop" data-d="3.6" data-r="-2" style="left:130px;top:1180px">PETA SEMARANG · 1741</div>
+      </div>
+
+      <!-- s04 · Tots Ons Doel -->
+      <div class="stn" data-st="s04">
+        <div class="stamp big it" data-in="slam" data-d="0.6" data-r="-9" data-sfx="sfx_duk.wav" style="left:120px;top:1060px;z-index:3">23 MEI 1928<small>TOTS ONS DOEL</small></div>
+        <div class="pol it" data-in="drop" data-d="4.8" data-r="3" data-sfx="sfx_tap.wav" style="left:400px;top:620px;width:530px;height:400px"><img src="assets/arsip/kali-baroe.jpg" alt=""><i>Kali Baroe, Semarang</i>
+          <b class="tape" style="right:-40px;top:-10px;transform:rotate(28deg)"></b></div>
+        <svg class="dsvg" width="1080" height="1920"><path class="it" data-in="draw" data-d="5.8" d="M560 990 C 610 930, 600 880, 655 862" style="stroke:#B3261E;stroke-width:5"/></svg>
+        <div class="pin it" data-in="pin" data-d="5.5" style="left:545px;top:975px"></div>
+        <div class="pin it" data-in="pin" data-d="6.4" data-sfx="sfx_tap.wav" style="left:640px;top:846px"></div>
+      </div>
+
+      <!-- s05 · ganti nama -->
+      <div class="stn" data-st="s05">
+        <div class="stamp it" data-in="slam" data-d="0.2" data-r="-7" style="left:130px;top:630px">TOTS ONS DOEL<small>1928</small></div>
+        <div class="stamp big it" data-in="slam" data-d="1.2" data-r="5" data-sfx="sfx_duk.wav" style="left:330px;top:790px">SSS<small>SPORT STAL SPIEREN</small></div>
+        <div class="stamp blue it" data-in="slam" data-d="3.0" data-r="-3" data-sfx="sfx_duk.wav" style="left:180px;top:1010px;font-size:84px">VIS · 1930<small style="font-size:21px;letter-spacing:.12em">VOETBALBOND INDONESIA SEMARANG</small></div>
+        <svg class="dsvg" width="1080" height="1920" style="z-index:2">
+          <path class="it" data-in="draw" data-d="1.5" data-dur="0.4" d="M110 720 L 690 650" style="stroke:#2B2118;stroke-width:9"/>
+          <path class="it" data-in="draw" data-d="3.3" data-dur="0.4" d="M320 900 L 730 860" style="stroke:#2B2118;stroke-width:9"/>
+        </svg>
+        <div class="field it" data-in="drop" data-d="5.4" data-r="-2" data-sfx="sfx_tap.wav" style="left:110px;top:1170px;width:420px;height:180px">
+          <svg viewBox="0 0 388 132" preserveAspectRatio="none"><g fill="none" stroke="#F3EBD8" stroke-width="3"><rect x="4" y="4" width="380" height="124"/><line x1="194" y1="4" x2="194" y2="128"/><circle cx="194" cy="66" r="24"/><rect x="4" y="34" width="44" height="64"/><rect x="340" y="34" width="44" height="64"/></g></svg>
+          <div class="flab">Lapangan Karimata</div></div>
+      </div>
+
+      <!-- s08 · tanggal resmi -->
+      <div class="stn" data-st="s08">
+        <div class="cal it" data-in="drop" data-d="0.2" data-r="2" style="left:330px;top:600px;width:480px;height:640px">
+          <div class="cpage"><div class="cband">MEI</div><div class="cnum">18</div><div class="cyr">1932</div></div>
+          <div class="cpage it" data-in="tear" data-d="0.9" data-sfx="sfx_scratch.wav"><div class="cband">&nbsp;</div><div class="cnum c2">1931</div></div>
+          <div class="cpage it" data-in="tear" data-d="0.55" data-sfx="sfx_scratch.wav"><div class="cband">&nbsp;</div><div class="cnum c2">1930</div></div>
+        </div>
+        <svg class="dsvg" width="1080" height="1920"><path class="it" data-in="draw" data-d="2.0" data-dur="0.8" d="M420 880 C 410 760, 730 750, 730 880 C 730 1010, 430 1020, 445 875" style="stroke:#B3261E;stroke-width:7"/></svg>
+        <div class="dtag it" data-in="pop" data-d="2.2" data-r="-3" data-sfx="sfx_tap.wav" style="left:110px;top:1290px">HARI JADI PSIS</div>
+      </div>
+
+      <!-- s11 · CTA -->
+      <div class="stn" data-st="s11">
+        <div class="icard it" data-in="drop" data-d="0.3" data-r="-2" style="left:150px;top:640px;width:780px;height:440px"><div class="ih">KLUB KAMPUNG DI KOTAMU?</div></div>
+        <img class="it" data-in="pop" data-d="1.0" data-r="6" data-sfx="sfx_pop.wav" src="assets/logo/psis-logo.svg" alt="" style="left:780px;top:570px;height:160px">
+      </div>
+    </div>
+    <div class="vig"></div><div class="grain" style="opacity:.5;mix-blend-mode:multiply"></div>
+  </div>
+
+  <!-- ================= B · FOTO SEPIA BERCORET ================= -->
+  <div id="LB" class="L">
+    <!-- s03 · 1911, terpisah -->
+    <div class="grp" data-grp="s03">
+      <div class="bph"><img class="it" data-in="push" src="assets/arsip/bodjong-kereta.jpg" alt=""></div>
+      <svg class="ann" width="1080" height="1920">
+        <text class="yr it" data-in="drawtext" data-d="0.3" x="100" y="560">1911</text>
+        <path class="it" data-in="draw" data-d="4.3" d="M140 770 C 130 690, 400 680, 420 770 C 440 860, 160 890, 140 770"/>
+        <path class="it" data-in="draw" data-d="5.9" d="M630 740 C 640 660, 920 660, 930 745 C 940 830, 640 845, 630 740"/>
+        <path class="it" data-in="draw" data-d="3.0" data-dur="0.5" d="M540 600 L 540 1020"/>
+      </svg>
+      <div class="btag it" data-in="pop" data-d="4.5" data-sfx="sfx_pop.wav" style="left:110px;top:630px">UNION · TIONGHOA</div>
+      <div class="btag it" data-in="pop" data-d="6.1" data-sfx="sfx_pop.wav" style="left:640px;top:610px">BOND BELANDA</div>
+      <div class="ink it" data-in="wipe" data-d="6.7" style="left:580px;top:930px">pribumi … ?</div>
+    </div>
+    <!-- s06 · PSSI lahir, VIS jadi PSIS -->
+    <div class="grp" data-grp="s06">
+      <div class="bph"><img class="it" data-in="push" src="assets/arsip/pengurus-pssi-1930.jpg" alt="" style="object-position:50% 30%"></div>
+      <svg class="ann" width="1080" height="1920">
+        <text class="yr it" data-in="drawtext" data-d="0.2" x="935" y="560" text-anchor="end">1930</text>
+        <path class="it" data-in="draw" data-d="1.2" d="M130 830 C 120 650, 960 650, 950 830 C 945 990, 140 1000, 130 830"/>
+        <path class="it" data-in="draw" data-d="5.8" data-dur="0.6" d="M360 1010 C 470 1080, 610 1080, 700 990"/>
+        <path class="it" data-in="draw" data-d="6.3" data-dur="0.2" d="M670 985 L 704 988 L 694 1020"/>
+      </svg>
+      <div class="btag it" data-in="pop" data-d="0.8" data-sfx="sfx_pop.wav" style="left:90px;top:600px">PSSI LAHIR · 19 APRIL 1930</div>
+      <div class="btag it" data-in="pop" data-d="3.2" data-sfx="sfx_pop.wav" style="left:90px;top:660px">YOGYAKARTA</div>
+      <div class="bcap it" data-in="pop" data-d="1.6" style="left:90px;top:1100px">Pengurus pertama PSSI</div>
+      <img class="it" data-in="pop" data-d="6.6" data-sfx="sfx_twinkle.wav" src="assets/logo/psis-logo.svg" alt="" style="position:absolute;left:740px;top:870px;height:180px;filter:drop-shadow(0 10px 14px rgba(30,20,10,.5))">
+      <div class="btag blue it" data-in="pop" data-d="7.0" style="left:720px;top:1070px">VIS → PSIS</div>
+    </div>
+    <!-- s10 · SSS masih ada → Jatidiri -->
+    <div class="grp" data-grp="s10">
+      <div class="bph"><img class="it" data-in="push" src="assets/arsip/feest-voetbalclub.jpg" alt="">
+        <img class="color it" data-in="wipe" data-d="3.9" data-dur="1.1" src="assets/foto/jatidiri-lampu.jpg" alt=""></div>
+      <div class="wedge it" data-in="sweep" data-d="3.9" data-dur="1.1"></div>
+      <div class="btag it" data-in="pop" data-d="2.2" data-sfx="sfx_pop.wav" style="left:90px;top:600px">SSS → SPORT SUPAYA SEHAT</div>
+      <div class="btag blue it" data-in="pop" data-d="5.4" data-sfx="sfx_success.wav" style="left:90px;top:670px">JUARA 1987 · 1999</div>
+      <div class="bcap it" data-in="pop" data-d="0.4" data-out="3.9" style="left:90px;top:1100px">Klub bola di Jawa, masa kolonial</div>
+      <div class="bcap it" data-in="pop" data-d="5.0" style="left:90px;top:1100px">Stadion Jatidiri, Semarang · kini</div>
+    </div>
+    <div class="grain" style="opacity:.4;mix-blend-mode:multiply"></div>
+  </div>
+
+  <!-- ================= C · ARSIP GELAP ================= -->
+  <div id="LC" class="L">
+    <div class="spot"></div>
+    <!-- s07 · sembilan klub menyatu -->
+    <div class="grp" data-grp="s07">
+      <div class="cph" style="left:-60px;top:560px;width:1200px;height:900px;opacity:.22"><img class="it" data-in="push" src="assets/arsip/voetbal-java.jpg" alt=""></div>
+      <svg class="csvg" id="c7svg" width="1080" height="1920"><circle class="it" data-in="draw" data-d="2.0" data-dur="0.8" cx="540" cy="1010" r="182" style="stroke:#3B6FD8;stroke-opacity:.5"/></svg>
+      <div id="badges"></div>
+      <div class="burst" id="burst7"></div>
+      <div class="core it" data-in="pop" data-d="2.2" data-sfx="sfx_twinkle.wav"><img src="assets/logo/psis-logo.svg" alt=""></div>
+    </div>
+    <!-- s09 · Mahesa Jenar & Warak Ngendog -->
+    <div class="grp" data-grp="s09">
+      <div class="cph" style="left:-40px;top:440px;width:1160px;height:960px;opacity:.16"><img class="it" data-in="push" src="assets/arsip/dugderan.jpg" alt=""></div>
+      <svg class="csvg" width="1080" height="1920"><g transform="translate(0,40)">
+        <path class="it" data-in="draw" data-d="3.6" data-dur="0.9" d="M380 900 C 400 820, 640 810, 690 880 C 700 940, 640 980, 520 985 C 430 990, 370 960, 380 900 Z"/>
+        <path class="it" data-in="draw" data-d="3.9" data-dur="0.5" d="M660 860 C 690 800, 700 740, 720 700 M690 900 C 730 840, 750 780, 760 730"/>
+        <path class="it" data-in="draw" data-d="4.1" data-dur="0.6" d="M705 700 C 720 660, 780 650, 810 680 L 850 690 L 815 715 C 800 735, 770 740, 760 730 M735 665 L 722 625 M760 660 L 768 618 M700 770 L 718 764 L 712 782 L 730 776"/>
+        <circle class="it" data-in="draw" data-d="4.5" data-dur="0.2" cx="778" cy="690" r="6"/>
+        <path class="it" data-in="draw" data-d="4.3" data-dur="0.6" d="M640 970 L 650 1080 L 638 1110 M600 980 L 600 1090 L 588 1115 M440 975 L 430 1085 L 418 1110 M400 960 L 385 1075 L 372 1105"/>
+        <path class="it" data-in="draw" data-d="4.5" data-dur="0.5" d="M380 910 C 320 880, 300 820, 330 780 C 350 800, 345 840, 380 860"/>
+        <path class="it" data-in="draw" data-d="4.8" data-dur="0.4" d="M520 1042 C 548 1042, 560 1080, 558 1100 C 556 1126, 540 1140, 520 1140 C 500 1140, 484 1126, 482 1100 C 480 1080, 492 1042, 520 1042 Z" style="stroke:#EFE6D2"/>
+        <path class="it" data-in="draw" data-d="5.2" data-dur="0.3" d="M700 1130 L 650 1095"/>
+        <path class="it" data-in="draw" data-d="5.6" data-dur="0.3" d="M330 860 L 395 885"/>
+        <path class="it" data-in="draw" data-d="6.1" data-dur="0.3" d="M760 610 L 780 655"/>
+      </g></svg>
+      <div class="ctag it" data-in="pop" data-d="3.9" style="left:100px;top:660px">WARAK NGENDOG</div>
+      <div class="ctag it" data-in="pop" data-d="5.2" data-sfx="sfx_pop.wav" style="left:640px;top:1180px">KAMBING · JAWA</div>
+      <div class="ctag it" data-in="pop" data-d="5.6" data-sfx="sfx_pop.wav" style="left:100px;top:870px">BURAQ · ARAB</div>
+      <div class="ctag it" data-in="pop" data-d="6.1" data-sfx="sfx_pop.wav" style="left:620px;top:600px">NAGA · TIONGHOA</div>
+      <div class="book it" data-in="pop" data-d="2.2" data-r="-2" data-sfx="sfx_tap.wav" style="left:90px;top:1250px;width:470px"><small>NOVEL · ASAL JULUKAN</small><b>Nagasasra dan Sabuk Inten</b><span>S.H. Mintardja</span></div>
+    </div>
+    <div class="grain" style="opacity:.25;mix-blend-mode:screen"></div>
+  </div>
+
+  <svg id="iris" width="1080" height="1920"><circle id="irisRing" cx="540" cy="960" r="0" fill="none" stroke-width="10" opacity="0"/></svg>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy"></div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+  /* ===================== EDIT DI SINI ===================== */
+  // Tahap 3: t0/t1 = titik tengah jeda VO asli (envelope.mjs, 16 Des 2026).
+  const DURATION = 75.74;
+  // st = gaya momen: A meja arsip · B foto sepia bercoret · C arsip gelap. iris = titik pusat iris saat gaya berganti.
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 5.66,  st: 'A', kick: 'KISAH KLUB #16 · PSIS SEMARANG', head: 'Belum bernama *PSIS*', sub: '',
+      rama: { pos: 'kanan', size: 400, pose: 'think' } },
+    { id: 's02', t0: 5.66, t1: 10.74, st: 'A', kick: 'KISAH KLUB #16', head: 'Dari mana PSIS *lahir?*', sub: '',
+      rama: { pos: 'kiri', size: 380, pose: 'present' } },
+    { id: 's03', t0: 10.74, t1: 18.58, st: 'B', iris: [540, 700], head: 'Ramai, tapi *terpisah*', sub: 'Tiap bangsa punya bond sendiri',
+      rama: { pos: 'kanan', size: 380, pose: 'shrug' } },
+    { id: 's04', t0: 18.58, t1: 27.56, st: 'A', iris: [330, 1060], kick: 'TOTS ONS DOEL', head: 'Pribumi punya *klub sendiri*', sub: 'Tanggul Kalibuntang,<br>kini Jl. Dr. Cipto',
+      rama: { pos: 'kiri', size: 400, pose: 'point' } },
+    { id: 's05', t0: 27.56, t1: 34.99, st: 'A', head: 'Ganti nama, *dua kali*', sub: '',
+      rama: { pos: 'kanan', size: 380, pose: 'present-2' } },
+    { id: 's06', t0: 34.99, t1: 43.64, st: 'B', iris: [540, 760], head: 'Semarang *menyusul*', sub: 'VIS berganti nama jadi PSIS',
+      rama: { pos: 'kiri', size: 380, pose: 'phone' } },
+    { id: 's07', t0: 43.64, t1: 49.25, st: 'C', iris: [540, 1010], kick: '1930 · SEMARANG', head: 'Sembilan klub, *satu nama*', sub: 'Dari Romeo, Naga, sampai SSS',
+      rama: { pos: 'kanan', size: 380, pose: 'cheer' } },
+    { id: 's08', t0: 49.25, t1: 54.34, st: 'A', iris: [570, 900], head: 'Lahir *resmi*', sub: '',
+      rama: { pos: 'kiri', size: 400, pose: 'point' } },
+    { id: 's09', t0: 54.34, t1: 61.87, st: 'C', iris: [540, 920], kick: 'JULUKAN & MASKOT', head: 'Laskar *Mahesa Jenar*', sub: '',
+      rama: { pos: 'kanan', size: 380, pose: 'heart' } },
+    { id: 's10', t0: 61.87, t1: 69.87, st: 'B', iris: [540, 700], head: 'Akarnya *masih hidup*', sub: 'SSS kini Sport Supaya Sehat',
+      rama: { pos: 'kiri', size: 400, pose: 'arms-crossed' } },
+    { id: 's11', t0: 69.87, t1: 75.74, st: 'A', iris: [540, 860], head: 'Baru tahu asalnya *dari kampung?*', sub: 'Tulis klub kampung di kotamu di kolom komentar',
+      rama: { pos: 'tengah', size: 440, pose: 'point-down' } },
+  ];
+  // tata letak teks per scene (top/left/width di dalam #safe). subTop = sub dipisah ke posisi sendiri, subD = jeda muncul sub
+  const LAYOUT = [
+    { top: 150, size: 104, align: 'l', dir: [0, 70] },
+    { top: 150, size: 100, align: 'l', dir: [-80, 0] },
+    { top: 1005, size: 88, align: 'l', width: 600, dir: [0, 60] },
+    { top: 150, size: 96, align: 'l', dir: [80, 0], subTop: 1010, subD: 5.2 },
+    { top: 150, size: 110, align: 'r', dir: [0, -60] },
+    { top: 995, size: 86, align: 'r', left: 310, width: 560, dir: [90, 0], subD: 4.6 },
+    { top: 150, size: 100, align: 'l', dir: [0, 70], subTop: 1190, subW: 520, subD: 3.0 },
+    { top: 150, size: 124, align: 'r', dir: [-90, 0] },
+    { top: 150, size: 104, align: 'c', dir: [0, 70] },
+    { top: 975, size: 86, align: 'r', left: 310, width: 560, dir: [0, 60], subD: 2.2 },
+    { top: 150, size: 92, align: 'c', dir: [0, -60], subTop: 1010, subD: 1.6 },
+  ];
+  // stasiun meja (pojok kiri-atas viewport stasiun di koordinat meja)
+  const ST_POS = { s01: [0, 0], s02: [1400, 250], s04: [1400, 2450], s05: [0, 2700], s08: [-1400, 2950], s11: [-1400, 5150] };
+  // sembilan klub anggota PSIS (id.wikipedia PSIS Semarang); hl = disebut VO, d = detik sorot
+  const CLUBS = [{ n: 'Romeo', hl: 3.3 }, { n: 'PSKM' }, { n: 'REA' }, { n: 'MAS' }, { n: 'PKVI' }, { n: 'Naga', hl: 3.8 }, { n: 'RIM' }, { n: 'RDS' }, { n: 'SSS', hl: 4.6 }];
+  /* =================== akhir bagian EDIT =================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.051,0.106,0.103,0.344,0.263,0.301,0.699,0.634,0.494,0.435,0.381,0.508,0.342,0.371,0.574,0.537,0.435,0.543,0.525,0.467,0.173,0.023,0.067,0.44,0.515,0.386,0.161,0.17,0.128,0.237,0.207,0.108,0.147,0.294,0.457,0.378,0.196,0.147,0.16,0.147,0.121,0.096,0.076,0.063,0.038,0.016,0.004,0.001,0.001,0.003,0.108,0.379,0.407,0.513,0.435,0.054,0.05,0.414,0.54,0.293,0.202,0.101,0.335,0.352,0.342,0.139,0.121,0.31,0.336,0.381,0.552,0.522,0.318,0.471,0.364,0.271,0.267,0.307,0.47,0.491,0.468,0.547,0.498,0.293,0.493,0.465,0.505,0.431,0.512,0.486,0.13,0.028,0.397,0.418,0.069,0.045,0.274,0.358,0.291,0.237,0.27,0.264,0.271,0.296,0.284,0.221,0.143,0.264,0.365,0.315,0.45,0.445,0.335,0.292,0.226,0.165,0.153,0.093,0.047,0.037,0.017,0,0,0,0,0,0,0.123,0.559,0.506,0.139,0.031,0.107,0.2,0.047,0.01,0.107,0.403,0.514,0.494,0.3,0.227,0.194,0.111,0.182,0.319,0.348,0.298,0.188,0.113,0.088,0.041,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.037,0.222,0.375,0.184,0.185,0.361,0.431,0.217,0.016,0.017,0.395,0.59,0.472,0.093,0.069,0.3,0.514,0.434,0.457,0.453,0.273,0.197,0.186,0.306,0.368,0.391,0.348,0.3,0.236,0.271,0.244,0.144,0.063,0.083,0.111,0.115,0.102,0.064,0.025,0.007,0.003,0,0,0,0.002,0.13,0.184,0.379,0.452,0.367,0.523,0.423,0.558,0.669,0.658,0.534,0.613,0.596,0.241,0.03,0.107,0.459,0.286,0.34,0.374,0.21,0.131,0.16,0.186,0.241,0.28,0.171,0.181,0.175,0.32,0.498,0.381,0.13,0.136,0.339,0.48,0.417,0.257,0.231,0.156,0.02,0.002,0,0.001,0.328,0.471,0.057,0.351,0.722,0.422,0.264,0.449,0.325,0.042,0.238,0.525,0.319,0.327,0.458,0.303,0.166,0.176,0.132,0.321,0.099,0.085,0.128,0.178,0.299,0.303,0.344,0.297,0.252,0.153,0.146,0.07,0.055,0.065,0.051,0.013,0.005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0.007,0.408,0.533,0.247,0.211,0.118,0.269,0.555,0.483,0.458,0.19,0.11,0.289,0.509,0.525,0.499,0.487,0.448,0.414,0.472,0.294,0.159,0.16,0.126,0.27,0.16,0.123,0.197,0.292,0.319,0.579,0.529,0.348,0.169,0.136,0.11,0.101,0.044,0.104,0.172,0.273,0.388,0.41,0.482,0.469,0.459,0.49,0.514,0.256,0.388,0.359,0.178,0.154,0.176,0.262,0.307,0.349,0.268,0.348,0.295,0.237,0.239,0.192,0.302,0.351,0.325,0.274,0.309,0.292,0.364,0.405,0.415,0.366,0.267,0.181,0.04,0.004,0,0,0,0,0,0,0,0,0.255,0.586,0.415,0.067,0.027,0.099,0.496,0.336,0.023,0.18,0.45,0.368,0.115,0.014,0.189,0.524,0.287,0.184,0.175,0.14,0.217,0.138,0.082,0.086,0.061,0.034,0.017,0.008,0,0,0,0,0,0.05,0.388,0.526,0.503,0.494,0.5,0.39,0.235,0.246,0.329,0.48,0.515,0.618,0.386,0.08,0.019,0.112,0.53,0.629,0.555,0.604,0.495,0.395,0.365,0.352,0.376,0.533,0.737,0.756,0.603,0.364,0.397,0.572,0.58,0.373,0.244,0.13,0.076,0.063,0.019,0.015,0.008,0,0.002,0.062,0.149,0.356,0.344,0.359,0.53,0.519,0.423,0.5,0.524,0.368,0.579,0.51,0.228,0.028,0.036,0.259,0.496,0.452,0.409,0.321,0.301,0.209,0.094,0.102,0.156,0.387,0.452,0.45,0.371,0.291,0.138,0.145,0.135,0.289,0.393,0.29,0.484,0.556,0.558,0.468,0.254,0.278,0.146,0.071,0.016,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.023,0.091,0.177,0.365,0.586,0.715,0.648,0.478,0.075,0.251,0.728,0.616,0.679,0.645,0.225,0.014,0.401,0.446,0.216,0.231,0.645,0.485,0.428,0.384,0.423,0.469,0.511,0.492,0.528,0.464,0.231,0.154,0.105,0.417,0.404,0.527,0.546,0.59,0.418,0.494,0.368,0.358,0.531,0.511,0.229,0.13,0.083,0.171,0.41,0.483,0.335,0.107,0.115,0.313,0.179,0.256,0.42,0.52,0.463,0.144,0.026,0.053,0.517,0.634,0.515,0.351,0.336,0.251,0.023,0.002,0.002,0,0,0,0,0,0,0,0,0.012,0.167,0.317,0.521,0.559,0.377,0.446,0.202,0.197,0.484,0.564,0.464,0.11,0.16,0.387,0.615,0.514,0.232,0.444,0.628,0.47,0.499,0.615,0.646,0.466,0.422,0.509,0.505,0.478,0.194,0.445,0.404,0.264,0.431,0.175,0.029,0.204,0.441,0.321,0.276,0.098,0.086,0.362,0.265,0.031,0.135,0.128,0.195,0.271,0.247,0.168,0.167,0.128,0.136,0.213,0.394,0.649,0.639,0.562,0.362,0.192,0.107,0.047,0.011,0,0,0,0,0,0,0.002,0.103,0.276,0.585,0.362,0.031,0.014,0.354,0.768,0.57,0.353,0.367,0.4,0.366,0.275,0.622,0.613,0.516,0.277,0.058,0.398,0.66,0.541,0.402,0.458,0.368,0.204,0.321,0.638,0.592,0.407,0.347,0.215,0.036,0.429,0.543,0.297,0.139,0.074,0.054,0.052,0.021,0.005,0,0,0,0,0,0,0,0.001,0.054,0.262,0.663,0.618,0.415,0.489,0.552,0.296,0.173,0.183,0.513,0.506,0.441,0.344,0.455,0.495,0.354,0.379,0.302,0.195,0.407,0.299,0.039,0.027,0.006,0.084,0.373,0.338,0.163,0.077,0.012,0.158,0.356,0.391,0.067,0.011,0.004,0.005,0.245,0.264,0.147,0.062,0.031,0.024,0.012,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.011,0.141,0.196,0.243,0.254,0.28,0.333,0.451,0.401,0.468,0.457,0.506,0.322,0.195,0.32,0.359,0.411,0.187,0.216,0.464,0.487,0.426,0.35,0.244,0.032,0.246,0.58,0.341,0.186,0.154,0.368,0.381,0.248,0.117,0.309,0.237,0.033,0.039,0.112,0.202,0.131,0.135,0.144,0.06,0.077,0.193,0.182,0.079,0.136,0.105,0.06,0.115,0.312,0.481,0.353,0.218,0.135,0.133,0.098,0.068,0.011,0,0,0,0,0.004,0.06,0.434,0.686,0.624,0.565,0.673,0.407,0.035,0.078,0.661,0.508,0.411,0.459,0.395,0.352,0.152,0.165,0.294,0.407,0.518,0.567,0.574,0.517,0.531,0.338,0.621,0.47,0.227,0.11,0.035,0.461,0.303,0.271,0.565,0.482,0.322,0.054,0.025,0.19,0.541,0.466,0.347,0.435,0.492,0.521,0.264,0.181,0.592,0.489,0.378,0.238,0.55,0.499,0.119,0.07,0.062,0.252,0.37,0.27,0.125,0.084,0.184,0.398,0.362,0.313,0.224,0.1,0.064,0.087,0.196,0.319,0.345,0.206,0.161,0.172,0.125,0.051,0.001,0,0,0.015,0.116,0.191,0.415,0.312,0.287,0.326,0.387,0.525,0.512,0.354,0.045,0.017,0.344,0.469,0.427,0.211,0.316,0.582,0.442,0.444,0.504,0.358,0.042,0.035,0.335,0.319,0.229,0.279,0.303,0.266,0.24,0.063,0.083,0.303,0.223,0.251,0.289,0.254,0.302,0.376,0.406,0.343,0.033,0.015,0.064,0.213,0.125,0.06,0.035,0.017,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.034,0.119,0.082,0.354,0.492,0.414,0.48,0.496,0.509,0.424,0.447,0.309,0.401,0.367,0.151,0.118,0.071,0.131,0.442,0.481,0.076,0.052,0.275,0.434,0.445,0.317,0.142,0.102,0.522,0.577,0.43,0.395,0.411,0.271,0.073,0.036,0.407,0.31,0.178,0.378,0.387,0.291,0.028,0.108,0.273,0.286,0.283,0.438,0.489,0.467,0.239,0.03,0.004,0,0,0,0,0,0,0.001,0.272,0.697,0.643,0.338,0.223,0.327,0.454,0.264,0.162,0.104,0.087,0.233,0.405,0.21,0.173,0.075,0.124,0.319,0.387,0.393,0.509,0.436,0.222,0.134,0.18,0.308,0.327,0.158,0.137,0.145,0.285,0.324,0.319,0.367,0.341,0.117,0.016,0.043,0.282,0.313,0.099,0.031,0.192,0.351,0.288,0.22,0.044,0.009,0.042,0.186,0.114,0.061,0.046,0.025,0.002,0,0,0,0,0.03,0.103,0.129,0.175,0.473,0.576,0.741,0.614,0.595,0.629,0.383,0.364,0.428,0.519,0.522,0.584,0.653,0.524,0.165,0.157,0.117,0.458,0.528,0.475,0.483,0.294,0.176,0.027,0.002,0,0,0,0,0,0,0.001,0.014,0.038,0.176,0.57,0.474,0.26,0.185,0.321,0.543,0.308,0.428,0.345,0.234,0.137,0.106,0.245,0.517,0.442,0.244,0.25,0.554,0.54,0.411,0.377,0.137,0.142,0.438,0.439,0.389,0.422,0.491,0.47,0.413,0.354,0.406,0.434,0.476,0.454,0.355,0.289,0.283,0.423,0.376,0.375,0.222,0.367,0.414,0.176,0.235,0.288,0.05,0.005,0.154,0.383,0.329,0.16,0.118,0.143,0.105,0.054,0.133,0.26,0.203,0.082,0.087,0.106,0.068,0.087,0.114,0.112,0.108,0.104,0.096,0.092,0.087,0.077,0.06,0.026,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.024,0.108,0.139,0.25,0.467,0.475,0.375,0.781,0.742,0.663,0.616,0.621,0.51,0.524,0.234,0.028,0.331,0.522,0.285,0.019,0.045,0.006,0.196,0.519,0.577,0.467,0.338,0.19,0.05,0.331,0.385,0.374,0.369,0.278,0.503,0.261,0.238,0.147,0.229,0.433,0.464,0.169,0.021,0.131,0.499,0.458,0.21,0.567,0.349,0.179,0.399,0.404,0.397,0.409,0.317,0.227,0.247,0.276,0.381,0.356,0.261,0.28,0.313,0.228,0.207,0.248,0.149,0.023,0.004,0.171,0.331,0.402,0.353,0.311,0.192,0.034,0.004,0.019,0.158,0.415,0.379,0.221,0.319,0.295,0.286,0.318,0.4,0.391,0.342,0.423,0.501,0.493,0.591,0.634,0.554,0.516,0.494,0.542,0.578,0.59,0.519,0.458,0.325,0.221,0.184,0.336,0.511,0.62,0.416,0.267,0.145,0.152,0.103,0.38,0.359,0.278,0.08,0.223,0.308,0.251,0.116,0.149,0.201,0.094,0.146,0.072,0.117,0.146,0.134,0.11,0.059,0.137,0.174,0.068,0.07,0.131,0.123,0.121,0.082,0.042,0.009,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.006,0.009,0.014,0.456,0.546,0.405,0.321,0.358,0.234,0.428,0.575,0.482,0.375,0.355,0.362,0.514,0.45,0.205,0.177,0.228,0.263,0.256,0.249,0.313,0.153,0.143,0.114,0.024,0.339,0.396,0.379,0.324,0.285,0.253,0.175,0.134,0.088,0.041,0.031,0.024,0.015,0.008,0.003,0,0,0,0,0,0,0,0,0,0,0.091,0.181,0.113,0.284,0.34,0.475,0.496,0.252,0.027,0.309,0.628,0.367,0.438,0.355,0.246,0.43,0.524,0.722,0.53,0.311,0.167,0.157,0.068,0.04,0.295,0.34,0.419,0.508,0.534,0.452,0.453,0.374,0.173,0.142,0.074,0.456,0.526,0.402,0.418,0.488,0.374,0.33,0.282,0.291,0.412,0.595,0.395,0.176,0.146,0.065,0.005,0.002,0.219,0.353,0.214,0.238,0.556,0.52,0.26,0.051,0.249,0.381,0.351,0.353,0.216,0.137,0.243,0.22,0.232,0.116,0.097,0.058,0.044,0.029,0.018,0.006,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.003,0.126,0.481,0.711,0.758,0.693,0.486,0.078,0.248,0.634,0.521,0.463,0.547,0.433,0.501,0.473,0.587,0.526,0.249,0.17,0.107,0.025,0.249,0.466,0.262,0.34,0.415,0.422,0.299,0.169,0.178,0.198,0.174,0.141,0.152,0.27,0.324,0.178,0.1,0.24,0.414,0.353,0.375,0.381,0.33,0.162,0.134,0.062,0.078,0.037,0.031,0.019,0.009,0,0.001,0.095,0.28,0.628,0.659,0.575,0.782,0.49,0.364,0.501,0.605,0.365,0.117,0.099,0.354,0.427,0.412,0.416,0.487,0.544,0.446,0.235,0.303,0.402,0.258,0.152,0.107,0.261,0.251,0.117,0.141,0.126,0.148,0.131,0.193,0.104,0.068,0.051,0.04,0.014,0,0,0,0,0,0.009,0.332,0.624,0.294,0.192,0.213,0.028,0.078,0.47,0.614,0.085,0.025,0.092,0.418,0.463,0.432,0.401,0.427,0.637,0.7,0.369,0.592,0.414,0.066,0.025,0.103,0.439,0.568,0.556,0.594,0.675,0.576,0.36,0.681,0.459,0.135,0.018,0.009,0.004,0.001,0,0,0,0.004,0.087,0.132,0.395,0.696,0.782,0.678,0.511,0.643,0.745,0.315,0.327,0.488,0.518,0.487,0.427,0.642,0.615,0.104,0.024,0.011,0.005,0.022,0.163,0.36,0.557,0.43,0.475,0.376,0.092,0.182,0.524,0.567,0.525,0.443,0.381,0.302,0.268,0.396,0.537,0.587,0.494,0.38,0.514,0.48,0.436,0.387,0.361,0.294,0.067,0.013,0.009,0.166,0.149,0.088,0.06,0.043,0.014,0.005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.005,0.148,0.374,0.375,0.237,0.216,0.12,0.08,0.178,0.295,0.223,0.173,0.138,0.067,0.151,0.306,0.288,0.165,0.074,0.227,0.513,0.426,0.286,0.134,0.122,0.33,0.233,0.126,0.28,0.443,0.437,0.253,0.207,0.276,0.306,0.214,0.109,0.045,0.028,0.017,0.004,0,0.027,0.297,0.376,0.536,0.64,0.463,0.217,0.461,0.317,0.326,0.434,0.675,0.526,0.485,0.526,0.497,0.204,0.249,0.183,0.08,0.007,0.002,0.062,0.447,0.589,0.184,0.098,0.051,0.141,0.261,0.408,0.083,0.039,0.368,0.461,0.397,0.36,0.319,0.13,0.164,0.195,0.154,0.429,0.345,0.13,0.111,0.217,0.347,0.21,0.021,0.008,0.002,0,0,0,0,0,0,0,0,0,0,0.023,0.181,0.539,0.654,0.618,0.568,0.716,0.371,0.134,0.278,0.504,0.271,0.033,0.159,0.496,0.31,0.231,0.028,0.079,0.487,0.534,0.449,0.312,0.195,0.046,0.299,0.518,0.353,0.253,0.381,0.516,0.263,0.037,0.11,0.447,0.487,0.456,0.542,0.564,0.367,0.306,0.313,0.401,0.471,0.271,0.159,0.199,0.284,0.235,0.224,0.132,0.203,0.398,0.403,0.442,0.381,0.546,0.607,0.303,0.185,0.391,0.446,0.532,0.366,0.047,0.155,0.489,0.31,0.266,0.091,0.07,0.311,0.328,0.276,0.131,0.095,0.237,0.547,0.675,0.264,0.403,0.41,0.312,0.231,0.151,0.12,0.194,0.313,0.269,0.286,0.28,0.291,0.238,0.212,0.14,0.107,0.08,0.192,0.227,0.23,0.22,0.214,0.155,0.128,0.092,0.07,0.061,0.025,0.006,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.012,0.02,0.015,0.007,0.001,0.033,0.414,0.67,0.59,0.536,0.618,0.578,0.523,0.369,0.492,0.617,0.564,0.39,0.533,0.403,0.076,0.016,0.404,0.531,0.44,0.523,0.538,0.398,0.084,0.013,0.251,0.498,0.26,0.28,0.323,0.144,0.143,0.113,0.172,0.196,0.244,0.152,0.199,0.084,0.271,0.381,0.344,0.141,0.12,0.26,0.271,0.125,0.157,0.374,0.292,0.2,0.196,0.013,0.096,0.311,0.299,0.058,0.008,0.036,0.08,0.397,0.407,0.336,0.243,0.198,0.06,0.007,0.319,0.535,0.511,0.425,0.473,0.394,0.106,0.013,0,0,0,0,0,0,0,0,0.131,0.539,0.622,0.664,0.721,0.495,0.229,0.207,0.018,0.061,0.46,0.464,0.177,0.037,0.025,0.093,0.523,0.561,0.41,0.342,0.227,0.056,0.058,0.39,0.426,0.367,0.407,0.349,0.321,0.526,0.099,0.04,0.294,0.449,0.233,0.02,0.293,0.531,0.54,0.379,0.419,0.431,0.41,0.293,0.495,0.169,0.058,0.324,0.441,0.368,0.439,0.302,0.245,0.117,0.192,0.341,0.347,0.436,0.462,0.438,0.47,0.358,0.078,0.075,0.507,0.42,0.281,0.141,0.06,0.032,0.027,0.014,0.005,0,0,0,0]/*ENV*/;
+  const FPS = 30;
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const SC = id => SCENES.find(s => s.id === id);
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+
+  // ---------- stasiun meja ----------
+  $$('.stn').forEach(el => { const p = ST_POS[el.dataset.st]; el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px'; });
+
+  // ---------- badge sembilan klub (C · s07) ----------
+  const S7 = SC('s07'), C7 = [540, 1010], badgeEls = [], lineEls = [];
+  CLUBS.forEach((c, j) => {
+    const a = -Math.PI / 2 + j * (2 * Math.PI / 9), x = C7[0] + 330 * Math.cos(a), y = C7[1] + 330 * 0.82 * Math.sin(a);
+    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    Object.entries({ x1: x.toFixed(1), y1: y.toFixed(1), x2: C7[0], y2: C7[1], pathLength: 1 }).forEach(([k, v]) => ln.setAttribute(k, v));
+    ln.style.strokeOpacity = '.5'; ln.style.strokeWidth = '2'; $('#c7svg').prepend(ln); lineEls.push(ln);
+    const b = document.createElement('div'); b.className = 'badge'; b.textContent = c.n;
+    b.style.left = (x - 62).toFixed(1) + 'px'; b.style.top = (y - 62).toFixed(1) + 'px'; $('#badges').appendChild(b);
+    badgeEls.push({ b, dx: x - C7[0], dy: y - C7[1], c });
+  });
+  badgeEls.forEach(({ b, dx, dy, c }, j) => {
+    const from = { x: dx * 1.4, y: dy * 1.4, scale: 0.5, opacity: 0 };
+    gsap.set(b, from);
+    tl.fromTo(b, from, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.6)', immediateRender: false }, S7.t0 + 0.3 + j * 0.1);
+    if (c.hl) tl.fromTo(b, { backgroundColor: '#121826', color: '#EFE6D2' }, { backgroundColor: '#C9A45C', color: '#0B0F17', duration: 0.3, immediateRender: false }, S7.t0 + c.hl);
+    tl.to(b, { x: -dx * 0.2, y: -dy * 0.2, scale: 0.88, duration: 0.7, ease: 'power3.inOut' }, S7.t0 + 5.0);
+  });
+  lineEls.forEach((ln, j) => { gsap.set(ln, { strokeDashoffset: 1 });
+    tl.fromTo(ln, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, S7.t0 + 1.4 + j * 0.06); });
+  tl.to(lineEls, { opacity: 0, duration: 0.5 }, S7.t0 + 5.0);
+
+  // ---------- item bergerak: data-in di meja / grup foto / grup gelap ----------
+  const ITEM_SFX = [];
+  $$('[data-in]').forEach(el => {
+    const host = el.closest('[data-st],[data-grp]'), sc = SC(el.dataset.s || host.dataset.st || host.dataset.grp);
+    const kind = el.dataset.in, r = +el.dataset.r || 0, dur = +el.dataset.dur || 0;
+    let t = sc.t0 + (+el.dataset.d || 0);
+    const F = (from, to, d, ease) => { gsap.set(el, from); tl.fromTo(el, from, { ...to, duration: d, ease, immediateRender: false }, t); };
+    if (['path', 'line', 'circle'].includes(el.tagName)) el.setAttribute('pathLength', '1');
+    switch (kind) {
+      case 'drop': F({ y: -170, rotation: r * 3 - 10, scale: 0.92, opacity: 0 }, { y: 0, rotation: r, scale: 1, opacity: 1 }, 0.65, 'back.out(1.5)'); break;
+      case 'slam': F({ scale: 2.3, rotation: r - 6, opacity: 0 }, { scale: 1, rotation: r, opacity: 1 }, 0.3, 'power4.in'); break;
+      case 'pop': F({ scale: 0, rotation: r - 10, opacity: 0 }, { scale: 1, rotation: r, opacity: 1 }, 0.45, 'back.out(2)'); break;
+      case 'pin': F({ y: -90, scale: 1.5, opacity: 0 }, { y: 0, scale: 1, opacity: 1 }, 0.35, 'power3.in'); break;
+      case 'draw': F({ strokeDashoffset: 1 }, { strokeDashoffset: 0 }, dur || 0.7, 'power2.inOut'); break;
+      case 'drawtext': F({ strokeDashoffset: 2600 }, { strokeDashoffset: 0 }, 1.6, 'power1.inOut'); break;
+      case 'wipe': F({ clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, dur || 0.6, 'power2.inOut'); break;
+      case 'sweep': F({ x: 0 }, { x: 1092 }, dur || 1, 'power2.inOut'); break;
+      case 'tear': F({ x: 0, y: 0, rotation: 0, opacity: 1 }, { x: 360, y: -460, rotation: 40, opacity: 0 }, 0.45, 'power2.in'); break;
+      case 'push': t = sc.t0 - 0.2; F({ scale: 1.03 }, { scale: 1.12 }, sc.t1 - sc.t0 + 0.2, 'none'); break;
+    }
+    if (el.dataset.out) tl.to(el, { opacity: 0, duration: 0.3 }, sc.t0 + +el.dataset.out);
+    if (el.dataset.sfx) ITEM_SFX.push({ t: +(t + (kind === 'slam' ? 0.28 : kind === 'pin' ? 0.33 : 0.08)).toFixed(2), file: el.dataset.sfx, vol: 0.15 });
+  });
+
+  // ---------- teks scene (gaya ikut momen) ----------
+  const copy = $('#copy');
+  const parseHead = h => { let em = false;
+    return h.split(' ').map(w => { const st = w.startsWith('*'), en = /\*[^\p{L}\p{N}]*$/u.test(w); if (st) em = true;
+      const cls = em ? ' class="em"' : ''; if (en) em = false; return `<span${cls}>${w.replace(/\*/g, '')}</span>`; }).join(''); };
+  SCENES.forEach((s, i) => {
+    const L = LAYOUT[i], last = i === SCENES.length - 1, tIn = s.t0 + (s.st === 'A' ? 0.2 : 0.45);
+    const blk = document.createElement('div'); blk.className = `blk ${s.st} ${L.align}`;
+    Object.assign(blk.style, { top: L.top + 'px', left: (L.left || 0) + 'px', width: (L.width || 870) + 'px' });
+    const subHTML = s.sub ? `<div class="sub">${s.sub}</div>` : '';
+    blk.innerHTML = (s.kick ? `<div class="kick">${s.kick}</div>${s.st === 'A' ? '<br>' : ''}` : '') + `<div class="head" style="font-size:${L.size}px">${parseHead(s.head)}</div>`
+      + (L.subTop ? '' : (s.sub && s.st === 'A' ? '<br>' : '') + subHTML);
+    copy.appendChild(blk);
+    let sblk = null;
+    if (L.subTop && s.sub) { sblk = document.createElement('div'); sblk.className = `blk ${s.st} ${L.align}`;
+      Object.assign(sblk.style, { top: L.subTop + 'px', left: (L.left || 0) + 'px', width: (L.subW || L.width || 870) + 'px' }); sblk.innerHTML = subHTML; copy.appendChild(sblk); }
+    const head = blk.querySelector('.head'), ws = head.querySelectorAll('span'), kick = blk.querySelector('.kick'), sub = (sblk || blk).querySelector('.sub');
+    const parts = [blk, sblk].filter(Boolean);
+    gsap.set(parts, { opacity: 0 });
+    tl.set(parts, { opacity: 1 }, tIn - 0.05);
+    if (kick) tl.fromTo(kick, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, tIn);
+    if (s.st === 'A') tl.fromTo(head, { scale: 0.92, rotation: -5, opacity: 0 }, { scale: 1, rotation: -1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)', immediateRender: false }, tIn + 0.05);
+    tl.fromTo(ws, { x: L.dir[0], y: L.dir[1], opacity: 0, filter: 'blur(12px)' },
+      { x: 0, y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, stagger: 0.07, ease: 'power3.out', immediateRender: false }, tIn + 0.08);
+    if (sub) tl.fromTo(sub, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, s.t0 + (L.subD || 0.8));
+    if (!last) {
+      const ex = s.t1 - 0.38;
+      tl.to(ws, { y: -36, opacity: 0, duration: 0.26, stagger: 0.03, ease: 'power2.in' }, ex);
+      tl.to([sub, kick, s.st === 'A' ? head : null].filter(Boolean), { y: 20, opacity: 0, duration: 0.26, ease: 'power2.in' }, ex);
+      tl.set(parts, { opacity: 0 }, s.t1);
+    }
+  });
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- dunia: kamera meja, iris antar-gaya, grup per momen (fungsi murni dari t) ----------
+  const LAYER = { A: $('#LA'), B: $('#LB'), C: $('#LC') }, desk = $('#desk'), ring = $('#irisRing');
+  const GRPS = $$('.grp'), GRAINS = $$('.grain'), SPOT = $('#LC .spot'), BURST = $('#burst7');
+  const IRIS = 0.8, GLIDE = 1.4, RING_C = { A: '#2B2118', B: '#F4EAD5', C: '#C9A45C' };
+  const AIDX = SCENES.map((s, j) => s.st === 'A' ? j : -1).filter(j => j >= 0);
+  const ctr = j => { const o = ST_POS[SCENES[j].id]; return [o[0] + 540, o[1] + 960]; };
+  const drift = u => 3 * Math.max(0, Math.min(u, 14));
+  function deskCam(t) {
+    const i = sceneIdx(t); let a = i; while (a > 0 && SCENES[a].st !== 'A') a--;
+    const ia = AIDX.indexOf(a), b = ia > 0 ? AIDX[ia - 1] : -1, A0 = SCENES[a].t0, ca = ctr(a);
+    if (b < 0) return { x: ca[0], y: ca[1] + drift(t - A0), z: 1 + 0.12 * (1 - easeOut(clamp01(t / 3))), r: 0 };
+    const k = ease3(clamp01((t - A0) / GLIDE)), cb = ctr(b), yb = cb[1] + drift(A0 - SCENES[b].t0);
+    return { x: lerp(cb[0], ca[0], k), y: lerp(yb, ca[1], k) + drift(t - A0), z: 1 - 0.22 * Math.sin(Math.PI * k), r: (ca[0] >= cb[0] ? 1 : -1) * 2.5 * Math.sin(Math.PI * k) };
+  }
+  function updateWorld(t) {
+    const i = sceneIdx(t), s = SCENES[i], p = i ? SCENES[i - 1] : null;
+    const change = !!p && p.st !== s.st, k = change ? clamp01((t - s.t0) / IRIS) : 1, ke = ease3(k), opening = change && k < 1;
+    const [ix, iy] = s.iris || [540, 960];
+    Object.entries(LAYER).forEach(([key, el]) => {
+      let vis = false, z = 0, clip = 'none';
+      if (key === s.st) { vis = true; z = 2; if (opening) clip = `circle(${(ke * 2300).toFixed(1)}px at ${ix}px ${iy}px)`; }
+      else if (opening && key === p.st) { vis = true; z = 1; }
+      el.style.visibility = vis ? 'visible' : 'hidden'; el.style.zIndex = z; el.style.clipPath = clip;
+    });
+    GRPS.forEach(g => { const on = g.dataset.grp === s.id || (opening && g.dataset.grp === p.id); g.style.visibility = on ? '' : 'hidden'; });
+    ring.setAttribute('cx', ix); ring.setAttribute('cy', iy); ring.setAttribute('r', (ke * 2300).toFixed(1));
+    ring.setAttribute('stroke', RING_C[s.st]); ring.setAttribute('opacity', opening ? ((1 - k) * 0.85).toFixed(3) : 0);
+    const c = deskCam(t);
+    desk.style.transform = `translate(540px,960px) rotate(${c.r.toFixed(3)}deg) scale(${c.z.toFixed(4)}) translate(${(-c.x).toFixed(2)}px,${(-c.y).toFixed(2)}px)`;
+    const gf = Math.floor(t * 12), gp = `${(gf * 137) % 300}px ${(gf * 211) % 300}px`;
+    GRAINS.forEach(g => { g.style.backgroundPosition = gp; });
+    SPOT.style.transform = `translate(${(Math.sin(t * 0.5) * 30).toFixed(1)}px,${(Math.cos(t * 0.4) * 24).toFixed(1)}px) scale(${(1.08 + Math.sin(t * 0.7) * 0.03).toFixed(3)})`;
+    const u = t - (S7.t0 + 5.0);
+    BURST.style.opacity = u > 0 && u < 1 ? (0.9 * (1 - u)).toFixed(3) : 0;
+    BURST.style.transform = `scale(${(0.3 + 2.7 * easeOut(clamp01(u))).toFixed(3)})`;
+  }
+
+  const SFX = [
+    ...SCENES.slice(1).map(s => ({ t: +(s.t0 + 0.05).toFixed(2), file: 'sfx_whoosh.wav', vol: 0.14 })),
+    ...ITEM_SFX,
+    { t: +(S7.t0 + 0.35).toFixed(2), file: 'sfx_pop.wav', vol: 0.14 },
+    { t: +(S7.t0 + 0.85).toFixed(2), file: 'sfx_pop.wav', vol: 0.14 },
+    { t: +(S7.t0 + 5.0).toFixed(2), file: 'sfx_powerup.wav', vol: 0.14 },
+  ].sort((a, b) => a.t - b.t);
+
+  // ---------- Rama stiker ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const STIKER = '../../_shared/rama/stiker/';
+  const POSES = ['present', 'present-2', 'point', 'point-down', 'thumbs', 'shocked', 'think', 'sad', 'angry', 'facepalm',
+    'cheer', 'shrug', 'phone', 'arms-crossed', 'shh', 'wave', 'heart'];
+  const PIMG = Object.fromEntries(POSES.map(p => { const im = new Image(); im.alt = ''; im.src = STIKER + 'rama-' + p + '.png';
+    $('#rama-body').appendChild(im); return [p, im]; }));
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 9)) * (3 + vol * 5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) rotate(${(R.look * 3 + Math.sin(t * 1.3) * 1.2).toFixed(2)}deg)`;
+    const same = R.fromPose === R.pose;
+    POSES.forEach(p => { const im = PIMG[p];
+      const a = p === R.pose ? (same ? 1 : R.k) : (p === R.fromPose ? 1 - R.k : 0);
+      const pop = p === R.pose && !same ? 1 + 0.06 * Math.sin(Math.PI * R.k) : 1;
+      im.style.opacity = a.toFixed(3); im.style.transform = `translateX(-50%) scale(${pop.toFixed(4)})`; });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    updateWorld(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const onCanvas = r => r.x < 1080 && r.y < 1920 && r.x + r.w > 0 && r.y + r.h > 0;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && onCanvas(r) && getComputedStyle(el).visibility !== 'hidden' && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 8).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene` : 'tidak ada section yang di-toggle');
+
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+
+    const ALL = [...stage.querySelectorAll('*')].filter(e => !e.closest('#guides'));
+    const snap = () => ALL.map(e => (e.getAttribute('style') || '') + (e.getAttribute('r') || '')).join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.4, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const miss = POSES.filter(p => !PIMG[p].complete || !PIMG[p].naturalWidth);
+    add(miss.length ? 'fail' : 'pass', 'Stiker Rama termuat (17 pose)', miss.length ? 'tidak termuat: ' + miss.join(', ') : POSES.join(', '));
+    const imgs = [...stage.querySelectorAll('img')].filter(im => !im.closest('#rama-body') && (!im.complete || !im.naturalWidth));
+    add(imgs.length ? 'fail' : 'pass', 'Aset arsip & logo termuat', imgs.map(im => im.getAttribute('src')).join(', ') || 'semua termuat');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

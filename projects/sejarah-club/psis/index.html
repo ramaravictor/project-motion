@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PSIS Semarang · Asal-usul & liga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&family=Courier+Prime:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Libre+Franklin:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* PSIS Semarang · ASAL-USUL · campuran 3 gaya per momen (style-options/brief.md):
+   A Meja arsip (satu meja, kamera meluncur antar-stasiun) · B Foto sepia bercoret · C Arsip gelap.
+   Pergantian gaya = iris. Benang merah: meja arsip yang sama dibuka-tutup sepanjang cerita. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0B0F17}
+.L{position:absolute;inset:0;overflow:hidden}
+.grain{position:absolute;inset:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ===== A · meja arsip ===== */
+#LA{background:none}
+#desk{position:absolute;left:0;top:0;transform-origin:0 0}
+.deskbg{position:absolute;left:-2600px;top:-1600px;width:6800px;height:9800px;
+  background:radial-gradient(ellipse 700px 520px at 50% 50%,rgba(255,244,215,.42),rgba(255,244,215,0) 70%) 0 0/1400px 1100px,
+  radial-gradient(ellipse 500px 380px at 50% 50%,rgba(110,78,40,.16),rgba(110,78,40,0) 70%) 700px 550px/1400px 1100px,
+  repeating-linear-gradient(87deg,rgba(120,90,50,.06) 0 2px,transparent 2px 9px),rgba(210,185,138,.56)}
+.stn{position:absolute;width:1080px;height:1920px}
+.stn>*,.decor{position:absolute}
+.dsvg{left:0;top:0;overflow:visible}
+.dsvg path{fill:none;stroke-dasharray:1;stroke-linecap:round}
+.decor img,.pol img,.map img{display:block;width:100%;height:100%;object-fit:cover}
+.decor{background:#F3EBD8;padding:12px;box-shadow:0 18px 30px rgba(50,30,10,.35)}
+.decor img{filter:grayscale(1) sepia(.4) contrast(1.05)}
+.ring{border-radius:50%;border:14px solid rgba(110,70,30,.18);background:none;box-shadow:none;padding:0}
+.clip{width:34px;height:110px;border:6px solid #8C8C8C;border-radius:18px;background:none;box-shadow:none;padding:0}
+.pencil{width:620px;height:30px;background:linear-gradient(90deg,#2B2118 0 4%,#E8C58A 4% 12%,#D49A2A 12% 94%,#C9A0A0 94%);border-radius:4px;box-shadow:0 10px 16px rgba(50,30,10,.3);padding:0}
+.map{background:#EDE0C2;padding:14px;box-shadow:0 20px 40px rgba(60,40,10,.35)}
+.map img{filter:sepia(.5) contrast(1.05)}
+.pol{background:#F7F1E3;padding:16px 16px 58px;box-shadow:0 24px 40px rgba(50,30,10,.4)}
+.pol img{filter:grayscale(1) sepia(.35) contrast(1.1)}
+.pol i{position:absolute;left:20px;bottom:16px;font:400 24px 'Courier Prime',monospace;color:#4A3B2A;white-space:nowrap}
+.tape{position:absolute;width:150px;height:44px;background:rgba(246,236,200,.78);box-shadow:0 2px 4px rgba(0,0,0,.12)}
+.stamp{border:7px double #B3261E;color:#B3261E;padding:10px 26px;font:400 70px/1 'Special Elite',monospace;letter-spacing:.04em;background:rgba(247,241,227,.9);white-space:nowrap;text-align:center}
+.stamp small{display:block;font-size:28px;letter-spacing:.28em;margin-top:8px}
+.stamp.blue{border-color:#1446A0;color:#1446A0}
+.stamp.big{font-size:96px}
+.pin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F06A5E,#9E1B12);box-shadow:0 4px 6px rgba(0,0,0,.4)}
+.dtag{font:700 26px 'Courier Prime',monospace;letter-spacing:.1em;color:#2B2118;background:#F7F1E3;padding:8px 16px;box-shadow:0 8px 14px rgba(50,30,10,.25);white-space:nowrap}
+.field{background:#4E6B3A;padding:16px;box-shadow:0 18px 30px rgba(50,30,10,.35);border:8px solid #F3EBD8}
+.field svg{display:block;width:100%;height:132px}
+.flab{position:absolute;left:-8px;bottom:-30px;font:700 26px 'Courier Prime',monospace;color:#2B2118;background:#F7F1E3;padding:6px 14px;white-space:nowrap}
+.cal{background:#F7F1E3;box-shadow:0 26px 44px rgba(50,30,10,.42)}
+.cpage{position:absolute;inset:0;background:#F7F1E3;text-align:center;border-bottom:3px solid #E2D6BC}
+.cband{height:120px;background:#B3261E;color:#F7F1E3;font:400 64px/120px 'Special Elite',monospace;letter-spacing:.2em}
+.cnum{font:400 330px/1 'IM Fell English',serif;color:#2B2118;margin-top:24px}
+.cnum.c2{font-size:190px;margin-top:120px;color:#6B5A44}
+.cyr{font:700 60px 'Courier Prime',monospace;color:#2B2118;letter-spacing:.2em;margin-top:6px}
+.icard{background:#FBF7EC;box-shadow:0 24px 40px rgba(50,30,10,.38);padding:34px 40px;background-image:repeating-linear-gradient(180deg,transparent 0 78px,rgba(20,70,160,.28) 78px 80px);background-position:0 70px}
+.icard:before{content:'';position:absolute;left:96px;top:0;bottom:0;width:3px;background:rgba(179,38,30,.5)}
+.ih{font:400 52px/80px 'Special Elite',monospace;color:#2B2118;padding:0 150px 0 80px}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(70,45,20,0) 45%,rgba(60,38,16,.5) 100%);pointer-events:none}
+
+/* ===== B · foto sepia bercoret ===== */
+#LB{background:linear-gradient(180deg,rgba(240,228,204,0) 58%,rgba(240,228,204,.5) 100%)}
+.grp{position:absolute;inset:0}
+.bph{position:absolute;left:0;top:0;width:1080px;height:1180px;overflow:hidden}
+.bph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.75) contrast(1.15) brightness(.92)}
+.bph img.color{filter:saturate(.9) contrast(1.05)}
+.bph:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,42,26,.55) 0,rgba(58,42,26,0) 28%,rgba(240,228,204,0) 66%,rgba(240,228,204,.45) 100%)}
+.ann{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 2px 6px rgba(30,20,10,.55))}
+.ann path,.ann line,.ann circle{fill:none;stroke:#F4EAD5;stroke-width:5;stroke-linecap:round;stroke-dasharray:1}
+.ann .yr{font:900 270px 'Playfair Display',serif;fill:none;stroke:#F4EAD5;stroke-width:4;stroke-dasharray:2600;letter-spacing:-.02em}
+.btag{position:absolute;font:600 26px 'Libre Franklin',sans-serif;letter-spacing:.14em;color:#3A2A1A;background:#F4EAD5;padding:6px 12px;white-space:nowrap}
+.btag.blue{background:#1446A0;color:#F4EAD5}
+.ink{position:absolute;font:italic 400 42px 'Playfair Display',serif;color:#F4EAD5;text-shadow:0 2px 8px rgba(30,20,10,.7);white-space:nowrap}
+.bcap{position:absolute;font:italic 400 28px 'Playfair Display',serif;color:#5A4630;white-space:nowrap}
+.wedge{position:absolute;left:-8px;top:0;width:6px;height:1180px;background:#F4EAD5;box-shadow:0 0 18px rgba(255,240,200,.8)}
+
+/* ===== C · arsip gelap ===== */
+#LC{background:rgba(11,15,23,.55)}
+.spot{position:absolute;inset:0;background:radial-gradient(circle at 50% 52%,rgba(201,164,92,.22) 0,rgba(11,15,23,0) 45%),radial-gradient(ellipse at 50% 0,rgba(26,34,51,.6) 0,rgba(11,15,23,.3) 60%)}
+.cph{position:absolute;overflow:hidden}
+.cph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.2)}
+.cph:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(11,15,23,0) 20%,#0B0F17 75%)}
+.csvg{position:absolute;left:0;top:0;overflow:visible}
+.csvg line,.csvg path,.csvg circle{fill:none;stroke:#C9A45C;stroke-width:3;stroke-linecap:round;stroke-dasharray:1}
+.badge{position:absolute;width:124px;height:124px;border-radius:50%;border:3px solid #C9A45C;background:#121826;color:#EFE6D2;display:flex;align-items:center;justify-content:center;font:600 30px 'Cormorant Garamond',serif;letter-spacing:.04em;box-shadow:0 0 0 8px rgba(201,164,92,.08);white-space:nowrap}
+.core{position:absolute;left:420px;top:860px;width:240px;height:300px;display:flex;align-items:center;justify-content:center}
+.core img{height:270px;filter:drop-shadow(0 0 40px rgba(59,111,216,.7))}
+.burst{position:absolute;left:390px;top:860px;width:300px;height:300px;border-radius:50%;border:4px solid #3B6FD8;opacity:0}
+.ctag{position:absolute;font:600 24px 'Inter Tight',sans-serif;letter-spacing:.12em;color:#0B0F17;background:#C9A45C;padding:6px 12px;white-space:nowrap}
+.book{position:absolute;background:#141B2A;border:2px solid rgba(201,164,92,.6);padding:18px 24px;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.book small{display:block;font:600 20px 'Inter Tight',sans-serif;letter-spacing:.22em;color:#C9A45C}
+.book b{display:block;font:italic 600 40px/1.1 'Cormorant Garamond',serif;color:#EFE6D2;margin-top:6px}
+.book span{display:block;font:500 22px 'Inter Tight',sans-serif;color:#A9B3C7;margin-top:6px}
+
+/* ===== 3D Blender (seq/<shot>/fNNNN.jpg) di bawah semua gaya ===== */
+#world{position:absolute;inset:0;z-index:0}
+#world canvas{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,7,14,.74) 0,rgba(4,7,14,.3) 33%,rgba(4,7,14,0) 50%,rgba(4,7,14,0) 72%,rgba(4,7,14,.5) 100%)}
+#pins3{position:absolute;inset:0;z-index:3;pointer-events:none}
+.p3{position:absolute;left:0;top:0;font:700 24px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#fff;background:#1F4FB0;padding:6px 14px;border-radius:6px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.p3.red{background:#C8231A}.p3.gold{background:#E8B53A;color:#0B0F17}
+
+/* ===== D · malam liga (Jatidiri 3D + tangga kasta) ===== */
+#LD{background:none}
+#LD .stamp{position:absolute}
+.score{position:absolute;display:flex;align-items:center;gap:22px;background:rgba(8,12,24,.84);border:2px solid rgba(111,160,255,.55);padding:14px 26px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.score.col{flex-direction:column;align-items:flex-start;gap:6px}
+.score img{height:110px;width:auto;display:block}
+.score b{font:700 84px/1 'JetBrains Mono',monospace;color:#F4F1EA;white-space:nowrap}
+.score small{display:block;font:600 22px 'Inter Tight',sans-serif;letter-spacing:.12em;color:#9FB6E8;white-space:nowrap}
+.board89{position:absolute;background:#05070C;border:4px solid #2A3550;padding:18px 34px;box-shadow:0 0 50px rgba(255,190,60,.25)}
+.board89 b{display:block;font:700 170px/1 'JetBrains Mono',monospace;color:#FFC23A;text-shadow:0 0 24px rgba(255,180,40,.7);white-space:nowrap}
+.board89 small{display:block;font:600 24px 'Inter Tight',sans-serif;letter-spacing:.2em;color:#C9D3E8;margin-top:10px;white-space:nowrap}
+.dph{position:absolute;background:#0E1422;padding:12px 12px 52px;box-shadow:0 22px 44px rgba(0,0,0,.55);border:1px solid rgba(111,160,255,.35);box-sizing:content-box}
+.dph img{display:block;width:100%;height:100%;object-fit:cover}
+.dph i{position:absolute;left:16px;bottom:14px;font:500 22px 'Inter Tight',sans-serif;font-style:normal;color:#C9D3E8;white-space:nowrap}
+.dlogo{position:absolute;height:150px;width:auto;filter:drop-shadow(0 10px 20px rgba(0,0,0,.6))}
+.stamp.red2{background:rgba(20,6,6,.84);border-color:#FF3B2E;color:#FF4A3A}
+.blk.D .kick{display:inline-block;font:600 24px 'Inter Tight',sans-serif;letter-spacing:.2em;color:#0B0F17;background:#E8B53A;padding:6px 14px;margin-bottom:12px}
+.blk.D .head{display:inline-block;font-family:'Playfair Display',serif;font-weight:900;line-height:1.04;color:#F4F1EA;background:rgba(6,10,20,.68);padding:10px 24px 18px}
+.blk.D .head .em{font-style:italic;color:#7FA8FF}
+.blk.D .sub{display:inline-block;font:500 32px/1.3 'Inter Tight',sans-serif;color:#DDE5F5;background:rgba(6,10,20,.72);padding:10px 18px;margin-top:10px}
+
+#iris{position:absolute;left:0;top:0;overflow:visible;z-index:3;pointer-events:none}
+
+/* ===== teks scene per gaya ===== */
+#copy .blk{position:absolute;left:0;width:870px}
+#copy .head span{display:inline-block;margin-right:.22em}
+#copy .l{text-align:left}#copy .r{text-align:right}#copy .c{text-align:center}
+.blk.A .kick{display:inline-block;font:700 26px 'Courier Prime',monospace;letter-spacing:.12em;color:#1446A0;background:rgba(243,234,213,.94);padding:6px 14px;margin-bottom:14px}
+.blk.A .head{display:inline-block;font-family:'IM Fell English',serif;font-weight:400;line-height:1.02;color:#2B2118;background:#F3EAD5;padding:14px 28px 22px;box-shadow:0 14px 26px rgba(60,40,10,.3)}
+.blk.A .head .em{font-style:italic;color:#B3261E}
+.blk.A .sub{display:inline-block;font:700 34px/1.3 'Courier Prime',monospace;color:#2B2118;background:rgba(247,241,227,.94);padding:12px 18px}
+.blk.B .kick{font:600 24px 'Libre Franklin',sans-serif;letter-spacing:.14em;color:#1446A0;margin-bottom:12px}
+.blk.B .head{display:inline-block;font-family:'Playfair Display',serif;font-weight:700;line-height:1.02;color:#3A2A1A;background:rgba(244,234,213,.92);padding:10px 22px 16px;box-shadow:0 14px 30px rgba(20,12,4,.35)}
+.blk.B .head .em{font-style:italic;color:#1446A0}
+.blk.B .sub{display:inline-block;font:500 34px/1.3 'Libre Franklin',sans-serif;color:#5A4630;background:rgba(244,234,213,.92);padding:8px 18px;margin-top:10px}
+.blk.C .kick{font:600 24px 'Inter Tight',sans-serif;letter-spacing:.22em;color:#C9A45C;margin-bottom:12px}
+.blk.C .head{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.0;color:#EFE6D2}
+.blk.C .head .em{font-style:italic;color:#C9A45C}
+.blk.C .sub{font:500 32px/1.3 'Inter Tight',sans-serif;color:#A9B3C7}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:5}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#2B2118;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(247,241,227,.78);border:1.5px solid rgba(43,33,24,.25)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 22px 22px rgba(0,0,0,.35));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama-body img{position:absolute;bottom:0;left:50%;height:100%;width:auto;display:block;opacity:0;transform:translateX(-50%);transform-origin:50% 100%}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"><canvas id="cv" width="1080" height="1920"></canvas><div id="shade"></div></div>
+
+  <!-- ================= A · MEJA ARSIP ================= -->
+  <div id="LA" class="L">
+    <div id="desk">
+      <div class="deskbg"></div>
+      <!-- dekor di sela stasiun (tanpa teks), terlewati saat kamera meluncur -->
+      <div class="decor" style="left:1110px;top:820px;width:270px;height:360px;transform:rotate(-8deg)"><img src="assets/arsip/tawang.jpg" alt=""></div>
+      <div class="decor" style="left:280px;top:2040px;width:470px;height:330px;transform:rotate(6deg)"><img src="assets/arsip/bodjong.jpg" alt=""></div>
+      <div class="decor ring" style="left:1700px;top:2160px;width:240px;height:240px"></div>
+      <div class="decor pencil" style="left:1000px;top:3500px;transform:rotate(78deg)"></div>
+      <div class="decor" style="left:-1050px;top:2350px;width:420px;height:300px;transform:rotate(-5deg)"><img src="assets/arsip/kali-baroe.jpg" alt=""></div>
+      <div class="decor clip" style="left:-700px;top:4950px;transform:rotate(20deg)"></div>
+      <div class="decor ring" style="left:-200px;top:4880px;width:260px;height:260px"></div>
+      <div class="decor" style="left:2000px;top:4300px;width:380px;height:280px;transform:rotate(7deg)"><img src="assets/arsip/bodjong-kereta.jpg" alt=""></div>
+
+      <!-- s01 · hook -->
+      <div class="stn" data-st="s01">
+        <div class="pol it" data-in="drop" data-d="0.35" data-r="-3" style="left:150px;top:660px;width:780px;height:560px"><img src="assets/arsip/voetbal-java.jpg" alt=""><i>Sepak bola di Jawa, masa kolonial</i>
+          <b class="tape" style="left:-40px;top:-14px;transform:rotate(-30deg)"></b><b class="tape" style="right:-40px;top:-10px;transform:rotate(28deg)"></b></div>
+        <div class="stamp it" data-in="slam" data-d="4.0" data-r="-8" data-sfx="sfx_duk.wav" style="left:210px;top:1030px">TOTS ONS DOEL<small>SEMARANG · 1928</small></div>
+      </div>
+
+      <!-- s02 · peta -->
+      <div class="stn" data-st="s02">
+        <div class="map it" data-in="drop" data-d="0.2" data-r="3" style="left:110px;top:600px;width:860px;height:640px"><img src="assets/arsip/peta-1741.jpg" alt=""></div>
+        <div class="pol it" data-in="drop" data-d="2.8" data-r="-5" data-sfx="sfx_tap.wav" style="left:520px;top:1030px;width:400px;height:320px"><img src="assets/arsip/jalan-semarang.jpg" alt=""><i>Semarang, masa kolonial</i>
+          <b class="tape" style="left:130px;top:-18px;transform:rotate(-4deg)"></b></div>
+        <div class="pin it" data-in="pin" data-d="3.4" data-sfx="sfx_tap.wav" style="left:430px;top:830px"></div>
+        <div class="dtag it" data-in="pop" data-d="3.6" data-r="-2" style="left:130px;top:1180px">PETA SEMARANG · 1741</div>
+      </div>
+
+      <!-- s04 · Tots Ons Doel -->
+      <div class="stn" data-st="s04">
+        <div class="stamp big it" data-in="slam" data-d="0.6" data-r="-9" data-sfx="sfx_duk.wav" style="left:120px;top:1060px;z-index:3">23 MEI 1928<small>TOTS ONS DOEL</small></div>
+        <div class="pol it" data-in="drop" data-d="4.8" data-r="3" data-sfx="sfx_tap.wav" style="left:400px;top:620px;width:530px;height:400px"><img src="assets/arsip/kali-baroe.jpg" alt=""><i>Kali Baroe, Semarang</i>
+          <b class="tape" style="right:-40px;top:-10px;transform:rotate(28deg)"></b></div>
+        <svg class="dsvg" width="1080" height="1920"><path class="it" data-in="draw" data-d="5.8" d="M560 990 C 610 930, 600 880, 655 862" style="stroke:#B3261E;stroke-width:5"/></svg>
+        <div class="pin it" data-in="pin" data-d="5.5" style="left:545px;top:975px"></div>
+        <div class="pin it" data-in="pin" data-d="6.4" data-sfx="sfx_tap.wav" style="left:640px;top:846px"></div>
+      </div>
+
+      <!-- s05 · ganti nama -->
+      <div class="stn" data-st="s05">
+        <div class="stamp it" data-in="slam" data-d="0.2" data-r="-7" style="left:130px;top:630px">TOTS ONS DOEL<small>1928</small></div>
+        <div class="stamp big it" data-in="slam" data-d="1.2" data-r="5" data-sfx="sfx_duk.wav" style="left:330px;top:790px">SSS<small>SPORT STAL SPIEREN</small></div>
+        <div class="stamp blue it" data-in="slam" data-d="3.0" data-r="-3" data-sfx="sfx_duk.wav" style="left:180px;top:1010px;font-size:84px">VIS · 1930<small style="font-size:21px;letter-spacing:.12em">VOETBALBOND INDONESIA SEMARANG</small></div>
+        <svg class="dsvg" width="1080" height="1920" style="z-index:2">
+          <path class="it" data-in="draw" data-d="1.5" data-dur="0.4" d="M110 720 L 690 650" style="stroke:#2B2118;stroke-width:9"/>
+          <path class="it" data-in="draw" data-d="3.3" data-dur="0.4" d="M320 900 L 730 860" style="stroke:#2B2118;stroke-width:9"/>
+        </svg>
+        <div class="field it" data-in="drop" data-d="5.4" data-r="-2" data-sfx="sfx_tap.wav" style="left:110px;top:1170px;width:420px;height:180px">
+          <svg viewBox="0 0 388 132" preserveAspectRatio="none"><g fill="none" stroke="#F3EBD8" stroke-width="3"><rect x="4" y="4" width="380" height="124"/><line x1="194" y1="4" x2="194" y2="128"/><circle cx="194" cy="66" r="24"/><rect x="4" y="34" width="44" height="64"/><rect x="340" y="34" width="44" height="64"/></g></svg>
+          <div class="flab">Lapangan Karimata</div></div>
+      </div>
+
+      <!-- s08 · tanggal resmi -->
+      <div class="stn" data-st="s08">
+        <div class="cal it" data-in="drop" data-d="0.2" data-r="2" style="left:330px;top:600px;width:480px;height:640px">
+          <div class="cpage"><div class="cband">MEI</div><div class="cnum">18</div><div class="cyr">1932</div></div>
+          <div class="cpage it" data-in="tear" data-d="0.9" data-sfx="sfx_scratch.wav"><div class="cband">&nbsp;</div><div class="cnum c2">1931</div></div>
+          <div class="cpage it" data-in="tear" data-d="0.55" data-sfx="sfx_scratch.wav"><div class="cband">&nbsp;</div><div class="cnum c2">1930</div></div>
+        </div>
+        <svg class="dsvg" width="1080" height="1920"><path class="it" data-in="draw" data-d="2.0" data-dur="0.8" d="M420 880 C 410 760, 730 750, 730 880 C 730 1010, 430 1020, 445 875" style="stroke:#B3261E;stroke-width:7"/></svg>
+        <div class="dtag it" data-in="pop" data-d="2.2" data-r="-3" data-sfx="sfx_tap.wav" style="left:110px;top:1290px">HARI JADI PSIS</div>
+      </div>
+
+      <!-- s19 · CTA -->
+      <div class="stn" data-st="s19">
+        <div class="icard it" data-in="drop" data-d="0.3" data-r="-2" style="left:150px;top:640px;width:780px;height:440px"><div class="ih">KLUB KAMPUNG DI KOTAMU?</div></div>
+        <img class="it" data-in="pop" data-d="1.0" data-r="6" data-sfx="sfx_pop.wav" src="assets/logo/psis-logo.svg" alt="" style="left:780px;top:570px;height:160px">
+      </div>
+    </div>
+    <div class="vig"></div><div class="grain" style="opacity:.5;mix-blend-mode:multiply"></div>
+  </div>
+
+  <!-- ================= B · FOTO SEPIA BERCORET ================= -->
+  <div id="LB" class="L">
+    <!-- s03 · 1911, terpisah -->
+    <div class="grp" data-grp="s03">
+      <div class="bph"><img class="it" data-in="push" src="assets/arsip/bodjong-kereta.jpg" alt=""></div>
+      <svg class="ann" width="1080" height="1920">
+        <text class="yr it" data-in="drawtext" data-d="0.3" x="100" y="560">1911</text>
+        <path class="it" data-in="draw" data-d="4.3" d="M140 770 C 130 690, 400 680, 420 770 C 440 860, 160 890, 140 770"/>
+        <path class="it" data-in="draw" data-d="5.9" d="M630 740 C 640 660, 920 660, 930 745 C 940 830, 640 845, 630 740"/>
+        <path class="it" data-in="draw" data-d="3.0" data-dur="0.5" d="M540 600 L 540 1020"/>
+      </svg>
+      <div class="btag it" data-in="pop" data-d="4.5" data-sfx="sfx_pop.wav" style="left:110px;top:630px">UNION · TIONGHOA</div>
+      <div class="btag it" data-in="pop" data-d="6.1" data-sfx="sfx_pop.wav" style="left:640px;top:610px">BOND BELANDA</div>
+      <div class="ink it" data-in="wipe" data-d="6.7" style="left:580px;top:930px">pribumi … ?</div>
+    </div>
+    <!-- s06 · PSSI lahir, VIS jadi PSIS -->
+    <div class="grp" data-grp="s06">
+      <div class="bph"><img class="it" data-in="push" src="assets/arsip/pengurus-pssi-1930.jpg" alt="" style="object-position:50% 30%"></div>
+      <svg class="ann" width="1080" height="1920">
+        <text class="yr it" data-in="drawtext" data-d="0.2" x="935" y="560" text-anchor="end">1930</text>
+        <path class="it" data-in="draw" data-d="1.2" d="M130 830 C 120 650, 960 650, 950 830 C 945 990, 140 1000, 130 830"/>
+        <path class="it" data-in="draw" data-d="5.8" data-dur="0.6" d="M360 1010 C 470 1080, 610 1080, 700 990"/>
+        <path class="it" data-in="draw" data-d="6.3" data-dur="0.2" d="M670 985 L 704 988 L 694 1020"/>
+      </svg>
+      <div class="btag it" data-in="pop" data-d="0.8" data-sfx="sfx_pop.wav" style="left:90px;top:600px">PSSI LAHIR · 19 APRIL 1930</div>
+      <div class="btag it" data-in="pop" data-d="3.2" data-sfx="sfx_pop.wav" style="left:90px;top:660px">YOGYAKARTA</div>
+      <div class="bcap it" data-in="pop" data-d="1.6" style="left:90px;top:1100px">Pengurus pertama PSSI</div>
+      <img class="it" data-in="pop" data-d="6.6" data-sfx="sfx_twinkle.wav" src="assets/logo/psis-logo.svg" alt="" style="position:absolute;left:740px;top:870px;height:180px;filter:drop-shadow(0 10px 14px rgba(30,20,10,.5))">
+      <div class="btag blue it" data-in="pop" data-d="7.0" style="left:720px;top:1070px">VIS → PSIS</div>
+    </div>
+    <!-- s10 · SSS masih ada → Jatidiri -->
+    <div class="grp" data-grp="s10">
+      <div class="bph"><img class="it" data-in="push" src="assets/arsip/feest-voetbalclub.jpg" alt="">
+        <img class="color it" data-in="wipe" data-d="3.9" data-dur="1.1" src="assets/foto/jatidiri-lampu.jpg" alt=""></div>
+      <div class="wedge it" data-in="sweep" data-d="3.9" data-dur="1.1"></div>
+      <div class="btag it" data-in="pop" data-d="2.2" data-sfx="sfx_pop.wav" style="left:90px;top:600px">SSS → SPORT SUPAYA SEHAT</div>
+      <div class="btag blue it" data-in="pop" data-d="5.4" data-sfx="sfx_success.wav" style="left:90px;top:670px">JUARA 1987 · 1999</div>
+      <div class="bcap it" data-in="pop" data-d="0.4" data-out="3.9" style="left:90px;top:1100px">Klub bola di Jawa, masa kolonial</div>
+      <div class="bcap it" data-in="pop" data-d="5.0" style="left:90px;top:1100px">Stadion Jatidiri, Semarang · kini</div>
+    </div>
+    <div class="grain" style="opacity:.4;mix-blend-mode:multiply"></div>
+  </div>
+
+  <!-- ================= C · ARSIP GELAP ================= -->
+  <div id="LC" class="L">
+    <div class="spot"></div>
+    <!-- s07 · sembilan klub menyatu -->
+    <div class="grp" data-grp="s07">
+      <div class="cph" style="left:-60px;top:560px;width:1200px;height:900px;opacity:.22"><img class="it" data-in="push" src="assets/arsip/voetbal-java.jpg" alt=""></div>
+      <svg class="csvg" id="c7svg" width="1080" height="1920"><circle class="it" data-in="draw" data-d="2.0" data-dur="0.8" cx="540" cy="1010" r="182" style="stroke:#3B6FD8;stroke-opacity:.5"/></svg>
+      <div id="badges"></div>
+      <div class="burst" id="burst7"></div>
+      <div class="core it" data-in="pop" data-d="2.2" data-sfx="sfx_twinkle.wav"><img src="assets/logo/psis-logo.svg" alt=""></div>
+    </div>
+    <!-- s09 · Mahesa Jenar & Warak Ngendog -->
+    <div class="grp" data-grp="s09">
+      <div class="cph" style="left:-40px;top:440px;width:1160px;height:960px;opacity:.16"><img class="it" data-in="push" src="assets/arsip/dugderan.jpg" alt=""></div>
+      <svg class="csvg" width="1080" height="1920"><g transform="translate(0,40)">
+        <path class="it" data-in="draw" data-d="3.6" data-dur="0.9" d="M380 900 C 400 820, 640 810, 690 880 C 700 940, 640 980, 520 985 C 430 990, 370 960, 380 900 Z"/>
+        <path class="it" data-in="draw" data-d="3.9" data-dur="0.5" d="M660 860 C 690 800, 700 740, 720 700 M690 900 C 730 840, 750 780, 760 730"/>
+        <path class="it" data-in="draw" data-d="4.1" data-dur="0.6" d="M705 700 C 720 660, 780 650, 810 680 L 850 690 L 815 715 C 800 735, 770 740, 760 730 M735 665 L 722 625 M760 660 L 768 618 M700 770 L 718 764 L 712 782 L 730 776"/>
+        <circle class="it" data-in="draw" data-d="4.5" data-dur="0.2" cx="778" cy="690" r="6"/>
+        <path class="it" data-in="draw" data-d="4.3" data-dur="0.6" d="M640 970 L 650 1080 L 638 1110 M600 980 L 600 1090 L 588 1115 M440 975 L 430 1085 L 418 1110 M400 960 L 385 1075 L 372 1105"/>
+        <path class="it" data-in="draw" data-d="4.5" data-dur="0.5" d="M380 910 C 320 880, 300 820, 330 780 C 350 800, 345 840, 380 860"/>
+        <path class="it" data-in="draw" data-d="4.8" data-dur="0.4" d="M520 1042 C 548 1042, 560 1080, 558 1100 C 556 1126, 540 1140, 520 1140 C 500 1140, 484 1126, 482 1100 C 480 1080, 492 1042, 520 1042 Z" style="stroke:#EFE6D2"/>
+        <path class="it" data-in="draw" data-d="5.2" data-dur="0.3" d="M700 1130 L 650 1095"/>
+        <path class="it" data-in="draw" data-d="5.6" data-dur="0.3" d="M330 860 L 395 885"/>
+        <path class="it" data-in="draw" data-d="6.1" data-dur="0.3" d="M760 610 L 780 655"/>
+      </g></svg>
+      <div class="ctag it" data-in="pop" data-d="3.9" style="left:100px;top:660px">WARAK NGENDOG</div>
+      <div class="ctag it" data-in="pop" data-d="5.2" data-sfx="sfx_pop.wav" style="left:640px;top:1180px">KAMBING · JAWA</div>
+      <div class="ctag it" data-in="pop" data-d="5.6" data-sfx="sfx_pop.wav" style="left:100px;top:870px">BURAQ · ARAB</div>
+      <div class="ctag it" data-in="pop" data-d="6.1" data-sfx="sfx_pop.wav" style="left:620px;top:600px">NAGA · TIONGHOA</div>
+      <div class="book it" data-in="pop" data-d="2.2" data-r="-2" data-sfx="sfx_tap.wav" style="left:90px;top:1250px;width:470px"><small>NOVEL · ASAL JULUKAN</small><b>Nagasasra dan Sabuk Inten</b><span>S.H. Mintardja</span></div>
+    </div>
+    <div class="grain" style="opacity:.25;mix-blend-mode:screen"></div>
+  </div>
+
+  <!-- ================= D · MALAM LIGA (latar 3D penuh) ================= -->
+  <div id="LD" class="L">
+    <div class="grp" data-grp="s11">
+      <div class="score it" data-in="pop" data-d="2.4" data-sfx="sfx_pop.wav" style="left:110px;top:1160px"><img src="assets/logo/psis-logo.svg" alt=""><b>1–0</b><img src="assets/logo/persebaya-logo.svg" alt=""></div>
+    </div>
+    <div class="grp" data-grp="s12">
+      <div class="board89 it" data-in="pop" data-d="1.2" data-sfx="sfx_buzz.wav" style="left:560px;top:1090px"><b>89′</b><small>PSIS 1–0 PERSEBAYA</small></div>
+    </div>
+    <div class="grp" data-grp="s13">
+      <div class="stamp red2 it" data-in="slam" data-d="3.3" data-r="-6" data-sfx="sfx_duk.wav" style="left:150px;top:1180px">TERDEGRADASI</div>
+    </div>
+    <div class="grp" data-grp="s14">
+      <div class="dph it" data-in="drop" data-d="0.6" data-r="-2" data-sfx="sfx_tap.wav" style="left:110px;top:1010px;width:470px;height:290px"><img src="assets/foto/manahan.jpg" alt=""><i>Stadion Manahan, Solo · lokasi final</i></div>
+      <img class="dlogo it" data-in="pop" data-d="3.2" data-sfx="sfx_pop.wav" src="assets/logo/persik-logo.svg" alt="" style="left:690px;top:1020px">
+      <div class="score col it" data-in="pop" data-d="3.7" style="left:600px;top:1200px"><b>0–1</b><small>PERPANJANGAN WAKTU</small></div>
+    </div>
+    <div class="grp" data-grp="s15">
+      <img class="dlogo it" data-in="pop" data-d="2.2" data-sfx="sfx_pop.wav" src="assets/logo/pss-logo.svg" alt="" style="left:150px;top:1060px">
+      <div class="stamp red2 it" data-in="slam" data-d="4.7" data-r="-4" data-sfx="sfx_duk.wav" style="left:160px;top:1250px">DISKUALIFIKASI</div>
+    </div>
+    <div class="grp" data-grp="s16">
+      <div class="dph it" data-in="drop" data-d="0.8" data-r="2" data-sfx="sfx_tap.wav" style="left:540px;top:960px;width:360px;height:300px"><img src="assets/foto/bruno-silva.jpg" alt="" style="object-position:50% 20%"><i>Bruno Silva · PSIS, 2019</i></div>
+      <div class="score col it" data-in="pop" data-d="3.0" data-sfx="sfx_pop.wav" style="left:110px;top:1110px"><b>6–4</b><small>VS MARTAPURA FC · 2017</small></div>
+    </div>
+    <div class="grp" data-grp="s17">
+      <div class="score col it" data-in="pop" data-d="0.8" data-sfx="sfx_pop.wav" style="left:110px;top:1060px"><b>7</b><small>MUSIM DI KASTA TERTINGGI</small></div>
+      <div class="stamp red2 it" data-in="slam" data-d="4.0" data-r="-5" data-sfx="sfx_duk.wav" style="left:180px;top:1270px">JURU KUNCI</div>
+    </div>
+    <div class="grp" data-grp="s18">
+      <img class="dlogo it" data-in="pop" data-d="1.4" data-sfx="sfx_twinkle.wav" src="assets/logo/psis-logo.svg" alt="" style="left:470px;top:1100px">
+    </div>
+  </div>
+  <div id="pins3"></div>
+
+  <svg id="iris" width="1080" height="1920"><circle id="irisRing" cx="540" cy="960" r="0" fill="none" stroke-width="10" opacity="0"/></svg>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy"></div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+
+  /* ===================== EDIT DI SINI ===================== */
+  // Tahap 3: t0/t1 = titik tengah jeda VO gabungan asal-usul + liga (envelope.mjs, 16 Des 2026).
+  const DURATION = 126.18;
+  // st = gaya momen: A meja arsip · B foto sepia bercoret · C arsip gelap · D malam liga (3D penuh). Latar 3D Jatidiri di bawah semuanya.
+  const SCENES = [
+    { id: 's01', t0: 0.00, t1: 5.66,  st: 'A', kick: 'KISAH KLUB #16 · PSIS SEMARANG', head: 'Belum bernama *PSIS*', sub: '',
+      rama: { pos: 'kanan', size: 400, pose: 'think' } },
+    { id: 's02', t0: 5.66, t1: 10.74, st: 'A', kick: 'KISAH KLUB #16', head: 'Dari mana PSIS *lahir?*', sub: '',
+      rama: { pos: 'kiri', size: 380, pose: 'present' } },
+    { id: 's03', t0: 10.74, t1: 18.58, st: 'B', iris: [540, 700], head: 'Ramai, tapi *terpisah*', sub: 'Tiap bangsa punya bond sendiri',
+      rama: { pos: 'kanan', size: 380, pose: 'shrug' } },
+    { id: 's04', t0: 18.58, t1: 27.56, st: 'A', iris: [330, 1060], kick: 'TOTS ONS DOEL', head: 'Pribumi punya *klub sendiri*', sub: 'Tanggul Kalibuntang,<br>kini Jl. Dr. Cipto',
+      rama: { pos: 'kiri', size: 400, pose: 'point' } },
+    { id: 's05', t0: 27.56, t1: 34.99, st: 'A', head: 'Ganti nama, *dua kali*', sub: '',
+      rama: { pos: 'kanan', size: 380, pose: 'present-2' } },
+    { id: 's06', t0: 34.99, t1: 43.64, st: 'B', iris: [540, 760], head: 'Semarang *menyusul*', sub: 'VIS berganti nama jadi PSIS',
+      rama: { pos: 'kiri', size: 380, pose: 'phone' } },
+    { id: 's07', t0: 43.64, t1: 49.25, st: 'C', iris: [540, 1010], kick: '1930 · SEMARANG', head: 'Sembilan klub, *satu nama*', sub: 'Dari Romeo, Naga, sampai SSS',
+      rama: { pos: 'kanan', size: 380, pose: 'cheer' } },
+    { id: 's08', t0: 49.25, t1: 54.34, st: 'A', iris: [570, 900], head: 'Lahir *resmi*', sub: '',
+      rama: { pos: 'kiri', size: 400, pose: 'point' } },
+    { id: 's09', t0: 54.34, t1: 61.87, st: 'C', iris: [540, 920], kick: 'JULUKAN & MASKOT', head: 'Laskar *Mahesa Jenar*', sub: '',
+      rama: { pos: 'kanan', size: 380, pose: 'heart' } },
+    { id: 's10', t0: 61.87, t1: 69.80, st: 'B', iris: [540, 700], head: 'Akarnya *masih hidup*', sub: 'SSS kini Sport Supaya Sehat',
+      rama: { pos: 'kiri', size: 400, pose: 'arms-crossed' } },
+    // babak liga: tangga kasta di tengah Jatidiri malam, penanda PSIS naik-turun (Blender anim.py s11–s18)
+    { id: 's11', t0: 69.80, t1: 75.91, st: 'D', iris: [540, 900], kick: '1987 · PERSERIKATAN', head: 'Sundulan *Saiful Amri*', sub: 'Juara Perserikatan, 1–0 atas Persebaya',
+      rama: { pos: 'kanan', size: 400, pose: 'cheer' } },
+    { id: 's12', t0: 75.91, t1: 82.87, st: 'D', kick: '1999 · LIGA INDONESIA', head: 'Menit *89*, Tugiyo', sub: 'Juara Liga Indonesia, 1–0 atas Persebaya',
+      rama: { pos: 'kiri', size: 400, pose: 'cheer' } },
+    { id: 's13', t0: 82.87, t1: 89.19, st: 'D', kick: 'SEMUSIM KEMUDIAN', head: 'Sang juara *terdegradasi*', sub: 'Klub pertama di Indonesia yang begitu',
+      rama: { pos: 'kanan', size: 400, pose: 'facepalm' } },
+    { id: 's14', t0: 89.19, t1: 95.35, st: 'D', kick: '2006 · FINAL', head: 'Naik lagi, lalu *kalah di final*', sub: '0–1 dari Persik di perpanjangan waktu',
+      rama: { pos: 'kiri', size: 380, pose: 'sad' } },
+    { id: 's15', t0: 95.35, t1: 102.81, st: 'D', kick: '2009 → 2014', head: 'Sepak bola *gajah*', sub: 'Lima gol bunuh diri, PSIS didiskualifikasi',
+      rama: { pos: 'kanan', size: 400, pose: 'angry' } },
+    { id: 's16', t0: 102.81, t1: 109.12, st: 'D', kick: '2017 · PROMOSI', head: 'Naik lewat *6–4*', sub: 'Kembali ke kasta tertinggi',
+      rama: { pos: 'kiri', size: 400, pose: 'cheer' } },
+    { id: 's17', t0: 109.12, t1: 114.76, st: 'D', kick: '2018 – 2025', head: 'Juru kunci, *turun lagi*', sub: 'Setelah tujuh musim bertahan',
+      rama: { pos: 'kanan', size: 380, pose: 'shrug' } },
+    { id: 's18', t0: 114.76, t1: 120.33, st: 'D', kick: 'PANSER BIRU · SNEX', head: 'Jatuh berkali-kali, *tak ditinggal*', sub: '',
+      rama: { pos: 'kanan', size: 400, pose: 'heart' } },
+    { id: 's19', t0: 120.33, t1: 126.18, st: 'A', iris: [540, 860], head: 'Baru tahu asalnya *dari kampung?*', sub: 'Tulis klub kampung di kotamu di kolom komentar',
+      rama: { pos: 'tengah', size: 440, pose: 'point-down' } },
+  ];
+  // tata letak teks per scene (top/left/width di dalam #safe). subTop = sub dipisah ke posisi sendiri, subD = jeda muncul sub
+  const LAYOUT = [
+    { top: 150, size: 104, align: 'l', dir: [0, 70] },
+    { top: 150, size: 100, align: 'l', dir: [-80, 0] },
+    { top: 1005, size: 88, align: 'l', width: 600, dir: [0, 60] },
+    { top: 150, size: 96, align: 'l', dir: [80, 0], subTop: 1010, subD: 5.2 },
+    { top: 150, size: 110, align: 'r', dir: [0, -60] },
+    { top: 995, size: 86, align: 'r', left: 310, width: 560, dir: [90, 0], subD: 4.6 },
+    { top: 150, size: 100, align: 'l', dir: [0, 70], subTop: 1190, subW: 520, subD: 3.0 },
+    { top: 150, size: 124, align: 'r', dir: [-90, 0] },
+    { top: 150, size: 104, align: 'c', dir: [0, 70] },
+    { top: 975, size: 86, align: 'r', left: 310, width: 560, dir: [0, 60], subD: 2.2 },
+    { top: 150, size: 104, align: 'l', dir: [0, 70] },
+    { top: 150, size: 112, align: 'r', dir: [-90, 0] },
+    { top: 150, size: 100, align: 'c', dir: [0, -60] },
+    { top: 150, size: 92, align: 'l', dir: [80, 0] },
+    { top: 150, size: 118, align: 'r', dir: [0, 70] },
+    { top: 150, size: 112, align: 'l', dir: [-80, 0] },
+    { top: 150, size: 100, align: 'r', dir: [0, 60] },
+    { top: 150, size: 96, align: 'c', dir: [0, 70] },
+    { top: 150, size: 92, align: 'c', dir: [0, -60], subTop: 1010, subD: 1.6 },
+  ];
+  // stasiun meja (pojok kiri-atas viewport stasiun di koordinat meja)
+  const ST_POS = { s01: [0, 0], s02: [1400, 250], s04: [1400, 2450], s05: [0, 2700], s08: [-1400, 2950], s19: [-1400, 5150] };
+  // sembilan klub anggota PSIS (id.wikipedia PSIS Semarang); hl = disebut VO, d = detik sorot
+  const CLUBS = [{ n: 'Romeo', hl: 3.3 }, { n: 'PSKM' }, { n: 'REA' }, { n: 'MAS' }, { n: 'PKVI' }, { n: 'Naga', hl: 3.8 }, { n: 'RIM' }, { n: 'RDS' }, { n: 'SSS', hl: 4.6 }];
+  /* =================== akhir bagian EDIT =================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.001,0.049,0.104,0.101,0.336,0.257,0.293,0.683,0.619,0.482,0.425,0.372,0.496,0.334,0.362,0.561,0.524,0.425,0.53,0.512,0.456,0.169,0.022,0.066,0.43,0.503,0.377,0.157,0.166,0.125,0.231,0.202,0.105,0.144,0.287,0.446,0.369,0.191,0.144,0.156,0.144,0.118,0.094,0.075,0.061,0.037,0.016,0.004,0.001,0.001,0.003,0.105,0.37,0.397,0.501,0.425,0.053,0.049,0.404,0.527,0.286,0.197,0.099,0.327,0.344,0.334,0.136,0.118,0.303,0.329,0.372,0.539,0.509,0.311,0.46,0.355,0.265,0.261,0.3,0.459,0.479,0.457,0.534,0.486,0.286,0.482,0.454,0.493,0.421,0.5,0.475,0.127,0.028,0.388,0.408,0.068,0.044,0.267,0.349,0.284,0.231,0.264,0.258,0.264,0.289,0.278,0.216,0.14,0.258,0.356,0.308,0.44,0.434,0.327,0.285,0.22,0.161,0.15,0.091,0.046,0.036,0.017,0,0,0,0,0,0,0.12,0.546,0.494,0.135,0.03,0.105,0.196,0.046,0.009,0.105,0.394,0.502,0.482,0.293,0.222,0.189,0.108,0.178,0.312,0.34,0.291,0.184,0.11,0.086,0.04,0.007,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.036,0.217,0.366,0.18,0.181,0.352,0.421,0.212,0.016,0.016,0.386,0.576,0.46,0.091,0.067,0.293,0.502,0.424,0.446,0.442,0.266,0.192,0.181,0.299,0.359,0.382,0.34,0.293,0.23,0.265,0.238,0.141,0.062,0.081,0.108,0.112,0.1,0.062,0.024,0.007,0.003,0,0,0,0.002,0.127,0.18,0.37,0.441,0.359,0.51,0.413,0.545,0.653,0.643,0.522,0.598,0.582,0.236,0.029,0.104,0.448,0.279,0.332,0.365,0.205,0.128,0.156,0.181,0.235,0.273,0.167,0.177,0.171,0.312,0.487,0.372,0.127,0.133,0.331,0.468,0.408,0.251,0.226,0.153,0.02,0.002,0,0.001,0.32,0.46,0.056,0.342,0.705,0.412,0.257,0.439,0.317,0.041,0.232,0.513,0.312,0.32,0.447,0.296,0.163,0.172,0.13,0.314,0.097,0.083,0.125,0.174,0.292,0.296,0.336,0.29,0.247,0.149,0.143,0.068,0.054,0.064,0.05,0.013,0.005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0.007,0.399,0.52,0.241,0.206,0.115,0.262,0.541,0.472,0.448,0.185,0.108,0.282,0.497,0.513,0.487,0.476,0.437,0.404,0.461,0.287,0.155,0.156,0.123,0.264,0.156,0.12,0.193,0.285,0.311,0.565,0.516,0.34,0.165,0.133,0.107,0.099,0.043,0.101,0.167,0.267,0.379,0.4,0.47,0.458,0.448,0.478,0.502,0.25,0.379,0.35,0.174,0.15,0.172,0.256,0.3,0.341,0.262,0.339,0.288,0.231,0.233,0.188,0.295,0.343,0.318,0.267,0.301,0.285,0.355,0.396,0.405,0.358,0.26,0.177,0.04,0.004,0,0,0,0,0,0,0,0,0.249,0.572,0.405,0.066,0.027,0.097,0.484,0.328,0.023,0.176,0.44,0.36,0.112,0.014,0.185,0.512,0.28,0.18,0.171,0.137,0.212,0.135,0.08,0.084,0.06,0.033,0.017,0.008,0,0,0,0,0,0.049,0.379,0.514,0.491,0.482,0.489,0.381,0.229,0.24,0.322,0.469,0.503,0.603,0.377,0.078,0.019,0.109,0.518,0.615,0.542,0.59,0.483,0.386,0.356,0.344,0.367,0.521,0.72,0.738,0.589,0.356,0.388,0.559,0.566,0.365,0.239,0.127,0.074,0.061,0.018,0.015,0.008,0,0.002,0.061,0.146,0.348,0.336,0.35,0.518,0.507,0.413,0.488,0.512,0.36,0.566,0.498,0.222,0.027,0.035,0.253,0.484,0.441,0.4,0.313,0.294,0.204,0.092,0.099,0.152,0.378,0.441,0.439,0.362,0.284,0.135,0.142,0.132,0.283,0.384,0.283,0.473,0.542,0.545,0.457,0.248,0.272,0.143,0.07,0.015,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.023,0.089,0.172,0.356,0.573,0.698,0.633,0.467,0.073,0.245,0.711,0.601,0.663,0.63,0.219,0.014,0.392,0.436,0.211,0.226,0.629,0.473,0.418,0.375,0.413,0.457,0.499,0.48,0.515,0.453,0.226,0.15,0.102,0.407,0.395,0.514,0.533,0.576,0.408,0.483,0.359,0.349,0.518,0.499,0.224,0.127,0.081,0.167,0.401,0.471,0.327,0.105,0.112,0.306,0.175,0.25,0.41,0.508,0.452,0.141,0.025,0.052,0.505,0.619,0.502,0.343,0.328,0.245,0.023,0.002,0.002,0,0,0,0,0,0,0,0,0.012,0.163,0.31,0.509,0.545,0.368,0.435,0.197,0.192,0.473,0.551,0.453,0.107,0.156,0.378,0.6,0.502,0.227,0.433,0.613,0.459,0.487,0.601,0.631,0.455,0.412,0.498,0.493,0.467,0.19,0.435,0.395,0.258,0.421,0.171,0.028,0.199,0.431,0.314,0.27,0.096,0.084,0.354,0.259,0.03,0.132,0.125,0.19,0.265,0.241,0.164,0.163,0.125,0.133,0.208,0.385,0.634,0.624,0.549,0.354,0.188,0.104,0.046,0.011,0,0,0,0,0,0,0.002,0.101,0.27,0.572,0.354,0.03,0.014,0.346,0.751,0.557,0.345,0.358,0.391,0.357,0.268,0.607,0.598,0.504,0.271,0.057,0.389,0.644,0.528,0.393,0.447,0.359,0.2,0.313,0.623,0.579,0.398,0.339,0.21,0.035,0.419,0.53,0.29,0.136,0.072,0.053,0.051,0.02,0.005,0,0,0,0,0,0,0,0.001,0.052,0.256,0.648,0.603,0.405,0.478,0.539,0.289,0.169,0.179,0.501,0.494,0.431,0.336,0.445,0.484,0.345,0.37,0.295,0.191,0.397,0.292,0.038,0.026,0.006,0.082,0.365,0.33,0.159,0.075,0.012,0.154,0.348,0.381,0.065,0.011,0.004,0.005,0.239,0.258,0.143,0.061,0.031,0.023,0.011,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.01,0.138,0.191,0.237,0.248,0.274,0.325,0.44,0.391,0.457,0.447,0.495,0.315,0.19,0.313,0.35,0.401,0.183,0.211,0.453,0.476,0.416,0.342,0.238,0.031,0.24,0.567,0.333,0.181,0.15,0.36,0.372,0.242,0.114,0.301,0.231,0.032,0.039,0.11,0.197,0.127,0.132,0.141,0.059,0.075,0.188,0.178,0.078,0.133,0.103,0.058,0.112,0.304,0.47,0.345,0.213,0.132,0.13,0.096,0.067,0.011,0,0,0,0,0.004,0.058,0.424,0.67,0.61,0.552,0.657,0.398,0.034,0.076,0.646,0.496,0.402,0.448,0.386,0.344,0.149,0.162,0.288,0.398,0.506,0.554,0.561,0.505,0.519,0.33,0.606,0.458,0.222,0.108,0.034,0.45,0.296,0.265,0.552,0.471,0.314,0.053,0.024,0.186,0.528,0.455,0.338,0.425,0.481,0.509,0.258,0.176,0.578,0.478,0.369,0.232,0.538,0.487,0.116,0.068,0.061,0.246,0.361,0.264,0.122,0.082,0.18,0.389,0.354,0.305,0.219,0.098,0.063,0.085,0.192,0.311,0.337,0.201,0.157,0.168,0.122,0.05,0.001,0,0,0.015,0.114,0.187,0.405,0.305,0.281,0.319,0.378,0.513,0.5,0.345,0.044,0.017,0.336,0.458,0.417,0.206,0.309,0.568,0.431,0.433,0.492,0.349,0.041,0.034,0.327,0.311,0.223,0.272,0.296,0.26,0.234,0.062,0.082,0.295,0.218,0.245,0.282,0.248,0.295,0.367,0.396,0.335,0.032,0.015,0.062,0.208,0.123,0.059,0.034,0.017,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.033,0.116,0.08,0.346,0.481,0.404,0.469,0.485,0.497,0.414,0.437,0.302,0.391,0.359,0.147,0.115,0.07,0.128,0.432,0.47,0.074,0.051,0.269,0.424,0.435,0.309,0.139,0.099,0.51,0.564,0.42,0.386,0.402,0.265,0.072,0.035,0.398,0.303,0.173,0.369,0.378,0.284,0.027,0.106,0.267,0.279,0.276,0.428,0.477,0.456,0.233,0.029,0.004,0,0,0,0,0,0,0.001,0.266,0.681,0.628,0.33,0.217,0.32,0.443,0.258,0.158,0.102,0.085,0.227,0.395,0.205,0.169,0.073,0.121,0.312,0.378,0.384,0.497,0.426,0.217,0.131,0.176,0.301,0.319,0.154,0.134,0.142,0.278,0.316,0.311,0.359,0.333,0.114,0.016,0.042,0.276,0.306,0.097,0.03,0.188,0.343,0.281,0.215,0.043,0.009,0.041,0.182,0.111,0.06,0.045,0.025,0.002,0,0,0,0,0.03,0.101,0.126,0.17,0.462,0.563,0.724,0.6,0.581,0.614,0.374,0.356,0.418,0.507,0.51,0.57,0.637,0.511,0.161,0.154,0.115,0.447,0.515,0.464,0.472,0.287,0.171,0.026,0.002,0,0,0,0,0,0,0.001,0.013,0.037,0.172,0.556,0.463,0.254,0.181,0.313,0.53,0.301,0.418,0.337,0.229,0.134,0.104,0.24,0.505,0.432,0.238,0.244,0.541,0.527,0.401,0.368,0.134,0.138,0.427,0.428,0.38,0.413,0.48,0.459,0.404,0.346,0.396,0.423,0.464,0.444,0.347,0.282,0.276,0.413,0.367,0.366,0.217,0.358,0.404,0.171,0.23,0.282,0.049,0.005,0.151,0.374,0.321,0.156,0.115,0.14,0.103,0.053,0.13,0.254,0.198,0.08,0.085,0.103,0.067,0.085,0.111,0.11,0.106,0.102,0.094,0.09,0.085,0.075,0.058,0.025,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.023,0.105,0.135,0.244,0.456,0.464,0.366,0.762,0.725,0.648,0.602,0.606,0.498,0.512,0.229,0.028,0.324,0.51,0.278,0.019,0.044,0.006,0.191,0.506,0.563,0.456,0.33,0.185,0.048,0.323,0.376,0.365,0.361,0.272,0.491,0.255,0.233,0.143,0.224,0.423,0.453,0.165,0.02,0.128,0.487,0.447,0.205,0.554,0.341,0.175,0.39,0.394,0.388,0.4,0.309,0.222,0.242,0.269,0.372,0.348,0.255,0.274,0.306,0.223,0.202,0.242,0.146,0.023,0.004,0.167,0.323,0.393,0.345,0.304,0.188,0.033,0.004,0.018,0.154,0.406,0.37,0.216,0.311,0.288,0.28,0.31,0.391,0.382,0.334,0.413,0.489,0.482,0.577,0.619,0.541,0.504,0.482,0.529,0.565,0.576,0.507,0.447,0.317,0.216,0.18,0.328,0.499,0.606,0.406,0.261,0.142,0.149,0.101,0.371,0.35,0.272,0.078,0.218,0.301,0.245,0.113,0.146,0.196,0.092,0.142,0.07,0.114,0.143,0.131,0.107,0.058,0.133,0.17,0.066,0.068,0.128,0.12,0.118,0.08,0.041,0.009,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.006,0.009,0.013,0.445,0.534,0.395,0.313,0.35,0.229,0.417,0.562,0.47,0.366,0.346,0.353,0.502,0.439,0.2,0.173,0.223,0.257,0.25,0.243,0.306,0.15,0.139,0.112,0.023,0.331,0.387,0.37,0.317,0.279,0.247,0.171,0.131,0.086,0.04,0.031,0.023,0.015,0.008,0.003,0,0,0,0,0,0,0,0,0,0,0.089,0.177,0.11,0.277,0.332,0.464,0.484,0.246,0.026,0.302,0.613,0.359,0.427,0.346,0.24,0.42,0.511,0.705,0.517,0.303,0.163,0.154,0.066,0.039,0.288,0.332,0.409,0.496,0.521,0.441,0.442,0.366,0.168,0.138,0.072,0.445,0.514,0.393,0.408,0.476,0.365,0.322,0.276,0.284,0.403,0.581,0.386,0.172,0.143,0.064,0.005,0.002,0.213,0.345,0.209,0.232,0.543,0.508,0.254,0.049,0.243,0.373,0.343,0.345,0.211,0.134,0.238,0.215,0.226,0.113,0.095,0.057,0.043,0.028,0.017,0.006,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.003,0.124,0.469,0.694,0.74,0.677,0.475,0.076,0.242,0.619,0.509,0.452,0.534,0.423,0.489,0.462,0.573,0.514,0.244,0.166,0.105,0.024,0.243,0.455,0.256,0.332,0.405,0.412,0.292,0.165,0.174,0.193,0.17,0.138,0.148,0.264,0.317,0.174,0.098,0.234,0.404,0.345,0.366,0.373,0.322,0.158,0.131,0.06,0.076,0.036,0.03,0.018,0.009,0,0.001,0.093,0.274,0.614,0.644,0.561,0.764,0.478,0.356,0.489,0.59,0.357,0.115,0.097,0.346,0.417,0.402,0.406,0.475,0.531,0.436,0.229,0.296,0.393,0.252,0.148,0.104,0.255,0.245,0.114,0.138,0.123,0.144,0.128,0.189,0.102,0.067,0.05,0.04,0.013,0,0,0,0,0,0.009,0.324,0.609,0.287,0.188,0.208,0.027,0.076,0.459,0.6,0.083,0.024,0.089,0.409,0.452,0.422,0.391,0.417,0.622,0.683,0.361,0.578,0.404,0.065,0.024,0.101,0.429,0.554,0.543,0.58,0.659,0.563,0.352,0.665,0.449,0.132,0.018,0.009,0.004,0.001,0,0,0,0.004,0.084,0.129,0.386,0.679,0.763,0.662,0.499,0.628,0.727,0.307,0.319,0.477,0.506,0.476,0.417,0.627,0.601,0.102,0.024,0.011,0.004,0.021,0.159,0.351,0.544,0.42,0.464,0.367,0.09,0.178,0.512,0.554,0.512,0.433,0.372,0.295,0.262,0.387,0.524,0.573,0.483,0.371,0.502,0.468,0.426,0.378,0.352,0.287,0.065,0.012,0.009,0.162,0.146,0.086,0.059,0.042,0.014,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.004,0.145,0.365,0.366,0.231,0.211,0.118,0.078,0.173,0.288,0.218,0.169,0.135,0.065,0.147,0.299,0.281,0.161,0.073,0.221,0.501,0.416,0.28,0.131,0.119,0.323,0.228,0.123,0.273,0.433,0.427,0.247,0.202,0.27,0.299,0.209,0.107,0.044,0.028,0.017,0.004,0,0.026,0.29,0.367,0.523,0.625,0.452,0.212,0.45,0.31,0.318,0.424,0.659,0.513,0.474,0.513,0.485,0.199,0.243,0.179,0.078,0.007,0.002,0.061,0.437,0.575,0.179,0.095,0.05,0.138,0.255,0.398,0.081,0.038,0.359,0.45,0.388,0.351,0.312,0.127,0.16,0.191,0.151,0.419,0.337,0.126,0.108,0.212,0.338,0.205,0.021,0.008,0.002,0,0,0,0,0,0,0,0,0,0,0.022,0.176,0.526,0.638,0.603,0.555,0.699,0.362,0.131,0.271,0.493,0.265,0.032,0.155,0.484,0.303,0.225,0.027,0.077,0.476,0.521,0.438,0.305,0.19,0.045,0.291,0.506,0.344,0.247,0.372,0.504,0.257,0.036,0.107,0.437,0.475,0.445,0.529,0.551,0.359,0.299,0.306,0.391,0.46,0.265,0.155,0.194,0.278,0.229,0.219,0.129,0.199,0.388,0.393,0.432,0.372,0.533,0.593,0.296,0.181,0.381,0.436,0.52,0.358,0.046,0.152,0.477,0.303,0.26,0.088,0.068,0.304,0.32,0.269,0.128,0.093,0.231,0.534,0.659,0.258,0.393,0.4,0.305,0.226,0.148,0.118,0.19,0.305,0.263,0.279,0.273,0.285,0.233,0.207,0.137,0.104,0.079,0.188,0.221,0.225,0.215,0.21,0.151,0.125,0.09,0.068,0.059,0.025,0.006,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.04,0.097,0.098,0.276,0.403,0.434,0.274,0.456,0.389,0.404,0.49,0.379,0.394,0.323,0.193,0.334,0.457,0.513,0.23,0.12,0.089,0.106,0.269,0.406,0.468,0.163,0.056,0.362,0.286,0.251,0.071,0.176,0.308,0.313,0.216,0.013,0.172,0.377,0.337,0.113,0.075,0.162,0.497,0.646,0.562,0.4,0.08,0,0,0,0,0,0.023,0.083,0.133,0.459,0.739,0.53,0.483,0.41,0.732,0.756,0.715,0.608,0.591,0.471,0.424,0.264,0.175,0.116,0.394,0.467,0.369,0.221,0.062,0.11,0.423,0.501,0.317,0.229,0.33,0.433,0.387,0.337,0.377,0.316,0.213,0.26,0.358,0.485,0.417,0.33,0.326,0.288,0.163,0.149,0.147,0.151,0.485,0.469,0.087,0.014,0.007,0.087,0.404,0.614,0.323,0.268,0.081,0.008,0.293,0.389,0.231,0.1,0.129,0.112,0.278,0.189,0.155,0.105,0.092,0.137,0.155,0.292,0.429,0.402,0.43,0.439,0.329,0.412,0.476,0.195,0.033,0.163,0.162,0.135,0.139,0.112,0.229,0.157,0.215,0.146,0.009,0.05,0.342,0.331,0.243,0.025,0.011,0.103,0.227,0.119,0.066,0.059,0.046,0.017,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.014,0.061,0.146,0.424,0.614,0.637,0.401,0.183,0.535,0.542,0.354,0.149,0.151,0.01,0.343,0.377,0.192,0.207,0.263,0.263,0.223,0.048,0.2,0.294,0.342,0.334,0.33,0.227,0.112,0.296,0.368,0.312,0.249,0.129,0.078,0.085,0.053,0.016,0.008,0,0,0,0,0.074,0.184,0.168,0.584,0.627,0.69,0.723,0.189,0.046,0.074,0.562,0.555,0.285,0.239,0.268,0.413,0.47,0.589,0.647,0.492,0.473,0.3,0.252,0.227,0.418,0.695,0.542,0.43,0.553,0.487,0.584,0.644,0.592,0.558,0.439,0.052,0.013,0.007,0.002,0.003,0.091,0.132,0.246,0.446,0.472,0.536,0.232,0.049,0.422,0.438,0.404,0.258,0.095,0.311,0.37,0.419,0.284,0.15,0.145,0.235,0.449,0.415,0.304,0.405,0.389,0.389,0.422,0.481,0.348,0.367,0.396,0.348,0.252,0.229,0.289,0.438,0.141,0.013,0.067,0.374,0.41,0.477,0.349,0.064,0.008,0.098,0.379,0.277,0.088,0.125,0.133,0.206,0.34,0.181,0.161,0.13,0.044,0.115,0.199,0.45,0.489,0.482,0.454,0.471,0.287,0.353,0.396,0.379,0.312,0.327,0.326,0.352,0.266,0.131,0.114,0.358,0.347,0.161,0.164,0.223,0.297,0.246,0.296,0.329,0.252,0.271,0.341,0.365,0.375,0.253,0.17,0.185,0.136,0.323,0.365,0.298,0.153,0.077,0.046,0.017,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.058,0.216,0.057,0.016,0.055,0.346,0.376,0.369,0.36,0.297,0.184,0.1,0.144,0.159,0.189,0.393,0.481,0.553,0.515,0.423,0.23,0.159,0.177,0.156,0.426,0.386,0.404,0.301,0.166,0.059,0.248,0.298,0.294,0.276,0.252,0.141,0.237,0.34,0.423,0.516,0.337,0.293,0.298,0.254,0.088,0.141,0.08,0.411,0.401,0.312,0.344,0.329,0.186,0.276,0.428,0.432,0.436,0.487,0.465,0.296,0.451,0.35,0.297,0.29,0.381,0.499,0.426,0.436,0.434,0.312,0.191,0.012,0.061,0.319,0.161,0.133,0.136,0.336,0.365,0.199,0.097,0.229,0.369,0.357,0.232,0.171,0.401,0.375,0.264,0.145,0.144,0.137,0.082,0.154,0.106,0.072,0.027,0.009,0.002,0,0,0,0,0,0,0,0,0.001,0.078,0.428,0.627,0.649,0.119,0.021,0.015,0.04,0.527,0.443,0.261,0.028,0.069,0.653,0.548,0.433,0.348,0.354,0.476,0.549,0.415,0.263,0.59,0.348,0.518,0.481,0.416,0.564,0.539,0.469,0.572,0.501,0.401,0.206,0.16,0.13,0.417,0.447,0.455,0.382,0.467,0.385,0.324,0.223,0.15,0.329,0.444,0.189,0.011,0.059,0.229,0.17,0.105,0.065,0.025,0.011,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.003,0.006,0.218,0.456,0.383,0.525,0.323,0.026,0.199,0.401,0.299,0.293,0.386,0.356,0.243,0.031,0.045,0.272,0.414,0.398,0.293,0.172,0.097,0.139,0.391,0.532,0.343,0.254,0.047,0,0,0,0,0.035,0.082,0.085,0.383,0.523,0.351,0.29,0.108,0.413,0.39,0.192,0.073,0.066,0.376,0.476,0.533,0.526,0.633,0.527,0.449,0.271,0.384,0.502,0.424,0.275,0.388,0.227,0.172,0.297,0.205,0.2,0.417,0.4,0.38,0.317,0.19,0.112,0.086,0.049,0.008,0,0,0,0,0.042,0.352,0.394,0.076,0.016,0.224,0.315,0.029,0.007,0.004,0.002,0.066,0.308,0.359,0.383,0.362,0.415,0.454,0.456,0.371,0.218,0.133,0.11,0.05,0.104,0.292,0.433,0.4,0.231,0.426,0.32,0.041,0.014,0.009,0.275,0.304,0.224,0.156,0.148,0.145,0.162,0.288,0.24,0.013,0.005,0.003,0.006,0.004,0.101,0.318,0.353,0.086,0.11,0.371,0.301,0.073,0.195,0.557,0.465,0.345,0.297,0.24,0.358,0.264,0.24,0.304,0.245,0.213,0.239,0.298,0.366,0.263,0.051,0.017,0.009,0.003,0.116,0.238,0.128,0.055,0.009,0.007,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.009,0.021,0.087,0.506,0.567,0.38,0.562,0.551,0.6,0.63,0.594,0.636,0.716,0.536,0.29,0.162,0.249,0.378,0.228,0.287,0.344,0.28,0.179,0.364,0.52,0.553,0.484,0.357,0.347,0.324,0.172,0.179,0.256,0.137,0.132,0.097,0.248,0.222,0.219,0.224,0.152,0.138,0.121,0.08,0.059,0.049,0.01,0.008,0.001,0,0.001,0.103,0.34,0.594,0.602,0.65,0.715,0.366,0.266,0.472,0.884,0.575,0.422,0.618,0.508,0.234,0.605,0.477,0.237,0.142,0.658,0.503,0.086,0.024,0.171,0.401,0.518,0.588,0.488,0.474,0.23,0.208,0.161,0.102,0.028,0.192,0.236,0.567,0.557,0.421,0.126,0.022,0.014,0.222,0.564,0.427,0.432,0.389,0.231,0.135,0.165,0.012,0.059,0.308,0.472,0.44,0.324,0.307,0.317,0.276,0.191,0.39,0.443,0.469,0.392,0.34,0.23,0.181,0.186,0.234,0.256,0.048,0.032,0.322,0.173,0.021,0.014,0.152,0.258,0.342,0.34,0.34,0.39,0.293,0.169,0.142,0.392,0.431,0.401,0.317,0.13,0.102,0.232,0.211,0.14,0.067,0.059,0.036,0.012,0,0,0,0,0,0,0,0,0,0.32,0.718,0.483,0.24,0.183,0.194,0.174,0.422,0.231,0.182,0.105,0.009,0.189,0.408,0.437,0.217,0.35,0.328,0.199,0.153,0.009,0.06,0.361,0.435,0.297,0.296,0.161,0.073,0.216,0.095,0.064,0.341,0.278,0.104,0.09,0.107,0.077,0.08,0.062,0.022,0.005,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.004,0.06,0.143,0.331,0.406,0.461,0.488,0.473,0.292,0.436,0.313,0.15,0.247,0.278,0.07,0.299,0.356,0.116,0.19,0.371,0.151,0.115,0.27,0.284,0.357,0.404,0.395,0.266,0.142,0.14,0.12,0.093,0.057,0.022,0.011,0.007,0.004,0,0,0,0.001,0.379,0.551,0.513,0.373,0.226,0.237,0.192,0.42,0.46,0.262,0.203,0.11,0.21,0.368,0.489,0.531,0.558,0.63,0.401,0.264,0.157,0.287,0.444,0.492,0.398,0.479,0.171,0.172,0.307,0.265,0.1,0.078,0.616,0.513,0.254,0.031,0.051,0.147,0.331,0.269,0.025,0.224,0.409,0.186,0.182,0.125,0.029,0.174,0.279,0.388,0.219,0.24,0.029,0.059,0.432,0.421,0.116,0.026,0.038,0.232,0.3,0.373,0.596,0.614,0.333,0.203,0.041,0,0,0.082,0.172,0.468,0.575,0.439,0.474,0.352,0.123,0.075,0.295,0.469,0.543,0.531,0.41,0.275,0.486,0.561,0.476,0.423,0.468,0.574,0.512,0.61,0.208,0.026,0.067,0.28,0.151,0.01,0.121,0.403,0.192,0.141,0.191,0.073,0.15,0.347,0.214,0.022,0.205,0.302,0.169,0.084,0.007,0.193,0.269,0.229,0.23,0.198,0.141,0.091,0.078,0.045,0.021,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.003,0.072,0.507,0.65,0.541,0.297,0.583,0.9,0.819,0.725,0.772,0.665,0.64,0.452,0.265,0.172,0.655,0.593,0.555,0.359,0.594,0.399,0.281,0.033,0.578,0.722,0.461,0.275,0.235,0.292,0.414,0.443,0.188,0.1,0.084,0.072,0.054,0.064,0.129,0.129,0.229,0.477,0.461,0.403,0.249,0.224,0.559,0.531,0.312,0.244,0.46,0.519,0.428,0.321,0.421,0.344,0.162,0.312,0.414,0.188,0.366,0.496,0.402,0.301,0.03,0.064,0.319,0.388,0.363,0.378,0.417,0.393,0.428,0.543,0.495,0.431,0.404,0.207,0.207,0.443,0.388,0.359,0.173,0.118,0.092,0.248,0.356,0.305,0.184,0.107,0.135,0.363,0.475,0.339,0.4,0.379,0.152,0.019,0.023,0.324,0.435,0.414,0.469,0.361,0.08,0.073,0.142,0.253,0.29,0.3,0.205,0.373,0.405,0.336,0.324,0.273,0.111,0.007,0.002,0.002,0.229,0.551,0.581,0.523,0.345,0.477,0.551,0.529,0.553,0.556,0.459,0.421,0.459,0.384,0.281,0.154,0.108,0.106,0.126,0.104,0.074,0.036,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.011,0.067,0.163,0.271,0.38,0.531,0.558,0.368,0.537,0.445,0.163,0.243,0.415,0.455,0.523,0.441,0.106,0.043,0.412,0.545,0.495,0.409,0.356,0.439,0.478,0.39,0.329,0.211,0.02,0.01,0.006,0.003,0,0,0,0,0.021,0.111,0.474,0.512,0.258,0.021,0.197,0.424,0.279,0.157,0.381,0.273,0.155,0.057,0.384,0.436,0.334,0.358,0.239,0.028,0.233,0.471,0.465,0.396,0.316,0.38,0.447,0.352,0.296,0.209,0.065,0.003,0.001,0.001,0.262,0.398,0.112,0.02,0.33,0.518,0.251,0.031,0.009,0.083,0.568,0.558,0.458,0.475,0.289,0.164,0.195,0.391,0.299,0.318,0.201,0.318,0.527,0.517,0.317,0.463,0.494,0.26,0.234,0.391,0.399,0.306,0.288,0.165,0.166,0.182,0.077,0.288,0.53,0.622,0.405,0.074,0.04,0.107,0.145,0.147,0.109,0.05,0.299,0.233,0.238,0.152,0.043,0.166,0.19,0.174,0.19,0.24,0.121,0.015,0.172,0.153,0.136,0.094,0.101,0.11,0.086,0.053,0.024,0.006,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.009,0.02,0.015,0.009,0.001,0.03,0.317,0.648,0.612,0.478,0.601,0.572,0.54,0.373,0.404,0.622,0.557,0.384,0.524,0.442,0.11,0.018,0.284,0.542,0.446,0.469,0.552,0.421,0.162,0.015,0.121,0.482,0.321,0.25,0.328,0.16,0.144,0.123,0.161,0.174,0.243,0.154,0.198,0.104,0.228,0.34,0.379,0.163,0.105,0.243,0.279,0.12,0.132,0.338,0.325,0.165,0.219,0.017,0.088,0.284,0.304,0.116,0.008,0.035,0.072,0.337,0.409,0.357,0.237,0.214,0.084,0.007,0.23,0.512,0.513,0.416,0.457,0.421,0.153,0.016,0.001,0,0,0,0,0,0,0,0.05,0.481,0.576,0.69,0.635,0.598,0.235,0.212,0.07,0.057,0.406,0.469,0.247,0.052,0.025,0.089,0.439,0.571,0.436,0.336,0.254,0.072,0.054,0.334,0.43,0.362,0.383,0.37,0.243,0.536,0.184,0.023,0.194,0.448,0.29,0.028,0.138,0.517,0.523,0.418,0.388,0.436,0.398,0.311,0.456,0.275,0.051,0.24,0.444,0.349,0.446,0.3,0.259,0.14,0.106,0.339,0.314,0.423,0.444,0.447,0.439,0.395,0.116,0.047,0.454,0.437,0.308,0.164,0.057,0.039,0.028,0.016,0.006,0.001,0,0,0]/*ENV*/;
+  const FPS = 30;
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const SC = id => SCENES.find(s => s.id === id);
+
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+
+  // ---------- stasiun meja ----------
+  $$('.stn').forEach(el => { const p = ST_POS[el.dataset.st]; el.style.left = p[0] + 'px'; el.style.top = p[1] + 'px'; });
+
+  // ---------- badge sembilan klub (C · s07) ----------
+  const S7 = SC('s07'), C7 = [540, 1010], badgeEls = [], lineEls = [];
+  CLUBS.forEach((c, j) => {
+    const a = -Math.PI / 2 + j * (2 * Math.PI / 9), x = C7[0] + 330 * Math.cos(a), y = C7[1] + 330 * 0.82 * Math.sin(a);
+    const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    Object.entries({ x1: x.toFixed(1), y1: y.toFixed(1), x2: C7[0], y2: C7[1], pathLength: 1 }).forEach(([k, v]) => ln.setAttribute(k, v));
+    ln.style.strokeOpacity = '.5'; ln.style.strokeWidth = '2'; $('#c7svg').prepend(ln); lineEls.push(ln);
+    const b = document.createElement('div'); b.className = 'badge'; b.textContent = c.n;
+    b.style.left = (x - 62).toFixed(1) + 'px'; b.style.top = (y - 62).toFixed(1) + 'px'; $('#badges').appendChild(b);
+    badgeEls.push({ b, dx: x - C7[0], dy: y - C7[1], c });
+  });
+  badgeEls.forEach(({ b, dx, dy, c }, j) => {
+    const from = { x: dx * 1.4, y: dy * 1.4, scale: 0.5, opacity: 0 };
+    gsap.set(b, from);
+    tl.fromTo(b, from, { x: 0, y: 0, scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.6)', immediateRender: false }, S7.t0 + 0.3 + j * 0.1);
+    if (c.hl) tl.fromTo(b, { backgroundColor: '#121826', color: '#EFE6D2' }, { backgroundColor: '#C9A45C', color: '#0B0F17', duration: 0.3, immediateRender: false }, S7.t0 + c.hl);
+    tl.to(b, { x: -dx * 0.2, y: -dy * 0.2, scale: 0.88, duration: 0.7, ease: 'power3.inOut' }, S7.t0 + 5.0);
+  });
+  lineEls.forEach((ln, j) => { gsap.set(ln, { strokeDashoffset: 1 });
+    tl.fromTo(ln, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out', immediateRender: false }, S7.t0 + 1.4 + j * 0.06); });
+  tl.to(lineEls, { opacity: 0, duration: 0.5 }, S7.t0 + 5.0);
+
+  // ---------- item bergerak: data-in di meja / grup foto / grup gelap ----------
+  const ITEM_SFX = [];
+  $$('[data-in]').forEach(el => {
+    const host = el.closest('[data-st],[data-grp]'), sc = SC(el.dataset.s || host.dataset.st || host.dataset.grp);
+    const kind = el.dataset.in, r = +el.dataset.r || 0, dur = +el.dataset.dur || 0;
+    let t = sc.t0 + (+el.dataset.d || 0);
+    const F = (from, to, d, ease) => { gsap.set(el, from); tl.fromTo(el, from, { ...to, duration: d, ease, immediateRender: false }, t); };
+    if (['path', 'line', 'circle'].includes(el.tagName)) el.setAttribute('pathLength', '1');
+    switch (kind) {
+      case 'drop': F({ y: -170, rotation: r * 3 - 10, scale: 0.92, opacity: 0 }, { y: 0, rotation: r, scale: 1, opacity: 1 }, 0.65, 'back.out(1.5)'); break;
+      case 'slam': F({ scale: 2.3, rotation: r - 6, opacity: 0 }, { scale: 1, rotation: r, opacity: 1 }, 0.3, 'power4.in'); break;
+      case 'pop': F({ scale: 0, rotation: r - 10, opacity: 0 }, { scale: 1, rotation: r, opacity: 1 }, 0.45, 'back.out(2)'); break;
+      case 'pin': F({ y: -90, scale: 1.5, opacity: 0 }, { y: 0, scale: 1, opacity: 1 }, 0.35, 'power3.in'); break;
+      case 'draw': F({ strokeDashoffset: 1 }, { strokeDashoffset: 0 }, dur || 0.7, 'power2.inOut'); break;
+      case 'drawtext': F({ strokeDashoffset: 2600 }, { strokeDashoffset: 0 }, 1.6, 'power1.inOut'); break;
+      case 'wipe': F({ clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, dur || 0.6, 'power2.inOut'); break;
+      case 'sweep': F({ x: 0 }, { x: 1092 }, dur || 1, 'power2.inOut'); break;
+      case 'tear': F({ x: 0, y: 0, rotation: 0, opacity: 1 }, { x: 360, y: -460, rotation: 40, opacity: 0 }, 0.45, 'power2.in'); break;
+      case 'push': t = sc.t0 - 0.2; F({ scale: 1.03 }, { scale: 1.12 }, sc.t1 - sc.t0 + 0.2, 'none'); break;
+    }
+    if (el.dataset.out) tl.to(el, { opacity: 0, duration: 0.3 }, sc.t0 + +el.dataset.out);
+    if (el.dataset.sfx) ITEM_SFX.push({ t: +(t + (kind === 'slam' ? 0.28 : kind === 'pin' ? 0.33 : 0.08)).toFixed(2), file: el.dataset.sfx, vol: 0.15 });
+  });
+
+  // ---------- teks scene (gaya ikut momen) ----------
+  const copy = $('#copy');
+  const parseHead = h => { let em = false;
+    return h.split(' ').map(w => { const st = w.startsWith('*'), en = /\*[^\p{L}\p{N}]*$/u.test(w); if (st) em = true;
+      const cls = em ? ' class="em"' : ''; if (en) em = false; return `<span${cls}>${w.replace(/\*/g, '')}</span>`; }).join(''); };
+  SCENES.forEach((s, i) => {
+    const L = LAYOUT[i], last = i === SCENES.length - 1, tIn = s.t0 + (s.st === 'A' ? 0.2 : 0.45);
+    const blk = document.createElement('div'); blk.className = `blk ${s.st} ${L.align}`;
+    Object.assign(blk.style, { top: L.top + 'px', left: (L.left || 0) + 'px', width: (L.width || 870) + 'px' });
+    const subHTML = s.sub ? `<div class="sub">${s.sub}</div>` : '';
+    blk.innerHTML = (s.kick ? `<div class="kick">${s.kick}</div>${s.st !== 'C' ? '<br>' : ''}` : '') + `<div class="head" style="font-size:${L.size}px">${parseHead(s.head)}</div>`
+      + (L.subTop ? '' : (s.sub && s.st !== 'C' ? '<br>' : '') + subHTML);
+    copy.appendChild(blk);
+    let sblk = null;
+    if (L.subTop && s.sub) { sblk = document.createElement('div'); sblk.className = `blk ${s.st} ${L.align}`;
+      Object.assign(sblk.style, { top: L.subTop + 'px', left: (L.left || 0) + 'px', width: (L.subW || L.width || 870) + 'px' }); sblk.innerHTML = subHTML; copy.appendChild(sblk); }
+    const head = blk.querySelector('.head'), ws = head.querySelectorAll('span'), kick = blk.querySelector('.kick'), sub = (sblk || blk).querySelector('.sub');
+    const parts = [blk, sblk].filter(Boolean);
+    gsap.set(parts, { opacity: 0 });
+    tl.set(parts, { opacity: 1 }, tIn - 0.05);
+    if (kick) tl.fromTo(kick, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: 'power3.out', immediateRender: false }, tIn);
+    if (s.st === 'B' || s.st === 'D') tl.fromTo(head, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out', immediateRender: false }, tIn);
+    if (s.st === 'A') tl.fromTo(head, { scale: 0.92, rotation: -5, opacity: 0 }, { scale: 1, rotation: -1, opacity: 1, duration: 0.5, ease: 'back.out(1.6)', immediateRender: false }, tIn + 0.05);
+    tl.fromTo(ws, { x: L.dir[0], y: L.dir[1], opacity: 0, filter: 'blur(12px)' },
+      { x: 0, y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, stagger: 0.07, ease: 'power3.out', immediateRender: false }, tIn + 0.08);
+    if (sub) tl.fromTo(sub, { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out', immediateRender: false }, s.t0 + (L.subD || 0.8));
+    if (!last) {
+      const ex = s.t1 - 0.38;
+      tl.to(ws, { y: -36, opacity: 0, duration: 0.26, stagger: 0.03, ease: 'power2.in' }, ex);
+      tl.to([sub, kick, s.st !== 'C' ? head : null].filter(Boolean), { y: 20, opacity: 0, duration: 0.26, ease: 'power2.in' }, ex);
+      tl.set(parts, { opacity: 0 }, s.t1);
+    }
+  });
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- dunia: kamera meja, iris antar-gaya, grup per momen (fungsi murni dari t) ----------
+  const LAYER = { A: $('#LA'), B: $('#LB'), C: $('#LC'), D: $('#LD') }, desk = $('#desk'), ring = $('#irisRing');
+  const SHADE = $('#shade'), GRPS = $$('.grp'), GRAINS = $$('.grain'), SPOT = $('#LC .spot'), BURST = $('#burst7');
+  const IRIS = 0.8, GLIDE = 1.4, RING_C = { A: '#2B2118', B: '#F4EAD5', C: '#C9A45C', D: '#7FA8FF' };
+  const AIDX = SCENES.map((s, j) => s.st === 'A' ? j : -1).filter(j => j >= 0);
+  const ctr = j => { const o = ST_POS[SCENES[j].id]; return [o[0] + 540, o[1] + 960]; };
+  const drift = u => 3 * Math.max(0, Math.min(u, 14));
+  function deskCam(t) {
+    const i = sceneIdx(t); let a = i; while (a > 0 && SCENES[a].st !== 'A') a--;
+    const ia = AIDX.indexOf(a), b = ia > 0 ? AIDX[ia - 1] : -1, A0 = SCENES[a].t0, ca = ctr(a);
+    if (b < 0) return { x: ca[0], y: ca[1] + drift(t - A0), z: 1 + 0.12 * (1 - easeOut(clamp01(t / 3))), r: 0 };
+    const k = ease3(clamp01((t - A0) / GLIDE)), cb = ctr(b), yb = cb[1] + drift(A0 - SCENES[b].t0);
+    return { x: lerp(cb[0], ca[0], k), y: lerp(yb, ca[1], k) + drift(t - A0), z: 1 - 0.22 * Math.sin(Math.PI * k), r: (ca[0] >= cb[0] ? 1 : -1) * 2.5 * Math.sin(Math.PI * k) };
+  }
+  function updateWorld(t) {
+    const i = sceneIdx(t), s = SCENES[i], p = i ? SCENES[i - 1] : null;
+    const change = !!p && p.st !== s.st, k = change ? clamp01((t - s.t0) / IRIS) : 1, ke = ease3(k), opening = change && k < 1;
+    const [ix, iy] = s.iris || [540, 960];
+    Object.entries(LAYER).forEach(([key, el]) => {
+      let vis = false, z = 0, clip = 'none';
+      if (key === s.st) { vis = true; z = 2; if (opening) clip = `circle(${(ke * 2300).toFixed(1)}px at ${ix}px ${iy}px)`; }
+      else if (opening && key === p.st) { vis = true; z = 1; }
+      el.style.visibility = vis ? 'visible' : 'hidden'; el.style.zIndex = z; el.style.clipPath = clip;
+    });
+    GRPS.forEach(g => { const on = g.dataset.grp === s.id || (opening && g.dataset.grp === p.id); g.style.visibility = on ? '' : 'hidden'; });
+    ring.setAttribute('cx', ix); ring.setAttribute('cy', iy); ring.setAttribute('r', (ke * 2300).toFixed(1));
+    ring.setAttribute('stroke', RING_C[s.st]); ring.setAttribute('opacity', opening ? ((1 - k) * 0.85).toFixed(3) : 0);
+    const c = deskCam(t);
+    desk.style.transform = `translate(540px,960px) rotate(${c.r.toFixed(3)}deg) scale(${c.z.toFixed(4)}) translate(${(-c.x).toFixed(2)}px,${(-c.y).toFixed(2)}px)`;
+    const gf = Math.floor(t * 12), gp = `${(gf * 137) % 300}px ${(gf * 211) % 300}px`;
+    GRAINS.forEach(g => { g.style.backgroundPosition = gp; });
+    SPOT.style.transform = `translate(${(Math.sin(t * 0.5) * 30).toFixed(1)}px,${(Math.cos(t * 0.4) * 24).toFixed(1)}px) scale(${(1.08 + Math.sin(t * 0.7) * 0.03).toFixed(3)})`;
+    const u = t - (S7.t0 + 5.0);
+    BURST.style.opacity = u > 0 && u < 1 ? (0.9 * (1 - u)).toFixed(3) : 0;
+    BURST.style.transform = `scale(${(0.3 + 2.7 * easeOut(clamp01(u))).toFixed(3)})`;
+    SHADE.style.opacity = { A: 0, B: 0.3, C: 0.3, D: 1 }[s.st];
+    updatePins(t);
+  }
+
+  // SFX seirama kejadian 3D (u = posisi relatif di shot, sama dengan anim.py)
+  const at = (id, u) => +(SC(id).t0 + u * (SC(id).t1 - SC(id).t0)).toFixed(2);
+  const LEAGUE_SFX = [
+    { t: at('s11', 0.34), file: 'sfx_crowd.wav', vol: 0.15 }, { t: at('s11', 0.76), file: 'sfx_success.wav', vol: 0.14 },
+    { t: at('s12', 0.55), file: 'sfx_success.wav', vol: 0.14 },
+    { t: at('s13', 0.30), file: 'sfx_fall.wav', vol: 0.14 }, { t: at('s13', 0.52), file: 'sfx_crack.wav', vol: 0.15 },
+    { t: at('s14', 0.42), file: 'sfx_powerup.wav', vol: 0.14 },
+    { t: at('s15', 0.16), file: 'sfx_fall.wav', vol: 0.14 }, { t: at('s15', 0.36), file: 'sfx_crack.wav', vol: 0.15 }, { t: at('s15', 0.63), file: 'sfx_glitch.wav', vol: 0.14 },
+    { t: at('s16', 0.70), file: 'sfx_powerup.wav', vol: 0.15 },
+    { t: at('s17', 0.71), file: 'sfx_fall.wav', vol: 0.14 }, { t: at('s17', 0.90), file: 'sfx_crack.wav', vol: 0.15 },
+    { t: at('s18', 0.05), file: 'sfx_crowd.wav', vol: 0.15 },
+  ];
+  const SFX = [
+    ...SCENES.slice(1).map(s => ({ t: +(s.t0 + 0.05).toFixed(2), file: 'sfx_whoosh.wav', vol: 0.14 })),
+    ...ITEM_SFX,
+    ...LEAGUE_SFX,
+    { t: +(S7.t0 + 0.35).toFixed(2), file: 'sfx_pop.wav', vol: 0.14 },
+    { t: +(S7.t0 + 0.85).toFixed(2), file: 'sfx_pop.wav', vol: 0.14 },
+    { t: +(S7.t0 + 5.0).toFixed(2), file: 'sfx_powerup.wav', vol: 0.14 },
+  ].sort((a, b) => a.t - b.t);
+
+  // ---------- Rama stiker ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const STIKER = '../../_shared/rama/stiker/';
+  const POSES = ['present', 'present-2', 'point', 'point-down', 'thumbs', 'shocked', 'think', 'sad', 'angry', 'facepalm',
+    'cheer', 'shrug', 'phone', 'arms-crossed', 'shh', 'wave', 'heart'];
+  const PIMG = Object.fromEntries(POSES.map(p => { const im = new Image(); im.alt = ''; im.src = STIKER + 'rama-' + p + '.png';
+    $('#rama-body').appendChild(im); return [p, im]; }));
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 9)) * (3 + vol * 5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) rotate(${(R.look * 3 + Math.sin(t * 1.3) * 1.2).toFixed(2)}deg)`;
+    const same = R.fromPose === R.pose;
+    POSES.forEach(p => { const im = PIMG[p];
+      const a = p === R.pose ? (same ? 1 : R.k) : (p === R.fromPose ? 1 - R.k : 0);
+      const pop = p === R.pose && !same ? 1 + 0.06 * Math.sin(Math.PI * R.k) : 1;
+      im.style.opacity = a.toFixed(3); im.style.transform = `translateX(-50%) scale(${pop.toFixed(4)})`; });
+    return R;
+  }
+
+  // ---------- dunia 3D: frame Blender per shot (seq/<id>/fNNNN.jpg, jumlah frame NF) + label 3D (PINS) ----------
+  const NF = /*NF*/{"s01":57,"s02":51,"s03":78,"s04":90,"s05":74,"s06":86,"s07":56,"s08":51,"s09":75,"s10":79,"s11":92,"s12":104,"s13":95,"s14":92,"s15":112,"s16":95,"s17":85,"s18":84,"s19":88}/*NF*/;
+  const PINS = /*PINS*/{"s11":{"atas":[[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1912,1028],[1926,1033],[1896,1022],[1918,1030],[1903,1029],[1919,1026],[1911,1030],[1912,1028],[1911,1027],[1909,1029],[1914,1028],[1911,1027],[1928,1027],[1966,1020],[2036,1010],[2136,997],[2274,979],[2462,958],[2711,934],[3058,904],[3551,869],[4308,826],[5589,765],[8232,662],[16825,368],[-124505,4943],[-12194,1288],[-6100,1085],[-3908,1011],[-2773,976],[-2076,957],[-1600,948],[-1254,945],[-990,946],[-780,950],[-609,955],[-467,962],[-347,970],[-245,978],[-155,987],[-78,996],[-9,1004],[51,1012],[105,1020],[152,1028],[194,1035],[231,1042],[264,1048],[293,1053],[319,1058],[340,1063],[359,1067],[374,1070],[386,1072],[396,1074],[402,1076],[405,1076],[405,1077],[405,1077],[405,1077],[405,1077],[405,1077]],"bawah":[[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1848,857],[1860,860],[1835,852],[1853,858],[1840,858],[1854,854],[1847,858],[1848,857],[1847,856],[1845,858],[1849,857],[1847,856],[1862,855],[1897,847],[1959,836],[2049,821],[2170,800],[2334,775],[2549,743],[2841,703],[3244,653],[3831,586],[4749,490],[6377,332],[10038,-6],[25858,-1426],[-37740,4245],[-10358,1798],[-5802,1392],[-3921,1228],[-2889,1141],[-2235,1091],[-1782,1060],[-1448,1040],[-1191,1029],[-986,1022],[-820,1019],[-681,1019],[-564,1020],[-463,1022],[-376,1026],[-301,1029],[-234,1033],[-176,1038],[-124,1042],[-79,1046],[-38,1050],[-3,1054],[28,1058],[55,1061],[79,1064],[98,1066],[115,1069],[128,1070],[138,1072],[144,1073],[147,1073],[148,1073],[148,1073],[148,1073],[148,1073],[148,1073]],"psis":[[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2706,1931],[2729,1942],[2679,1918],[2715,1936],[2692,1930],[2715,1931],[2705,1933],[2705,1932],[2703,1929],[2701,1931],[2708,1932],[2704,1930],[2730,1936],[2789,1944],[2897,1962],[3059,1992],[3287,2035],[3614,2105],[4080,2214],[4791,2395],[5955,2712],[8206,3361],[14185,5156],[78124,24772],[-19166,-5183],[-7938,-1769],[-4744,-822],[-3230,-387],[-2343,-140],[-1759,18],[-1344,128],[-1032,210],[-789,275],[-593,328],[-432,373],[-297,412],[-182,447],[-84,478],[2,506],[77,531],[144,555],[202,576],[254,596],[301,614],[342,631],[379,646],[411,660],[440,672],[465,684],[488,694],[507,702],[523,710],[536,716],[547,722],[555,725],[560,728],[563,729],[563,729],[563,729],[563,729],[563,729],[563,729]],"t87":[[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2335,1775],[2354,1784],[2313,1764],[2342,1779],[2323,1774],[2343,1774],[2334,1777],[2334,1776],[2333,1773],[2330,1775],[2337,1776],[2333,1774],[2355,1778],[2404,1781],[2493,1790],[2624,1806],[2806,1830],[3061,1869],[3413,1931],[3927,2033],[4711,2207],[6060,2533],[8849,3248],[18055,5708],[-115598,-30638],[-12431,-2648],[-6177,-981],[-3913,-395],[-2738,-99],[-2016,78],[-1524,197],[-1166,283],[-892,350],[-676,404],[-500,449],[-353,488],[-229,523],[-124,554],[-32,582],[48,607],[119,630],[181,651],[236,671],[285,689],[329,706],[367,721],[402,734],[432,747],[459,758],[482,768],[502,776],[519,784],[534,790],[545,795],[553,799],[559,801],[562,803],[562,803],[562,803],[562,803],[562,803],[562,803]],"t99":[[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3571,2049],[3608,2064],[3530,2032],[3586,2056],[3550,2046],[3587,2050],[3571,2052],[3571,2050],[3568,2047],[3563,2049],[3576,2051],[3568,2048],[3612,2058],[3709,2074],[3893,2110],[4177,2168],[4601,2257],[5255,2405],[6299,2656],[8222,3139],[12646,4297],[33517,9901],[-37542,-9353],[-10863,-2180],[-5941,-887],[-3869,-363],[-2727,-86],[-2001,82],[-1499,194],[-1129,274],[-845,336],[-620,386],[-436,427],[-283,463],[-154,495],[-44,524],[52,550],[135,575],[209,597],[273,618],[331,638],[382,656],[428,673],[469,688],[505,703],[538,716],[567,728],[593,739],[615,749],[635,758],[652,766],[667,773],[679,779],[688,783],[695,787],[700,789],[703,790],[703,790],[703,790],[703,790],[703,790],[703,790]],"gawang":[[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[716,797],[715,796],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[715,797],[719,798],[731,799],[750,801],[778,803],[814,805],[859,808],[913,811],[979,814],[1055,817],[1143,821],[1242,826],[1354,834],[1477,845],[1610,860],[1752,880],[1901,906],[2055,937],[2211,974],[2367,1016],[2519,1062],[2667,1111],[2806,1162],[2937,1213],[3058,1265],[3167,1316],[3265,1366],[3352,1413],[3427,1458],[3492,1500],[3547,1538],[3593,1574],[3631,1606],[3661,1635],[3686,1662],[3705,1685],[3720,1705],[3731,1723],[3739,1739],[3744,1752],[3748,1763],[3750,1772],[3751,1779],[3752,1785],[3752,1788],[3753,1790],[3753,1790],[3753,1790],[3753,1790],[3753,1790],[3753,1790]]},"s12":{"atas":[[520,1167],[520,1167],[519,1167],[519,1167],[518,1167],[518,1167],[517,1167],[515,1168],[514,1168],[513,1168],[511,1168],[509,1168],[507,1169],[505,1169],[503,1169],[501,1169],[498,1170],[496,1170],[493,1170],[490,1171],[488,1171],[485,1171],[481,1172],[478,1172],[475,1172],[471,1172],[468,1173],[464,1173],[461,1173],[457,1174],[453,1174],[449,1174],[446,1175],[442,1175],[438,1175],[434,1175],[430,1175],[426,1176],[421,1176],[417,1176],[413,1176],[409,1176],[405,1176],[401,1176],[397,1176],[393,1176],[388,1176],[384,1176],[380,1176],[376,1176],[372,1176],[368,1176],[364,1176],[361,1176],[357,1175],[353,1175],[349,1175],[346,1174],[342,1174],[339,1174],[335,1173],[332,1173],[328,1173],[325,1172],[322,1172],[319,1171],[316,1171],[313,1170],[310,1170],[307,1169],[305,1169],[302,1168],[300,1168],[297,1167],[295,1166],[293,1166],[290,1165],[288,1165],[286,1164],[284,1164],[283,1163],[281,1162],[279,1162],[278,1161],[276,1161],[275,1160],[273,1160],[272,1159],[271,1159],[270,1158],[269,1158],[268,1157],[267,1157],[266,1157],[265,1156],[265,1156],[264,1156],[264,1156],[263,1155],[263,1155],[263,1155],[262,1155],[262,1155],[262,1155]],"bawah":[[-101,1229],[-101,1229],[-100,1229],[-100,1229],[-100,1229],[-100,1228],[-99,1228],[-99,1227],[-98,1227],[-98,1226],[-97,1225],[-96,1225],[-95,1224],[-95,1223],[-94,1222],[-93,1221],[-91,1219],[-90,1218],[-89,1217],[-88,1216],[-86,1214],[-85,1213],[-83,1211],[-81,1210],[-80,1208],[-78,1206],[-76,1205],[-74,1203],[-72,1201],[-69,1199],[-67,1197],[-65,1195],[-62,1193],[-60,1191],[-57,1189],[-55,1187],[-52,1185],[-49,1183],[-46,1181],[-43,1179],[-40,1176],[-37,1174],[-34,1172],[-30,1170],[-27,1167],[-24,1165],[-20,1163],[-17,1160],[-13,1158],[-9,1156],[-6,1153],[-2,1151],[2,1149],[5,1146],[9,1144],[13,1142],[17,1139],[21,1137],[24,1135],[28,1132],[32,1130],[36,1128],[40,1126],[44,1123],[48,1121],[52,1119],[55,1117],[59,1115],[63,1113],[67,1111],[70,1109],[74,1107],[78,1105],[81,1103],[85,1101],[88,1100],[91,1098],[95,1096],[98,1094],[101,1093],[104,1091],[107,1090],[110,1088],[113,1087],[116,1086],[118,1084],[121,1083],[123,1082],[125,1081],[128,1080],[130,1079],[132,1078],[133,1077],[135,1076],[136,1076],[138,1075],[139,1074],[140,1074],[141,1074],[142,1073],[142,1073],[143,1073],[143,1073],[143,1073]],"psis":[[627,638],[627,638],[627,638],[627,638],[627,638],[627,638],[626,638],[626,638],[626,638],[626,638],[626,637],[626,637],[626,637],[626,637],[626,637],[626,637],[626,637],[625,637],[625,637],[625,637],[625,637],[625,637],[624,637],[624,637],[624,637],[624,637],[623,636],[623,636],[623,636],[623,636],[622,636],[622,636],[622,636],[621,636],[621,636],[620,636],[620,636],[619,636],[619,636],[619,636],[618,636],[618,636],[617,636],[617,636],[616,636],[615,636],[615,636],[614,636],[614,636],[613,636],[612,636],[612,637],[611,637],[610,637],[610,637],[609,637],[608,637],[608,637],[607,637],[606,637],[605,638],[605,638],[604,638],[603,638],[602,638],[602,638],[601,638],[600,639],[599,639],[599,639],[598,639],[597,639],[596,639],[596,640],[595,640],[594,640],[593,640],[593,640],[592,641],[591,641],[591,641],[590,641],[589,641],[589,641],[588,642],[588,642],[587,642],[587,642],[586,642],[586,642],[585,642],[585,643],[584,643],[584,643],[584,643],[583,643],[583,643],[583,643],[583,643],[583,643],[582,643],[582,643],[582,643],[582,643]],"t87":[[731,721],[730,721],[730,721],[730,721],[730,721],[729,721],[729,721],[728,721],[727,722],[727,722],[726,722],[725,722],[724,722],[722,722],[721,722],[720,723],[718,723],[717,723],[715,723],[713,723],[712,724],[710,724],[708,724],[706,725],[704,725],[701,725],[699,726],[697,726],[694,726],[692,727],[689,727],[686,728],[684,728],[681,729],[678,729],[675,730],[672,730],[669,731],[666,731],[662,732],[659,732],[656,733],[652,733],[649,734],[645,735],[642,735],[638,736],[634,737],[631,737],[627,738],[623,739],[619,739],[615,740],[612,741],[608,741],[604,742],[600,743],[596,743],[592,744],[588,745],[585,746],[581,746],[577,747],[573,748],[569,748],[565,749],[562,750],[558,750],[554,751],[551,752],[547,752],[544,753],[540,754],[537,754],[534,755],[531,755],[527,756],[524,756],[521,757],[518,758],[516,758],[513,758],[510,759],[508,759],[505,760],[503,760],[500,761],[498,761],[496,761],[494,762],[493,762],[491,762],[489,763],[488,763],[486,763],[485,763],[484,763],[483,764],[483,764],[482,764],[481,764],[481,764],[481,764],[481,764]],"t99":[[786,734],[786,734],[786,734],[786,734],[787,734],[787,734],[787,734],[788,734],[788,734],[788,734],[789,734],[789,734],[790,734],[791,733],[791,733],[792,733],[793,733],[793,733],[794,733],[795,733],[796,733],[797,732],[797,732],[798,732],[799,732],[800,732],[801,732],[802,732],[803,732],[804,731],[805,731],[806,731],[806,731],[807,731],[808,731],[809,731],[810,731],[811,731],[812,731],[812,731],[813,731],[814,731],[815,731],[815,731],[816,731],[817,731],[817,731],[818,731],[819,731],[819,731],[820,731],[820,732],[820,732],[821,732],[821,732],[821,732],[822,733],[822,733],[822,733],[822,733],[822,734],[822,734],[822,734],[822,735],[822,735],[822,735],[822,736],[822,736],[821,736],[821,737],[821,737],[821,737],[820,738],[820,738],[819,739],[819,739],[819,739],[818,740],[818,740],[817,741],[817,741],[816,741],[816,742],[815,742],[815,743],[814,743],[814,743],[813,744],[813,744],[812,744],[812,745],[811,745],[811,745],[811,745],[810,746],[810,746],[810,746],[809,746],[809,746],[809,746],[809,746],[809,747],[809,747],[809,747]]},"s13":{"atas":[[516,1031],[516,1032],[516,1032],[516,1032],[516,1033],[516,1033],[516,1033],[516,1034],[515,1034],[515,1034],[515,1035],[515,1035],[515,1035],[515,1036],[515,1036],[515,1036],[515,1037],[515,1037],[515,1037],[515,1038],[515,1038],[515,1038],[515,1039],[515,1039],[515,1039],[515,1040],[515,1040],[515,1040],[515,1041],[515,1041],[515,1041],[515,1042],[515,1042],[515,1043],[515,1043],[515,1043],[515,1044],[515,1044],[515,1044],[515,1045],[515,1045],[515,1045],[515,1046],[515,1046],[515,1047],[515,1047],[515,1047],[515,1048],[515,1048],[515,1049],[512,1051],[514,1047],[515,1051],[514,1049],[516,1049],[512,1052],[515,1051],[513,1051],[516,1052],[514,1052],[515,1052],[514,1054],[514,1054],[515,1054],[515,1055],[515,1054],[514,1056],[515,1056],[515,1056],[515,1057],[515,1057],[514,1057],[515,1058],[514,1059],[515,1059],[514,1059],[515,1060],[514,1060],[514,1061],[514,1061],[514,1061],[515,1062],[514,1062],[514,1063],[514,1063],[514,1064],[514,1064],[514,1065],[514,1065],[514,1066],[514,1066],[514,1066],[514,1067],[514,1067],[514,1068]],"bawah":[[143,1066],[142,1066],[142,1066],[141,1066],[141,1066],[141,1066],[140,1066],[140,1066],[139,1066],[139,1067],[138,1067],[138,1067],[137,1067],[137,1067],[136,1067],[136,1067],[135,1067],[135,1068],[135,1068],[134,1068],[134,1068],[133,1068],[133,1068],[132,1068],[132,1068],[131,1068],[131,1069],[130,1069],[130,1069],[129,1069],[129,1069],[128,1069],[128,1069],[127,1069],[127,1070],[126,1070],[126,1070],[125,1070],[125,1070],[124,1070],[124,1070],[123,1070],[123,1071],[122,1071],[122,1071],[122,1071],[121,1071],[121,1071],[120,1071],[122,1071],[117,1072],[120,1071],[118,1072],[119,1071],[117,1072],[117,1072],[116,1072],[116,1072],[116,1072],[115,1072],[114,1073],[114,1073],[112,1073],[113,1073],[112,1073],[112,1073],[110,1074],[110,1074],[109,1074],[109,1074],[109,1074],[108,1074],[108,1074],[107,1075],[106,1075],[106,1075],[105,1075],[105,1075],[104,1075],[104,1075],[103,1075],[103,1076],[102,1076],[102,1076],[101,1076],[101,1076],[100,1076],[100,1076],[99,1077],[99,1077],[98,1077],[97,1077],[97,1077],[96,1077],[96,1077]],"psis":[[732,562],[732,562],[732,561],[733,561],[733,560],[733,560],[733,559],[734,559],[734,558],[734,558],[735,557],[735,557],[735,556],[736,556],[736,555],[736,555],[736,554],[737,554],[737,553],[737,553],[738,552],[738,552],[738,551],[739,551],[739,550],[739,550],[740,549],[740,549],[740,548],[727,549],[678,555],[609,564],[534,573],[463,582],[403,589],[359,595],[336,601],[334,607],[334,614],[334,624],[334,636],[334,651],[334,668],[334,688],[334,709],[334,733],[335,759],[335,765],[334,756],[335,753],[333,753],[335,764],[333,769],[334,770],[333,769],[334,768],[332,768],[333,768],[332,768],[332,767],[331,767],[332,766],[331,766],[331,766],[330,765],[330,766],[330,765],[330,764],[329,764],[329,764],[329,764],[329,763],[328,763],[328,762],[328,762],[328,762],[327,762],[327,761],[327,761],[326,761],[326,760],[326,760],[326,760],[325,759],[325,759],[325,759],[325,758],[324,758],[324,758],[324,757],[323,757],[323,757],[323,756],[323,756],[322,756]],"t87":[[750,628],[750,627],[751,627],[751,626],[752,626],[752,626],[752,625],[753,625],[753,625],[754,624],[754,624],[754,624],[755,623],[755,623],[755,623],[756,622],[756,622],[757,622],[757,621],[757,621],[758,620],[758,620],[759,620],[759,619],[759,619],[760,619],[760,618],[761,618],[761,618],[761,617],[762,617],[762,616],[763,616],[763,616],[764,615],[764,615],[764,615],[765,614],[765,614],[766,613],[766,613],[767,613],[767,612],[767,612],[768,612],[768,611],[769,611],[769,610],[770,610],[769,613],[771,607],[769,609],[772,610],[770,610],[772,607],[771,608],[773,607],[772,606],[774,608],[773,606],[775,605],[775,606],[776,604],[776,605],[777,604],[777,604],[778,602],[778,603],[779,602],[779,602],[780,602],[780,601],[781,601],[781,600],[782,600],[782,600],[783,599],[783,599],[784,598],[784,598],[785,597],[785,597],[786,597],[786,596],[787,596],[787,596],[788,595],[788,595],[789,594],[789,594],[790,594],[790,593],[791,593],[791,592],[792,592]],"t99":[[924,654],[924,653],[925,653],[926,653],[926,652],[927,652],[927,652],[928,651],[928,651],[929,650],[929,650],[930,650],[931,649],[931,649],[932,649],[932,648],[933,648],[933,648],[934,647],[935,647],[935,646],[936,646],[936,646],[937,645],[938,645],[938,645],[939,644],[939,644],[940,643],[940,643],[941,643],[942,642],[942,642],[943,642],[944,641],[944,641],[945,640],[945,640],[946,640],[947,639],[947,639],[948,638],[948,638],[949,638],[950,637],[950,637],[951,637],[952,636],[952,636],[950,638],[957,632],[952,636],[955,635],[953,635],[955,634],[957,633],[957,633],[958,632],[957,633],[959,632],[960,631],[960,631],[962,629],[961,630],[963,629],[962,629],[965,628],[964,628],[966,627],[966,627],[967,627],[967,626],[968,626],[969,625],[969,625],[970,625],[971,624],[971,624],[972,623],[973,623],[974,623],[974,622],[975,622],[975,621],[976,621],[977,621],[978,620],[978,620],[979,619],[980,619],[980,618],[981,618],[982,618],[983,617],[983,617]]},"s14":{"atas":[[917,1032],[917,1032],[917,1032],[917,1032],[917,1032],[918,1032],[918,1032],[918,1032],[919,1032],[920,1033],[920,1033],[921,1033],[922,1033],[922,1033],[923,1034],[924,1034],[925,1034],[926,1035],[927,1035],[928,1036],[929,1036],[930,1036],[931,1037],[932,1037],[933,1038],[935,1039],[936,1039],[937,1040],[938,1040],[939,1041],[940,1042],[941,1043],[942,1043],[943,1044],[944,1045],[945,1046],[946,1047],[946,1047],[947,1048],[948,1049],[949,1050],[949,1051],[950,1052],[950,1053],[951,1054],[951,1055],[952,1056],[952,1058],[952,1059],[953,1060],[953,1061],[953,1062],[953,1063],[953,1065],[953,1066],[953,1067],[952,1068],[952,1069],[952,1071],[952,1072],[951,1073],[951,1074],[950,1075],[950,1077],[949,1078],[949,1079],[948,1080],[947,1081],[947,1082],[946,1083],[945,1084],[944,1085],[944,1086],[943,1087],[942,1088],[942,1089],[941,1090],[940,1091],[939,1092],[939,1092],[938,1093],[938,1094],[937,1094],[937,1095],[936,1095],[936,1096],[935,1096],[935,1096],[935,1097],[935,1097],[935,1097],[935,1097]],"bawah":[[734,1352],[734,1352],[733,1352],[732,1352],[731,1352],[729,1353],[727,1353],[725,1354],[722,1354],[719,1355],[716,1355],[712,1356],[708,1357],[704,1358],[699,1358],[694,1359],[689,1360],[683,1361],[677,1362],[671,1363],[665,1364],[659,1365],[652,1366],[645,1368],[638,1369],[630,1370],[622,1371],[615,1372],[607,1373],[598,1374],[590,1375],[582,1376],[573,1377],[564,1378],[556,1379],[547,1380],[538,1381],[529,1382],[519,1382],[510,1383],[501,1384],[492,1385],[482,1385],[473,1386],[464,1386],[455,1387],[446,1387],[437,1387],[428,1388],[419,1388],[410,1388],[401,1388],[392,1388],[384,1388],[375,1388],[367,1388],[359,1388],[351,1387],[343,1387],[336,1387],[328,1386],[321,1386],[314,1386],[307,1385],[300,1385],[294,1384],[288,1384],[281,1383],[276,1382],[270,1382],[265,1381],[260,1380],[255,1380],[250,1379],[245,1379],[241,1378],[237,1377],[234,1377],[230,1376],[227,1376],[224,1375],[221,1375],[219,1374],[216,1374],[214,1374],[212,1373],[211,1373],[210,1373],[209,1372],[208,1372],[208,1372],[208,1372]],"psis":[[297,808],[297,809],[297,809],[296,809],[295,809],[294,809],[293,809],[292,809],[290,810],[288,810],[286,810],[284,811],[282,811],[279,811],[276,795],[277,744],[283,692],[293,642],[307,593],[324,548],[343,507],[365,471],[388,440],[412,416],[437,397],[462,384],[486,377],[510,374],[533,377],[555,384],[576,395],[596,410],[613,428],[629,449],[643,473],[655,499],[665,527],[672,557],[676,589],[678,596],[679,595],[681,595],[683,594],[685,594],[687,594],[689,593],[691,593],[693,592],[695,592],[697,591],[699,591],[701,591],[703,590],[704,590],[706,590],[708,589],[710,589],[711,588],[713,588],[715,588],[716,587],[718,587],[719,587],[721,587],[722,586],[724,586],[725,586],[726,585],[727,585],[729,585],[730,585],[731,585],[732,584],[733,584],[734,584],[735,584],[736,584],[737,583],[737,583],[738,583],[739,583],[739,583],[740,583],[740,583],[741,583],[741,583],[742,583],[742,583],[742,583],[742,583],[742,583],[742,582]],"t87":[[801,695],[802,695],[802,695],[802,695],[803,695],[803,694],[804,694],[805,694],[806,694],[807,694],[808,693],[809,693],[811,693],[812,693],[814,692],[815,692],[817,692],[819,691],[821,691],[823,690],[825,690],[827,690],[829,689],[832,689],[834,688],[836,688],[839,687],[841,687],[844,687],[846,686],[849,686],[852,685],[854,685],[857,684],[859,684],[862,683],[865,683],[868,682],[870,682],[873,681],[876,681],[878,680],[881,680],[884,680],[886,679],[889,679],[891,678],[894,678],[896,678],[899,677],[901,677],[904,677],[906,676],[908,676],[911,676],[913,676],[915,675],[917,675],[919,675],[921,675],[923,674],[925,674],[927,674],[928,674],[930,674],[932,674],[933,674],[935,673],[936,673],[938,673],[939,673],[940,673],[941,673],[943,673],[944,673],[945,673],[946,673],[946,673],[947,673],[948,673],[949,673],[949,673],[950,673],[950,673],[951,673],[951,673],[952,673],[952,673],[952,673],[952,673],[952,673],[952,673]],"t99":[[544,705],[544,705],[545,705],[545,705],[546,705],[546,705],[547,704],[548,704],[549,704],[550,704],[552,704],[553,703],[555,703],[557,703],[558,703],[560,702],[562,702],[565,702],[567,701],[569,701],[572,701],[574,700],[577,700],[580,700],[582,699],[585,699],[588,698],[591,698],[594,697],[598,697],[601,696],[604,696],[607,695],[611,695],[614,694],[618,694],[621,693],[624,693],[628,692],[632,692],[635,691],[639,691],[642,690],[646,690],[650,689],[653,689],[657,688],[660,688],[664,687],[668,687],[671,686],[675,686],[678,685],[682,685],[685,684],[689,684],[692,683],[695,683],[699,682],[702,682],[705,682],[708,681],[711,681],[714,680],[717,680],[720,680],[723,679],[726,679],[728,679],[731,678],[733,678],[736,678],[738,677],[740,677],[742,677],[744,677],[746,676],[748,676],[750,676],[752,676],[753,676],[754,676],[756,675],[757,675],[758,675],[759,675],[760,675],[760,675],[761,675],[761,675],[761,675],[761,675]]},"s15":{"atas":[[816,1003],[816,1003],[816,1003],[817,1003],[817,1003],[817,1003],[818,1003],[819,1002],[820,1002],[821,1002],[822,1002],[823,1002],[824,1001],[825,1001],[827,1001],[828,1000],[830,1000],[832,1000],[833,999],[835,999],[837,999],[839,998],[841,998],[843,997],[845,997],[848,997],[850,996],[852,996],[855,995],[857,995],[860,994],[862,994],[865,993],[868,992],[871,992],[873,991],[876,991],[879,990],[882,990],[885,989],[887,988],[891,988],[893,986],[898,987],[900,986],[903,985],[906,985],[908,984],[913,983],[915,983],[919,982],[922,981],[925,981],[928,980],[931,980],[935,979],[937,978],[941,978],[943,977],[947,977],[950,976],[953,975],[957,975],[959,974],[963,973],[965,973],[969,972],[971,972],[974,971],[977,970],[980,970],[983,969],[986,969],[989,968],[991,968],[994,967],[997,967],[999,966],[1002,965],[1005,965],[1007,964],[1009,964],[1012,964],[1014,963],[1016,963],[1019,962],[1021,962],[1023,961],[1025,961],[1027,961],[1029,960],[1031,960],[1031,959],[1032,960],[1037,958],[1036,959],[1041,959],[1038,958],[1041,958],[1041,958],[1044,957],[1046,957],[1045,957],[1047,956],[1046,956],[1048,957],[1048,956],[1049,956],[1049,956],[1049,956],[1050,956],[1049,956]],"bawah":[[290,1105],[290,1105],[290,1105],[290,1104],[291,1104],[291,1104],[292,1104],[293,1104],[294,1104],[295,1104],[296,1103],[297,1103],[299,1103],[300,1102],[302,1102],[303,1102],[305,1101],[307,1101],[309,1101],[311,1100],[313,1100],[316,1099],[318,1099],[320,1098],[323,1098],[325,1097],[328,1097],[331,1096],[333,1096],[336,1095],[339,1095],[342,1094],[345,1093],[348,1093],[351,1092],[354,1092],[357,1091],[360,1090],[364,1090],[367,1089],[372,1088],[374,1088],[378,1086],[380,1087],[384,1086],[387,1085],[391,1084],[395,1083],[398,1083],[401,1082],[405,1082],[408,1080],[412,1080],[415,1079],[419,1078],[422,1078],[426,1077],[429,1076],[433,1075],[437,1075],[440,1074],[444,1074],[447,1073],[451,1072],[454,1071],[458,1071],[461,1070],[464,1069],[468,1069],[471,1068],[474,1067],[477,1067],[481,1066],[484,1065],[487,1065],[490,1064],[493,1064],[496,1063],[499,1062],[502,1062],[504,1061],[507,1061],[510,1060],[512,1060],[515,1059],[517,1059],[520,1058],[522,1058],[524,1057],[527,1057],[529,1056],[531,1056],[533,1055],[534,1055],[537,1055],[537,1054],[541,1055],[541,1053],[543,1054],[544,1053],[546,1053],[546,1053],[548,1053],[548,1052],[550,1052],[550,1052],[551,1052],[551,1052],[552,1052],[552,1052],[552,1052],[552,1052]],"psis":[[768,631],[768,631],[769,631],[769,631],[769,631],[770,631],[770,631],[771,631],[772,631],[772,631],[773,631],[774,631],[775,630],[777,630],[778,630],[779,630],[780,630],[780,630],[756,630],[708,629],[644,629],[571,629],[496,628],[429,628],[376,629],[345,631],[342,636],[344,642],[347,650],[350,660],[353,672],[355,686],[359,701],[362,718],[365,737],[368,758],[371,780],[374,785],[377,778],[380,774],[383,775],[385,779],[389,787],[391,788],[395,788],[398,787],[401,787],[404,787],[407,786],[410,786],[413,785],[416,785],[419,785],[422,785],[425,784],[428,784],[431,784],[434,783],[437,783],[440,783],[443,782],[446,782],[449,782],[452,781],[455,781],[458,781],[461,780],[464,780],[467,780],[469,780],[455,779],[419,779],[369,779],[310,779],[250,778],[194,778],[148,778],[120,779],[115,782],[118,785],[121,789],[124,794],[127,801],[130,808],[133,817],[136,826],[138,837],[141,848],[144,861],[146,867],[148,862],[150,859],[153,859],[156,862],[154,865],[158,867],[157,867],[162,867],[161,867],[164,867],[164,866],[165,866],[166,866],[167,866],[169,866],[168,866],[169,866],[169,866],[170,866],[171,866],[170,866],[171,866]],"t87":[[900,697],[900,697],[900,697],[900,697],[900,697],[901,697],[901,697],[902,697],[903,697],[904,697],[905,696],[906,696],[907,696],[908,696],[909,696],[911,696],[912,696],[914,695],[915,695],[917,695],[919,695],[921,695],[922,694],[924,694],[926,694],[928,694],[931,693],[933,693],[935,693],[937,693],[940,692],[942,692],[944,692],[947,691],[949,691],[952,691],[955,691],[957,690],[960,690],[962,690],[963,690],[969,689],[969,689],[974,688],[976,688],[979,687],[982,687],[984,688],[988,686],[990,687],[994,686],[996,686],[999,686],[1002,685],[1004,685],[1008,684],[1010,684],[1014,683],[1016,684],[1019,683],[1022,683],[1025,682],[1028,682],[1030,682],[1033,681],[1036,681],[1039,681],[1041,681],[1044,680],[1047,680],[1049,680],[1052,679],[1054,679],[1057,679],[1059,678],[1062,678],[1064,678],[1067,678],[1069,677],[1071,677],[1074,677],[1076,677],[1078,676],[1080,676],[1082,676],[1084,676],[1086,675],[1088,675],[1090,675],[1092,675],[1093,675],[1095,674],[1095,675],[1097,675],[1101,673],[1100,674],[1105,673],[1102,674],[1105,673],[1105,674],[1106,673],[1109,672],[1108,673],[1110,672],[1108,674],[1111,672],[1110,673],[1112,672],[1112,673],[1112,673],[1112,673],[1112,673]],"t99":[[830,698],[830,698],[830,698],[831,698],[831,698],[831,698],[832,698],[832,698],[833,698],[834,698],[835,698],[836,698],[837,698],[838,698],[839,698],[840,698],[841,697],[842,697],[844,697],[845,697],[847,697],[848,697],[850,697],[852,697],[853,696],[855,696],[857,696],[859,696],[861,696],[863,696],[865,696],[867,695],[869,695],[871,695],[873,695],[875,695],[877,695],[880,694],[882,694],[884,694],[885,695],[889,693],[889,695],[894,693],[896,693],[898,693],[901,693],[903,693],[906,692],[908,692],[911,691],[913,692],[915,692],[918,691],[920,691],[923,691],[925,691],[928,690],[930,691],[933,690],[935,690],[938,690],[940,690],[942,690],[945,689],[947,689],[950,689],[952,689],[954,689],[957,688],[959,688],[961,688],[963,688],[966,688],[968,688],[970,687],[972,687],[974,687],[976,687],[978,687],[980,687],[982,687],[984,686],[985,686],[987,686],[989,686],[991,686],[992,686],[994,686],[995,685],[997,685],[998,685],[998,686],[1001,686],[1003,684],[1004,685],[1006,683],[1005,686],[1006,684],[1007,685],[1008,685],[1010,684],[1009,685],[1011,684],[1010,685],[1012,684],[1012,684],[1013,684],[1013,684],[1013,684],[1013,684],[1013,684]]},"s16":{"atas":[[1179,958],[1179,958],[1179,958],[1179,958],[1178,958],[1177,959],[1177,959],[1176,960],[1174,960],[1173,961],[1172,962],[1170,963],[1168,964],[1167,965],[1165,966],[1162,967],[1160,969],[1158,970],[1155,971],[1153,973],[1150,975],[1147,976],[1144,978],[1140,980],[1137,981],[1133,983],[1130,985],[1126,987],[1122,989],[1118,991],[1113,994],[1109,996],[1104,998],[1100,1000],[1095,1003],[1090,1005],[1085,1008],[1080,1010],[1075,1013],[1069,1015],[1064,1018],[1058,1020],[1052,1023],[1046,1026],[1040,1028],[1034,1031],[1028,1034],[1022,1037],[1016,1040],[1009,1042],[1003,1045],[997,1048],[990,1051],[984,1054],[977,1056],[970,1059],[964,1062],[957,1065],[951,1067],[944,1070],[937,1073],[931,1076],[924,1078],[918,1081],[911,1083],[905,1086],[899,1089],[892,1091],[886,1093],[880,1096],[874,1098],[869,1100],[863,1103],[857,1105],[852,1107],[847,1109],[842,1111],[837,1113],[832,1114],[828,1116],[824,1118],[820,1119],[816,1121],[813,1122],[809,1123],[806,1124],[804,1125],[801,1126],[799,1127],[797,1128],[796,1128],[795,1129],[794,1129],[793,1129],[793,1129]],"bawah":[[831,1082],[831,1082],[831,1082],[830,1082],[829,1083],[827,1083],[825,1084],[823,1085],[821,1086],[818,1088],[815,1089],[811,1090],[807,1092],[803,1094],[799,1095],[794,1097],[789,1100],[784,1102],[779,1104],[773,1106],[767,1109],[761,1112],[754,1114],[747,1117],[740,1120],[733,1123],[725,1126],[717,1129],[709,1132],[701,1136],[692,1139],[683,1143],[674,1146],[665,1150],[656,1154],[646,1157],[636,1161],[626,1165],[616,1169],[606,1173],[595,1177],[584,1181],[573,1185],[562,1189],[551,1193],[540,1198],[529,1202],[517,1206],[506,1210],[494,1214],[483,1219],[471,1223],[459,1227],[448,1231],[436,1236],[424,1240],[413,1244],[401,1248],[389,1252],[378,1256],[366,1260],[355,1264],[344,1268],[333,1272],[322,1276],[311,1280],[300,1283],[290,1287],[279,1290],[269,1294],[259,1297],[250,1300],[240,1304],[231,1307],[222,1310],[214,1312],[206,1315],[198,1318],[190,1320],[183,1323],[176,1325],[170,1327],[164,1329],[158,1331],[153,1333],[148,1334],[144,1336],[140,1337],[136,1338],[134,1339],[131,1340],[129,1341],[128,1341],[127,1341],[127,1341]],"psis":[[35,815],[34,815],[34,812],[40,782],[57,751],[82,723],[114,696],[150,674],[190,655],[231,640],[272,630],[312,625],[351,624],[387,627],[419,634],[448,644],[473,657],[493,673],[508,692],[517,712],[520,734],[517,750],[512,752],[506,754],[501,755],[495,757],[489,759],[483,761],[476,762],[470,764],[463,766],[456,768],[449,770],[442,773],[435,775],[428,777],[420,779],[412,782],[405,784],[397,786],[389,789],[380,791],[372,794],[364,796],[356,799],[347,801],[342,760],[344,712],[353,665],[368,620],[387,580],[410,545],[436,515],[463,492],[491,476],[519,466],[547,463],[573,466],[598,476],[621,491],[641,511],[659,536],[673,565],[683,597],[690,632],[692,670],[688,702],[683,704],[678,705],[674,707],[669,708],[664,710],[660,711],[655,712],[651,714],[647,715],[643,716],[639,717],[635,718],[632,719],[629,720],[625,721],[623,722],[620,723],[617,724],[615,725],[613,725],[611,726],[609,726],[608,727],[607,727],[606,728],[605,728],[605,728],[604,728]],"t87":[[1096,689],[1096,689],[1095,690],[1095,690],[1095,690],[1094,690],[1093,690],[1093,691],[1092,691],[1091,691],[1090,692],[1088,692],[1087,693],[1085,693],[1084,694],[1082,694],[1080,695],[1078,696],[1076,697],[1074,697],[1071,698],[1069,699],[1066,700],[1064,701],[1061,702],[1058,703],[1055,704],[1052,705],[1049,706],[1045,707],[1042,709],[1038,710],[1035,711],[1031,712],[1027,714],[1023,715],[1019,717],[1015,718],[1010,719],[1006,721],[1001,722],[997,724],[992,726],[987,727],[983,729],[978,730],[973,732],[968,734],[963,735],[957,737],[952,739],[947,741],[942,742],[936,744],[931,746],[926,748],[920,749],[915,751],[910,753],[904,755],[899,756],[894,758],[888,760],[883,761],[878,763],[873,765],[868,766],[863,768],[858,770],[853,771],[848,773],[843,774],[839,776],[834,777],[830,778],[826,780],[822,781],[818,782],[814,784],[811,785],[807,786],[804,787],[801,788],[798,789],[796,789],[793,790],[791,791],[789,792],[787,792],[786,793],[785,793],[784,793],[783,793],[783,794],[783,794]],"t99":[[888,730],[888,730],[887,731],[887,731],[887,731],[886,731],[885,731],[885,732],[884,732],[883,732],[882,733],[881,733],[879,734],[878,734],[876,735],[875,736],[873,736],[871,737],[869,738],[867,738],[865,739],[863,740],[861,741],[858,742],[856,743],[853,744],[850,745],[847,746],[845,747],[842,748],[838,749],[835,751],[832,752],[829,753],[825,754],[822,756],[818,757],[814,758],[811,760],[807,761],[803,763],[799,764],[795,765],[791,767],[787,768],[782,770],[778,771],[774,773],[769,775],[765,776],[761,778],[756,779],[752,781],[747,782],[743,784],[738,786],[734,787],[729,789],[725,790],[720,792],[716,793],[711,795],[707,797],[703,798],[698,800],[694,801],[690,802],[686,804],[681,805],[677,807],[674,808],[670,809],[666,811],[662,812],[659,813],[655,814],[652,815],[649,817],[646,818],[643,819],[640,820],[637,820],[635,821],[633,822],[631,823],[629,823],[627,824],[625,825],[624,825],[623,825],[622,826],[621,826],[620,826],[620,826],[620,826]]},"s17":{"atas":[[344,1156],[344,1156],[344,1156],[345,1156],[346,1156],[347,1156],[348,1156],[349,1156],[351,1156],[352,1156],[354,1157],[356,1157],[358,1157],[361,1157],[363,1157],[366,1157],[369,1157],[372,1157],[375,1157],[379,1157],[382,1158],[386,1158],[390,1158],[393,1158],[397,1158],[402,1158],[406,1158],[410,1158],[415,1158],[419,1158],[424,1158],[429,1157],[434,1157],[439,1157],[444,1157],[449,1157],[454,1157],[459,1156],[465,1156],[470,1156],[475,1156],[481,1155],[486,1155],[492,1155],[497,1154],[503,1154],[508,1153],[514,1153],[519,1152],[524,1152],[530,1151],[535,1151],[540,1150],[546,1150],[551,1149],[556,1149],[561,1148],[566,1147],[571,1147],[575,1146],[580,1146],[584,1145],[589,1144],[593,1144],[597,1143],[601,1143],[605,1142],[609,1142],[612,1141],[615,1141],[619,1140],[622,1140],[624,1139],[627,1139],[629,1139],[632,1138],[638,1138],[635,1135],[639,1141],[637,1136],[641,1137],[639,1136],[642,1137],[640,1135],[642,1138]],"bawah":[[78,1059],[78,1059],[77,1060],[77,1060],[77,1060],[76,1060],[75,1061],[75,1061],[74,1062],[73,1063],[72,1063],[70,1064],[69,1065],[68,1066],[66,1067],[65,1068],[63,1069],[61,1070],[59,1071],[57,1072],[56,1073],[54,1075],[52,1076],[50,1077],[47,1079],[45,1080],[43,1082],[41,1083],[39,1085],[36,1087],[34,1088],[32,1090],[29,1092],[27,1093],[25,1095],[22,1097],[20,1099],[18,1101],[15,1102],[13,1104],[11,1106],[9,1108],[6,1110],[4,1112],[2,1113],[0,1115],[-2,1117],[-4,1119],[-6,1121],[-8,1123],[-10,1124],[-12,1126],[-14,1128],[-15,1130],[-17,1132],[-19,1133],[-20,1135],[-22,1137],[-23,1138],[-25,1140],[-26,1141],[-28,1143],[-29,1144],[-30,1146],[-31,1147],[-32,1149],[-33,1150],[-34,1151],[-35,1152],[-36,1153],[-37,1155],[-37,1156],[-38,1157],[-39,1157],[-39,1158],[-40,1159],[-40,1161],[-40,1160],[-45,1163],[-39,1160],[-45,1163],[-38,1161],[-43,1163],[-41,1161],[-43,1163]],"psis":[[716,487],[716,487],[716,487],[716,487],[716,487],[717,487],[717,487],[718,487],[719,487],[719,487],[720,487],[721,486],[722,486],[723,486],[724,486],[725,486],[727,485],[728,485],[729,485],[731,485],[732,485],[733,484],[735,484],[736,484],[738,484],[739,483],[741,483],[743,483],[744,483],[746,482],[747,482],[749,482],[751,482],[752,481],[754,481],[755,481],[757,481],[758,480],[760,480],[761,480],[763,480],[764,480],[766,480],[767,479],[769,479],[770,479],[771,479],[773,479],[774,479],[775,479],[776,479],[777,479],[779,478],[780,478],[781,478],[782,478],[783,478],[784,478],[784,478],[783,478],[719,482],[597,490],[458,499],[331,506],[237,513],[189,521],[186,531],[185,547],[184,567],[184,592],[184,621],[185,656],[186,694],[187,738],[185,730],[184,721],[181,725],[184,740],[180,742],[183,744],[180,743],[183,745],[180,743],[182,744],[180,743]],"t87":[[661,625],[661,625],[661,625],[662,625],[663,625],[664,624],[665,624],[667,624],[669,624],[671,623],[673,623],[676,622],[679,622],[682,621],[685,621],[688,620],[691,620],[695,619],[699,618],[703,618],[707,617],[711,616],[715,615],[720,615],[724,614],[729,613],[733,612],[738,611],[743,611],[748,610],[752,609],[757,608],[762,607],[767,606],[772,605],[777,605],[782,604],[787,603],[792,602],[797,601],[802,600],[807,599],[812,599],[817,598],[821,597],[826,596],[831,595],[835,595],[840,594],[844,593],[848,592],[853,592],[857,591],[861,590],[865,590],[868,589],[872,589],[876,588],[879,587],[882,587],[886,586],[889,586],[892,585],[895,585],[897,585],[900,584],[903,584],[905,583],[907,583],[909,583],[911,582],[913,582],[915,582],[916,582],[918,581],[919,581],[923,582],[920,580],[927,579],[921,582],[926,577],[921,584],[926,580],[923,580],[926,580]],"t99":[[998,614],[998,614],[998,614],[998,614],[998,614],[999,614],[999,614],[999,614],[1000,613],[1000,613],[1000,613],[1001,613],[1001,612],[1002,612],[1003,612],[1003,611],[1004,611],[1004,611],[1005,610],[1006,610],[1006,610],[1007,609],[1007,609],[1008,608],[1008,608],[1009,608],[1009,607],[1010,607],[1010,606],[1011,606],[1011,606],[1011,605],[1012,605],[1012,605],[1012,604],[1012,604],[1012,604],[1012,603],[1012,603],[1012,603],[1012,602],[1012,602],[1012,602],[1012,602],[1012,601],[1011,601],[1011,601],[1010,601],[1010,601],[1010,600],[1009,600],[1009,600],[1008,600],[1007,600],[1007,600],[1006,600],[1005,600],[1005,600],[1004,600],[1003,599],[1003,599],[1002,599],[1001,599],[1000,599],[1000,599],[999,599],[998,599],[997,599],[997,599],[996,600],[995,600],[995,600],[994,600],[994,600],[993,600],[993,600],[991,600],[991,600],[995,597],[990,601],[993,598],[988,602],[991,599],[990,600],[991,599]]},"s18":{"atas":[[836,1065],[837,1066],[837,1066],[837,1067],[837,1068],[837,1069],[838,1071],[838,1072],[839,1074],[839,1075],[840,1077],[840,1079],[841,1081],[842,1084],[842,1086],[843,1088],[844,1091],[845,1094],[846,1097],[847,1100],[848,1103],[849,1106],[850,1109],[851,1113],[852,1116],[853,1120],[855,1124],[856,1128],[857,1132],[859,1136],[860,1140],[861,1144],[863,1148],[864,1153],[866,1157],[867,1162],[869,1167],[870,1171],[872,1176],[873,1181],[875,1186],[877,1191],[878,1196],[880,1201],[882,1207],[883,1212],[885,1217],[887,1222],[888,1228],[890,1233],[892,1238],[893,1244],[895,1249],[897,1254],[898,1260],[900,1265],[902,1270],[903,1275],[905,1280],[906,1286],[908,1291],[910,1296],[911,1300],[912,1305],[914,1310],[915,1314],[917,1319],[918,1323],[919,1327],[920,1331],[921,1335],[922,1339],[923,1342],[924,1346],[925,1349],[926,1352],[927,1354],[927,1356],[928,1359],[929,1360],[929,1362],[929,1363],[929,1364],[930,1365]],"bawah":[[239,1177],[239,1178],[239,1179],[239,1180],[239,1181],[239,1182],[238,1184],[238,1185],[237,1187],[237,1189],[236,1191],[236,1193],[235,1196],[234,1198],[233,1201],[233,1204],[232,1207],[231,1210],[230,1213],[229,1216],[228,1220],[227,1224],[226,1227],[225,1231],[223,1235],[222,1239],[221,1244],[220,1248],[218,1253],[217,1257],[216,1262],[214,1267],[213,1272],[211,1277],[210,1282],[208,1287],[207,1293],[205,1298],[204,1303],[202,1309],[200,1315],[199,1320],[197,1326],[195,1332],[194,1338],[192,1344],[190,1350],[189,1356],[187,1362],[185,1368],[184,1374],[182,1380],[180,1386],[179,1392],[177,1398],[175,1404],[174,1410],[172,1415],[170,1421],[169,1427],[167,1433],[166,1438],[164,1444],[163,1449],[161,1454],[160,1460],[159,1464],[157,1469],[156,1474],[155,1478],[154,1483],[153,1487],[152,1491],[151,1494],[150,1498],[149,1501],[148,1504],[148,1507],[147,1509],[147,1511],[146,1513],[146,1514],[146,1516],[145,1516]],"psis":[[319,908],[319,909],[319,909],[319,910],[319,911],[319,912],[318,912],[318,913],[318,914],[318,915],[317,917],[317,918],[317,919],[316,920],[316,922],[315,923],[315,925],[314,926],[314,928],[313,930],[313,932],[312,933],[312,935],[311,937],[310,939],[310,941],[309,943],[308,945],[307,948],[307,950],[306,952],[305,954],[304,957],[304,959],[303,962],[302,964],[301,967],[300,969],[299,972],[299,974],[298,977],[297,980],[296,982],[295,985],[294,988],[293,991],[292,993],[291,996],[291,999],[290,1002],[289,1004],[288,1007],[287,1010],[286,1013],[285,1016],[284,1018],[284,1021],[283,1024],[282,1027],[281,1029],[280,1032],[279,1034],[279,1037],[278,1039],[277,1042],[277,1044],[276,1047],[275,1049],[275,1051],[274,1053],[273,1055],[273,1057],[272,1059],[272,1061],[272,1062],[271,1064],[271,1065],[270,1067],[270,1068],[270,1069],[270,1070],[270,1071],[270,1072],[270,1072]],"t87":[[893,782],[893,783],[893,783],[893,784],[894,784],[894,785],[894,786],[895,787],[895,788],[895,789],[896,790],[897,791],[897,792],[898,794],[899,795],[900,796],[900,798],[901,799],[902,801],[903,803],[904,804],[905,806],[907,808],[908,809],[909,811],[910,813],[911,815],[913,817],[914,819],[916,821],[917,824],[918,826],[920,828],[921,830],[923,833],[924,835],[926,838],[928,840],[929,843],[931,845],[932,848],[934,850],[936,853],[938,855],[939,858],[941,861],[943,864],[944,866],[946,869],[948,872],[949,875],[951,877],[953,880],[955,883],[956,886],[958,888],[960,891],[961,894],[963,896],[964,899],[966,902],[967,904],[969,907],[970,909],[972,912],[973,914],[974,917],[976,919],[977,921],[978,923],[979,925],[980,927],[981,929],[982,931],[983,933],[983,934],[984,936],[985,937],[985,938],[986,940],[986,940],[986,941],[986,942],[986,943]],"t99":[[820,843],[820,843],[820,844],[820,844],[820,845],[820,846],[820,846],[821,847],[821,848],[821,849],[821,850],[822,851],[822,852],[823,853],[823,854],[824,855],[824,856],[825,858],[825,859],[826,860],[827,862],[827,863],[828,864],[829,866],[829,867],[830,869],[831,870],[832,872],[833,874],[833,875],[834,877],[835,879],[836,880],[837,882],[838,884],[839,886],[840,888],[841,890],[842,892],[843,894],[844,896],[845,897],[846,899],[847,902],[848,904],[849,906],[850,908],[851,910],[852,912],[853,914],[854,916],[855,918],[856,920],[857,922],[858,924],[858,926],[859,928],[860,930],[861,932],[862,934],[863,936],[864,938],[865,940],[866,942],[866,944],[867,945],[868,947],[869,949],[869,951],[870,952],[871,954],[871,955],[872,957],[872,958],[873,959],[873,960],[873,962],[874,963],[874,964],[874,965],[874,965],[875,966],[875,967],[875,967]]}}/*PINS*/;
+  const PIN_DEF = {
+    s11: { t87: ['1987', 0.76, 'gold'] },
+    s12: { t87: ['1987', 0, 'gold'], t99: ['1999', 0.55, 'gold'] },
+    s13: { psis: ['PSIS', 0.05], bawah: ['KASTA 2', 0.55, 'red'] },
+    s14: { psis: ['PSIS', 0.05], atas: ['KASTA 1', 0.42] },
+    s15: { psis: ['PSIS', 0.05], bawah: ['KASTA 2', 0.38, 'red'] },
+    s16: { psis: ['PSIS', 0.05], atas: ['KASTA 1', 0.70] },
+    s17: { psis: ['PSIS', 0.05], bawah: ['KASTA 2', 0.92, 'red'] },
+  };
+  const PIN_EL = {};
+  for (const [ps, d] of Object.entries(PIN_DEF)) for (const [key, [label, , cls]] of Object.entries(d)) {
+    const el = document.createElement('div'); el.className = 'p3' + (cls ? ' ' + cls : ''); el.textContent = label; el.style.opacity = 0;
+    $('#pins3').appendChild(el); PIN_EL[ps + '.' + key] = el; }
+  const ctx = $('#cv').getContext('2d'), CACHE = new Map();
+  const nfOf = i => NF[SCENES[i].id] || 0;
+  const frameOf = (i, t) => { const n = nfOf(i), s = SCENES[i]; return Math.max(0, Math.min(n - 1, Math.round(clamp01((t - s.t0) / (s.t1 - s.t0)) * (n - 1)))); };
+  function getIm(i, f) {
+    const key = SCENES[i].id + '/' + f; let im = CACHE.get(key);
+    if (!im) { im = new Image(); im.src = `seq/${SCENES[i].id}/f${String(f).padStart(4, '0')}.jpg`; CACHE.set(key, im);
+      if (CACHE.size > 120) { const k = CACHE.keys().next().value; CACHE.get(k).src = ''; CACHE.delete(k); } }
+    return im;
+  }
+  const okIm = im => im && im.complete && im.naturalWidth > 0;
+  const loaded = im => okIm(im) ? Promise.resolve() : im.decode().catch(() => {});
+  function drawWorld(t) {
+    const i = sceneIdx(t); if (!nfOf(i)) return Promise.resolve();
+    const f = frameOf(i, t), im = getIm(i, f);
+    if (okIm(im)) ctx.drawImage(im, 0, 0, 1080, 1920);
+    for (let k = 1; k <= 6 && f + k < nfOf(i); k++) getIm(i, f + k);
+    return loaded(im).then(() => { if (sceneIdx(curT) === i && frameOf(i, curT) === f && okIm(im)) ctx.drawImage(im, 0, 0, 1080, 1920); });
+  }
+  function updatePins(t) {
+    const i = sceneIdx(t), s = SCENES[i], f = nfOf(i) ? frameOf(i, t) : 0, u = (t - s.t0) / (s.t1 - s.t0);
+    for (const [k, el] of Object.entries(PIN_EL)) {
+      const [ps, key] = k.split('.'), def = PIN_DEF[ps][key], p = PINS[ps] && PINS[ps][key] && PINS[ps][key][f];
+      let a = 0; el.style.transform = 'translate(-9999px,-9999px)';
+      if (ps === s.id && p && u >= def[1]) {
+        const w = el.offsetWidth, h = el.offsetHeight, x = p[0] - w / 2, y = p[1] - h;
+        if (x >= 80 && y >= 180 && x + w <= 950 && y + h <= 1470) { el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; a = Math.min(1, (u - def[1]) * 12 + 0.01); }
+      }
+      el.style.opacity = a.toFixed(3);
+    }
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    updateWorld(curT);
+    const p = drawWorld(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+    return p;                      // render.mjs / still.mjs menunggu frame Blender terpasang lewat page.evaluate
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const onCanvas = r => r.x < 1080 && r.y < 1920 && r.x + r.w > 0 && r.y + r.h > 0;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && onCanvas(r) && getComputedStyle(el).visibility !== 'hidden' && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 8).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene` : 'tidak ada section yang di-toggle');
+
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+
+    const ALL = [...stage.querySelectorAll('*')].filter(e => !e.closest('#guides'));
+    const snap = () => ALL.map(e => (e.getAttribute('style') || '') + (e.getAttribute('r') || '')).join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.4, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const miss = POSES.filter(p => !PIMG[p].complete || !PIMG[p].naturalWidth);
+    add(miss.length ? 'fail' : 'pass', 'Stiker Rama termuat (17 pose)', miss.length ? 'tidak termuat: ' + miss.join(', ') : POSES.join(', '));
+    const imgs = [...stage.querySelectorAll('img')].filter(im => !im.closest('#rama-body') && (!im.complete || !im.naturalWidth));
+    add(imgs.length ? 'fail' : 'pass', 'Aset arsip & logo termuat', imgs.map(im => im.getAttribute('src')).join(', ') || 'semua termuat');
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

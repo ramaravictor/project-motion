@@ -1,0 +1,47 @@
+# PSIS Semarang · Kisah Klub #16 · ASAL-USUL UTUH + PERJALANAN LIGA (16 Des 2026)
+# Paragraf 1–10 dan penutup = VO asal-usul yang sudah dirender (tidak diubah, tidak dikurangi).
+# Paragraf 11–18 = tambahan perjalanan liga (fakta dari _versi-perjalanan/vo-script.txt yang sudah diriset).
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6, --speed 1.15
+# Nada: babak asal-usul pelan bercerita; babak liga lebih dramatis.
+# Perkiraan durasi: ± 115–125 detik · 19 scene (satu paragraf = satu scene)
+# Cara baca:
+#   PSIS dibaca biasa sebagai satu kata. Di babak liga ditulis "Pesis" (OmniVoice membaca PSIS jadi PSS/PSCS di kalimat itu). "Tots Ons Dul" = Tots Ons Doel. "Yunion" = UNION.
+#   "es es es" = SSS, "ve i es" = VIS, "Sneks" = SneX, "enam-empat" = 6–4. PSSI dieja lewat kamus PRONOUNCE.
+
+Sebelum bernama PSIS, anak kampung Semarang main bola pakai nama Belanda: Tots Ons Dul.
+
+Kisah Klub nomor enam belas. Dari mana PSIS lahir? Kita buka arsip Semarang.
+
+Tahun sembilan belas sebelas, bola di Semarang ramai, tapi terpisah. Tionghoa punya Yunion, Belanda punya bond sendiri.
+
+Dua puluh tiga Mei sembilan belas dua puluh delapan, warga pribumi mendirikan Tots Ons Dul, di tanggul Kalibuntang, kini Jalan Doktor Cipto.
+
+Namanya berganti jadi es es es, lalu tahun sembilan belas tiga puluh jadi ve i es, berlatih di lapangan Karimata.
+
+Sembilan belas April sembilan belas tiga puluh, PSSI lahir di Yogyakarta. Semarang menyusul, ve i es berganti nama, menjadi PSIS.
+
+Sembilan klub kampung bersatu di bawah nama itu, dari Romeo, Naga, sampai es es es.
+
+Tanggal lahir resminya: delapan belas Mei sembilan belas tiga puluh dua.
+
+Julukannya Laskar Mahesa Jenar, dari novel Nagasasra. Maskotnya Warak Ngendog: Jawa, Arab, dan Tionghoa menyatu.
+
+Es es es masih ada, kini bernama Sport Supaya Sehat. Dari akar kampung itulah lahir juara delapan tujuh dan sembilan sembilan.
+
+Sembilan belas delapan puluh tujuh, sundulan Saiful Amri bikin Pesis juara Perserikatan.
+
+Dua belas tahun kemudian, gol Tugiyo di menit delapan puluh sembilan bikin Pesis juara Liga Indonesia.
+
+Tapi semusim kemudian, sang juara malah terdegradasi. Klub pertama di Indonesia yang begitu.
+
+Mereka naik lagi, sampai final dua ribu enam, tapi kalah dari Persik di perpanjangan waktu.
+
+Turun lagi di dua ribu sembilan, lalu dua ribu empat belas datang skandal sepak bola gajah. Pesis didiskualifikasi.
+
+Dua ribu tujuh belas, Pesis menang enam-empat atas Martapura dan kembali ke kasta tertinggi.
+
+Tujuh musim bertahan, sampai dua ribu dua puluh lima jadi juru kunci dan turun lagi.
+
+Juara dua kali, jatuh berkali-kali, tapi Panser Biru dan Sneks nggak pernah pergi.
+
+Kamu baru tahu PSIS lahir dari klub kampung? Tulis klub kampung di kotamu di kolom komentar.
