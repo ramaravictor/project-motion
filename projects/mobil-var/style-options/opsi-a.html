@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi A Sinyal</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Opsi A — Sinematik gelap + garis neon sinyal (style frame kartu 05 "Bedah truk") */
+:root{--base:#070B14;--sig:#3FE0FF;--ref:#F2C14E;--ink:#F4F7FA}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:var(--base)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(70% 40% at 50% 100%,#0E2A3A,transparent 70%),linear-gradient(180deg,#05070d,#070B14 60%,#0b1020)}
+#bg{position:absolute;left:-108px;top:-96px;width:1296px;height:2304px;object-fit:cover;filter:saturate(.85) brightness(.82)}
+#vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.92) 0%,rgba(5,7,13,.2) 26%,rgba(5,7,13,0) 55%,rgba(5,7,13,.85) 100%)}
+/* sapuan x-ray: garis sian + bidang tembus */
+#xr{position:absolute;left:612px;top:0;width:6px;height:1920px;background:var(--sig);box-shadow:0 0 24px var(--sig),0 0 80px var(--sig)}
+#xrf{position:absolute;left:618px;top:0;width:300px;height:1920px;background:linear-gradient(90deg,rgba(63,224,255,.18),transparent)}
+svg.flow{position:absolute;inset:0}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.k{position:absolute;left:0;top:190px;font:700 30px 'Space Mono',monospace;color:var(--sig);letter-spacing:.06em}
+.big{position:absolute;left:0;top:240px;width:820px;font:600 112px/0.98 'Chakra Petch',sans-serif;color:var(--ink);letter-spacing:-.02em;text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.big em{font-style:normal;color:var(--sig)}
+.pin{position:absolute;font:700 30px 'Space Mono',monospace;color:#04121a;background:var(--sig);padding:6px 14px;border-radius:6px;box-shadow:0 0 22px rgba(63,224,255,.55)}
+.pin:after{content:'';position:absolute;left:50%;top:100%;width:2px;height:60px;background:var(--sig)}
+.pin.y{background:var(--ref);box-shadow:0 0 22px rgba(242,193,78,.5)}.pin.y:after{background:var(--ref)}
+#rama{position:absolute;right:-30px;bottom:300px;height:420px;filter:drop-shadow(0 20px 26px rgba(0,0,0,.6))}
+</style></head><body><div id="stage">
+<img id="bg" src="studi-kamera/c04-truk-xray.jpg">
+<div id="vig"></div><div id="xrf"></div><div id="xr"></div>
+<svg class="flow" viewBox="0 0 1080 1920"><g fill="none" stroke="#3FE0FF" stroke-width="3" opacity=".8">
+<path d="M-20 1560 C 220 1520, 300 1380, 430 1260" stroke-dasharray="14 10"/><path d="M-20 1640 C 260 1600, 380 1420, 560 1250" stroke-dasharray="6 10" opacity=".6"/></g>
+<circle cx="430" cy="1260" r="9" fill="#3FE0FF"/><circle cx="560" cy="1250" r="7" fill="#3FE0FF"/></svg>
+<div id="safe">
+ <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+ <div class="k">// X-RAY · VAR MOBILE</div>
+ <div class="big">Isinya mirip <em>markas rahasia</em></div>
+ <div class="pin" style="left:380px;top:640px">VAR · AVAR · RO</div>
+ <div class="pin y" style="left:40px;top:600px">server</div>
+</div>
+<img id="rama" src="../../_shared/rama/stiker/rama-shh.png">
+</div></body></html>

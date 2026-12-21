@@ -1,0 +1,26 @@
+# OmniVoice, clone suara Bagas (ref-suara-bagas.wav). Nada: bola kisah, pelan dan bercerita; scene 1 dan 7 sedikit lebih tegang.
+# 8 scene, perkiraan ±62 detik di speed 1.1 (157 kata). Satu paragraf = satu scene.
+# Cara baca: Pusamania = "pu-sa-ma-nia", Persisam = "per-si-sam", Perseba = "per-se-ba", Gianyar = "gi-a-nyar",
+#   head to head = dibaca Inggris ("hed tu hed"); bila salah ucap, ganti jadi "hed tu hed" di script.
+# SUMBER FAKTA: tabel verifikasi dari user (10 Des 2026). Wikipedia belum bisa dibuka sendiri (browser-use kena 429).
+#   Putra Samarinda 1989 + Persisam merger 2003; 2014 krisis finansial; 7 Mar 2014 Pusamania Borneo FC lewat lisensi Perseba Super Bangkalan,
+#   juara Divisi Utama 2014 (2-1 Persiwa); 15 Feb 2015 diambil alih Pieter Tanuri -> Bali United, Gianyar; Apr 2017 -> Borneo FC;
+#   final Piala Presiden 2017 1-5, 2022 agregat 0-1, 2024 pen 4-5, semua lawan Arema; 2025-26 Persib 79, Borneo 79, H2H Persib 4-1;
+#   23 Mei 2026 Borneo 7-1 Malut United.
+# TIDAK DIPAKAI (tidak ada di sumber): kapasitas Segiri, "belum pernah juara kasta tertinggi", "sepi penonton".
+
+Poin sama dengan sang juara. Menang tujuh satu di laga terakhir. Tapi tetap gagal juara. Ini kisah Borneo FC, klub yang lahir dari tangan suporternya sendiri.
+
+Ceritanya dimulai dari dua klub Samarinda. Putra Samarinda, lahir tahun sembilan belas delapan puluh sembilan, dan Persisam. Tahun dua ribu tiga mereka bergabung, jadi Persisam Putra Samarinda.
+
+Tahun dua ribu empat belas, klub itu dilanda krisis keuangan. Suporternya, Pusamania, memilih membangun klub sendiri.
+
+Tujuh Maret dua ribu empat belas, lisensi Perseba Bangkalan dibeli. Lahirlah Pusamania Borneo. Musim pertama, langsung juara Divisi Utama.
+
+Februari dua ribu lima belas, Putra Samarinda diambil alih, lalu pindah ke Gianyar, dan menjadi Bali United.
+
+April dua ribu tujuh belas, namanya jadi Borneo FC. Tiga kali final Piala Presiden, tiga kali kalah dari Arema.
+
+Musim dua ribu dua puluh lima, dua puluh enam, Borneo dan Persib sama-sama tujuh puluh sembilan poin. Persib juara, lewat head to head.
+
+Pesut Etam, pesut kita. Menurutmu, musim depan giliran mereka juara? Tulis di komentar.

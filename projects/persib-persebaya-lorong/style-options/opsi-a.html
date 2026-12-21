@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi A Lorong</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=Anton&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#04060a}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.vig{position:absolute;inset:0;background:radial-gradient(80% 55% at 50% 48%,rgba(0,0,0,0) 40%,rgba(0,0,0,.7) 100%),linear-gradient(180deg,rgba(2,4,8,.7) 0%,rgba(2,4,8,0) 30%,rgba(2,4,8,0) 70%,rgba(2,4,8,.6) 100%)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;color:#fff;background:rgba(10,14,24,.5);border:1.5px solid rgba(255,255,255,.25)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.kick{position:absolute;left:0;top:160px;font:800 38px 'Inter';color:#7fc4ff;letter-spacing:.02em}
+.big{position:absolute;left:0;top:215px;width:870px;font:400 150px/.92 'Anton';color:#fff;text-transform:uppercase;text-shadow:0 8px 34px rgba(0,0,0,.85)}
+.big i{font-style:normal;color:#ff3b3b}
+#rama{position:absolute;left:-40px;top:1360px;width:620px;z-index:4;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6));
+  -webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
+</style></head><body>
+<canvas id="gl" width="1080" height="1920"></canvas><div class="vig"></div>
+<div id="safe">
+  <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+  <div class="kick">PERSEBAYA 1-3 PERSIB · SETELAH PELUIT</div>
+  <div class="big">Dipukul<br><i>dari belakang</i></div>
+</div>
+<img id="rama" src="../../rama-flow-preview/rama-flow/0/000.png" alt="">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const W = 1080, H = 1920;
+  const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); };
+  const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(1); R.setSize(W, H, false);
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15; R.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene(); scene.fog = new THREE.FogExp2('#05080d', 0.028);
+  scene.background = new THREE.Color('#020306');
+
+  // tekstur beton (noise deterministik)
+  const tex = (c1, c2, n, seed) => { const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+    g.fillStyle = c1; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < n; i++) { const x = hash(i, seed) * 512, y = hash(i, seed + 1) * 512, r = 1 + hash(i, seed + 2) * 6;
+      g.fillStyle = c2; g.globalAlpha = .05 + hash(i, seed + 3) * .12; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    g.globalAlpha = 1; const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.encoding = THREE.sRGBEncoding; return t; };
+  const wallT = tex('#9aa0a6', '#3d4248', 2600, 1); wallT.repeat.set(6, 1.2);
+  const floorT = tex('#4b5058', '#1c1f24', 3000, 7); floorT.repeat.set(2, 10);
+
+  // lorong: 4 m lebar, 3.2 m tinggi, 40 m panjang (z negatif ke arah lapangan)
+  const Wd = 4, Ht = 3.2, Ln = 40;
+  const wallM = new THREE.MeshStandardMaterial({ map: wallT, roughness: .85 });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(Wd, Ln), new THREE.MeshStandardMaterial({ map: floorT, roughness: .32, metalness: .15 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.z = -Ln / 2; floor.receiveShadow = true; scene.add(floor);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(Wd, Ln), new THREE.MeshStandardMaterial({ color: '#2a2e34', roughness: .9 }));
+  ceil.rotation.x = Math.PI / 2; ceil.position.set(0, Ht, -Ln / 2); scene.add(ceil);
+  [-1, 1].forEach(s => { const w = new THREE.Mesh(new THREE.PlaneGeometry(Ln, Ht), wallM); w.rotation.y = -s * Math.PI / 2; w.position.set(s * Wd / 2, Ht / 2, -Ln / 2); w.receiveShadow = true; scene.add(w);
+    // lis bawah: biru (sisi Persib) & hijau (sisi Persebaya)
+    const strip = new THREE.Mesh(new THREE.PlaneGeometry(Ln, .5), new THREE.MeshStandardMaterial({ color: s < 0 ? '#1450B4' : '#1E7F4A', roughness: .6 }));
+    strip.rotation.y = -s * Math.PI / 2; strip.position.set(s * (Wd / 2 - .01), .25, -Ln / 2); scene.add(strip); });
+  // pintu ruang ganti (kiri & kanan)
+  const doorM = new THREE.MeshStandardMaterial({ color: '#2b3a52', roughness: .5, metalness: .3 });
+  [[-1, -9], [1, -13], [-1, -20]].forEach(([s, z]) => { const d = new THREE.Mesh(new THREE.BoxGeometry(.08, 2.2, 1.2), doorM); d.position.set(s * (Wd / 2 - .04), 1.1, z); scene.add(d); });
+
+  // lampu neon di plafon (satu berkedip mati, jadi pusat ketegangan)
+  const neonM = new THREE.MeshStandardMaterial({ color: '#ffffff', emissive: '#dff1ff', emissiveIntensity: 3 });
+  const deadM = new THREE.MeshStandardMaterial({ color: '#333', emissive: '#7fb4ff', emissiveIntensity: .15 });
+  for (let i = 0; i < 9; i++) { const z = -2 - i * 4.2, dead = i === 2;
+    const tube = new THREE.Mesh(new THREE.BoxGeometry(.14, .06, 1.6), dead ? deadM : neonM); tube.position.set(0, Ht - .04, z); scene.add(tube);
+    if (!dead) { const L = new THREE.PointLight('#d9ecff', 1.4, 9, 2); L.position.set(0, Ht - .25, z); if (i < 3) { L.castShadow = true; L.shadow.mapSize.set(512, 512); } scene.add(L); } }
+  scene.add(new THREE.HemisphereLight('#4a6a9a', '#0a0c10', .25));
+
+  // ujung lorong: lapangan terang
+  const glow = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, 'rgba(255,255,240,1)'); gr.addColorStop(.35, 'rgba(220,240,255,.5)'); gr.addColorStop(1, 'rgba(200,230,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c); })();
+  const exitP = new THREE.Mesh(new THREE.PlaneGeometry(Wd, Ht), new THREE.MeshBasicMaterial({ color: '#e9f6ff', toneMapped: false, fog: false })); exitP.position.set(0, Ht / 2, -Ln); scene.add(exitP);
+  const pitchStrip = new THREE.Mesh(new THREE.PlaneGeometry(Wd, .9), new THREE.MeshBasicMaterial({ color: '#58b04a', toneMapped: false, fog: false })); pitchStrip.position.set(0, .45, -Ln + .01); scene.add(pitchStrip);
+  const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false }));
+  fl.position.set(0, 1.6, -Ln + .5); fl.scale.set(11, 9, 1); scene.add(fl);
+  const exitL = new THREE.SpotLight('#eaf6ff', 3, 45, .5, .6, 1); exitL.position.set(0, 1.6, -Ln + .2); exitL.target.position.set(0, 0, 0); scene.add(exitL, exitL.target);
+
+  // layar ponsel melayang: story @thomhaye (kutipan dari gambar user)
+  const pc = document.createElement('canvas'); pc.width = 600; pc.height = 1100; const p = pc.getContext('2d');
+  const drawPhone = () => { p.fillStyle = '#0b0b0d'; p.fillRect(0, 0, 600, 1100);
+    p.fillStyle = '#ffffff'; p.font = "800 34px 'Inter'"; p.fillText('thomhaye  ✓', 40, 80); p.fillStyle = '#9aa0a6'; p.font = "700 26px 'Inter'"; p.fillText('Instagram story', 40, 120);
+    p.fillStyle = '#ffffff'; p.font = "800 44px 'Inter'";
+    ['SAYA DIPUKUL', 'DARI BELAKANG', 'OLEH PEMAIN', 'NOMOR 40', 'PERSEBAYA'].forEach((l, i) => { p.fillStyle = i === 3 ? '#ff3b3b' : '#fff'; p.fillText(l, 40, 300 + i * 70); });
+    p.fillStyle = '#c9ced6'; p.font = "700 30px 'Inter'";
+    ['"Tidak ada tindakan yang', 'lebih pengecut daripada', 'menyerang seseorang', 'dari belakang."'].forEach((l, i) => p.fillText(l, 40, 760 + i * 46)); phT.needsUpdate = true; };
+  const phT = new THREE.CanvasTexture(pc); phT.encoding = THREE.sRGBEncoding;
+  const phone = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(.66, 1.22, .05), new THREE.MeshStandardMaterial({ color: '#15171b', roughness: .3, metalness: .6 })); phone.add(body);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(.6, 1.1), new THREE.MeshBasicMaterial({ map: phT, toneMapped: false })); scr.position.z = .027; phone.add(scr);
+  phone.position.set(.7, 1.5, -6); phone.rotation.set(.05, -.42, .06); scene.add(phone);
+  const phL = new THREE.PointLight('#cfe0ff', .8, 3); phL.position.set(.5, 1.5, -5.4); scene.add(phL);
+
+  // siluet pemain (Persib putih) berjalan ke ruang ganti, satu siluet hijau di belakangnya
+  const fig = (x, z, col, ry) => { const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: col, roughness: .8 });
+    const torso = new THREE.Mesh(new THREE.BoxGeometry(.48, .7, .26), m); torso.position.y = 1.28; g.add(torso);
+    const head = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), new THREE.MeshStandardMaterial({ color: '#2a1d16', roughness: .7 })); head.position.y = 1.78; g.add(head);
+    [-1, 1].forEach(s => { const leg = new THREE.Mesh(new THREE.BoxGeometry(.18, .9, .2), new THREE.MeshStandardMaterial({ color: '#1b1b1f', roughness: .8 })); leg.position.set(s * .12, .47, s * .08); g.add(leg);
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(.12, .62, .14), m); arm.position.set(s * .32, 1.24, -s * .05); g.add(arm); });
+    g.traverse(o => { if (o.isMesh) o.castShadow = true; }); g.position.set(x, 0, z); g.rotation.y = ry; scene.add(g); return g; };
+  fig(-.35, -11, '#eef0f2', 0);
+  fig(-.1, -13.2, '#1E7F4A', 0.1);
+
+  // kamera: dolly pelan ke dalam lorong
+  const cam = new THREE.PerspectiveCamera(58, W / H, .05, 120);
+  const CAM = { z: -1.2, y: 1.55, x: -.4 };
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo(CAM, { z: -.6, x: -.5 }, { z: -2.6, x: -.25, duration: 6, ease: 'sine.inOut' });
+  function seekTo(t) { tl.seek(Math.max(0, Math.min(6, +t || 0)), false);
+    cam.position.set(CAM.x, CAM.y, CAM.z); cam.lookAt(.15, 1.45, -16); R.render(scene, cam); }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION: 6, FPS: 30, WIDTH: W, HEIGHT: H, SCENES: [], SFX: [], seek: seekTo };
+  drawPhone(); seekTo(3);
+  document.fonts.load("800 44px 'Inter'").then(() => { drawPhone(); seekTo(3); });
+})();
+</script>
+</body></html>

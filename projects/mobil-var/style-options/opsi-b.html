@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi B Berkas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@500&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Opsi B — Jurnalisme visual: foto asli + 3D, kertas laporan teknis (style frame kartu 02 "Truk di parkiran") */
+:root{--paper:#ECE8DF;--ink:#111214;--red:#E5322D;--hl:#FFE14D}
+*{margin:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d0e10}
+#bg{position:absolute;left:-60px;top:-40px;width:1200px;height:2133px;object-fit:cover;filter:grayscale(.35) contrast(1.05) brightness(.9)}
+#grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+#top{position:absolute;left:0;top:0;width:1080px;height:760px;background:linear-gradient(180deg,rgba(13,14,16,.95) 55%,rgba(13,14,16,0))}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:0;top:170px;width:860px;font:700 104px/1 'Bricolage Grotesque',sans-serif;color:#F4F1EA;letter-spacing:-.035em}
+.big mark{background:var(--hl);color:var(--ink);padding:0 .12em;border-radius:4px}
+.photo{position:absolute;left:330px;top:560px;width:520px;background:var(--paper);padding:14px 14px 58px;transform:rotate(4deg);box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.photo img{width:492px;height:277px;object-fit:cover;display:block}
+.photo b{position:absolute;left:16px;bottom:16px;font:500 30px 'DM Mono',monospace;color:var(--ink)}
+.tape{position:absolute;left:190px;top:-20px;width:150px;height:42px;background:rgba(255,225,77,.75);transform:rotate(-6deg)}
+.ann{position:absolute;left:20px;top:980px;font:500 34px 'DM Mono',monospace;color:#fff;background:var(--red);padding:6px 14px}
+svg.a{position:absolute;inset:0}
+#rama{position:absolute;left:-40px;bottom:300px;height:400px;filter:drop-shadow(0 20px 26px rgba(0,0,0,.6))}
+</style></head><body><div id="stage">
+<img id="bg" src="studi-kamera/c03-truk-profil.jpg">
+<div id="top"></div><div id="grain"></div>
+<svg class="a" viewBox="0 0 1080 1920"><path d="M300 1210 C 380 1180, 420 1120, 460 1050" fill="none" stroke="#E5322D" stroke-width="5" stroke-dasharray="16 12"/><ellipse cx="540" cy="1000" rx="470" ry="170" fill="none" stroke="#E5322D" stroke-width="5" stroke-dasharray="16 12" opacity=".0"/></svg>
+<div id="safe">
+ <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+ <div class="big">Bukan dari stadion, tapi dari <mark>truk boks</mark></div>
+ <div class="photo"><div class="tape"></div><img src="ref/truk-pameran.jpg"><b>Foto: KTB Fuso</b></div>
+ <div class="ann">di parkiran</div>
+</div>
+<img id="rama" src="../../_shared/rama/stiker/rama-shh.png">
+</div></body></html>

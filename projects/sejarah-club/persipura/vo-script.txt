@@ -1,0 +1,24 @@
+# OmniVoice, clone suara Bagas (ref-suara-bagas.wav). Nada: bola kisah/analisis, bercerita, sedikit misterius di hook.
+# 6 scene, perkiraan 55-60 detik. Satu paragraf = satu scene.
+# Cara baca: AFC = "a ef cé", Zoysia matrella = "Zoisia matrela", skor ditulis seperti diucapkan.
+# SUMBER (browser-use, 10 Des 2026):
+#   en.wikipedia.org/wiki/2014_AFC_Cup_knockout_stage : 13 Mei 2014 Persipura 9-2 Yangon United (16 besar, Mandala);
+#     26 Agu 2014 PF leg 2 Persipura 6-1 Al-Kuwait (Mandala). en.wikipedia.org/wiki/2014_AFC_Cup : Al-Kuwait "two-time defending champions",
+#     disingkirkan Persipura di perempat final; semifinal kalah agregat dari Al-Qadsia.
+#   en.wikipedia.org/wiki/Persipura_Jayapura : Mutiara Hitam; juara 2005, ISL 2009, 2011, 2013 (+ ISC 2016 tak resmi); Mandala menghadap Teluk Humboldt.
+#   en.wikipedia.org/wiki/Mandala_Stadium : kapasitas 30.000, rumput Zoysia matrella, dekat Teluk Humboldt.
+#   Jarak: dihitung great-circle dari koordinat (Jakarta ke Stadion Mandala ±3.780 km).
+# TIDAK DIPAKAI (belum terverifikasi): durasi terbang 5+ jam, "puluhan ribu" penonton, "satu-satunya klub Indonesia".
+# Angin laut & kelembapan = analisis naratif, bukan data terukur.
+
+Juara bertahan Piala a ef cé pernah dibantai enam satu di stadion ini. Ada juga yang pulang dengan skor sembilan dua. Apa rahasia Stadion Mandala?
+
+Kekalahan tim tamu sering dimulai sebelum turun ke lapangan. Mereka harus terbang lebih dari tiga ribu tujuh ratus kilometer, melintasi dua zona waktu.
+
+Begitu mendarat, Mandala terjepit di antara bukit dan laut. Kelembapan pesisir dan angin laut menguras stamina pemain yang belum beradaptasi.
+
+Lalu Persipura era emas menekan dengan tempo super cepat. Di depan pendukung Mutiara Hitam, tim tamu yang lelah kehabisan napas.
+
+Hasilnya? Dinasti empat bintang Persipura, menguasai liga hampir satu dekade, dan menembus semifinal Piala a ef cé.
+
+Di atas kertas, Mandala cuma stadion tiga puluh ribu kursi. Tapi di lapangan, inilah benteng paling angker sepak bola Indonesia.

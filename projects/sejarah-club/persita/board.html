@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Persita Tangerang</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0f0b14; --card:#18121f; --line:#33283f; --ink:#f1ecf5; --dim:#ab9fb8; --pur:#7B3FBF; --vio:#B07CFF; --gold:#E8B04A; --cy:#3DDCFF; --warn:#ffcf5a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 'Space Grotesk', system-ui, sans-serif; }
+header { padding:28px 32px 18px; border-bottom:1px solid var(--line); }
+h1 { margin:0 0 6px; font-size:30px; }
+.meta { font:13px 'IBM Plex Mono', monospace; color:var(--dim); display:flex; gap:22px; flex-wrap:wrap; }
+.meta b { color:var(--gold); font-weight:500; }
+button { margin-top:14px; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font:500 13px 'IBM Plex Mono', monospace; cursor:pointer; }
+button.on { border-color:var(--cy); color:var(--cy); }
+.wrap { padding:22px 32px 40px; display:grid; gap:18px; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; }
+.panel h2 { margin:0 0 10px; font-size:17px; }
+.panel ul { margin:0; padding-left:18px; color:var(--dim); }
+.panel li { margin:3px 0; } .panel li b { color:var(--ink); font-weight:600; }
+.babak { font:600 13px 'IBM Plex Mono', monospace; color:var(--vio); letter-spacing:.08em; margin:10px 0 -6px; }
+.scene { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; grid-template-columns:270px 1fr; gap:22px; }
+.sk { width:270px; height:480px; border-radius:8px; display:block; }
+.sk .safe { display:none; } body.showsafe .sk .safe { display:inline; }
+.act { font:500 12px 'IBM Plex Mono', monospace; color:var(--vio); letter-spacing:.04em; }
+h3 { margin:2px 0 0; font-size:19px; }
+.vo { margin:8px 0 10px; font-size:16px; line-height:1.55; }
+.vo .t { font:500 12px 'IBM Plex Mono', monospace; color:var(--gold); margin-left:8px; white-space:nowrap; }
+dl { display:grid; grid-template-columns:120px 1fr; gap:4px 12px; font-size:14px; margin:0; }
+dt { color:var(--dim); font:500 12px 'IBM Plex Mono', monospace; padding-top:2px; }
+dd { margin:0; } dd em { color:var(--cy); font-style:normal; } dd.mv { color:#ffe1a0; } dd.ev { color:#d9c6ff; }
+.note { color:var(--warn); }
+@media (max-width:760px) { .scene { grid-template-columns:1fr; } header, .wrap { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Persita Tangerang: unggul di menit pertama final, kalah di menit 93</h1>
+  <div class="meta"><span>Kisah Klub <b>#?</b></span><span id="m-sc"></span><span id="m-w"></span><span id="m-d"></span><span id="m-avg"></span><span>latar <b>animasi 3D Blender, siang/sore</b></span></div>
+  <button id="bs">garis safe zone</button>
+</header>
+<div class="wrap">
+
+<div class="panel">
+  <h2>Aturan gerak</h2>
+  <ul>
+    <li><b>Setiap shot adalah sekuens animasi Blender</b> 15 fps yang diputar di canvas. Kamera selalu bergerak dan ada objek yang beraksi. Tidak ada frame diam yang hanya di-zoom.</li>
+    <li><b>Satu paragraf VO = satu shot</b>, 2–5 detik, ganti shot di ketukan kalimat.</li>
+    <li><b>Suasana siang dan sore</b>. Final GBK dimainkan pukul 16.30 WIB, jadi cahayanya sore keemasan.</li>
+    <li><b>Kartu bukti foto asli</b> muncul di argumen utama (lihat baris "bukti" tiap shot), dengan kredit fotografer bila lisensinya CC.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>Pola narasi dan benang merah</h2>
+  <ul>
+    <li><b>Hook 0–6 dtk</b>: kontradiksi waktu. Unggul di menit 1, kalah di menit 93 lewat golden goal.</li>
+    <li><b>Benang merah 1, jam pertandingan</b>: papan skor analog GBK dengan jarum menit (1′ → 73′ → 93′). Jam yang sama muncul lagi di final 2019 dan berhenti di CTA.</li>
+    <li><b>Benang merah 2, alas trofi kosong</b>: muncul sekilas di hook, lalu kembali di akhir dengan sorot lampu. Persita belum pernah juara kasta tertinggi.</li>
+    <li><b>Warna</b>: merah-putih di era awal berubah jadi ungu lewat jersey di tali jemuran tepi Cisadane. Ungu dipakai sampai akhir.</li>
+    <li><b>Kebalikan video Persis</b>: musim lalu head to head justru menolong Persita (poin sama dengan PSIM). Tidak disebut di VO supaya cerita tetap fokus, hanya muncul di papan klasemen.</li>
+  </ul>
+</div>
+
+<div id="scenes" style="display:grid;gap:18px"></div>
+
+<div class="panel">
+  <h2>Dunia 3D yang dibangun (builder baru <code>blender/persita.py</code>, bukan salinan Manahan/koreo)</h2>
+  <ul>
+    <li><b>GBK sore 2002</b>: mangkuk oval raksasa dengan atap cincin "temu gelang", 50 ribu penonton (ungu di satu sisi, warna lawan netral), papan skor analog dengan jarum menit, bola emas untuk golden goal.</li>
+    <li><b>Tepi Sungai Cisadane</b>: sungai lebar beriak, rumpun bambu, perahu kayu, kabut pagi, lapangan tanah di tepi kampung, tali jemuran dengan jersey yang berganti warna.</li>
+    <li><b>Legenda Pendekar Cisadane</b>: siluet pendekar dan bayang buaya raksasa di permukaan air, dibuat seperti wayang bayangan (bukan adegan kekerasan).</li>
+    <li><b>Tangga kasta</b>: tangga raksasa bertingkat dengan papan divisi; bola ungu turun dan naik antar-anak tangga.</li>
+    <li><b>Final Liga 2 2019, Gianyar</b>: stadion ilustrasi bergaya Bali dengan gerbang candi bentar, papan skor 2-3.</li>
+    <li><b>Stadion Kelapa Dua hari ini</b>: stadion modern kecil berkursi ungu, layar klasemen, alas trofi kosong di tengah lapangan.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>Catatan jujur</h2>
+  <ul>
+    <li><b>Fakta bersumber</b>: didirikan 19 April 1940, disahkan PSSI 9 September 1953, julukan Pendekar Cisadane, warna merah-putih lalu ungu (Wikipedia id/en). Final 7 Juli 2002 di GBK, 50.000 penonton, Persita 1–2 Petrokimia Putra setelah perpanjangan waktu: Ilham Jaya Kesuma menit 1, Petrokimia menit 73, golden goal Yao Eloii menit 93 (Wikipedia en halaman musim 2002 dan final 2002, keduanya mengutip RSSSF). Final Liga 2 25 Nov 2019 di Gianyar, kalah 2–3 dari Persik, tetap promosi. 2025/26 peringkat 10, 45 poin (13-6-15), head to head dengan PSIM 6–0 (Template Super League 2025–26, mengutip I.League).</li>
+    <li class="note">Konflik sumber: artikel utama Persita menyebut final 2002 kalah "3–1". Dipakai versi 1–2 golden goal (dua halaman lain + kutipan RSSSF). File RSSSF yang terunduh hanya sampai putaran 12, jadi skor final belum terbaca langsung dari RSSSF.</li>
+    <li class="note">"Belum pernah juara kasta tertinggi" disimpulkan dari daftar prestasi Wikipedia (juara hanya di Divisi 1 1993/94 dan 2000). Akan dicek ulang sebelum VO.</li>
+    <li class="note">Legenda Ratu Buaya ditulis Wikipedia dengan kata "konon"; VO juga memakai "konon".</li>
+    <li class="note">Degradasi setelah 2002: 2009 dan 2014 (dua kali). Degradasi 1993 dan 1999 tidak dihitung karena terjadi sebelum final.</li>
+    <li class="note">Gol di shot 10–12 dan 14 adalah ilustrasi gerak, bukan rekonstruksi gol asli. Warna jersey Petrokimia dan Persik tidak ditiru; dipakai warna netral.</li>
+    <li><b>Hak cipta</b>: logo Persita, Petrokimia, Persik, PSSI, dan liga tidak ditiru; nama ditulis sebagai teks. GBK, stadion Gianyar, dan Kelapa Dua adalah ilustrasi.</li>
+    <li><b>Foto bukti</b> dicari di Wikimedia Commons setelah board disetujui (GBK, Ilham Jaya Kesuma, Indomilk Arena, laga Persita). Yang tidak ketemu diganti kartu teks sumber.</li>
+    <li>Nomor seri Kisah Klub belum diisi; PSIS memakai #16.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+// sketsa 270x480: r rect, c lingkaran, t teks, p bidang, a panah gerak, R kotak Rama
+const SORE = '#e9a65a', LANGIT = '#a9c9e8', RIVER = '#5f8a8a', GRASS = '#2f6a34', PUR = '#7B3FBF', DARK = '#1b1424';
+const S = [
+ { b:'HOOK', title:'Menit pertama', vo:'Unggul di menit pertama final.',
+   cam:'Drone sore menukik ke atap cincin GBK, menembus ke lapangan.', mv:'Bola masuk gawang, jaring bergetar, jarum jam papan skor di 1′, tribun ungu meledak.', ov:'jarum <em>1′</em>, skor <em>1–0</em>', ev:'-', rama:'kanan, 400 px, cheer', sfx:'whoosh drone, sorak',
+   sh:[['r',0,0,270,480,SORE],['p','M0 300 Q135 240 270 300 L270 480 L0 480Z',GRASS],['c',135,150,40,'#f4efe6'],['p','M135 150 L135 118','#000'],['a','M135 30 L135 100'],['R',170,340,90,110]] },
+ { b:'', title:'Menit 93', vo:'Lalu kalah di menit sembilan puluh tiga.',
+   cam:'Close-up jam analog, jarum menyapu cepat; kamera terguncang.', mv:'Jarum berputar dari 1′ ke 93′, bola emas melesat melewati kiper, tribun ungu terdiam.', ov:'jarum <em>93′</em>', ev:'-', rama:'kanan, 400 px, shocked', sfx:'tik jam cepat, benturan',
+   sh:[['r',0,0,270,480,SORE],['c',135,200,70,'#f4efe6'],['p','M135 200 L180 160','#000'],['c',200,330,12,'#E8B04A'],['a','M120 380 L200 330'],['R',170,340,90,110]] },
+ { b:'', title:'Gol emas', vo:'Lewat satu gol emas. Kisah Klub, Persita Tangerang.',
+   cam:'Pull-out pelan dari bola emas di jaring ke alas trofi kosong di pinggir lapangan.', mv:'Bola emas berputar diam di jaring, sorot lampu jatuh ke alas trofi yang kosong.', ov:'judul <em>Persita Tangerang</em>', ev:'-', rama:'kanan, 400 px, arms-crossed', sfx:'nada rendah',
+   sh:[['r',0,0,270,480,DARK],['r',95,250,80,90,'#3a2c48'],['p','M100 60 L170 60 L210 250 L60 250Z','#fff2'],['t',135,170,'Persita','#B07CFF',30],['R',170,340,90,110]] },
+
+ { b:'1940 · LAHIR', title:'Pagi di Cisadane', vo:'Sembilan belas April seribu sembilan ratus empat puluh.',
+   cam:'Kamera melayang rendah di atas Sungai Cisadane berkabut, menyusuri perahu.', mv:'Riak air, perahu kayu meluncur, kabut tersapu; tanggal terukir di tiang dermaga kayu.', ov:'<em>19 April 1940</em> di tiang dermaga', ev:'-', rama:'sembunyi', sfx:'air, whoosh pindah era',
+   sh:[['r',0,0,270,480,LANGIT],['p','M0 280 Q135 260 270 290 L270 480 L0 480Z',RIVER],['r',190,200,10,120,'#5a4128'],['t',195,190,'1940','#3a2a18',18],['a','M30 400 L240 330']] },
+ { b:'', title:'Klub di kampung', vo:'Persita lahir di Tangerang, lalu disahkan PSSI tahun lima puluh tiga.',
+   cam:'Crane naik dari sungai ke lapangan tanah di tepi kampung.', mv:'Anak-anak menendang bola ke gawang bambu, surat bercap melayang dan mendarat di bangku kayu.', ov:'<em>Tangerang</em>, cap <em>PSSI · 1953</em>', ev:'kartu teks sumber: disahkan PSSI 9 Sep 1953 (Wikipedia)', rama:'kiri, 380 px, present', sfx:'tendangan, stempel',
+   sh:[['r',0,0,270,480,LANGIT],['p','M0 250 L270 240 L270 480 L0 480Z','#b79a62'],['r',180,190,6,70,'#8a6b3a'],['r',230,190,6,70,'#8a6b3a'],['c',120,320,8,'#3a2a18'],['a','M135 440 L135 300'],['R',10,340,90,110]] },
+ { b:'', title:'Pendekar dan Ratu Buaya', vo:'Julukannya Pendekar Cisadane, konon dari pendekar yang melawan Ratu Buaya.',
+   cam:'Kamera rendah di permukaan air, berputar setengah lingkaran.', mv:'Bayang pendekar dan buaya raksasa bergerak seperti wayang di atas air yang berkilau.', ov:'<em>Pendekar Cisadane</em>', ev:'-', rama:'kanan, 380 px, think', sfx:'gong pelan, air',
+   sh:[['r',0,0,270,480,SORE],['p','M0 260 L270 260 L270 480 L0 480Z',RIVER],['p','M60 250 L80 150 L100 250Z','#1b1424'],['p','M130 255 Q200 230 250 255 Z','#1b1424'],['a','M30 420 Q135 360 240 420'],['R',170,340,90,110]] },
+ { b:'', title:'Merah putih jadi ungu', vo:'Warna awalnya merah putih, lalu berganti ungu sampai sekarang.',
+   cam:'Tracking menyusuri tali jemuran di tepi sungai.', mv:'Jersey merah-putih berkibar, angin menyapu, kainnya berubah ungu satu per satu.', ov:'<em>merah putih → ungu</em>', ev:'-', rama:'kiri, 380 px, present-2', sfx:'angin, kain',
+   sh:[['r',0,0,270,480,LANGIT],['p','M0 140 Q135 170 270 140','none'],['r',30,150,50,60,'#E2333B'],['r',110,155,50,60,'#fff'],['r',190,150,50,60,PUR],['a','M20 260 L250 260'],['R',10,340,90,110]] },
+
+ { b:'2002 · FINAL', title:'Melaju ke final', vo:'Tahun dua ribu dua, Persita melaju ke final liga.',
+   cam:'Kamera melesat di jalan tol sore menuju atap cincin GBK.', mv:'Bus ungu melaju, bendera ungu dari jendela, atap GBK membesar di depan.', ov:'<em>2002</em>, <em>final liga</em>', ev:'-', rama:'kanan, 380 px, point', sfx:'whoosh',
+   sh:[['r',0,0,270,480,SORE],['p','M40 200 Q135 150 230 200 L230 230 Q135 180 40 230Z','#d9d2c3'],['p','M100 480 L125 240 L145 240 L170 480Z','#444'],['r',118,330,34,40,PUR],['a','M135 420 L135 260'],['R',170,340,90,110]] },
+ { b:'', title:'50 ribu penonton', vo:'Tujuh Juli, Gelora Bung Karno, lima puluh ribu penonton.',
+   cam:'Orbit lebar di dalam mangkuk GBK dari tribun atas.', mv:'Penonton berdiri bergelombang (mexican wave), bendera ungu berkibar, matahari sore menembus atap.', ov:'<em>7 Juli 2002</em>, <em>GBK</em>, hitung <em>0 → 50.000</em>', ev:'foto asli GBK (Commons)', rama:'kiri, 380 px, present', sfx:'sorak bergelombang',
+   sh:[['r',0,0,270,480,SORE],['c',135,260,120,'#7a6a5a'],['c',135,260,80,GRASS],['p','M40 150 Q135 120 230 150','none'],['a','M20 380 Q135 440 250 380'],['R',10,340,90,110]] },
+ { b:'', title:'Gol Ilham', vo:'Menit pertama, Ilham Jaya Kesuma mencetak gol.',
+   cam:'Tracking cepat setinggi rumput mengikuti bola ke gawang.', mv:'Pemain ungu bernomor menyambar bola, jaring bergetar, jarum di 1′.', ov:'<em>1′ · Ilham Jaya Kesuma</em>', ev:'foto Ilham Jaya Kesuma bila ada; top skor 26 gol 2002', rama:'kanan, 400 px, cheer', sfx:'tendangan, sorak',
+   sh:[['r',0,0,270,480,SORE],['p','M0 230 L270 230 L270 480 L0 480Z',GRASS],['r',90,170,90,60,'none'],['r',95,175,80,55,'#fff3'],['c',135,205,8,'#fff'],['a','M60 420 L130 215'],['R',170,340,90,110]] },
+ { b:'', title:'Disamakan', vo:'Menit tujuh puluh tiga, Petrokimia menyamakan.',
+   cam:'Kamera di belakang gawang Persita, dutch angle.', mv:'Bola lawan masuk, jarum di 73′, papan skor berganti 1–1, bayangan sore memanjang.', ov:'<em>73′ · 1–1</em>', ev:'-', rama:'kanan, 400 px, facepalm', sfx:'benturan, desah tribun',
+   sh:[['r',0,0,270,480,SORE],['c',135,140,50,'#f4efe6'],['p','M135 140 L110 175','#000'],['t',135,260,'1 – 1','#fff',30],['a','M220 420 L150 300'],['R',170,340,90,110]] },
+ { b:'', title:'Golden goal', vo:'Perpanjangan waktu, menit sembilan puluh tiga: gol emas. Persita kalah.',
+   cam:'Slow motion: kamera mengikuti bola emas dari kaki penendang sampai jaring, lalu mendongak ke tribun ungu yang terdiam.', mv:'Bola berpendar emas, jaring melengkung, jarum berhenti di 93′, papan skor 1–2, pemain ungu jatuh berlutut.', ov:'<em>93′ · golden goal</em>, skor <em>1–2</em>', ev:'kartu teks: final 7 Jul 2002, Persita 1–2 Petrokimia Putra (p.w.), sumber RSSSF/Wikipedia', rama:'kanan, 400 px, sad', sfx:'slow-mo, hening',
+   sh:[['r',0,0,270,480,'#c2814a'],['c',150,220,14,'#E8B04A'],['p','M60 440 Q100 300 150 225','none'],['a','M60 440 Q100 300 150 230'],['t',135,120,'1 – 2','#fff',32],['R',170,340,90,110]] },
+
+ { b:'NAIK TURUN', title:'Tangga kasta', vo:'Setelah itu, dua kali turun kasta.',
+   cam:'Crane turun menyusuri tangga raksasa bertingkat.', mv:'Bola ungu menggelinding turun anak tangga, papan tahun 2009 dan 2014 menyala saat dilewati.', ov:'<em>2009</em>, <em>2014</em>', ev:'-', rama:'kiri, 380 px, sad', sfx:'tok tok bola di tangga',
+   sh:[['r',0,0,270,480,LANGIT],['r',20,140,230,40,'#d9d2c3'],['r',20,180,180,40,'#c9c2b3'],['r',20,220,130,40,'#b9b2a3'],['r',20,260,80,40,'#a9a293'],['c',170,175,10,PUR],['a','M210 130 L90 270'],['R',10,340,90,110]] },
+ { b:'', title:'Final lagi, kalah lagi', vo:'Dua ribu sembilan belas, kalah lagi di final, tiga dua dari Persik.',
+   cam:'Whip-pan ke stadion bergaya Bali; push-in ke papan skor.', mv:'Gerbang candi bentar, jarum jam muncul lagi, papan skor berganti 2–3.', ov:'<em>25 Nov 2019</em>, <em>Gianyar</em>, <em>2–3 Persik</em>', ev:'kartu teks: final Liga 2 2019 (Wikipedia)', rama:'kanan, 400 px, facepalm', sfx:'whoosh, desah',
+   sh:[['r',0,0,270,480,SORE],['p','M40 300 L80 160 L100 300Z','#8a5a3a'],['p','M170 300 L190 160 L230 300Z','#8a5a3a'],['r',85,190,100,60,'#222'],['t',135,230,'2 – 3','#fff',26],['R',170,340,90,110]] },
+ { b:'', title:'Tetap naik', vo:'Tapi tetap naik kasta, dan bertahan sampai sekarang.',
+   cam:'Kamera naik mengikuti bola ungu yang memantul naik tangga.', mv:'Bola ungu melompat naik ke anak tangga teratas dan berhenti; papan "kasta tertinggi" menyala.', ov:'<em>naik kasta</em>', ev:'-', rama:'kiri, 400 px, thumbs', sfx:'pop naik, success kecil',
+   sh:[['r',0,0,270,480,LANGIT],['r',20,300,80,40,'#a9a293'],['r',20,260,130,40,'#b9b2a3'],['r',20,220,180,40,'#c9c2b3'],['r',20,180,230,40,'#d9d2c3'],['c',230,170,10,PUR],['a','M60 290 L225 175'],['R',10,340,90,110]] },
+
+ { b:'KINI', title:'Peringkat 10', vo:'Musim lalu, finis peringkat sepuluh dengan empat puluh lima poin.',
+   cam:'Drone masuk ke stadion Kelapa Dua berkursi ungu, push-in ke layar.', mv:'Layar menampilkan klasemen; baris Persita naik ke posisi 10, angka menghitung 0 → 45.', ov:'<em>peringkat 10</em>, <em>45 poin</em>', ev:'foto asli stadion Kelapa Dua / Indomilk Arena (Commons)', rama:'kanan, 400 px, point', sfx:'tik angka',
+   sh:[['r',0,0,270,480,LANGIT],['r',40,120,190,130,'#222'],['r',50,180,170,20,PUR],['t',135,196,'10 · 45','#fff',16],['p','M0 330 Q135 290 270 330 L270 480 L0 480Z',GRASS],['R',170,340,90,110]] },
+ { b:'', title:'Alas trofi kosong', vo:'Dua final, dua kali kalah. Belum pernah juara kasta tertinggi.',
+   cam:'Dolly pelan mengelilingi alas trofi kosong di tengah lapangan.', mv:'Sorot lampu jatuh ke alas kosong, dua papan final (2002, 2019) berdiri di sisinya, debu melayang.', ov:'<em>2002</em> · <em>2019</em>, tanpa trofi', ev:'-', rama:'kiri, 380 px, arms-crossed', sfx:'nada rendah',
+   sh:[['r',0,0,270,480,DARK],['r',105,250,60,80,'#3a2c48'],['p','M110 40 L160 40 L200 250 L70 250Z','#fff2'],['t',60,300,'2002','#B07CFF',16],['t',210,300,'2019','#B07CFF',16],['a','M30 400 Q135 450 240 400'],['R',10,340,90,110]] },
+
+ { b:'CTA', title:'Kapan juara?', vo:'Menurutmu, kapan Persita akhirnya juara?',
+   cam:'Kamera naik dari alas trofi ke langit sore di atas stadion.', mv:'Jam pertandingan muncul di layar dan jarumnya berputar tanpa berhenti; alas kosong tetap disorot.', ov:'<em>kapan juara?</em>', ev:'-', rama:'tengah, 480 px, think', sfx:'tik jam',
+   sh:[['r',0,0,270,480,SORE],['c',135,170,60,'#f4efe6'],['p','M135 170 L170 130','#000'],['r',110,300,50,50,'#3a2c48'],['a','M135 330 L135 250'],['R',85,330,100,130]] },
+ { b:'', title:'Follow', vo:'Tulis di komentar, dan follow buat kisah klub berikutnya.',
+   cam:'Drone mundur jauh sampai stadion jadi titik ungu di samping Sungai Cisadane.', mv:'Sungai berkilau senja, perahu kecil lewat, lampu stadion menyala ungu.', ov:'ajakan <em>komentar</em> + <em>follow</em>', ev:'-', rama:'tengah, 540 px, point-down', sfx:'success',
+   sh:[['r',0,0,270,480,'#d98a4a'],['p','M0 300 Q80 260 140 300 T270 290 L270 330 Q200 320 140 340 T0 340Z',RIVER],['c',170,230,18,PUR],['a','M135 230 L135 140'],['R',85,320,100,140]] },
+];
+const words = s => s.trim().split(/\s+/).length;
+const draw = ([k, ...v]) => k === 'r' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" fill="${v[4]}"/>`
+  : k === 'R' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" rx="10" fill="none" stroke="#9aa" stroke-dasharray="5 4"/><text x="${v[0] + v[2] / 2}" y="${v[1] + v[3] / 2}" fill="#9aa" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">Rama</text>`
+  : k === 'c' ? `<circle cx="${v[0]}" cy="${v[1]}" r="${v[2]}" fill="${v[3]}"/>`
+  : k === 'p' ? `<path d="${v[0]}" fill="${v[1]}" stroke="${v[1] === 'none' ? '#5a4128' : 'none'}" stroke-width="2"/>`
+  : k === 'a' ? `<path d="${v[0]}" stroke="#3DDCFF" stroke-width="3" fill="none" stroke-dasharray="7 4" marker-end="url(#ah)"/>`
+  : `<text x="${v[0]}" y="${v[1]}" fill="${v[3]}" font-size="${v[4]}" text-anchor="middle" font-weight="700" font-family="Space Grotesk">${v[2]}</text>`;
+// waktu: kata / 2,5 per shot; satu shot = satu paragraf VO, jeda 0,4 dtk antar-paragraf
+let t = 0, tot = 0; const box = document.getElementById('scenes');
+S.forEach((s, i) => {
+  if (s.b) box.insertAdjacentHTML('beforeend', `<div class="babak">${s.b}</div>`);
+  const w = words(s.vo), d = w / 2.5; tot += w;
+  const a = t, b = t + d; t = b + 0.4;
+  const safe = `<rect class="safe" x="20" y="45" width="217.5" height="322.5" fill="none" stroke="#3DDCFF" stroke-dasharray="4 3"/>`;
+  const hdr = `<rect x="20" y="30" width="22" height="22" fill="#E2231A"/><rect x="190" y="30" width="60" height="22" rx="5" fill="#ffffff22"/>`;
+  const cap = `<rect x="30" y="300" width="200" height="28" rx="6" fill="#000a"/><text x="130" y="319" fill="#fff" font-size="11" text-anchor="middle" font-family="Space Grotesk">subtitle ID + EN</text>`;
+  const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3DDCFF"/></marker></defs>`;
+  box.insertAdjacentHTML('beforeend', `<div class="scene"><svg class="sk" viewBox="0 0 270 480">${defs}${s.sh.map(draw).join('')}${hdr}${cap}${safe}</svg>
+  <div><div class="act">shot ${String(i + 1).padStart(2, '0')} · ${a.toFixed(1).replace('.', ',')}–${b.toFixed(1).replace('.', ',')} dtk</div><h3>${s.title}</h3>
+  <p class="vo">${s.vo}<span class="t">${w} kata · ${d.toFixed(1).replace('.', ',')} dtk</span></p>
+  <dl><dt>kamera</dt><dd>${s.cam}</dd><dt>gerak di Blender</dt><dd class="mv">${s.mv}</dd><dt>teks di dunia</dt><dd>${s.ov}</dd><dt>bukti</dt><dd class="ev">${s.ev}</dd><dt>Rama</dt><dd>${s.rama}</dd><dt>SFX</dt><dd>${s.sfx}</dd></dl></div></div>`);
+});
+const dur = t - 0.4;
+document.getElementById('m-sc').innerHTML = `<b>${S.length}</b> shot animasi`;
+document.getElementById('m-w').innerHTML = `<b>${tot}</b> kata`;
+document.getElementById('m-d').innerHTML = `estimasi <b>± ${Math.round(dur)} dtk</b>`;
+document.getElementById('m-avg').innerHTML = `rata-rata <b>${(dur / S.length).toFixed(1).replace('.', ',')} dtk</b>/shot`;
+document.getElementById('bs').onclick = e => { document.body.classList.toggle('showsafe'); e.target.classList.toggle('on'); };
+</script>
+</body>
+</html>

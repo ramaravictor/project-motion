@@ -1,0 +1,31 @@
+# Cara kerja VAR Mobile Liga 1 — script VO untuk OmniVoice
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: komentator bola santai, sedikit misterius di hook dan x-ray; tempo sedang
+# Perkiraan durasi: ± 66 detik · 12 paragraf = 12 scene (jeda --gap 0.6)
+# Cara baca: VAR = "ve a er" · Liga 1 = "Liga Satu" · silent check = "sailen cek"
+#            overheat = "ofer hit" · On-Field Review = "on fild rifiu"
+# Kartu 2 dan 12 memakai versi alternatif (keputusan akhir tetap di wasit utama)
+
+Saat wasit Liga Satu bikin gestur ini...
+
+rekomendasi buat wasit sebenarnya bukan datang dari dalam stadion, tapi dari truk boks di parkiran.
+
+Beda sama liga Eropa yang punya ruang ve a er permanen, stadion di Indonesia punya infrastruktur yang beda-beda.
+
+Makanya, Liga Satu pakai ve a er Mobile.
+
+Kalau dinding truk ini kita bedah, isinya mirip markas rahasia.
+
+Ada tiga orang di depan enam monitor, lengkap sama server dan generator sendiri.
+
+Bahkan ada tiga AC sekaligus, dua di antaranya khusus mendinginkan server biar nggak ofer hit.
+
+Begini cara kerjanya: sinyal dari belasan kamera stadion, termasuk kamera mini di gawang, langsung ditarik ke server di dalam truk.
+
+Setiap ada gol atau pelanggaran keras, mereka langsung melakukan sailen cek tanpa kamu sadar.
+
+Kalau ada kejanggalan, wasit ve a er tekan tombol komunikasi ke telinga wasit utama.
+
+Sinyal tayangan ulang langsung dikirim balik ke layar pinggir lapangan untuk on fild rifiu.
+
+Jadi lain kali laga berhenti lama, ingat: nasib tim kamu sebenarnya lagi diperiksa dari parkiran stadion.

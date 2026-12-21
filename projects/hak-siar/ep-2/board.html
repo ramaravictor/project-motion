@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Hak Siar Ep 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Board mentah episode 2 "Mesin uang klub Liga Indonesia". Frame = sketsa komposisi 1/4 skala (270×480 = 1080×1920). */
+:root{--bg:#F3F1EC;--ink:#15171C;--mute:#6B6F78;--line:#DAD6CE;--card:#FFFFFF;--hl:#E9B949;--acc:#E8432E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111317;--ink:#ECEAE4;--mute:#9AA0AA;--line:#2A2E36;--card:#191C22}}
+:root[data-theme="dark"]{--bg:#111317;--ink:#ECEAE4;--mute:#9AA0AA;--line:#2A2E36;--card:#191C22}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 'Plus Jakarta Sans',sans-serif;padding:40px 16px 80px}
+.wrap{max-width:1560px;margin:0 auto}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:800;margin:36px 0 12px}
+.sub{color:var(--mute);max-width:900px;margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:700 12px 'JetBrains Mono',monospace;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.box li{margin-left:18px}.box li+li{margin-top:4px}
+.box p,.box li{font-size:14px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;font:700 12px 'JetBrains Mono',monospace;color:var(--mute)}
+.card .top b{color:var(--ink);font-size:13px}
+.act{font:700 11px 'JetBrains Mono',monospace;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.frame{position:relative;width:270px;height:480px;margin:0 auto;border-radius:12px;overflow:hidden;background:#0B1411}
+.frame svg{position:absolute;inset:0}
+.frame .hdr{position:absolute;top:30px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
+.frame .hdr img{height:21px}
+.frame .pill{font:700 6px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:3px 5px;line-height:1.35}
+.frame .call{position:absolute;left:20px;right:32px;top:84px;font:800 22px/1 'Plus Jakarta Sans',sans-serif;color:#E9B949;text-shadow:0 2px 10px rgba(0,0,0,.7);letter-spacing:-.02em}
+.frame .cap{position:absolute;left:20px;right:32px;top:300px;text-align:center;font:800 17px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.frame .cap span{background:var(--hl);color:#0B0D10;padding:0 4px;border-radius:3px;text-shadow:none}
+.frame .rama{position:absolute;bottom:0;height:100px}
+.frame .safe{position:absolute;left:20px;top:45px;width:217.5px;height:322.5px;outline:1px dashed rgba(233,185,73,.55);pointer-events:none}
+.frame .jer{position:absolute;left:78px;top:150px;width:114px}
+.vo{font-size:14px;line-height:1.5}
+.vo i{color:var(--mute);font-style:normal;font-weight:700;font-size:12px;display:block;font-family:'JetBrains Mono',monospace}
+.notes{font-size:12.5px;color:var(--mute);display:grid;grid-template-columns:62px 1fr;gap:2px 8px}
+.notes b{color:var(--ink);font-weight:700}
+.flag{font-size:12.5px;border-left:3px solid var(--acc);padding:4px 8px;background:var(--bg);border-radius:4px}
+.warn{border-left:3px solid var(--acc)}
+.toggle{position:fixed;top:12px;right:12px;font:700 12px 'JetBrains Mono',monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+@media (max-width:420px){.frame{transform:scale(.95)}}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="document.querySelectorAll('.safe').forEach(e=>e.style.display=e.style.display==='none'?'':'none')">safe zone</button>
+<div class="wrap">
+  <h1>Ep 2 · Mesin uang klub Liga Indonesia</h1>
+  <p class="sub">Board mentah dari <code>script_video_board_3d_bisnis_hak_siar_liga_indonesia_ep_2.md</code>: 6 scene script dipecah jadi 12 kartu (satu respons visual per kalimat). VO kata per kata dari script; kalimat yang berisiko dikoreksi penonton ditandai merah dengan alternatifnya.</p>
+  <div class="meta" id="meta"></div>
+
+  <h2>Pola narasi</h2>
+  <div class="cols">
+    <div class="box"><h3>Benang merah</h3><ul>
+      <li>Hook: callback Ep 1 (mesin uang Inggris raksasa) → whip-pan ke mesin Indonesia yang kecil → "kebalik total".</li>
+      <li>Kabar baik: dana kontribusi naik Rp 5 M → 19 M → 27 M per klub.</li>
+      <li>Cara bagi: porsi tetap + bonus variabel (peringkat, rating TV, pemain muda).</li>
+      <li>Plot twist: biaya operasional Rp 50 M+ &gt; dana liga Rp 27 M → klub hidup dari sponsor jersey dan tiket.</li>
+      <li>Musuh: jersey KW, uangnya menguap sebelum sampai ke klub.</li>
+      <li>Payoff: stadion penuh, "nonton legal + beli ori = klub sehat".</li>
+    </ul></div>
+    <div class="box"><h3>Dunia 3D (lanjutan builder Ep 1)</h3><ul>
+      <li><b>Semua scene animasi 3D sungguhan</b>: objek dan kamera bergerak di Blender dan dirender per frame (bukan satu frame diam yang di-zoom seperti Ep 1). HTML tinggal menumpuk teks, angka, Rama, dan header.</li>
+      <li>Gaya seri: "Brankas emas" Ep 1 (hijau brankas, emas, krem; Bodoni Moda + Sora). Seri boleh memakai style yang sama.</li>
+      <li>Panggung studio yang sama, set baru: 2 mesin uang (besar/kecil), pipa dana ke 18 stadion mini, 3 pilar naik, kotak kaca 2 wadah + 4 tuas, timbangan Rp 27 M vs Rp 50 M+.</li>
+      <li>Jersey: foto asli Persib dari Ep 1 (penuh sponsor) untuk kartu sponsor; jersey generik untuk ORI vs KW (tidak melabeli jersey klub sungguhan sebagai KW).</li>
+      <li>Stadion malam penuh suporter (builder <code>stadion.py</code> + penonton) untuk penutup.</li>
+      <li>Nama Premier League dan I.League tampil sebagai teks, tanpa logo.</li>
+    </ul></div>
+    <div class="box"><h3>Gaya kamera</h3><ul>
+      <li>Low angle ke mesin raksasa → whip-pan ke mesin kecil (hook).</li>
+      <li>Top-down pipa dana bercabang ke 18 stadion mini.</li>
+      <li>Tele sepanjang 3 pilar, pilar 27 M menembus atas frame.</li>
+      <li>Orbit pelan kotak kaca saat tuas menyala.</li>
+      <li>Frontal timbangan, lalu dolly-in pelan ke jersey ORI/KW.</li>
+      <li>Drone zoom-out dari tribun penuh ke atas stadion (penutup).</li>
+    </ul></div>
+  </div>
+
+  <h2>Board scene by scene</h2>
+  <div class="board" id="board"></div>
+
+  <h2>Catatan sebelum lanjut</h2>
+  <div class="cols">
+    <div class="box warn"><h3>Fakta yang belum terverifikasi</h3><ul>
+      <li><b>Rp 27 M per klub 2026/27 (kartu 5)</b>: cocok dengan judul berita detikSport (27 Agu 2026), CNN Indonesia (26 Agu 2026), dan Malang Posco Media. Isi artikel belum saya baca, hanya judulnya.</li>
+      <li><b>Rp 19 M musim 2025/26 (kartu 5)</b>: belum ketemu di judul berita mana pun. Perlu dicek di isi artikel detikSport di atas.</li>
+      <li><b>Rp 5 M tahun 2022 (kartu 5)</b>: judul CNN Indonesia 24 Jul 2022 "Subsidi Klub Liga 1 Naik, di Atas Rp5 Miliar" dan ANTARA "Rp550 juta per bulan". Jadi lebih tepat ditulis "±Rp 5 M" atau "Rp 5,5 M", dan sumbernya berita PT LIB, bukan laporan TGIPF.</li>
+      <li><b>Rp 50 M+ biaya operasional (kartu 8)</b>: yang ketemu justru <i>batas</i> belanja klub maksimal Rp 50 M dari PT LIB (detikSport, 27 Jun 2024). Itu plafon, bukan bukti biaya "tembus 50 miliar lebih". Alternatif aman: "…bisa tembus puluhan miliar semusim" dan sisi kanan timbangan tanpa angka.</li>
+      <li><b>Pemain muda (kartu 7)</b>: ada dukungan, judul detikSport 21 Jun 2026 "I.League Siapkan Insentif untuk Klub yang Beri Menit Bermain Pemain U-23".</li>
+      <li><b>18 klub (kartu 4)</b>: jumlah peserta Super League 2026/27 belum saya cek.</li>
+      <li><b>Kriteria variabel (kartu 7)</b>: script menyebut 4 (rating TV, peringkat/sporting merit, lisensi klub, pemain muda); VO menyebut 3. Tuas ke-4 "lisensi klub" tampil tanpa disebut VO.</li>
+      <li><b>"Musuh terbesar" (kartu 11)</b>: opini. Alternatif: "salah satu musuh terbesar".</li>
+    </ul></div>
+    <div class="box warn"><h3>Durasi & audio</h3><ul>
+      <li id="dur"></li>
+      <li>Kalau harus ±60 dtk, kartu 3, 6, dan 10 bisa dipadatkan (lihat catatan merah di kartunya).</li>
+      <li>SFX script yang belum ada di <code>_shared/sfx</code>: cash register, record scratch, power-up chime, smoke hiss / error buzz, crowd roar. Sementara diganti whoosh, crack, success, click, duk, pop, glitch, twinkle, kecuali Anda kirim file atau minta dibuat sintetis.</li>
+      <li>BGM: Ep 1 tanpa musik. Untuk seri, saran saya tetap tanpa musik, atau backsound orisinal <code>make-bgm.py</code> dengan ducking.</li>
+    </ul></div>
+    <div class="box"><h3>Rencana produksi animasi</h3><ul>
+      <li>Builder baru <code>ep-2/blender/ep2.py</code> (memakai helper Ep 1). Objek yang bergerak dibuat terpisah dan digerakkan oleh <code>animate(t)</code> deterministik; kamera berjalan di jalur per shot.</li>
+      <li>Render sekuens JPG 30 fps 1080×1920 per shot, diputar di canvas HTML lewat <code>drawSeq(t)</code>, tetap deterministik untuk <code>seekTo</code>.</li>
+      <li>Biaya: ±86 dtk × 30 fps ≈ 2.600 frame × ±2–3 dtk ≈ <b>1,5–2 jam render</b> (latar belakang). Opsi hemat 15 fps ≈ 50 menit, gerak kamera sedikit patah.</li>
+      <li>Urutan diubah supaya gerak pas dengan suara: (1) studi gerak resolusi 25% tiap shot → (2) script VO disetujui, VO Bagas dibuat → (3) waktu animasi dikunci ke kata VO → (4) render penuh → (5) HTML + render MP4.</li>
+    </ul></div>
+    <div class="box"><h3>Keputusan yang perlu Anda jawab</h3><ul>
+      <li>Animasi: 30 fps (halus, ±1,5–2 jam render) atau 15 fps (±50 menit)?</li>
+      <li>Durasi: penuh (±80 dtk) atau dipadatkan ke ±60 dtk?</li>
+      <li>Kartu 8: pakai angka Rp 50 M+ (dengan sumber dari Anda) atau "puluhan miliar"?</li>
+      <li>Gaya: lanjut "Brankas emas" Ep 1 apa adanya? (saran saya ya; Tahap 1 jadi satu style frame konfirmasi, bukan 3 opsi)</li>
+      <li>CTA: script menutup dengan ajakan (nonton legal, ke stadion, beli ori). Tambah "share ke teman yang masih beli KW" atau cukup itu?</li>
+      <li>Urutan berikutnya: board disetujui → studi kamera Blender → style frame → HTML + vo-script.txt → VO Bagas + render.</li>
+    </ul></div>
+  </div>
+</div>
+
+<script>
+const R = '../../_shared/rama/stiker/';
+const J = '../assets/jersey/';
+// [babak, judul, VO, caption ([] = kata kunci), callout 3D, sketsa, kamera, pose, posisi Rama, SFX, catatan]
+const S = [
+ ['Hook','Mesin Inggris','Di Episode 1, kita tahu klub Inggris kaya raya dari hak siar TV.','Ep 1: [hak siar]','PREMIER LEAGUE','big','Low angle ke mesin uang raksasa yang memuntahkan koin emas; kamera mendongak pelan','present','kanan','success (ganti ka-ching)','Mesin berlabel teks "Premier League", tanpa logo.'],
+ ['Hook','Mesin kita','Nah... gimana nasib klub Liga Indonesia?','Liga [Indonesia]?','','small','Whip-pan ke kanan: mesin uang Liga Indonesia, jauh lebih kecil, berdiri di bayangan mesin Inggris','think','kiri','whoosh',''],
+ ['Hook','Kebalik','Ternyata, mesinnya kebalik total!','[kebalik] total','','flip','Mesin kecil terguling terbalik; koin jatuh ke dalam corongnya, bukan keluar; kamera tersentak','shocked','kanan','crack (ganti record scratch)','Opsi padat: gabung kartu 2–3 jadi satu kalimat.'],
+ ['Dana liga','Pipa dana','Di sini, uang hak siar dan sponsor liga dikumpulkan operator, lalu dibagi ke klub sebagai dana kontribusi.','[dana kontribusi]','I.LEAGUE','pipes','Top-down: cahaya emas dari kotak I.League mengalir lewat pipa bercabang ke 18 stadion mini','present-2','kiri','whoosh','Jumlah 18 klub belum dicek.'],
+ ['Dana liga','Melonjak','Kabar baiknya, musim 2026/27 jatah tetapnya naik dari 19 jadi 27 miliar rupiah per klub!','[Rp 27 M] per klub','5 → 19 → 27','bars','Tele menyusuri 3 pilar emas yang naik bergantian; pilar 2026/27 menembus atas frame; angka menghitung naik lalu dicap','cheer','kanan','success ×3 (ganti power-up chime)','Rp 27 M cocok berita (detik, CNN, Agu 2026); Rp 19 M belum ketemu; 2022 = "di atas Rp 5 M" (CNN, Jul 2022). VO baca "dua ribu dua puluh enam dua puluh tujuh".'],
+ ['Skema','Tetap & variabel','Dan itu baru porsi tetap. Di atasnya, ada bonus variabel—','[tetap] + [variabel]','TETAP · VARIABEL','glass','Orbit pelan kotak kaca: tumpukan uang terbelah ke dua wadah, TETAP rata dan VARIABEL bertuas','present','kiri','click',''],
+ ['Skema','Tuas bonus','makin tinggi peringkat, makin banyak penonton TV, dan makin berani mainin pemain muda, makin gede cairnya.','makin gede [cairnya]','PERINGKAT · RATING TV · PEMAIN MUDA','levers','Orbit lanjut; tuas menyala satu per satu tepat di kata peringkat, penonton TV, pemain muda; wadah variabel terisi','present-2','kanan','click ×3','Tuas ke-4 "lisensi klub" ada di sumber tapi tidak disebut VO.'],
+ ['Plot twist','Timbangan','Masalahnya, biaya operasional klub top kita bisa tembus puluhan miliar semusim. Artinya, dana dari liga saja belum cukup!','[belum] cukup','Rp 27 M · Rp 50 M+','scale','Frontal: tagihan GAJI & OPERASIONAL jatuh ke piring kanan, timbangan miring berat; balok Dana Liga terangkat','facepalm','kiri','duk','Rp 50 M yang ketemu adalah batas belanja PT LIB 2024/25, bukan biaya nyata. Alternatif: "…bisa tembus puluhan miliar semusim."'],
+ ['Plot twist','Sponsor & tiket','Makanya klub Indonesia masih mati-matian hidup dari tempelan sponsor di jersey dan tiket stadion.','[sponsor] & [tiket]','','sponsor','Jersey Persib asli (penuh sponsor) berputar, patch sponsor menempel satu per satu; tiket berhamburan menyeimbangkan timbangan','arms-crossed','kanan','pop-pop-pop','Pakai foto jersey Persib dari Ep 1 (logo sponsor asli terlihat).'],
+ ['Jersey KW','Merek sendiri','Bahkan banyak klub lokal bikin merek jersey sendiri, biar untungnya utuh.','merek [sendiri]','','own','Callback Ep 1: brankas kini berlabel KLUB; koin mengalir utuh ke dalamnya','present-2','kiri','pop','Callback ke brankas PRODUSEN Ep 1. Tanpa menyebut nama klub tertentu.'],
+ ['Jersey KW','ORI vs KW','Tapi mereka masih harus perang lawan salah satu musuh terbesar sepak bola kita: jersey KW, yang duitnya nggak masuk ke klub.','[jersey KW]','ORI · KW','kw','Dolly-in pelan ke jersey generik terbelah: sisi ORI koin masuk brankas, sisi KW koin menguap jadi asap merah','angry','kanan','glitch (ganti error buzz)','Jersey generik, bukan jersey klub asli. "Musuh terbesar" opini; alternatif "salah satu musuh terbesar". Pose angry berjersey hijau (emosi perlu).'],
+ ['Payoff','Klub sehat','Jadi kalau mau klub lokal kita suatu hari bisa sekaya klub Eropa, rumusnya simpel: tonton siaran resminya, penuhin stadionnya, dan stop beli jersey KW!','nonton legal + beli ori = [klub sehat]','✓ ✓ ✓','stadium','Drone zoom-out dari tribun penuh suporter ke atas stadion malam; tiga centang emas muncul di tiap ajakan','thumbs','kiri','twinkle (ganti crowd roar)',''],
+];
+
+// Gerak 3D yang dirender Blender per frame (animate(t) deterministik), indeks 0-based
+const MOV = [
+ 'Roda gigi mesin PL berputar, koin menyembur terus dalam busur dan menumpuk di lantai; kamera crane naik pelan',
+ 'Whip-pan kamera sungguhan di 3D (motion blur Blender) dari mesin PL ke mesin kecil; mesin kecil terbatuk, 2 koin menetes',
+ 'Mesin kecil terjungkal 180° dengan pantulan, koin jatuh masuk ke corongnya; kamera tersentak (shake 3D)',
+ 'Denyut cahaya emas berjalan di pipa, cabang demi cabang; tiap stadion mini menyala saat denyut tiba; kamera turun dari top-down ke 45°',
+ 'Tiga pilar tumbuh bergantian (ease-out + pantul), pilar 27 M menembus atas; kamera tilt naik mengikuti puncak pilar',
+ 'Tumpukan uang di kotak kaca terbelah, separuh meluncur ke wadah TETAP, separuh ke VARIABEL; kamera orbit 40°',
+ 'Tuas tertarik satu per satu di kata VO, lampunya menyala, uang mengalir ke wadah VARIABEL; orbit berlanjut',
+ 'Tagihan jatuh dari atas ke piring kanan, lengan timbangan miring dengan ayunan teredam; balok Dana Liga terangkat',
+ 'Jersey Persib berputar di gantungan; potongan sponsor (dari foto asli) terbang dan menempel satu per satu; tiket berjatuhan',
+ 'Pintu brankas berlabel KLUB berayun terbuka, aliran koin masuk utuh; kamera dolly-in',
+ 'Jersey terbelah dan bergeser; sisi ORI koin masuk brankas, sisi KW koin melayang lalu larut jadi asap merah; dolly-in lambat',
+ 'Suporter di tribun melompat dan mengibar bendera, lampu sorot menyapu; drone pull-back dari tribun ke atas stadion malam',
+];
+
+// ---------- sketsa komposisi (SVG 270×480) ----------
+const GOLD = '#E9B949', RED = '#E8432E', W = '#F6F1E4', D = '#1C3229', M = '#2E4A3E';
+const coin = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${GOLD}" stroke="#9C7524" stroke-width="1.5"/>`;
+const floor = (y = 380) => `<ellipse cx="135" cy="${y}" rx="120" ry="22" fill="${D}"/><ellipse cx="135" cy="${y - 4}" rx="90" ry="15" fill="${M}"/>`;
+const txt = (x, y, s, c = W, z = 9, a = 'middle') => `<text x="${x}" y="${y}" text-anchor="${a}" font-family="JetBrains Mono" font-weight="700" font-size="${z}" fill="${c}">${s}</text>`;
+const machine = (x, y, s, lab) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-50" y="-70" width="100" height="120" rx="8" fill="#2A3B33" stroke="${GOLD}" stroke-width="2"/><rect x="-34" y="-55" width="68" height="34" rx="4" fill="#0B1411" stroke="${GOLD}"/><rect x="-20" y="30" width="40" height="14" rx="3" fill="#0B1411"/>${txt(0, -32, lab, GOLD, 9)}</g>`;
+const shirt = (x, y, s, col, tr = '') => `<g transform="translate(${x} ${y}) scale(${s}) ${tr}"><path d="M-30 -40 L-12 -48 Q0 -38 12 -48 L30 -40 L48 -16 L33 -6 L28 -18 L28 46 L-28 46 L-28 -18 L-33 -6 L-48 -16 Z" fill="${col}" stroke="#fff" stroke-width="1.6"/></g>`;
+function sketch(m) {
+  switch (m) {
+    case 'big': { let s = floor() + machine(135, 270, 1.45, 'PL'); for (let i = 0; i < 16; i++) s += coin(90 + (i * 37) % 100, 345 + (i % 3) * 8, 6); return s; }
+    case 'small': return floor() + `<g opacity=".35">${machine(60, 250, 1.3, 'PL')}</g>` + machine(185, 315, .6, 'ID');
+    case 'flip': return floor() + `<g transform="rotate(180 150 320)">${machine(150, 320, .65, 'ID')}</g>` + [0, 1, 2, 3].map(i => coin(140 + i * 8, 200 + i * 22, 5)).join('');
+    case 'pipes': { let s = `<rect x="110" y="150" width="50" height="30" rx="4" fill="#2A3B33" stroke="${GOLD}" stroke-width="2"/>` + txt(135, 169, 'I.LEAGUE', GOLD, 7);
+      for (let i = 0; i < 18; i++) { const x = 25 + (i % 6) * 44, y = 240 + Math.floor(i / 6) * 50; s += `<path d="M135 180 C135 210 ${x} 200 ${x} ${y - 8}" fill="none" stroke="${GOLD}" stroke-opacity=".6"/><ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="${M}" stroke="${W}" stroke-width=".8"/><ellipse cx="${x}" cy="${y}" rx="7" ry="4" fill="#3E7A4E"/>`; } return s; }
+    case 'bars': return floor(390) + [[5, 50, 70], [19, 135, 170], [27, 220, 260]].map(([v, x, h]) => `<rect x="${x - 26}" y="${370 - h}" width="52" height="${h}" fill="${GOLD}" opacity="${.45 + v / 50}"/>` + txt(x, 365 - h, 'Rp ' + v + ' M', W, 10)).join('') + txt(50, 386, '2022', W, 8) + txt(135, 386, '25/26', W, 8) + txt(220, 386, '26/27', W, 8);
+    case 'glass': return floor() + `<rect x="45" y="200" width="180" height="150" rx="6" fill="#9FD6C2" fill-opacity=".12" stroke="#CFEDE2" stroke-width="2"/><line x1="135" y1="200" x2="135" y2="350" stroke="#CFEDE2" stroke-width="2"/>` + [0, 1, 2, 3, 4, 5].map(i => `<rect x="${60 + (i % 3) * 22}" y="${320 - Math.floor(i / 3) * 14}" width="18" height="10" fill="#5C9E5C"/>`).join('') + [0, 1, 2].map(i => `<rect x="${152 + i * 22}" y="320" width="18" height="10" fill="#5C9E5C"/>`).join('') + txt(90, 220, 'TETAP', W, 8) + txt(180, 220, 'VARIABEL', GOLD, 8);
+    case 'levers': return floor() + `<rect x="45" y="200" width="180" height="150" rx="6" fill="#9FD6C2" fill-opacity=".1" stroke="#CFEDE2" stroke-width="2"/>` + [0, 1, 2, 3].map(i => { const on = i < 3; return `<line x1="${70 + i * 42}" y1="330" x2="${80 + i * 42}" y2="270" stroke="${on ? GOLD : '#556'}" stroke-width="5" stroke-linecap="round"/><circle cx="${80 + i * 42}" cy="268" r="7" fill="${on ? GOLD : '#556'}"/>`; }).join('') + txt(70, 350, 'PERING', W, 6) + txt(112, 350, 'RATING', W, 6) + txt(154, 350, 'MUDA', W, 6) + txt(196, 350, 'LISENSI', '#889', 6);
+    case 'scale': return `<polygon points="135,210 120,370 150,370" fill="#8B93A1"/><rect x="95" y="370" width="80" height="10" fill="#8B93A1"/><line x1="40" y1="190" x2="230" y2="250" stroke="${GOLD}" stroke-width="5"/><line x1="40" y1="190" x2="40" y2="230" stroke="${GOLD}"/><line x1="230" y1="250" x2="230" y2="300" stroke="${GOLD}"/><path d="M10 230 h60 l-8 18 h-44z" fill="${GOLD}"/><path d="M200 300 h60 l-8 18 h-44z" fill="${GOLD}"/><rect x="22" y="212" width="36" height="18" fill="#5C9E5C"/>` + [0, 1, 2, 3].map(i => `<rect x="${206 + (i % 2) * 24}" y="${282 - Math.floor(i / 2) * 18}" width="22" height="16" fill="${W}" stroke="#999"/>`).join('') + txt(40, 268, 'Rp 27 M', W, 9) + txt(230, 338, 'Rp 50 M+', RED, 9);
+    case 'sponsor': return floor() + [[40, 220, -15], [228, 250, 12], [30, 320, 8], [238, 330, -10], [60, 160, 20]].map(([x, y, r]) => `<rect x="${x - 16}" y="${y - 8}" width="32" height="16" rx="2" fill="${W}" transform="rotate(${r} ${x} ${y})"/>`).join('');
+    case 'own': return floor() + shirt(80, 250, 1.1, '#2C5BD8') + `<rect x="150" y="230" width="100" height="110" rx="8" fill="#2A3B33" stroke="${GOLD}" stroke-width="2"/><circle cx="200" cy="280" r="20" fill="none" stroke="${GOLD}" stroke-width="4"/>` + txt(200, 330, 'KLUB', GOLD, 9) + [0, 1, 2, 3, 4].map(i => coin(115 + i * 8, 220 + i * 8, 5)).join('');
+    case 'kw': return floor() + `<g transform="translate(-14 0)"><clipPath id="cl"><rect x="0" y="0" width="135" height="480"/></clipPath><g clip-path="url(#cl)">${shirt(135, 250, 1.7, '#2C5BD8')}</g></g><g transform="translate(14 0)"><clipPath id="cr"><rect x="135" y="0" width="135" height="480"/></clipPath><g clip-path="url(#cr)" opacity=".7">${shirt(135, 250, 1.7, '#5A6E9E')}</g></g>` + [0, 1, 2].map(i => `<circle cx="${190 + i * 18}" cy="${170 - i * 14}" r="${12 + i * 5}" fill="${RED}" opacity="${.35 - i * .08}"/>`).join('') + coin(60, 340, 6) + coin(74, 352, 6) + txt(70, 385, 'ORI', GOLD, 11) + txt(200, 385, 'KW', RED, 11);
+    case 'stadium': { let s = `<ellipse cx="135" cy="330" rx="140" ry="80" fill="#26362E"/><ellipse cx="135" cy="335" rx="85" ry="42" fill="#2F7A3E"/>`; for (let i = 0; i < 70; i++) { const a = i / 70 * 6.283, r = 108 + (i % 3) * 9; s += `<circle cx="${135 + Math.cos(a) * r * 1.15}" cy="${330 + Math.sin(a) * r * .62}" r="2.2" fill="${i % 4 ? '#E8432E' : W}"/>`; }
+      return s + [40, 135, 230].map(x => `<polygon points="${x - 4},170 ${x + 4},170 ${x + 30},300 ${x - 30},300" fill="${GOLD}" opacity=".12"/>`).join(''); }
+  }
+  return '';
+}
+function frame(sc, i) {
+  const [, , , cap, call, sk, , pose, pos] = sc;
+  const capH = cap.replace(/\[(.+?)\]/g, '<span>$1</span>');
+  const side = pos === 'kiri' ? 'left:-6px' : pos === 'kanan' ? 'right:-6px' : 'left:85px';
+  const jer = sk === 'sponsor' ? `<img class="jer" src="${J}jersey-persib.png" alt="">` : '';
+  return `<div class="frame"><svg viewBox="0 0 270 480" width="270" height="480"><defs><radialGradient id="bgg${i}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1C3229"/><stop offset="1" stop-color="#0B1411"/></radialGradient></defs><rect width="270" height="480" fill="url(#bgg${i})"/>${sketch(sk)}</svg>${jer}
+    <div class="hdr"><img src="../../_shared/brand/monogram/rsr-header.png" alt=""><div class="pill">▶ ChillDev<br>◎ @ramarvctr_</div></div>
+    ${call ? `<div class="call">${call}</div>` : ''}<div class="cap">${capH}</div>
+    <img class="rama" style="${side}" src="${R}rama-${pose}.png" alt="Rama ${pose}"><div class="safe"></div></div>`;
+}
+
+let t = 0, words = 0;
+const board = document.getElementById('board');
+S.forEach((sc, i) => {
+  const [act, title, vo, , , , cam, pose, pos, sfx, flag] = sc;
+  const n = vo.split(/\s+/).length, d = n / 2.5 + .4; words += n;
+  const el = document.createElement('div'); el.className = 'card';
+  el.innerHTML = `<div class="top"><b>${String(i + 1).padStart(2, '0')} · ${title}</b><span class="act">${act}</span></div>
+    ${frame(sc, i)}
+    <div class="vo"><i>VO · ±${t.toFixed(1)}–${(t + d).toFixed(1)} dtk</i>${vo}</div>
+    ${flag ? `<div class="flag">${flag}</div>` : ''}
+    <div class="notes"><b>Gerak 3D</b><span>${MOV[i]}</span><b>Kamera</b><span>${cam}</span><b>Rama</b><span>${pose}, ${pos}</span>${sfx ? `<b>SFX</b><span>${sfx}</span>` : ''}</div>`;
+  board.appendChild(el); t += d;
+});
+const real = words / 2.13 + 0.6 * (S.length - 1);
+document.getElementById('meta').innerHTML = [`${S.length} kartu · 6 babak`, `± ${Math.round(t)} dtk (2,5 kata/dtk)`, `± ${Math.round(real)} dtk (tempo Bagas Ep 1)`, `${words} kata VO`, '9:16 · 1080×1920', 'VO: suara Bagas (OmniVoice)', 'gaya seri: Brankas emas'].map(x => `<span class="chip">${x}</span>`).join('');
+document.getElementById('dur').textContent = `VO ${words} kata. Ep 1 dengan suara Bagas: 170 kata = 79,8 dtk (±2,13 kata/dtk), jadi Ep 2 diperkirakan ±${Math.round(real)} dtk, di atas target script 60 dtk.`;
+</script>
+</body>
+</html>

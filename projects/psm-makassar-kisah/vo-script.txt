@@ -1,0 +1,24 @@
+# OmniVoice, clone suara Bagas (ref-suara-bagas.wav). Nada: bola kisah, pelan, bercerita.
+# 7 scene, perkiraan 50 detik. Satu paragraf = satu scene.
+# Cara baca: PSM = "pe es em", PSMS = "pe es em es", Macassarche Voetbalbond = "Makasarse Futbalbon".
+# SUMBER (dibuka lewat browser-use, 9 Des 2026):
+#   en.wikipedia.org/wiki/PSM_Makassar : berdiri 2 Nov 1915 sbg Makassarche Voetbalbond (111 tahun), Juku Eja (Red Fish) = kostum merah + kota pelabuhan,
+#     Pasukan Ramang, Perserikatan pertama 1957 kalahkan PSMS, lalu 1959 1965 1966 1992, Liga Indonesia 1999-2000, 2022-23: 22 M 9 S 3 K 75 poin,
+#     Andi Mattalatta/Mattoangin dirobohkan 21 Okt 2020
+#   id.wikipedia.org/wiki/PSM_Makassar : "salah satu klub tertua", Macassarche Voetbalbond (MVB), 1942 sbg PSM, final 1957 di Medan, 7 gelar, penantian 23 tahun
+#   en.wikipedia.org/wiki/2022–23_Liga_1_(Indonesia) : Champions PSM, 7th Indonesian title
+# TIDAK DIPAKAI (belum terverifikasi): tanggal/lawan/skor laga penentu juara 2023.
+
+Salah satu klub tertua di Indonesia. Umurnya sudah seratus sebelas tahun.
+
+Lahir di Makassar, dua November sembilan belas lima belas, dengan nama Belanda, Makasarse Futbalbon. Tahun sembilan belas empat puluh dua, namanya jadi pe es em.
+
+Julukannya Juku Eja, ikan merah, dari warna kostum kandangnya. Legendanya Ramang, sampai media menyebut mereka Pasukan Ramang.
+
+Gelar perserikatan pertama datang tahun sembilan belas lima puluh tujuh, menaklukkan pe es em es di Medan. Totalnya lima gelar di era perserikatan.
+
+Tahun dua ribu, juara Liga Indonesia. Lalu puasa panjang. Stadion Mattoanging pun dirobohkan, tahun dua ribu dua puluh.
+
+Sampai musim dua ribu dua puluh dua, dua puluh tiga. Tujuh puluh lima poin. Juku Eja juara lagi, setelah menunggu dua puluh tiga tahun.
+
+Kamu ingat pe es em di era yang mana? Tulis di komentar ya.

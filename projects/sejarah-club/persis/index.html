@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Persis Solo · pendiri PSSI yang turun kasta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;1,9..144,700&family=Manrope:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Kerangka v2 (AGENTS.md): kanvas, safe zone, header ramping, Rama stiker, kontrak seekTo, panel cek.
+   Dunia: sekuens animasi Blender (seq/<shot>/fNNNN.jpg) di canvas. Teks: "Laskar merah-emas"
+   (serif Fraunces + Manrope, pelat subtitle gelap ber-garis merah, sapuan bar merah/emas di tiap potongan). */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#050304;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0A0608}
+
+#world{position:absolute;inset:0;overflow:hidden;background:#0A0608}
+#cv{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,4,6,.8) 0,rgba(8,4,6,.42) 20%,rgba(8,4,6,0) 33%,rgba(8,4,6,0) 58%,rgba(8,4,6,.5) 72%,rgba(8,4,6,.2) 100%)}
+#glow{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(255,220,160,.95),rgba(232,176,74,.4) 38%,rgba(200,16,46,0) 72%);opacity:0;mix-blend-mode:screen}
+#bars{position:absolute;inset:0;pointer-events:none}
+#bars i{position:absolute;left:-40px;width:1160px;top:0;display:block}
+#bars i:nth-child(1){height:230px;background:#6E0B12}
+#bars i:nth-child(2){height:150px;background:#C8102E}
+#bars i:nth-child(3){height:34px;background:#E8B04A}
+#grain{position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pin{position:absolute;left:0;top:0;font:700 26px 'Manrope',sans-serif;color:#F6EEDF;background:rgba(10,5,7,.84);padding:6px 14px;border-left:6px solid #E8B04A;white-space:nowrap;opacity:0}
+.pin.red{border-left-color:#E0313F}
+
+/* judul: serif besar, kata emas miring; A = kiri atas naik dari bawah, B = kanan, jatuh dari atas */
+#copy .hl{position:absolute;width:max-content;font-size:112px}
+#copy .hl.A{left:0;text-align:left}
+#copy .hl.B{right:0;text-align:right}
+#copy .hl .ln{display:block;overflow:hidden;white-space:nowrap;padding:0 .05em .08em}
+#copy .hl .w{display:inline-block;font:800 1em/1 'Fraunces',serif;color:#F6EEDF;letter-spacing:-.02em;margin-right:.18em;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+#copy .hl .w:last-child{margin-right:0}
+#copy .hl .acc{font-style:italic;font-weight:700;color:#E8B04A}
+#copy .hl.red .acc{color:#FF4A55}
+/* subtitle ID per kata + EN, di pelat gelap (kantong teks ≤ 25 % luminance) */
+#copy .sb{position:absolute;left:0;width:870px;height:150px}
+#copy .plate{position:absolute;inset:0;background:rgba(10,5,7,.7);border-left:8px solid #C8102E;border-radius:4px;transform-origin:0 50%}
+#copy .chunk{position:absolute;left:30px;right:24px;top:18px;font:700 40px/1.1 'Manrope',sans-serif;color:#F6EEDF;white-space:nowrap}
+#copy .chunk span{display:inline-block;margin-right:.24em}
+#copy .chunk .k{color:#E8B04A}
+#copy .sb.red .chunk .k{color:#FF6B73}
+#copy .en{position:absolute;left:30px;right:24px;top:76px;font:italic 500 24px/1.25 'Manrope',sans-serif;color:rgba(246,238,223,.82)}
+
+/* berkas bukti: cetakan foto / kliping di atas dunia 3D */
+#copy .ev{position:absolute;background:#F4EEE2;padding:14px 14px 0;box-shadow:0 18px 40px rgba(0,0,0,.55);opacity:0}
+#copy .ev img{display:block;width:100%;height:auto}
+#copy .ev .q{font:italic 700 30px/1.3 'Fraunces',serif;color:#20150a;padding:12px 8px 6px}
+#copy .ev .q b{color:#9c1c22}
+#copy .ev .cap{font:700 17px/1.35 'JetBrains Mono',monospace;color:#2a1d14;padding:10px 2px 12px}
+#copy .ev .tag{position:absolute;top:-16px;left:14px;background:#C8102E;color:#fff;font:800 18px 'Plus Jakarta Sans',sans-serif;padding:4px 10px;letter-spacing:.08em}
+
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(10,5,7,.5);border:1.5px solid rgba(255,255,255,.26)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama-body img{position:absolute;bottom:0;left:50%;height:100%;width:auto;display:block;opacity:0;transform:translateX(-50%);transform-origin:50% 100%}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#C8102E;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"><canvas id="cv" width="1080" height="1920"></canvas><div id="shade"></div><div id="pins"></div><div id="glow"></div><div id="bars"><i></i><i></i><i></i></div><div id="grain"></div></div>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy"></div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q);
+
+  /* ===================== EDIT DI SINI ===================== */
+  // Tahap 2: durasi = ESTIMASI (seq/durasi.json, ± 2,5 kata/dtk + jeda). Tahap 3 diganti titik tengah jeda VO asli.
+  // Tahap 3: dari titik tengah jeda VO asli (envelope.mjs + waktu paragraf whisper), total 79.07 s
+  const DUR = [4.24, 2.84, 3.97, 2.79, 3.58, 4.37, 5.87, 3.06, 2.21, 5.45, 2.91, 5.02, 7.36, 2.45, 5.20, 3.59, 5.28, 4.85, 4.03];
+  // jumlah frame Blender per shot (12 fps). Retime: frame dipilih dari posisi relatif u di shot
+  const NF = [47, 35, 52, 42, 35, 47, 61, 40, 35, 56, 40, 56, 85, 40, 52, 37, 66, 52, 52];
+  // lay A/B bergantian · big: baris judul, [kata] = emas miring, {cnt} = penghitung piala · sub: *kata* = kata kunci · hold: judul tidak keluar
+  const DEF = [
+    { id: 's01', lay: 'A', big: ['pendiri', '[PSSI]'], sub: 'Klub ini ikut mendirikan *PSSI* dan *7 kali* juara.', en: 'This club helped found PSSI and won seven titles.', rama: { pos: 'kanan', size: 400, pose: 'wave' } },
+    { id: 's02', lay: 'B', red: true, big: ['turun', '[kasta]'], sub: 'Tapi Mei lalu, mereka *turun kasta*', en: 'But last May, they were relegated', rama: { pos: 'kanan', size: 400, pose: 'shocked' } },
+    { id: 's03', lay: 'A', big: ['Persis', '[Solo]'], sub: 'cuma gara-gara *head to head*. Kisah Klub, *Persis Solo*.', en: 'just because of head-to-head. Club Story: Persis Solo.', rama: { pos: 'kanan', size: 400, pose: 'arms-crossed' } },
+    { id: 's04', lay: 'B', big: ['tahun', '[1923]'], sub: 'Tahun *1923*.', en: 'The year 1923.', rama: { pos: 'sembunyi' } },
+    { id: 's05', lay: 'A', big: ['lahir', '[VVB]'], sub: 'Di Solo lahir *Vorstenlandsche Voetbal Bond*,', en: 'In Solo, the Vorstenlandsche Voetbal Bond was born,', rama: { pos: 'kiri', size: 380, pose: 'present' } },
+    { id: 's06', lay: 'B', big: ['siapa', '[saja]'], sub: 'dengan keyakinan sepak bola boleh dimainkan *siapa saja*.', en: 'believing football could be played by anyone.', rama: { pos: 'kiri', size: 380, pose: 'present-2' } },
+    { id: 's07', lay: 'A', big: ['[19 April]', '1930'], sub: 'Tujuh tahun kemudian, *19 April 1930*,', en: 'Seven years later, on 19 April 1930,', rama: { pos: 'kanan', size: 380, pose: 'think' } },
+    { id: 's08', lay: 'B', big: ['ikut', '[mendirikan]'], sub: 'mereka ikut mendirikan *PSSI*.', en: 'they helped found PSSI.', rama: { pos: 'kanan', size: 380, pose: 'present' } },
+    { id: 's09', lay: 'A', big: ['era', '[emas]'], sub: 'Lalu datang *era emas*.', en: 'Then came the golden era.', rama: { pos: 'sembunyi' } },
+    { id: 's10', lay: 'B', hold: true, big: ['{cnt}', 'gelar juara'], sub: '*Tujuh gelar* Perserikatan antara *1935* dan *1943*.', en: 'Seven Perserikatan titles between 1935 and 1943.', rama: { pos: 'kiri', size: 380, pose: 'cheer' } },
+    { id: 's11', lay: 'A', big: ['Laskar', '[Sambernyawa]'], sub: 'Julukannya *Laskar Sambernyawa*.', en: 'Their nickname: Laskar Sambernyawa.', rama: { pos: 'kiri', size: 380, pose: 'thumbs' } },
+    { id: 's12', lay: 'B', red: true, big: ['puluhan tahun', '[meredup]'], sub: 'Setelah itu, puluhan tahun *meredup* di bawah bayang-bayang klub lain.', en: 'Then came decades of fading in the shadow of other clubs.', rama: { pos: 'sembunyi' } },
+    { id: 's13', lay: 'A', big: ['final', '[Liga 2]'], sub: '*30 Desember 2021*, Persis mengalahkan *RANS Cilegon 2-1* di final *Liga 2*.', en: 'On 30 December 2021, Persis beat RANS Cilegon 2-1 in the Liga 2 final.', rama: { pos: 'kanan', size: 400, pose: 'shocked' } },
+    { id: 's14', lay: 'B', big: ['[juara]', '& naik kasta'], sub: 'Mereka *juara* dan *naik kasta*.', en: 'They won the title and went up.', rama: { pos: 'kanan', size: 420, pose: 'cheer' } },
+    { id: 's15', lay: 'A', big: ['[34]', '= 34'], sub: 'Empat musim kemudian, poinnya sama dengan *PSM*, *34*.', en: 'Four seasons later, level on points with PSM: 34.', rama: { pos: 'kiri', size: 400, pose: 'think' } },
+    { id: 's16', lay: 'B', big: ['menang', '[3-1]'], sub: 'Persis menang *3-1* di kandang *Persita*,', en: 'Persis won 3-1 away at Persita,', rama: { pos: 'kiri', size: 400, pose: 'present' } },
+    { id: 's17', lay: 'A', red: true, big: ['[degradasi]'], sub: 'tapi kalah *head to head* dan finis di peringkat *16*. *Degradasi*.', en: 'but lost on head-to-head and finished 16th. Relegated.', rama: { pos: 'kiri', size: 400, pose: 'facepalm' } },
+    { id: 's18', lay: 'B', hold: true, subY: 860, big: ['langsung', '[balik?]'], sub: 'Persis bakal *langsung balik* musim depan, atau butuh *waktu lama*?', en: 'Will Persis bounce straight back next season, or will it take a long time?', rama: { pos: 'tengah', size: 480, pose: 'shrug' } },
+    { id: 's19', lay: 'A', hold: true, subY: 860, big: ['tulis &', '[follow]'], sub: 'Tulis di *komentar*, dan *follow* buat kisah klub berikutnya.', en: 'Tell us in the comments, and follow for the next club story.', rama: { pos: 'tengah', size: 540, pose: 'point-down' } },
+  ];
+  let acc = 0;
+  const SCENES = DEF.map((d, i) => { const t0 = +acc.toFixed(2); acc += DUR[i]; return { ...d, t0, t1: +acc.toFixed(2) }; });
+  const DURATION = +acc.toFixed(2);
+  const ERA = new Set(['s04', 's07', 's09', 's12', 's13', 's15', 's18']);   // pindah babak: sapuan 3 bar + kilau lebih kuat
+  // label yang menempel ke objek 3D: [teks, u mulai, u selesai, kelas] (posisi per frame dari seq/<shot>/pins.json)
+  const PIN_DEF = {
+    s05: { vvb: ['VVB', 0.5, 1] },
+    s13: { layar: ['Pakansari, Bogor', 0.72, 1] },
+    s17: { persis: ['peringkat 16', 0.32, 0.72, 'red'] },
+  };
+  // berkas bukti (foto/kliping asli) di tiap argumen: u = [masuk, keluar] relatif shot; x,w dalam koordinat #safe
+  const EV = [
+    { id: 's01', u: [0.45, 0.97], x: 20, w: 420, rot: -4, tag: 'FOTO ASLI', img: 'assets/bukti/manahan-2019.jpg',
+      cap: 'Stadion Manahan, Solo · Des 2019<br>Foto: Setwan DPRD Surakarta · domain publik' },
+    { id: 's03', u: [0.45, 0.97], x: 20, w: 300, rot: -3, tag: 'FOTO ASLI', img: 'assets/bukti/laga-manahan-2025.jpg',
+      cap: 'Laga Persis Solo, Mei 2025<br>Foto: Sekar Jarwo Soekarno · CC BY-SA 4.0' },
+    { id: 's04', u: [0.45, 0.97], x: 195, w: 480, rot: 3, tag: 'KORAN 1923',
+      doc: '„…voetbalmatches uitgeschreven door de <b>Vorstenlandsche Voetbal Bond</b>…”',
+      cap: 'De nieuwe vorstenlanden, 3 Agt 1923<br>Arsip Delpher (KB) · domain publik' },
+    { id: 's08', u: [0.45, 0.97], x: 20, w: 470, rot: -3, tag: 'FOTO 1930', img: 'assets/bukti/pssi-1930.jpg',
+      cap: 'Pengurus PSSI periode pertama, 1930<br>Domain publik (Wikimedia Commons)' },
+    { id: 's13', u: [0.25, 0.68], x: 20, w: 440, rot: -3, tag: 'BUKTI',
+      doc: 'Final Liga 2 · 30 Des 2021<br><b>Persis 2–1 RANS Cilegon</b><br>Stadion Pakansari, Bogor',
+      cap: 'Sumber: Kemenpora · PT LIB' },
+    { id: 's16', u: [0.4, 0.97], x: 430, w: 420, rot: 3, tag: 'BUKTI',
+      doc: '<b>Persita 1–3 Persis</b><br>23 Mei 2026 · laga terakhir',
+      cap: 'Sumber: I.League' },
+  ];
+  const at = (id, u) => { const s = SCENES.find(x => x.id === id); return +(s.t0 + u * (s.t1 - s.t0)).toFixed(2); };
+  const SFX = [
+    { t: 0.05, file: 'sfx_whoosh.wav', vol: 0.15 },
+    { t: at('s02', 0.3), file: 'sfx_glitch.wav', vol: 0.15 },
+    { t: at('s03', 0.25), file: 'sfx_pop.wav', vol: 0.15 },
+    { t: at('s04', 0), file: 'sfx_whoosh.wav', vol: 0.15 },
+    { t: at('s05', 0.1), file: 'sfx_click.wav', vol: 0.15 },
+    { t: at('s06', 0.65), file: 'sfx_duk.wav', vol: 0.15 },
+    { t: at('s07', 0.2), file: 'sfx_squeak.wav', vol: 0.14 },
+    { t: at('s08', 0.5), file: 'sfx_bonk.wav', vol: 0.16 },
+    { t: at('s09', 0), file: 'sfx_whoosh.wav', vol: 0.15 }, { t: at('s09', 0.4), file: 'sfx_twinkle.wav', vol: 0.14 },
+    ...[0, 1, 2, 3, 4, 5, 6].map(i => ({ t: at('s10', 0.14 + 0.11 * i), file: 'sfx_pop.wav', vol: 0.14 })),
+    { t: at('s11', 0.05), file: 'sfx_crowd.wav', vol: 0.14 },
+    { t: at('s12', 0.16), file: 'sfx_click.wav', vol: 0.15 }, { t: at('s12', 0.36), file: 'sfx_click.wav', vol: 0.15 }, { t: at('s12', 0.56), file: 'sfx_click.wav', vol: 0.15 },
+    { t: at('s13', 0.42), file: 'sfx_crowd.wav', vol: 0.15 }, { t: at('s13', 0.45), file: 'sfx_success.wav', vol: 0.14 },
+    { t: at('s14', 0.15), file: 'sfx_success.wav', vol: 0.15 },
+    { t: at('s15', 0.0), file: 'sfx_whoosh.wav', vol: 0.15 }, { t: at('s15', 0.86), file: 'sfx_pop.wav', vol: 0.15 },
+    { t: at('s16', 0.3), file: 'sfx_crowd.wav', vol: 0.14 },
+    { t: at('s17', 0.12), file: 'sfx_glitch.wav', vol: 0.15 }, { t: at('s17', 0.55), file: 'sfx_crack.wav', vol: 0.16 }, { t: at('s17', 0.76), file: 'sfx_bonk.wav', vol: 0.16 },
+    { t: at('s18', 0.1), file: 'sfx_pop.wav', vol: 0.15 },
+    { t: at('s19', 0.1), file: 'sfx_success.wav', vol: 0.15 },
+  ];
+  /* =================== akhir bagian EDIT =================== */
+
+  const AUDIO_ENV = /*ENV*/[0,0,0,0.002,0.006,0.007,0.201,0.57,0.711,0.614,0.117,0.021,0.132,0.255,0.605,0.576,0.493,0.482,0.33,0.224,0.388,0.343,0.079,0.086,0.657,0.307,0.021,0.246,0.513,0.591,0.556,0.508,0.639,0.508,0.443,0.55,0.211,0.058,0.266,0.502,0.42,0.399,0.317,0.164,0.027,0.003,0.343,0.467,0.406,0.375,0.11,0.022,0.011,0.104,0.331,0.26,0.165,0.166,0.152,0.066,0.037,0.092,0.231,0.249,0.102,0.173,0.18,0.109,0.093,0.207,0.392,0.309,0.303,0.202,0.022,0.005,0.001,0.046,0.171,0.417,0.43,0.407,0.476,0.417,0.115,0.012,0.075,0.439,0.448,0.302,0.216,0.345,0.565,0.282,0.029,0.126,0.431,0.39,0.314,0.376,0.327,0.132,0.139,0.367,0.344,0.313,0.318,0.281,0.143,0.161,0.119,0.06,0.051,0.038,0.018,0.004,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.054,0.309,0.228,0.022,0.264,0.544,0.512,0.596,0.595,0.449,0.458,0.406,0.336,0.349,0.507,0.506,0.451,0.382,0.429,0.555,0.615,0.434,0.369,0.261,0.132,0.112,0.181,0.404,0.45,0.362,0.45,0.311,0.032,0.227,0.379,0.163,0.019,0.233,0.331,0.225,0.302,0.282,0.263,0.161,0.056,0.372,0.442,0.365,0.17,0.174,0.124,0.008,0.029,0.499,0.461,0.339,0.117,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.013,0.12,0.356,0.404,0.569,0.57,0.615,0.391,0.239,0.173,0.406,0.529,0.559,0.304,0.569,0.497,0.308,0.15,0.23,0.439,0.557,0.458,0.515,0.564,0.412,0.262,0.202,0.299,0.318,0.043,0.008,0.005,0.301,0.331,0.217,0.149,0.178,0.321,0.296,0.167,0.018,0,0,0,0,0,0,0,0,0,0,0,0.037,0.197,0.16,0.15,0.162,0.221,0.336,0.194,0.085,0.021,0.008,0.119,0.506,0.578,0.469,0.094,0.015,0.007,0.063,0.475,0.215,0.171,0.147,0.148,0.152,0.31,0.202,0.142,0.171,0.151,0.264,0.403,0.436,0.404,0.388,0.351,0.347,0.23,0.126,0.079,0.024,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.003,0.003,0.313,0.337,0.183,0.302,0.464,0.436,0.315,0.123,0.088,0.112,0.355,0.45,0.436,0.396,0.404,0.403,0.365,0.427,0.487,0.16,0.124,0.08,0.005,0.171,0.38,0.209,0.106,0.053,0.039,0.154,0.358,0.358,0.309,0.307,0.058,0.048,0.118,0.223,0.202,0.207,0.181,0.037,0.006,0.179,0.314,0.328,0.15,0.137,0.222,0.352,0.256,0.141,0.082,0.052,0.044,0.037,0.024,0.012,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.012,0.043,0.139,0.453,0.595,0.442,0.219,0.275,0.2,0.427,0.479,0.459,0.443,0.488,0.525,0.451,0.39,0.467,0.622,0.494,0.313,0.181,0.119,0.116,0.183,0.487,0.476,0.301,0.359,0.125,0.057,0.054,0.06,0.046,0.411,0.454,0.135,0.167,0.029,0.004,0.274,0.509,0.624,0.502,0.456,0.513,0.512,0.575,0.33,0.197,0.16,0.362,0.444,0.162,0.071,0.076,0.071,0.06,0.152,0.413,0.093,0.013,0.006,0.113,0.188,0.464,0.581,0.498,0.412,0.38,0.215,0.179,0.151,0.445,0.518,0.462,0.219,0.091,0.065,0.055,0.031,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.002,0.035,0.174,0.339,0.611,0.524,0.496,0.506,0.545,0.383,0.398,0.314,0.105,0.059,0.373,0.564,0.561,0.542,0.617,0.312,0.044,0.018,0.046,0.469,0.51,0.558,0.553,0.479,0.408,0.212,0.15,0.167,0.354,0.099,0.085,0.462,0.231,0.027,0.02,0.115,0.18,0.293,0.334,0.34,0.335,0.373,0.553,0.528,0.418,0.254,0.207,0.209,0.439,0.467,0.431,0.442,0.41,0.411,0.321,0.253,0.187,0.177,0.395,0.329,0.283,0.318,0.302,0.284,0.258,0.207,0.208,0.149,0.043,0.317,0.417,0.346,0.164,0.125,0.124,0.272,0.322,0.266,0.054,0.114,0.273,0.14,0.128,0.114,0.278,0.274,0.178,0.101,0.104,0.163,0.112,0.069,0.04,0.03,0.026,0.013,0.004,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.006,0.016,0.019,0.022,0.023,0.024,0.023,0.017,0.011,0.007,0.002,0,0.002,0.408,0.631,0.656,0.498,0.254,0.251,0.53,0.533,0.368,0.027,0.028,0.613,0.608,0.336,0.282,0.412,0.54,0.516,0.593,0.526,0.174,0.155,0.435,0.469,0.536,0.516,0.485,0.339,0.154,0.327,0.392,0.367,0.402,0.431,0.435,0.415,0.338,0.263,0.204,0.03,0,0,0.001,0,0,0,0,0,0,0.012,0.059,0.103,0.129,0.094,0.303,0.377,0.468,0.351,0.679,0.548,0.516,0.607,0.558,0.493,0.594,0.405,0.439,0.527,0.355,0.185,0.145,0.115,0.023,0.006,0.05,0.363,0.373,0.109,0.014,0.005,0.253,0.294,0.377,0.357,0.323,0.187,0.146,0.113,0.029,0.237,0.381,0.371,0.403,0.363,0.314,0.388,0.422,0.354,0.337,0.396,0.376,0.217,0.133,0.154,0.12,0.05,0.003,0.002,0.001,0.001,0.002,0.194,0.312,0.296,0.242,0.169,0.146,0.137,0.131,0.108,0.075,0.056,0.279,0.457,0.441,0.397,0.097,0.014,0.006,0.086,0.351,0.423,0.426,0.454,0.471,0.608,0.593,0.438,0.294,0.172,0.052,0.02,0.01,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.005,0.139,0.255,0.374,0.312,0.428,0.362,0.134,0.019,0.052,0.376,0.477,0.372,0.161,0.202,0.377,0.145,0.011,0.058,0.233,0.373,0.056,0.151,0.403,0.412,0.35,0.317,0.23,0.396,0.38,0.226,0.364,0.247,0.017,0.05,0.345,0.447,0.389,0.415,0.318,0.074,0.009,0.248,0.334,0.301,0.141,0.134,0.224,0.181,0.106,0.14,0.067,0.092,0.198,0.161,0.098,0.131,0.057,0.015,0.106,0.19,0.139,0.086,0.076,0.052,0.008,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.003,0.132,0.316,0.473,0.521,0.465,0.49,0.606,0.386,0.268,0.56,0.465,0.136,0.035,0.396,0.377,0.245,0.169,0.171,0.323,0.332,0.164,0.306,0.334,0.17,0.021,0.103,0.233,0.313,0.422,0.365,0.188,0.098,0.084,0.061,0.084,0.086,0.059,0.024,0.003,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0,0,0.165,0.553,0.574,0.39,0.195,0.264,0.701,0.782,0.663,0.316,0.182,0.192,0.251,0.672,0.686,0.615,0.533,0.548,0.437,0.383,0.238,0.028,0.04,0.345,0.308,0.217,0.2,0.16,0.36,0.418,0.467,0.435,0.112,0.013,0.076,0.429,0.506,0.418,0.079,0.019,0.008,0.237,0.545,0.337,0.221,0.168,0.168,0.143,0.06,0.115,0.259,0.347,0.262,0.234,0.077,0.051,0.449,0.514,0.421,0.303,0.436,0.432,0.358,0.069,0.016,0.007,0.002,0.002,0.237,0.448,0.325,0.224,0.204,0.183,0.533,0.499,0.461,0.343,0.049,0.012,0.071,0.454,0.589,0.562,0.558,0.52,0.48,0.464,0.532,0.582,0.399,0.485,0.46,0.372,0.275,0.142,0.112,0.064,0.046,0.037,0.022,0.008,0.088,0.169,0.301,0.384,0.301,0.344,0.126,0.056,0.303,0.288,0.256,0.079,0.006,0.235,0.448,0.325,0.052,0.013,0.006,0.002,0.07,0.289,0.288,0.274,0.255,0.109,0.008,0.145,0.301,0.204,0.089,0.135,0.214,0.089,0.021,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.009,0.06,0.122,0.283,0.445,0.366,0.408,0.408,0.158,0.062,0.403,0.56,0.465,0.459,0.557,0.595,0.489,0.402,0.352,0.334,0.459,0.56,0.382,0.196,0.108,0.143,0.138,0.029,0.034,0.32,0.582,0.531,0.279,0.239,0.137,0.159,0.159,0.149,0.426,0.456,0.414,0.539,0.437,0.278,0.462,0.327,0.234,0.369,0.373,0.406,0.36,0.35,0.254,0.166,0.141,0.088,0.06,0.037,0.021,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.009,0.02,0.022,0.022,0.022,0.019,0.011,0.002,0.044,0.076,0.006,0.141,0.394,0.366,0.472,0.331,0.288,0.319,0.111,0.012,0.065,0.481,0.638,0.666,0.452,0.313,0.192,0.037,0.002,0,0,0.002,0.257,0.493,0.478,0.429,0.274,0.168,0.254,0.379,0.331,0.303,0.203,0.026,0.005,0.288,0.519,0.374,0.209,0.112,0.119,0.357,0.432,0.37,0.357,0.393,0.358,0.399,0.33,0.324,0.347,0.208,0.206,0.21,0.201,0.568,0.516,0.157,0.019,0.007,0.002,0,0,0.008,0.003,0.067,0.101,0.293,0.36,0.251,0.15,0.369,0.417,0.409,0.38,0.408,0.497,0.345,0.203,0.194,0.177,0.184,0.263,0.481,0.462,0.438,0.426,0.312,0.321,0.284,0.188,0.495,0.495,0.449,0.42,0.364,0.342,0.219,0.017,0.088,0.427,0.53,0.223,0.016,0.035,0.33,0.374,0.487,0.488,0.428,0.351,0.262,0.146,0.1,0.077,0.058,0.009,0.006,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.002,0.388,0.49,0.165,0.364,0.636,0.548,0.21,0.017,0.174,0.497,0.494,0.521,0.431,0.161,0.345,0.531,0.28,0.19,0.217,0.387,0.509,0.396,0.447,0.378,0.383,0.57,0.48,0.329,0.202,0.221,0.397,0.5,0.427,0.329,0.323,0.401,0.2,0.188,0.349,0.233,0.28,0.375,0.36,0.232,0.041,0.161,0.251,0.153,0.114,0.094,0.239,0.278,0.231,0.06,0.013,0.007,0.088,0.449,0.516,0.409,0.305,0.231,0.086,0.005,0.001,0,0,0,0.056,0.616,0.611,0.227,0.176,0.143,0.15,0.152,0.453,0.35,0.201,0.123,0.185,0.459,0.526,0.431,0.386,0.43,0.49,0.432,0.438,0.253,0.169,0.094,0.021,0.098,0.421,0.375,0.318,0.249,0.136,0.106,0.16,0.367,0.629,0.651,0.485,0.307,0.3,0.294,0.182,0.144,0.152,0.156,0.143,0.062,0.003,0.017,0.129,0.501,0.493,0.463,0.481,0.325,0.16,0.293,0.491,0.411,0.469,0.456,0.233,0.388,0.424,0.395,0.362,0.201,0.171,0.134,0.319,0.428,0.403,0.259,0.028,0.011,0.004,0.006,0.337,0.489,0.47,0.352,0.283,0.236,0.175,0.174,0.341,0.345,0.168,0.048,0.039,0.04,0.288,0.635,0.535,0.425,0.495,0.521,0.553,0.564,0.517,0.416,0.414,0.463,0.447,0.468,0.274,0.128,0.248,0.428,0.405,0.269,0.145,0.249,0.356,0.313,0.259,0.29,0.247,0.206,0.138,0.09,0.073,0.049,0.036,0.017,0.006,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.003,0.007,0.328,0.508,0.513,0.51,0.534,0.17,0.062,0.378,0.475,0.354,0.172,0.175,0.411,0.477,0.499,0.526,0.469,0.436,0.34,0.223,0.393,0.424,0.342,0.364,0.294,0.286,0.229,0.076,0.009,0.055,0.34,0.409,0.26,0.12,0.147,0.144,0.04,0.004,0.174,0.255,0.141,0.078,0.051,0.039,0.024,0.005,0.001,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.002,0.032,0.27,0.399,0.361,0.412,0.264,0.039,0.2,0.614,0.562,0.2,0.03,0.019,0.265,0.545,0.62,0.637,0.553,0.382,0.178,0.204,0.193,0.204,0.668,0.57,0.433,0.444,0.425,0.215,0.05,0.311,0.473,0.567,0.506,0.443,0.396,0.256,0.173,0.285,0.322,0.311,0.346,0.411,0.49,0.515,0.362,0.353,0.341,0.258,0.052,0.002,0,0.227,0.518,0.633,0.605,0.507,0.513,0.44,0.36,0.333,0.423,0.461,0.503,0.327,0.217,0.243,0.196,0.446,0.536,0.535,0.399,0.395,0.356,0.501,0.43,0.392,0.335,0.239,0.242,0.513,0.395,0.372,0.377,0.366,0.365,0.287,0.069,0.007,0.296,0.264,0.231,0.32,0.303,0.137,0.181,0.096,0.075,0.262,0.416,0.337,0.193,0.153,0.122,0.116,0.053,0.013,0.006,0.001,0.004,0.361,0.382,0.234,0.465,0.426,0.09,0.157,0.344,0.29,0.218,0.313,0.273,0.079,0.213,0.303,0.14,0.065,0.007,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.002,0.004,0.06,0.523,0.304,0.22,0.154,0.143,0.345,0.384,0.256,0.16,0.152,0.061,0.248,0.378,0.454,0.471,0.473,0.606,0.498,0.491,0.44,0.161,0.016,0.005,0.178,0.428,0.192,0.167,0.265,0.538,0.378,0.216,0.152,0.153,0.267,0.387,0.33,0.084,0.016,0.006,0.003,0.323,0.452,0.359,0.258,0.203,0.41,0.317,0.022,0.008,0.019,0.102,0.253,0.245,0.271,0.316,0.342,0.271,0.305,0.412,0.275,0.197,0.126,0.018,0.227,0.18,0.145,0.159,0.123,0.195,0.235,0.091,0.006,0.003,0.159,0.138,0.089,0.054,0.046,0.028,0.007,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.038,0.244,0.173,0.019,0.192,0.29,0.023,0.024,0.159,0.463,0.486,0.4,0.356,0.479,0.507,0.22,0.205,0.195,0.192,0.46,0.396,0.038,0.015,0.052,0.439,0.429,0.252,0.156,0.215,0.519,0.494,0.241,0.024,0.012,0.004,0.006,0.001,0.002,0.109,0.217,0.42,0.322,0.277,0.169,0.063,0.064,0.061,0.335,0.594,0.628,0.413,0.407,0.444,0.535,0.45,0.201,0.159,0.103,0.006,0.275,0.562,0.252,0.042,0.173,0.391,0.384,0.387,0.389,0.243,0.091,0.458,0.422,0.052,0.016,0.23,0.308,0.348,0.391,0.348,0.369,0.292,0.308,0.304,0.305,0.308,0.192,0.093,0.069,0.124,0.126,0.136,0.106,0.071,0.016,0.003,0,0,0,0,0,0,0,0,0,0,0.004,0.088,0.201,0.366,0.331,0.124,0.109,0.346,0.358,0.486,0.449,0.215,0.343,0.496,0.44,0.364,0.224,0.196,0.181,0.116,0.211,0.111,0.058,0.033,0.008,0.004,0.002,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.167,0.573,0.641,0.257,0.24,0.137,0.146,0.128,0.466,0.387,0.179,0.11,0.095,0.215,0.425,0.518,0.266,0.034,0.063,0.316,0.454,0.352,0.336,0.433,0.456,0.283,0.2,0.127,0.1,0.119,0.098,0.378,0.417,0.385,0.365,0.338,0.236,0.212,0.462,0.54,0.443,0.395,0.417,0.094,0.03,0.233,0.393,0.255,0.15,0.145,0.12,0.302,0.331,0.375,0.341,0.268,0.26,0.033,0.006,0.101,0.387,0.32,0.352,0.379,0.273,0.231,0.097,0.003,0,0,0,0,0,0,0.004,0.068,0.253,0.327,0.106,0.015,0.121,0.468,0.46,0.29,0.223,0.347,0.536,0.308,0.029,0.239,0.499,0.218,0.143,0.278,0.498,0.488,0.078,0.027,0.011,0.042,0.26,0.3,0.294,0.33,0.516,0.487,0.43,0.338,0.367,0.379,0.301,0.14,0.066,0.057,0.057,0.033,0.005,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0.001,0.001,0.075,0.543,0.655,0.545,0.524,0.554,0.485,0.191,0.153,0.066,0.196,0.533,0.478,0.065,0.225,0.549,0.521,0.453,0.536,0.608,0.535,0.447,0.447,0.2,0.038,0.098,0.492,0.349,0.213,0.127,0.098,0.065,0.037,0.021,0.018,0.012,0.007,0.004,0.093,0.179,0.278,0.243,0.228,0.12,0.049,0.053,0.071,0.331,0.402,0.442,0.392,0.431,0.499,0.465,0.514,0.466,0.191,0.174,0.39,0.544,0.451,0.29,0.026,0.03,0.063,0.206,0.317,0.182,0.187,0.164,0.271,0.176,0.129,0.072,0.012,0.003,0.074,0.311,0.34,0.106,0.012,0.041,0.203,0.184,0.296,0.225,0.035,0.057,0.293,0.338,0.058,0.01,0.036,0.267,0.24,0.189,0.133,0.094,0.066,0.035,0.018,0.004,0,0,0,0,0]/*ENV*/;
+  const FPS = 30;
+  const tl = gsap.timeline({ paused: true });
+  const PINS = /*PINS*/{"s05":{"vvb":[[1592,991],[1599,991],[1622,992],[1664,993],[1730,995],[1837,999],[2015,1005],[2351,1017],[3173,1046],[7940,1216],[-3802,795],[-673,907],[25,931],[331,942],[501,947],[609,950],[684,952],[738,953],[780,954],[812,954],[838,954],[859,953],[877,953],[892,952],[904,952],[915,951],[924,950],[932,949],[939,949],[945,948],[950,947],[953,946],[956,946],[957,946],[958,946]]},"s13":{"layar":[[1022,189],[1022,189],[1022,188],[1023,188],[1023,187],[1024,186],[1025,185],[1026,184],[1027,183],[1028,181],[1030,180],[1031,178],[1033,176],[1035,174],[1037,171],[1039,169],[1041,166],[1043,164],[1045,161],[1048,158],[1050,155],[1053,152],[1056,148],[1059,145],[1062,142],[1065,138],[1068,134],[1071,131],[1074,127],[1077,123],[1081,119],[1084,115],[1088,111],[1091,107],[1095,102],[1098,98],[1102,94],[1106,90],[1110,85],[1113,81],[1117,77],[1121,72],[1125,68],[1125,68],[1120,76],[1108,92],[1092,114],[1072,141],[1048,173],[1023,208],[996,244],[969,282],[942,319],[915,356],[889,393],[863,428],[839,461],[816,493],[793,522],[772,550],[753,577],[734,601],[716,624],[700,644],[684,664],[670,682],[656,698],[644,713],[632,727],[621,740],[611,751],[601,762],[592,771],[585,780],[577,788],[571,795],[565,801],[560,806],[555,811],[551,815],[548,818],[545,821],[544,823],[543,824],[542,824]]},"s17":{"persis":[[1089,788],[1086,789],[1086,789],[1089,788],[1086,789],[1090,788],[1086,789],[1086,789],[1088,788],[1086,789],[1089,788],[1089,788],[1086,789],[1090,788],[1084,788],[1086,783],[1083,777],[1078,769],[1074,758],[1064,747],[1057,733],[1051,717],[1040,702],[1036,681],[1021,665],[1013,645],[1002,625],[991,605],[982,582],[971,562],[959,541],[949,519],[935,502],[927,477],[915,459],[905,438],[904,407],[877,410],[876,382],[864,368],[854,354],[855,319],[838,323],[835,297],[824,293],[817,280],[815,260],[807,255],[804,241],[798,234],[793,233],[791,220],[787,220],[788,204],[790,199],[781,218],[787,204],[781,219],[784,212],[787,204],[783,214],[787,204],[783,214],[784,212],[785,208],[784,212]]}}/*PINS*/;
+
+  // ---------- dunia: sekuens Blender (dimuat sesuai kebutuhan, cache kecil) ----------
+  const CACHE = new Map();
+  function getIm(i, f) {
+    const key = SCENES[i].id + f; let im = CACHE.get(key);
+    if (!im) { im = new Image(); im.src = `seq/${SCENES[i].id}/f${String(f).padStart(4, '0')}.jpg`; CACHE.set(key, im);
+      if (CACHE.size > 120) { const k = CACHE.keys().next().value; CACHE.get(k).src = ''; CACHE.delete(k); } }
+    return im;
+  }
+  const loaded = im => im.complete && im.naturalWidth ? Promise.resolve() : im.decode().catch(() => {});
+  const ctx = $('#cv').getContext('2d');
+  const uOf = (i, t) => Math.max(0, Math.min(1, (t - SCENES[i].t0) / (SCENES[i].t1 - SCENES[i].t0)));
+  const frameOf = (i, t) => Math.round(uOf(i, t) * (NF[i] - 1));
+  const okIm = im => im && im.complete && im.naturalWidth > 0;
+  function drawWorld(t) {
+    const i = sceneIdx(t), f = frameOf(i, t), im = getIm(i, f);
+    if (okIm(im)) ctx.drawImage(im, 0, 0, 1080, 1920);
+    updatePins(i, f, t);
+    for (let k = 1; k <= 6 && f + k < NF[i]; k++) getIm(i, f + k);
+    return loaded(im).then(() => { if (sceneIdx(curT) === i && frameOf(i, curT) === f && okIm(im)) ctx.drawImage(im, 0, 0, 1080, 1920); });
+  }
+  const PIN_EL = {};
+  const PIN_OK = r => r.x >= 80 && r.x + r.w <= 950 && r.y >= 600 && r.y + r.h <= 1260;   // di safe zone, di luar pita judul & subtitle
+  function updatePins(i, f, t) {
+    const sid = SCENES[i].id, u = uOf(i, t);
+    for (const [k, el] of Object.entries(PIN_EL)) {
+      const [ps, key] = k.split('.'), def = PIN_DEF[ps][key], p = PINS[ps] && PINS[ps][key] && PINS[ps][key][f];
+      let a = 0; el.style.transform = 'translate(-9999px,-9999px)';
+      if (ps === sid && p && u >= def[1] && u <= def[2]) {
+        const w = el.offsetWidth, h = el.offsetHeight, r = { x: p[0] - w / 2, y: p[1] - h / 2, w, h };
+        el.style.transform = `translate(${r.x.toFixed(1)}px,${r.y.toFixed(1)}px)`;
+        if (PIN_OK(r)) a = Math.min(1, (u - def[1]) * 10 + 0.01, (def[2] - u) * 10 + 0.01);
+      }
+      el.style.opacity = Math.max(0, a).toFixed(3);
+    }
+  }
+  // penghitung piala s10: ikut piala yang naik di Blender (piala ke-i naik di u .08+.11i … .2+.11i)
+  const CNT = [];
+  function updateCount(t) {
+    const i = SCENES.findIndex(s => s.id === 's10'), u = (t - SCENES[i].t0) / (SCENES[i].t1 - SCENES[i].t0);
+    const n = u < 0 ? 0 : [0, 1, 2, 3, 4, 5, 6].filter(k => u >= 0.14 + 0.11 * k).length;
+    CNT.forEach(el => { el.textContent = String(n); });
+  }
+
+  function tokens(str) { let b = false;
+    return str.split(' ').map(w => { const st = w.startsWith('*'); if (st) b = true; const k = b; if (/\*[.,:?]?$/.test(w)) b = false;
+      return { w: w.replace(/\*/g, ''), k }; }); }
+  const lineHTML = l => l.split(/(\[.+?\]|\{cnt\})/).filter(Boolean).map(p =>
+    p === '{cnt}' ? '<span class="w acc cnt">0</span>'
+    : p.startsWith('[') ? `<span class="w acc">${p.slice(1, -1)}</span>`
+    : p.trim().split(/\s+/).filter(Boolean).map(w => `<span class="w">${w}</span>`).join('')).join('');
+
+  function build() {
+    const copy = $('#copy'), pins = $('#pins');
+    tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+    for (const [ps, d] of Object.entries(PIN_DEF)) for (const [key, [label, , , cls]] of Object.entries(d)) {
+      const el = document.createElement('div'); el.className = 'pin' + (cls ? ' ' + cls : ''); el.textContent = label;
+      pins.appendChild(el); PIN_EL[ps + '.' + key] = el; }
+    const bars = [...document.querySelectorAll('#bars i')];
+    gsap.set(bars, { y: -400 }); gsap.set('#glow', { opacity: 0 });
+
+    SCENES.forEach((s, i) => {
+      const dur = s.t1 - s.t0, last = i === SCENES.length - 1, A = s.lay === 'A';
+      // ---- judul
+      const hl = document.createElement('div'); hl.className = 'hl ' + s.lay + (s.red ? ' red' : '');
+      hl.style.top = (A ? 120 : 190) + 'px';
+      hl.innerHTML = s.big.map(l => `<span class="ln">${lineHTML(l)}</span>`).join('');
+      copy.appendChild(hl);
+      if (hl.offsetWidth > 850) hl.style.fontSize = Math.floor(112 * 850 / hl.offsetWidth) + 'px';
+      hl.querySelectorAll('.cnt').forEach(el => CNT.push(el));
+      const W = hl.querySelectorAll('.w');
+      tl.fromTo(W, A ? { yPercent: 115, opacity: 0 } : { yPercent: -115, rotation: -5, opacity: 0 },
+        { yPercent: 0, rotation: 0, opacity: 1, duration: 0.5, stagger: 0.07, ease: 'power4.out' }, s.t0 + 0.12);
+      tl.fromTo(hl.querySelectorAll('.acc'), { scale: 0.7 }, { scale: 1, duration: 0.5, ease: 'back.out(2.4)', immediateRender: false }, s.t0 + 0.3);
+      const tHide = s.hold ? (last ? null : s.t1 - 0.32) : s.t0 + Math.min(1.6, dur * 0.45);
+      if (tHide !== null) tl.fromTo(W, { yPercent: 0, opacity: 1 }, { yPercent: A ? -115 : 115, opacity: 0, duration: 0.28, stagger: 0.03, ease: 'power3.in', immediateRender: false }, tHide);
+
+      // ---- subtitle ID per kata + EN
+      const sb = document.createElement('div'); sb.className = 'sb' + (s.red ? ' red' : ''); sb.style.top = (s.subY || 1100) + 'px';
+      const plate = document.createElement('div'); plate.className = 'plate'; sb.appendChild(plate);
+      const T = tokens(s.sub), total = T.reduce((n, w) => n + w.w.length + 1, 0), nC = Math.max(1, Math.ceil(total / 30)), target = total / nC;
+      const chunks = []; let cur = [], len = 0;
+      T.forEach(w => { if (cur.length && chunks.length < nC - 1 && len + w.w.length / 2 > target) { chunks.push(cur); cur = []; len = 0; } cur.push(w); len += w.w.length + 1; });
+      chunks.push(cur);
+      const s0 = s.t0 + 0.25, s1 = s.t1 - 0.45, wt = k => s0 + (k / T.length) * (s1 - s0); let wi = 0;
+      chunks.forEach((c, ci) => {
+        const el = document.createElement('div'); el.className = 'chunk';
+        el.innerHTML = c.map(w => `<span${w.k ? ' class="k"' : ''}>${w.w}</span>`).join(''); sb.appendChild(el);
+        const spans = el.querySelectorAll('span'); let lastIn = 0;
+        spans.forEach(sp => { tl.fromTo(sp, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.18, ease: 'power2.out' }, wt(wi)); lastIn = wt(wi) + 0.18; wi++; });
+        if (ci < chunks.length - 1) { const tOut = Math.max(wt(wi) - 0.1, lastIn + 0.01);
+          tl.fromTo(spans, { opacity: 1 }, { opacity: 0, duration: 0.1, ease: 'none', immediateRender: false }, tOut); }
+      });
+      const en = document.createElement('div'); en.className = 'en'; en.textContent = s.en; sb.appendChild(en);
+      copy.appendChild(sb);
+      tl.fromTo(plate, { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: 'power3.out' }, s.t0 + 0.02);
+      tl.fromTo(en, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: 'none' }, s.t0 + 0.3);
+      if (!last) tl.fromTo(sb, { opacity: 1, x: 0 }, { opacity: 0, x: -70, duration: 0.18, ease: 'power2.in', immediateRender: false }, s.t1 - 0.18);
+
+      // ---- potongan shot: bar menyapu turun + kilau lampu sorot
+      if (i > 0) {
+        const c = s.t0, era = ERA.has(s.id), use = era ? bars : [bars[2]];
+        use.forEach((b, k) => tl.fromTo(b, { y: -400 }, { y: 2150, duration: era ? 0.42 : 0.3, ease: 'power2.inOut', immediateRender: false }, c - 0.22 + k * 0.05));
+        const g = era ? 0.55 : 0.28;
+        tl.fromTo('#glow', { opacity: 0 }, { opacity: g, duration: 0.08, ease: 'none', immediateRender: false }, c - 0.06);
+        tl.fromTo('#glow', { opacity: g }, { opacity: 0, duration: 0.36, ease: 'power2.out', immediateRender: false }, c + 0.03);
+      }
+    });
+    // ---- berkas bukti: dicetak miring, meluncur masuk dari sisi, keluar naik
+    EV.forEach(e => {
+      const s = SCENES.find(x => x.id === e.id), d = s.t1 - s.t0;
+      const el = document.createElement('div'); el.className = 'ev' + (e.doc ? ' doc' : '');
+      el.style.left = e.x + 'px'; el.style.top = '440px'; el.style.width = e.w + 'px';
+      el.innerHTML = `<span class="tag">${e.tag}</span>` + (e.img ? `<img src="${e.img}" alt="">` : `<div class="q">${e.doc}</div>`) + `<div class="cap">${e.cap}</div>`;
+      copy.appendChild(el);
+      const side = e.x < 300 ? -1 : 1, tin = s.t0 + e.u[0] * d, tout = s.t0 + e.u[1] * d - 0.25;
+      tl.fromTo(el, { x: 180 * side, y: 50, rotation: e.rot * 3, scale: 0.9, opacity: 0 },
+        { x: 0, y: 0, rotation: e.rot, scale: 1, opacity: 1, duration: 0.45, ease: 'back.out(1.6)' }, tin);
+      tl.fromTo(el, { y: 0, opacity: 1 }, { y: -50, opacity: 0, duration: 0.25, ease: 'power2.in', immediateRender: false }, tout);
+    });
+    tl.to({}, { duration: 0.01 }, DURATION);
+  }
+  async function init() {
+    await Promise.all(['800 112px Fraunces', 'italic 700 112px Fraunces', '700 40px Manrope', 'italic 500 24px Manrope', '700 26px Manrope',
+      '800 22px "Plus Jakarta Sans"', '700 22px "JetBrains Mono"'].map(f => document.fonts.load(f).catch(() => 0)));
+    await document.fonts.ready;
+    build();
+    const wait = im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; });
+    await Promise.all([...Object.values(PIMG), ...document.images].map(wait));
+  }
+
+  // ---------- Rama stiker ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const STIKER = '../../_shared/rama/stiker/';
+  const POSES = ['present', 'present-2', 'point', 'point-down', 'thumbs', 'shocked', 'think', 'sad', 'angry', 'facepalm',
+    'cheer', 'shrug', 'phone', 'arms-crossed', 'shh', 'wave', 'heart'];
+  const PIMG = Object.fromEntries(POSES.map(p => { const im = new Image(); im.alt = ''; im.src = STIKER + 'rama-' + p + '.png';
+    $('#rama-body').appendChild(im); return [p, im]; }));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 9)) * (3 + vol * 5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) rotate(${(R.look * 3 + Math.sin(t * 1.3) * 1.2).toFixed(2)}deg)`;
+    const same = R.fromPose === R.pose;
+    POSES.forEach(p => { const im = PIMG[p];
+      const a = p === R.pose ? (same ? 1 : R.k) : (p === R.fromPose ? 1 - R.k : 0);
+      const pop = p === R.pose && !same ? 1 + 0.06 * Math.sin(Math.PI * R.k) : 1;
+      im.style.opacity = a.toFixed(3); im.style.transform = `translateX(-50%) scale(${pop.toFixed(4)})`; });
+    return R;
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    updateCount(curT);
+    const p = drawWorld(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+    return p;
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: false, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.0, (s.t1 - s.t0) * 0.3), s.t0 + (s.t1 - s.t0) * 0.75, s.t1 - 0.3]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene` : 'tidak ada section yang di-toggle');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, POSES.map(p => PIMG[p].style.opacity + PIMG[p].style.transform).join(),
+      ...[...stage.querySelectorAll('#world *, #copy *, .hdr')].map(e => e.style.transform + e.style.opacity + (e.classList.contains('cnt') ? e.textContent : ''))].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const miss = POSES.filter(p => !PIMG[p].complete || !PIMG[p].naturalWidth);
+    add(miss.length ? 'fail' : 'pass', 'Stiker Rama termuat (17 pose)', miss.length ? 'tidak termuat: ' + miss.join(', ') : POSES.join(', '));
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  window.__ready = init().then(() => seekTo(Number(Q.get('t')) || 0)).then(() => { window.OPENER.ready = true; });
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  window.__ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

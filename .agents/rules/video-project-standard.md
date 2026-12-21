@@ -3,8 +3,9 @@
 Aturan ini wajib untuk setiap video vertikal (`9:16`) baru di repo ini. Ini satu-satunya sumber aturan; `AGENTS.md` dan `projects/AGENTS.md` hanya symlink ke file ini, jadi **edit di sini saja**.
 
 - **v2 (16 Nov 2026)**: format kartu + Rama besar diganti dengan **motion graphic penuh bergaya Bang Motion** + **Rama voxel kecil** yang pindah posisi per scene. Contoh frame: `projects/_shared/format-baru/contoh-1..4.png`.
+- **Rama stiker (7 Des 2026)**: Rama voxel/Rama Flow untuk video baru diganti **stiker PNG 17 pose** tanpa animasi mulut (bagian 4). Lebih ringan, tidak perlu Wav2Lip.
 - Aturan lama (v1, kartu Zona 2 + headline Zona 3 + Rama PNG 740px) disimpan di `.agents/rules/video-project-standard.v1-lama.md`. Project lama tidak wajib diubah.
-- **Template v2**: `projects/_template/index.html` sudah v2 (header ramping, Rama voxel per scene, lip-sync, panel **Cek Aturan Video v2**). Template v1 disimpan di `.agents/rules/template-v1-lama.html`. Panel cek: `node projects/_shared/scripts/check.mjs projects/<nama> [--tahap2]`.
+- **Template v2**: `projects/_template/index.html` sudah v2 (header ramping, Rama stiker per scene, panel **Cek Aturan Video v2**). Template v1 disimpan di `.agents/rules/template-v1-lama.html`. Panel cek: `node projects/_shared/scripts/check.mjs projects/<nama> [--tahap2]`.
 
 ---
 
@@ -24,8 +25,8 @@ Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-moti
 4. Tampilkan ketiganya dan minta user memilih (boleh gabungan). **Jangan lanjut sebelum user konfirmasi.**
 
 ### Tahap 2 — Bangun HTML + script VO (BERHENTI, tunggu persetujuan script)
-1. Bangun `projects/<nama>/index.html`: dunia/panggung visual sesuai style terpilih, SCENES, Rama voxel, SFX. Mulai dari starter Bang Motion yang sesuai gayanya (`assets/starter-*.html`) untuk arsitektur, lalu terapkan kontrak bagian 6 (kanvas, `seekTo`, `window.OPENER`, Rama, lip-sync).
-2. Karena VO belum ada, `t0/t1` memakai **estimasi** (± 2,5 kata per detik + jeda 0,4 detik antar-scene). Hapus VO demo bawaan template (`vo.mp3`, `audio_envelope.json`) dan kosongkan envelope (`/*ENV*/[]/*ENV*/`), supaya preview tidak memakai suara demo. Mulut Rama tertutup. Itu normal.
+1. Bangun `projects/<nama>/index.html`: dunia/panggung visual sesuai style terpilih, SCENES, Rama stiker, SFX. Mulai dari starter Bang Motion yang sesuai gayanya (`assets/starter-*.html`) untuk arsitektur, lalu terapkan kontrak bagian 6 (kanvas, `seekTo`, `window.OPENER`, Rama, lip-sync).
+2. Karena VO belum ada, `t0/t1` memakai **estimasi** (± 2,5 kata per detik + jeda 0,4 detik antar-scene). Hapus VO demo bawaan template (`vo.mp3`, `audio_envelope.json`) dan kosongkan envelope (`/*ENV*/[]/*ENV*/`), supaya preview tidak memakai suara demo.
 3. Ambil style frame tiap scene untuk ditunjukkan ke user, dan jalankan cek manual bagian 7 (kecuali envelope).
 4. Tulis `projects/<nama>/vo-script.txt` untuk OmniVoice (bagian 5.2):
    - satu paragraf per scene, dipisah satu baris kosong (tiap paragraf digenerate terpisah lalu disambung dengan jeda);
@@ -43,7 +44,7 @@ Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-moti
 
 ### Pembagian wewenang Bang Motion vs aturan ini
 - **Dari Bang Motion**: arah gaya, style brief, desain dunia/panggung, bahasa gerak, transisi, tipografi hidup, uji anti-PPT (8 larangan struktural), determinisme.
-- **Tetap dari aturan ini (menang kalau bentrok)**: kanvas 9:16 + safe zone, header ramping, Rama voxel + lip-sync, larangan CSS `transition`, kontrak `seekTo`/`window.OPENER`, render lewat `render.mjs`, alur 3 tahap.
+- **Tetap dari aturan ini (menang kalau bentrok)**: kanvas 9:16 + safe zone, header ramping, Rama stiker, larangan CSS `transition`, kontrak `seekTo`/`window.OPENER`, render lewat `render.mjs`, alur 3 tahap.
 - Bagian Bang Motion yang **tidak dipakai**: autoplay + loop tanpa kontrol, `?debug=1`/`?clean=1`, `scripts/export-frames.mjs`, rasio 16:9/1:1, default "tanpa suara".
 
 ---
@@ -54,7 +55,7 @@ Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-moti
 projects/
 ├── _shared/
 │   ├── brand/                # logo-youtube.svg, logo-instagram.svg, profile-pic/, banner/
-│   ├── rama/                 # PNG Rama v1 (project lama) + voxel/ (karakter v2)
+│   ├── rama/                 # stiker/ (karakter video baru) + voxel/, flow/, PNG v1 (project lama)
 │   ├── format-baru/          # contoh frame format v2
 │   ├── sfx/                  # sfx_pop, sfx_whoosh, sfx_glitch, sfx_click, sfx_success
 │   └── scripts/              # envelope.mjs, render.mjs, still.mjs, check.mjs
@@ -149,48 +150,32 @@ Ini titik awal, bukan kunci. Tiga opsi Tahap 1 boleh dari luar tabel bila alasan
 6. **Fakta**: angka (skor, star GitHub, harga, versi, tanggal, nominal) wajib sesuai sumber asli. Data contoh/isian tidak boleh masuk video final.
 
 ### 3.4 Anti-salin
-Dilarang menyalin dunia/panggung dari project lain lalu mengganti teksnya. Yang boleh dipakai ulang hanya kerangka di aturan ini (header, Rama, lip-sync, kontrak render) dan isi `_shared/`.
+Dilarang menyalin dunia/panggung dari project lain lalu mengganti teksnya. Yang boleh dipakai ulang hanya kerangka di aturan ini (header, Rama stiker, kontrak render) dan isi `_shared/`.
 
 ---
 
-## 4. Karakter Rama Voxel (v2)
+## 4. Karakter Rama Stiker (sejak 7 Des 2026)
 
-Sumber: komponen `projects/_shared/rama/voxel/rama-voxel.js` (Three.js r128, kotak bergaris tepi hitam). Pratinjau: `voxel.html` (`?pose=...`). Pakai: `const rv = RamaVoxel.create(ukuran); rv.render({ t, vol, viseme, blink, pose, fromPose, k, look })`. PNG 3D Rama di `_shared/rama/*.png` hanya untuk project v1 dan thumbnail.
+Rama tampil sebagai **stiker PNG** (karakter berjersey hijau, garis tepi putih, latar transparan), bukan karakter yang beranimasi bicara. Ringan, dan tidak perlu dibuat ulang setiap VO diganti.
 
-1. **Ciri wajib (harga mati)**: rambut hitam, kacamata bingkai hitam tebal, alis tebal, kumis tipis, kulit sawo terang, **jersey hijau tua lengan panjang** (motif halus, kerah dan tiga garis lengan krem, logo Trefoil di dada kanan, lambang klub di dada kiri, tulisan sponsor di tengah) sesuai karakter Flow `projects/_shared/rama/flow/` (sejak 5 Des 2026). Tidak berganti baju di tengah video.
-   - Project lama dan Rama voxel (`rama-voxel.js`) masih memakai jersey putih dengan strip bahu emas, kerah navy, lencana emas; tidak wajib diubah.
-   - **Rama Flow (karakter jersey hijau + lip-sync Wav2Lip)**, dipakai setelah `vo.mp3` final ada (Tahap 3):
-     1. Tulis `projects/<nama>/rama-flow.json`: `{"segments": [{"pose": "present", "t0": 0, "t1": 5.2}, ...]}`. Pose `present | point | thumbs | shocked`; `t0/t1` dari batas scene `envelope.mjs`. Pecah segmen > 20 detik.
-     2. `~/lipsync/.venv/bin/python projects/_shared/rama/flow/rama-flow-build.py projects/<nama> [--only 0,2]` → `rama-flow/<i>/*.png` + `rama-flow/manifest.js`. Cek wajah di `/tmp/rama-flow-cek-<i>.jpg`. Ulang skrip setiap VO diganti.
-     3. Di `index.html`: muat `rama-flow/manifest.js` dan `../_shared/rama/flow/rama-flow.js`, lalu `const rf = RamaFlow.create(lebar); await rf.ready;` dan di `seekTo` panggil `rf.render({ t, look })`. Pose dan bibir sudah ada di frame; posisi/ukuran digerakkan GSAP pada elemen pembungkus. Rumus viseme bagian 4.5 tidak dipakai untuk Rama Flow.
-     4. Sumber badan: klip Flow `_shared/rama/flow/klip/raw-*.mp4` (rentang pose di `POSE` dalam skrip). Wav2Lip terpasang di `~/lipsync/` (ditambal untuk GPU Apple). Contoh lengkap: `projects/rama-flow-preview/`.
-2. **Ukuran**: default **300–440px**; CTA atau momen penekanan boleh sampai **580px**.
-3. **Posisi per scene** (field di `SCENES`): `kiri bawah`, `kanan bawah`, `tengah bawah`, atau `sembunyi`. Kepala dan badan menoleh ke arah objek yang sedang dijelaskan (rotasi Y ± 0,35 rad).
+- Sumber: `projects/_shared/rama/stiker/rama-<pose>.png` (17 file, ± 21 MB), dibuat dari gambar Google Flow di `stiker/new/` dengan `~/lipsync/.venv/bin/python projects/_shared/rama/stiker/make-stiker.py` (peta file → pose ada di `POSE` dalam skrip). **Pakai ini untuk semua video baru.**
+- Template v2 sudah memakai stiker (`const STIKER`, `PIMG`, `updateRama`). Dari folder part, ganti `STIKER` menjadi `'../../_shared/rama/stiker/'`.
+- Project lama dengan Rama voxel (`rama-voxel.js`) atau Rama Flow (`rama-flow.js` + Wav2Lip) tidak wajib diubah. Komponen itu tetap ada, tetapi tidak dipakai untuk video baru.
+
+1. **Ciri wajib**: rambut hitam, kacamata bingkai hitam tebal, alis tebal, kumis tipis, kulit sawo terang, jersey retro lengan panjang (adidas + lencana DEV) sesuai gambar di `stiker/new/`, garis tepi putih stiker. Tidak berganti baju di tengah video.
+2. **Ukuran** (field `size` = tinggi stiker): default **300–440px**; CTA atau momen penekanan boleh sampai **580px**.
+3. **Posisi per scene** (field `pos` di `SCENES`): `kiri`, `kanan`, `tengah`, atau `sembunyi`. `look` (−1 kiri … 1 kanan) memiringkan stiker ± 3° ke arah objek yang dijelaskan.
    - Rama boleh di luar safe zone, tetapi tidak boleh menutupi teks atau objek utama scene.
-   - Perpindahan posisi wajib bergerak (meluncur, lompat, keluar-masuk frame) lewat GSAP, bukan teleport atau fade.
+   - Perpindahan posisi wajib bergerak (meluncur, lompat, keluar-masuk frame), dihitung dari `curT`, bukan teleport atau fade.
    - Video cerita sendu boleh menyembunyikan Rama di sebagian besar scene.
-4. **Pose** (field `pose` di `SCENES`): `present` (penjelasan umum), `point` (fitur, angka, fakta), `thumbs` (hasil bagus, CTA), `shocked` (drama, bug, kejutan; alis naik, mulut bisa `v5`). Pergantian pose wajib transisi ± 0,3 detik lewat `fromPose` + `k` (ease-out), dihitung dari `curT`, bukan langsung ganti.
-5. **Lip-sync** (dipertahankan dari v1, wajib persis):
-   ```js
-   const frameIdx = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(curT * 30)));
-   const vol = AUDIO_ENV[frameIdx] || 0;
-   const SYLLABLE_PATTERN = ['v3', 'v4', 'v1', 'v3', 'v2', 'v4', 'v0', 'v3', 'v1', 'v4', 'v2', 'v3'];
-   function computeVisemeForFrame(frameIdx, vol, poseKey) {
-     if (vol < 0.14) return 'v0';
-     const step = Math.floor(frameIdx / 2);
-     if (vol < 0.32) return (step % 2 === 0) ? 'v2' : 'v1';
-     const patViseme = SYLLABLE_PATTERN[step % SYLLABLE_PATTERN.length];
-     if (poseKey === 'shocked' && patViseme === 'v4' && vol > 0.72) return 'v5';
-     return patViseme;
-   }
-   ```
-   Ukuran mulut balok per viseme (`[lebar, tinggi]`): `v0 [20,2.5]`, `v1 [22,7]`, `v2 [11,8]`, `v3 [15,12]`, `v4 [21,15]`, `v5 [15,21]` → `mouth.scale.set(w / 18, Math.max(0.3, h / 6), 1)`.
-6. **Kedip**: `((curT + 1.2) % 3.4) < 0.13` → mata balok `scale.y = 0.3`.
-7. **Gerak tubuh** (dihitung tiap frame dari `curT`, tanpa state):
-   - kepala: `rotation.y = arahPandang + sin(t·1.4)·0.12`, `rotation.z = sin(t·2.2)·0.04·(1+vol)`, `rotation.x = vol > 0.15 ? −|sin(t·18)|·0.06·vol : 0`;
-   - badan: `rotation.y = arahPandang·0.35`;
-   - wadah: napas `translateY = sin(t·2.8)·2.5px` + mantul bicara seperti v1.
-8. Render Three.js memakai `preserveDrawingBuffer: true` dan dipanggil di dalam `seekTo()` (tanpa loop `requestAnimationFrame` sendiri saat `?render=1`).
+4. **Pose** (field `pose`), crossfade + pop kecil ± 0,3 detik saat berganti:
+   - Menjelaskan: `present`, `present-2` (telapak terbuka), `point` (telunjuk ke atas: fakta/angka), `arms-crossed` (opini, kesimpulan), `think` (pertanyaan, "kenapa?").
+   - Emosi: `shocked` (kejutan), `sad` (kisah kelam), `angry` (drama, kekerasan, "usut tuntas"), `facepalm` (blunder, kebijakan aneh), `cheer` (gol, juara, rilis), `shrug` (belum jelas, simpang siur).
+   - Situasi: `phone` (story IG, cuitan, rilis resmi), `shh` (bocoran, rumor).
+   - Pembuka/CTA: `wave` (sapaan), `thumbs` (hasil bagus), `point-down` ("tulis di komentar", follow), `heart` (share, apresiasi).
+   - Catatan jersey: `angry` dan `point` berjersey hijau, `sad` gelap, sisanya krem. Dalam satu video utamakan pose berjersey sama; pakai beda warna hanya bila emosinya memang perlu.
+5. **Tanpa animasi mulut, kedip, atau lip-sync.** Supaya tetap hidup: napas `translateY = sin(t·2,8)·2,5px`, goyang pelan, dan mantul kecil saat VO bersuara (dari `AUDIO_ENV`; envelope tetap ditanam di Tahap 3).
+6. Semua gerak stiker ditulis sebagai style yang dihitung di `seekTo()` (deterministik), tanpa CSS `transition`.
 
 ---
 
@@ -223,7 +208,7 @@ Sumber: komponen `projects/_shared/rama/voxel/rama-voxel.js` (Three.js r128, kot
 ## 6. Kontrak Deterministik & Render
 
 1. `index.html` wajib menyediakan `window.seekTo(sec)` dan `window.OPENER = { ready: true, DURATION, FPS, WIDTH, HEIGHT, SCENES, SFX, seek }`.
-2. Dunia visual, teks, header, posisi/arah Rama, viseme, kedip, dan gerak tubuh sepenuhnya ditentukan oleh `curT`. Satu timeline GSAP, di-`seek(curT)`.
+2. Dunia visual, teks, header, posisi, pose, dan gerak stiker Rama sepenuhnya ditentukan oleh `curT`. Satu timeline GSAP, di-`seek(curT)`.
 3. **Dilarang CSS `transition`** dan animasi CSS `@keyframes` untuk state yang terlihat; semua lewat GSAP/fungsi waktu.
 4. Mode render: `index.html?render=1` (kontrol dan garis bantu disembunyikan, skala 1:1). Mode preview boleh punya kontrol play/scrub kecil di luar kanvas.
 5. Render: `node projects/_shared/scripts/render.mjs projects/<nama>` (Puppeteer → PNG per frame → `ffmpeg libx264 -crf 18 -r 30`, audio AAC 192k). Cek cepat dengan `--seconds 3`. Halaman ber-WebGL dirender dengan flag `--use-angle=swiftshader --enable-unsafe-swiftshader` bila GPU headless gagal.
@@ -239,9 +224,9 @@ Panel **Cek Aturan Video v2** (di `index.html` atau lewat `check.mjs`) wajib **0
 - [ ] Header lengkap: logo RSR di kiri + pill `ChillDev` | `@ramarvctr_` di kanan (nowrap, tidak terpotong); tanpa pill topik, nomor slide, atau progress bar.
 - [ ] Lolos 8 larangan struktural anti-PPT Bang Motion.
 - [ ] Style brief tertulis di `style-options/` dan berbeda dari video non-seri sebelumnya (3 dari 4).
-- [ ] Rama voxel: ciri wajib lengkap, ukuran sesuai, tidak menutupi teks/objek utama, perpindahan posisi bergerak.
+- [ ] Rama stiker: ciri wajib lengkap, ukuran sesuai, tidak menutupi teks/objek utama, perpindahan posisi bergerak.
 - [ ] `seekTo()` deterministik: screenshot di detik yang sama setelah seek acak identik.
 - [ ] Tidak ada CSS `transition`/`@keyframes` pada state.
-- [ ] Envelope ter-inline (Tahap 3) dan mulut memakai ≥ 5 viseme.
+- [ ] Envelope ter-inline (Tahap 3) dan stiker Rama termuat.
 - [ ] Angka dan nama sesuai sumber; tidak ada data isian.
 - [ ] Tidak ada error di console saat `?render=1`.

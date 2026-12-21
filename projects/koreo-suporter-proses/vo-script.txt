@@ -1,0 +1,37 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: bercerita, kalem, sedikit lucu di analogi (piksel telat datang, hujan tidak ikut rapat, ribuan piksel di bawah kursi)
+# 16 scene = 16 paragraf, gap 0.6 detik. Perkiraan durasi ± 2 menit (estimasi HTML 127 detik)
+# Cara baca: "HP" ditulis "ha pe"; "korlap" dibaca biasa (koordinator lapangan); "toa" = pengeras suara
+# Subtitle Inggris hanya teks di layar, tidak dibacakan.
+
+Satu tribun, ribuan orang, satu gambar raksasa. Dan gambar itu harus muncul dalam hitungan detik, tanpa bocor sebelum laga.
+
+Semuanya dimulai dari satu gambar di kertas. Biasanya sebuah pesan: untuk klub, untuk lawan, atau untuk pemain yang pamit.
+
+Masalahnya, tribun bukan kanvas. Kursinya bertingkat, terpotong tangga, dan tertutup pagar.
+
+Jadi gambarnya dipecah jadi kotak-kotak. Satu kursi, satu kotak warna. Seperti piksel di layar ha pe. Bedanya, piksel yang ini bisa telat datang.
+
+Tiap kotak lalu diberi alamat: sektor, baris, nomor kursi. Ribuan alamat, dicek satu per satu.
+
+Kertas dan cat tidak gratis. Uangnya dari iuran dan donasi anggota. Receh demi receh.
+
+Gambar utama butuh detail yang tidak bisa dibuat dari kertas. Jadi dilukis di kain raksasa: dijahit lembar demi lembar, lalu dicat di lantai gudang selama berminggu-minggu.
+
+Dan semuanya harus rahasia. Kalau fotonya bocor duluan, kejutannya hilang.
+
+Malam sebelum laga, tim masuk ke tribun kosong. Kertas ditempel di tiap kursi sesuai peta, dibungkus plastik. Karena hujan tidak ikut rapat.
+
+Masalahnya, penonton tidak selalu duduk di kursinya. Kalau kertas dibagikan ke orang, satu orang pindah berarti satu piksel ikut pindah.
+
+Jadi kertasnya menunggu di kursi, bukan di tangan. Siapa pun yang duduk di situ, warnanya tetap benar.
+
+Kain raksasanya digulung di baris paling atas dan diikat tali. Puluhan orang siap menarik dan menahan.
+
+Tinggal satu masalah: ribuan orang harus mengangkat bersamaan. Seperti foto bersama, selalu ada yang telat. Jadi korlap memberi aba-aba lewat toa: lagu, hitungan, lalu peluit.
+
+Peluit berbunyi. Kertas naik, kain bergulir turun. Gambar yang dikerjakan berminggu-minggu itu akhirnya muncul.
+
+Beberapa menit kemudian semuanya turun lagi. Dan besok paginya, petugas kebersihan menemukan ribuan piksel di bawah kursi.
+
+Kamu pernah ikut angkat kertas koreo? Share ke temen satu tribun, terus follow buat cerita stadion berikutnya.

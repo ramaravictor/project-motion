@@ -1,0 +1,50 @@
+# Persis Solo: pendiri PSSI, tujuh kali juara, turun kasta karena head to head — VO untuk OmniVoice
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: bola kisah, pelan dan bercerita; bangga di era emas (9–11), sendu di "meredup" (12),
+#       naik di final 2021 (13–14), tegang lalu jatuh di 2026 (15–17), bertanya di CTA (18)
+# Perkiraan durasi: ±75 detik, 19 paragraf = 19 shot animasi (satu paragraf per shot)
+# Cara baca: PSSI dieja lewat kamus PRONOUNCE ("pe es es i"); PSM ditulis "pe es em";
+#            head to head ditulis "hed tu hed"; Vorstenlandsche Voetbal Bond ditulis "Forstenlandse Futbal Bon";
+#            Liga 2 ditulis "Liga Dua"; angka dan tahun ditulis seperti diucapkan
+# Fakta: VVB 1923 (tanggal 8 Nov tidak dipakai: koran De nieuwe vorstenlanden 3 Agt 1923 sudah menyebut VVB);
+#        ikut mendirikan PSSI 19 Apr 1930; 7 gelar Perserikatan (1935, 1936, 1939, 1940, 1941, 1942, 1943);
+#        juara Liga 2 30 Des 2021 di Pakansari, 2-1 atas RANS Cilegon (Kemenpora, LIB); 2025/26 peringkat 16,
+#        34 poin sama dengan PSM, kalah head to head (PSM 4 poin, Persis 1), menang 3-1 di kandang Persita 23 Mei 2026 (I.League)
+
+Klub ini ikut mendirikan PSSI dan tujuh kali juara.
+
+Tapi Mei lalu, mereka turun kasta
+
+cuma gara-gara hed tu hed. Kisah Klub, Persis Solo.
+
+Tahun seribu sembilan ratus dua puluh tiga.
+
+Di Solo lahir Forstenlandse Futbal Bon,
+
+dengan keyakinan sepak bola boleh dimainkan siapa saja.
+
+Tujuh tahun kemudian, sembilan belas April seribu sembilan ratus tiga puluh,
+
+mereka ikut mendirikan PSSI.
+
+Lalu datang era emas.
+
+Tujuh gelar Perserikatan antara tiga puluh lima dan empat puluh tiga.
+
+Julukannya Laskar Sambernyawa.
+
+Setelah itu, puluhan tahun meredup di bawah bayang-bayang klub lain.
+
+Tiga puluh Desember dua ribu dua puluh satu, Persis mengalahkan Rans Cilegon dua satu di final Liga Dua.
+
+Mereka juara dan naik kasta.
+
+Empat musim kemudian, poinnya sama dengan pe es em, tiga puluh empat.
+
+Persis menang tiga satu di kandang Persita,
+
+tapi kalah hed tu hed dan finis di peringkat enam belas. Degradasi.
+
+Persis bakal langsung balik musim depan, atau butuh waktu lama?
+
+Tulis di komentar, dan follow buat kisah klub berikutnya.

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Board Borneo FC</title>
+<style>
+:root{--bg:#0E0F12;--card:#17191E;--line:#2A2D35;--tx:#ECEDEF;--mut:#9BA0AA;--or:#F08A1C;--gold:#F2C14E;--blue:#3FA9F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,sans-serif;padding:28px;width:1800px}
+h1{font-size:30px;margin-bottom:4px}h1 b{color:var(--or)}
+.meta{color:var(--mut);margin-bottom:18px}
+.top{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px;margin-bottom:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.box h3{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin-bottom:8px}
+.box li{margin-left:18px;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.c .h{display:flex;justify-content:space-between;align-items:baseline}
+.c .h b{font-size:16px}.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;background:#2a1a08;color:var(--or)}
+.c svg{width:270px;height:480px;align-self:center;border-radius:8px;background:#0a0c10}
+.vo{background:#101216;border-left:3px solid var(--or);padding:8px 10px;border-radius:6px}
+.vo small{color:var(--mut);display:block;margin-top:4px}
+.k{color:var(--gold);font-weight:700}
+.row{font-size:13px}.row b{color:var(--mut);font-weight:600}
+.safe{display:none}body.sz .safe{display:inline}
+button{position:fixed;right:24px;top:24px;background:var(--or);border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<button onclick="document.body.classList.toggle('sz')">Garis safe zone</button>
+<h1>Board · <b>Borneo FC: lahir dari kekecewaan, spesialis nyaris juara</b></h1>
+<div class="meta">8 scene · <span id="tot"></span> · VO OmniVoice suara Bagas · gaya 3D Blender (dunia Sungai Mahakam &amp; Stadion Segiri, malam) + HTML/GSAP</div>
+
+<div class="top">
+  <div class="box"><h3>Pola narasi</h3><ul>
+    <li><b>Hook</b>: batasan yang terasa mustahil, yaitu poin sama, menang 7-1, tapi gagal juara.</li>
+    <li><b>Akar</b>: dua klub Samarinda bergabung → Persisam Putra.</li>
+    <li><b>Retak</b> → <b>Lahir</b> → <b>Pergi</b>: suporter keluar, membeli lisensi, klub lama pindah ke Bali.</li>
+    <li><b>Nyaris</b>: 3 final, 3 kalah, puncak klasemen tapi gagal.</li>
+    <li><b>Puncak</b>: 79 = 79, kalah head-to-head. <b>CTA</b>: "musim depan giliran mereka?"</li></ul></div>
+  <div class="box"><h3>Fakta (sumber: tabel verifikasi dari user, 10 Des 2026)</h3><ul>
+    <li>Putra Samarinda berdiri 1989 (Galatama); merger 2003 dengan Persisam (eks-Perserikatan, APBD) memakai lisensi Putra Samarinda → Persisam Putra Samarinda. Juara Divisi Utama 2008–09.</li>
+    <li>2014: lepas dari APBD, kembali bernama Putra Samarinda, milik perseorangan, kesulitan finansial.</li>
+    <li>7 Mar 2014: suporter Pusamania (dipimpin Nabil Husein) mendirikan Pusamania Borneo FC lewat akuisisi Perseba Super Bangkalan. Final Divisi Utama 27 Nov 2014: 2-1 Persiwa Wamena.</li>
+    <li>15 Feb 2015: Putra Samarinda diambil alih Pieter Tanuri, pindah ke Stadion Kapten I Wayan Dipta, Gianyar → Bali United.</li>
+    <li>Apr 2017 → Borneo FC; Mei 2022 → Borneo FC Samarinda.</li>
+    <li>Final Piala Presiden vs Arema: 2017 1-5 (Pakansari), 2022 agregat 0-1 (0-1 Kanjuruhan, 0-0 Segiri), 2024 1-1 pen. 4-5 (Manahan).</li>
+    <li>Liga 1 2023–24: puncak Regular Series 70 poin; semifinal Championship Series kalah agregat 2-4 dari Madura United (0-1, 2-3).</li>
+    <li>2025–26: Persib 79, Borneo 79 (34 laga). H2H: Persib 3-1 (5 Des 2025), 1-1 (15 Mar 2026) → Persib 4, Borneo 1. 23 Mei 2026: Borneo 7-1 Malut United, Persib 0-0 Persijap.</li>
+    <li>Pesut Etam: pesut = mamalia endemik Sungai Mahakam, etam = "kita" (bahasa Kutai).</li></ul></div>
+  <div class="box"><h3>Catatan jujur</h3><ul>
+    <li><b>Urutan diluruskan:</b> Pusamania Borneo lahir <b>7 Mar 2014</b>, <i>sebelum</i> Putra Samarinda pindah ke Bali (<b>15 Feb 2015</b>). Selama ±11 bulan ada dua klub di Samarinda.</li>
+    <li>Sumber fakta = tabel user; Wikipedia belum bisa saya buka sendiri (browser-use kena 429).</li>
+    <li>Tidak ada di sumber, jadi tidak dipakai: kapasitas Segiri, "belum pernah juara kasta tertinggi", "sepi penonton".</li>
+    <li>Logo Borneo, Bali United, Persib, Arema <b>tidak dipakai</b> (non-free). Stadion Segiri 3D = rekaan, bukan model persis.</li>
+    <li>Pesut Mahakam digambar low-poly sendiri; bukan maskot milik klub.</li>
+    <li>Foto asli dicari di Commons setelah board disetujui.</li></ul></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<script>
+const S=[
+ ['Hook','Poin sama, tetap gagal',
+  'Poin sama dengan sang juara. Menang [tujuh satu] di laga terakhir. Tapi tetap gagal juara. Ini kisah [Borneo FC], klub yang lahir dari kekecewaan.',
+  '79 = 79 · 7-1','Drone malam turun dari langit ke Stadion Segiri yang terang, Sungai Mahakam berkilau di belakang; pull-back cepat saat "gagal juara".','kiri · shocked','whoosh, pop pada 7-1',
+  `<rect x="20" y="70" width="230" height="70" rx="8" fill="#F08A1C"/><text x="135" y="118" fill="#111" font-size="36" font-weight="800" text-anchor="middle">79 = 79</text>
+   <ellipse cx="150" cy="330" rx="95" ry="38" fill="#1f6b3a" stroke="#F2C14E" stroke-width="3"/><path d="M0 400 Q135 370 270 410" stroke="#3FA9F5" stroke-width="10" fill="none"/>`],
+ ['Akar','Dua klub jadi satu',
+  'Ceritanya dimulai dari dua klub Samarinda. [Pusam], lahir tahun sembilan belas delapan puluh sembilan, dan [Persisam]. Tahun dua ribu tiga mereka bergabung, jadi Persisam Putra Samarinda.',
+  'PUSAM 1989 + PERSISAM → 2003','Top-down Sungai Mahakam senja; dua cahaya (dua klub) mengalir dari dua tepi lalu menyatu di tengah sungai.','kanan · present','click saat menyatu',
+  `<path d="M135 60 C60 200 210 300 135 470" stroke="#3FA9F5" stroke-width="40" fill="none" opacity=".6"/><circle cx="70" cy="180" r="16" fill="#F2C14E"/><circle cx="200" cy="180" r="16" fill="#F08A1C"/><circle cx="135" cy="290" r="22" fill="#fff"/>
+   <text x="135" y="110" fill="#fff" font-size="18" text-anchor="middle">1989 + 2003</text>`],
+ ['Masalah','Suporter pergi',
+  'Tahun dua ribu empat belas, klub itu dilanda krisis keuangan. Suporternya, [Pusamania], memilih membangun klub sendiri.',
+  'KRISIS · 2014','Tribun Segiri kosong, lampu padam satu per satu; kamera setinggi kepala di baris kursi.','sembunyi','—',
+  `<rect x="0" y="200" width="270" height="200" fill="#222"/><g fill="#444">${[...Array(40)].map((_,i)=>`<rect x="${10+(i%8)*32}" y="${215+Math.floor(i/8)*36}" width="22" height="20"/>`).join('')}</g>`],
+ ['Solusi 1','Beli lisensi, lahir klub baru',
+  'Tujuh Maret dua ribu empat belas, lisensi [Perseba Bangkalan] dibeli. Lahirlah [Pusamania Borneo]. Musim pertama, langsung juara Divisi Utama.',
+  '7.3.2014 · LISENSI · JUARA 2014','Lampu stadion menyala bergelombang oranye; kertas lisensi "PERSEBA → PBFC" distempel di dunia 3D.','kiri · point','stempel (pop), success saat juara',
+  `<rect x="45" y="120" width="180" height="120" fill="#f4f1ea" transform="rotate(-6 135 180)"/><text x="135" y="190" fill="#B03A00" font-size="22" font-weight="800" text-anchor="middle" transform="rotate(-6 135 180)">PBFC</text>
+   <ellipse cx="135" cy="370" rx="100" ry="40" fill="#F08A1C" opacity=".5"/>`],
+ ['Masalah 2','Klub lama hijrah ke Bali',
+  'Februari dua ribu lima belas, Putra Samarinda diambil alih, lalu pindah ke Gianyar, dan menjadi [Bali United].',
+  'SAMARINDA → GIANYAR','Peta low-poly Kalimantan–Bali; jalur cahaya keluar dari Samarinda ke Gianyar, satu titik cahaya tertinggal.','kanan · think','whoosh',
+  `<path d="M60 120 L200 100 L230 200 L150 260 L70 220Z" fill="#2d5a3c"/><path d="M80 380 L190 390 L180 410 L90 400Z" fill="#2d5a3c"/><path d="M170 180 Q240 300 140 395" stroke="#F2C14E" stroke-width="4" fill="none" stroke-dasharray="8 6"/>`],
+ ['Nyaris 1','Tiga final, tiga kalah',
+  'April dua ribu tujuh belas, namanya jadi [Borneo FC]. Tiga kali final Piala Presiden, tiga kali kalah dari [Arema].',
+  '2017 · 2022 · 2024 ✕','Lorong/vomitory one-point; tiga papan skor final menyala lalu retak satu per satu.','sembunyi','glitch ×3',
+  `<path d="M0 0 L100 180 L170 180 L270 0Z M0 480 L100 300 L170 300 L270 480Z" fill="#1a1c22"/><rect x="100" y="180" width="70" height="120" fill="#F08A1C" opacity=".7"/>
+   ${[0,1,2].map(i=>`<rect x="${20+i*82}" y="60" width="66" height="34" rx="4" fill="#111" stroke="#E0202E"/><text x="${53+i*82}" y="83" fill="#fff" font-size="13" text-anchor="middle">${['1-5','0-1','4-5 p'][i]}</text>`).join('')}`],
+ ['Puncak','79 = 79',
+  'Musim dua ribu dua puluh lima, dua puluh enam, Borneo dan Persib sama-sama [tujuh puluh sembilan] poin. Persib juara, lewat [head to head].',
+  '79 = 79 · H2H 4–1','Layar raksasa di Segiri menampilkan klasemen hidup; kamera mendongak, lalu angka 79 milik Borneo turun ke posisi 2.','tengah · facepalm','pop, glitch saat turun',
+  `<rect x="30" y="140" width="210" height="150" rx="6" fill="#0b1520" stroke="#3FA9F5"/><text x="50" y="190" fill="#fff" font-size="18">1 Persib    79</text><text x="50" y="230" fill="#F08A1C" font-size="18">2 Borneo  79</text><text x="50" y="270" fill="#9BA0AA" font-size="14">H2H 4 – 1</text>`],
+ ['CTA','Giliran mereka?',
+  'Pesut Etam, pesut kita. Menurutmu, musim depan giliran mereka juara? Tulis di komentar.',
+  'PESUT ETAM','Fajar di Sungai Mahakam; pesut low-poly melompat di depan Segiri, kamera naik ke drone.','tengah · point-down','success',
+  `<path d="M0 330 Q135 300 270 330 L270 480 L0 480Z" fill="#3FA9F5" opacity=".7"/><path d="M90 320 Q135 230 185 300" stroke="#c9ced8" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="135" cy="120" r="40" fill="#F2C14E" opacity=".6"/>`]];
+const words=s=>s.replace(/[\[\]]/g,'').split(/\s+/).filter(Boolean).length;
+let tot=0;
+document.getElementById('grid').innerHTML=S.map((s,i)=>{const w=words(s[2]),d=w/2.5;tot+=w;
+ return `<div class="c"><div class="h"><b>${i+1}. ${s[1]}</b><span class="tag">${s[0]}</span></div>
+ <svg viewBox="0 0 270 480">${s[7]}<g class="safe"><rect x="20" y="45" width="217" height="322" fill="none" stroke="#0f0" stroke-dasharray="4 3"/></g>
+  <rect x="8" y="14" width="34" height="18" rx="3" fill="#E2231A"/><rect x="190" y="12" width="70" height="22" rx="6" fill="none" stroke="#fff" opacity=".5"/></svg>
+ <div class="vo">${s[2].replace(/\[(.+?)\]/g,'<span class="k">$1</span>')}<small>${w} kata · ±${d.toFixed(1)} dtk</small></div>
+ <div class="row"><b>Teks 3D:</b> ${s[3]}</div><div class="row"><b>Kamera:</b> ${s[4]}</div>
+ <div class="row"><b>Rama:</b> ${s[5]} · <b>SFX:</b> ${s[6]}</div></div>`}).join('');
+document.getElementById('tot').textContent=`${tot} kata · ±${(tot/2.5+0.4*7).toFixed(0)} dtk (sebelum speed 1.1)`;
+</script>
+</body>
+</html>

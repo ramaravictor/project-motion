@@ -1,0 +1,54 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi Final Malam</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@500;700&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_parts/base.css">
+<style>
+body{background:#05070F}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.88) 0,rgba(5,7,15,.35) 20%,rgba(5,7,15,0) 38%,rgba(5,7,15,0) 56%,rgba(5,7,15,.78) 68%,rgba(5,7,15,.94) 100%)}
+.handle{color:#F4F1E8;background:rgba(5,7,15,.45);border:1.5px solid rgba(244,241,232,.25)}
+#kick{position:absolute;left:0;top:150px;font:700 26px 'Space Grotesk',sans-serif;letter-spacing:.14em;color:#FF5A5F}
+#kick span{color:rgba(244,241,232,.55);margin-left:14px}
+/* label 3D berdiri di dunia (dari A), huruf serif (dari B) */
+#call{position:absolute;transform:perspective(900px) rotateY(-16deg) rotateX(5deg);font:400 168px/.84 'Instrument Serif',serif;color:#F4F1E8;letter-spacing:-.01em;text-shadow:0 2px 0 #c9c3b6,0 4px 0 #a39d91,0 7px 0 #7f796f,0 11px 0 #5e5951,0 30px 44px rgba(0,0,0,.6)}
+#call i{color:#FFC93C}
+#tag{position:absolute;font:700 40px 'Space Grotesk',sans-serif;color:#fff;background:#C8102E;padding:12px 22px;border-radius:8px;box-shadow:0 14px 30px rgba(0,0,0,.5)}
+#tag span{color:#FFC93C}
+svg#ann{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+/* subtitle 2 bahasa */
+#sub{position:absolute;left:0;width:870px;top:1040px}
+#id{font:400 82px/1.02 'Instrument Serif',serif;color:#F4F1E8}
+#id i{color:#FFC93C}
+#en{margin-top:18px;padding-top:16px;border-top:2px solid rgba(255,90,95,.8);width:560px;font:500 34px/1.3 'Space Grotesk',sans-serif;color:rgba(244,241,232,.72)}
+#en b{font-weight:700;color:#F4F1E8}
+#rama{top:1460px;height:420px}
+</style></head><body>
+<div id="stage">
+  <img id="bg"><div id="shade"></div>
+  <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div id="kick"></div>
+    <div id="call"></div><div id="tag"></div>
+    <div id="sub"><div id="id"></div><div id="en"></div></div>
+  </div>
+  <img id="rama">
+</div>
+<script>
+const F = [
+  { bg: 'stadion/full/02-sudut-atas-malam.png', kick: 'SOLUSI 1<span>· SOLUTION</span>', call: '1 kursi<br><i>= 1 piksel</i>', cl: [70, 300],
+    tag: '', ann: '', id: 'Satu kursi, <i>satu piksel.</i>', en: 'One seat, <b>one pixel.</b>', rama: 'present', rl: 640 },
+  { bg: 'stadion/full/04-balik-kursi-malam.png', kick: 'ALAMAT<span>· ADDRESS</span>', call: '', cl: [0, 0],
+    tag: 'B · <span>12</span> · 07', tl: [430, 640],
+    ann: '<g stroke="#FF5A5F" stroke-width="3" fill="none"><path d="M560 930 L640 860" stroke-width="4"/><circle cx="555" cy="935" r="16"/></g>',
+    id: 'Tiap kotak <i>diberi alamat.</i>', en: 'Every square gets <b>an address</b>: section, row, seat.', rama: 'present-2', rl: -30 },
+];
+function seekTo(t) {
+  const f = F[t >= 1 ? 1 : 0], $ = id => document.getElementById(id);
+  $('bg').src = f.bg; $('kick').innerHTML = f.kick; $('ann').innerHTML = f.ann;
+  $('call').innerHTML = f.call; $('call').style.left = f.cl[0] + 'px'; $('call').style.top = f.cl[1] + 'px';
+  $('tag').innerHTML = f.tag; $('tag').style.display = f.tag ? 'block' : 'none';
+  if (f.tl) { $('tag').style.left = f.tl[0] + 'px'; $('tag').style.top = f.tl[1] + 'px'; }
+  $('id').innerHTML = f.id; $('en').innerHTML = f.en;
+  $('rama').src = `../../_shared/rama/stiker/rama-${f.rama}.png`; $('rama').style.left = f.rl + 'px';
+}
+seekTo(0); window.seekTo = seekTo; window.OPENER = { ready: true };
+</script></body></html>

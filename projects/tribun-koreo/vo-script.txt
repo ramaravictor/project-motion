@@ -1,0 +1,23 @@
+# Tribun koreo · 7 langkah Blender (opsi A, Sinematik gelap)
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: santai, Gen-Z Jakarta; langkah 6–7 lebih pelan dan berbisik dikit, penutup naik lagi.
+# Perkiraan durasi: ± 42 detik, 9 scene (hook, langkah 1–7, penutup).
+# Cara baca: Claude = "Klod", flare = "fler", blur = "bler", share = "syer", follow = "folo".
+
+Gue minta Klod bikin tribun suporter yang lagi koreo. Langsung di Blender, tujuh langkah. Liat bedanya.
+
+Langkah satu. Awalnya jelek banget, cuma kotak abu-abu.
+
+Langkah dua. Kasih warna. Hasilnya? Biasa aja.
+
+Langkah tiga. Material. Besi buat pagar, beton buat tribun, kain buat spanduk.
+
+Langkah empat. Matiin matahari, nyalain lampu stadion. Nah, mulai hidup.
+
+Langkah lima. Koreonya dibentangin. Satu tribun, satu warna.
+
+Langkah enam. Nyalain fler. Asapnya kena lampu sorot.
+
+Langkah tujuh. Bler dikit, kamera maju pelan ke tribun. Merinding.
+
+Menurut lo, langkah mana yang paling ngubah? Syer ke temen satu tribun lo, terus folo buat seri berikutnya.

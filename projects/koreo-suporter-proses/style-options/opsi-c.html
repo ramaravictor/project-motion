@@ -1,0 +1,27 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi C Malam Laga</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@600&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_parts/base.css">
+<style>
+body{background:#05070F}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,.85) 0,rgba(5,7,15,.2) 24%,rgba(5,7,15,0) 55%,rgba(5,7,15,.9) 100%)}
+#block{position:absolute;left:0;top:0;width:1080px;height:640px;background:#FFD400;clip-path:polygon(0 0,100% 0,100% 74%,0 100%);mix-blend-mode:normal;opacity:.96}
+.handle{color:#05070F;background:rgba(255,255,255,.45);border:1.5px solid rgba(5,7,15,.35)}
+#num{position:absolute;left:0;top:130px;font:400 230px/.8 'Archivo Black',sans-serif;color:#05070F;letter-spacing:-.04em;white-space:nowrap}
+#sub{position:absolute;left:0;top:1080px;width:870px;font:400 92px/.95 'Archivo Black',sans-serif;color:#fff;text-transform:none}
+#sub em{font-style:normal;color:#FFD400}
+#lab{position:absolute;left:0;top:1030px;font:600 30px 'Archivo',sans-serif;letter-spacing:.12em;color:#FFD400}
+#rama{left:-40px;top:1440px;height:440px}
+</style></head><body>
+<div id="stage">
+  <img id="bg" src="stadion/full/06-lapangan-ke-ujung-malam.png"><div id="shade"></div>
+  <div id="block"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div id="num">3·2·1</div>
+    <div id="lab">ABA-ABA KORLAP</div>
+    <div id="sub">Ribuan orang, <em>angkat bareng.</em></div>
+  </div>
+  <img id="rama" src="../../_shared/rama/stiker/rama-present-2.png">
+</div>
+<script>window.seekTo = () => {}; window.OPENER = { ready: true };</script>
+</body></html>

@@ -1,0 +1,36 @@
+# OmniVoice, clone suara Bagas (ref-suara-bagas.wav). Nada: bola kisah, pelan dan bercerita; scene 7-9 lebih hangat, scene 10-13 lebih berat.
+# 15 scene, 346 kata, perkiraan ±130 detik di speed 1.1. Satu paragraf = satu scene. --gap 0.7
+# Cara baca: FC = "ef cé" (otomatis lewat PRONOUNCE); ISL = "i es el"; PSMS = "pe es em es"; NDRC = "en de er ce"; PON dibaca "pon".
+#   Persijatim = "per-si-ja-tim", Kayamba = "ka-yam-ba", Wong Kito = "wong ki-to".
+# SUMBER FAKTA: riset/fakta.md (Wikipedia en/id via API, 11 Des 2026).
+# BELUM TERVERIFIKASI (dipakai atas persetujuan user): "dua poin dari dua puluh satu laga", "tiga puluh enam putusan NDRC".
+
+Satu-satunya klub Indonesia yang pernah meraih Double Winner, kini terlempar ke Liga 4. Bagaimana raksasa Sriwijaya FC bisa jatuh sejauh ini?
+
+Ceritanya tidak dimulai di Palembang. Tahun seribu sembilan ratus tujuh puluh enam, lahir Persijatim di Jakarta Timur.
+
+Dua ribu dua, klub itu dijual dan pindah ke Solo, jadi Persijatim Solo FC. Tapi utangnya menumpuk.
+
+Di Sumatera Selatan, sejak Krama Yudha Tiga Berlian bubar tahun sembilan puluh dua, tak ada lagi klub di kasta tertinggi. Padahal stadion megah Jakabaring baru selesai untuk PON dua ribu empat.
+
+Dua puluh tiga Oktober dua ribu empat, Pemprov Sumsel membeli Persijatim Solo FC dan memboyongnya ke Palembang. Namanya diambil dari kerajaan Sriwijaya.
+
+Musim pertama berat. Pelatih dipecat di tengah jalan, tim sempat masuk zona degradasi, dan finis kesembilan wilayah barat.
+
+Lalu Rahmad Darmawan datang. Sepuluh Februari dua ribu delapan, final melawan pe es em es Medan, menang tiga satu lewat perpanjangan waktu. Ditambah Copa Indonesia, Sriwijaya jadi klub pertama dan satu-satunya peraih Double Winner.
+
+Copa Indonesia mereka kuasai tiga musim beruntun, rekor yang belum ada tandingannya. Mereka juga tampil di Liga Champions Asia, bertemu Gamba Osaka dan FC Seoul.
+
+Musim dua ribu sebelas dua belas, bersama duet Kayamba dan Hilton, Sriwijaya juara i es el dengan dua puluh lima kemenangan, terbanyak dalam satu musim kasta tertinggi Indonesia.
+
+Dua ribu delapan belas, belanja besar: dua belas pemain baru, Rahmad Darmawan kembali. Tapi saat presiden klub kalah di pemilihan gubernur, pemain kunci dan pelatih pergi di tengah musim.
+
+Peringkat enam belas. Untuk pertama kalinya, sang raksasa terdegradasi ke Liga 2.
+
+Bertahun-tahun di Liga 2, mereka gagal kembali. Musim dua ribu dua puluh lima dua puluh enam, cuma dua poin dari dua puluh satu laga. Finis kesepuluh grup, turun ke Liga Nusantara.
+
+November dua ribu dua puluh enam, dililit krisis keuangan dan tiga puluh enam putusan en de er ce, Sriwijaya FC mundur dari Liga Nusantara. Otomatis terlempar ke Liga 4.
+
+Dari Double Winner ke Liga 4 dalam delapan belas tahun. Pengingat keras: trofi sebanyak apa pun tak bisa menyelamatkan klub dari krisis manajemen.
+
+Menurutmu, bisakah Laskar Wong Kito bangkit lagi? Tulis di kolom komentar, dan follow untuk kisah klub berikutnya.

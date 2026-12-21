@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi B klasemen merah</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Schibsted+Grotesk:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#0F0C0C}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(90% 60% at 70% 20%,#2A1414 0%,#0F0C0C 70%)}
+.blk{position:absolute;background:#D21F2C;transform:skewY(-8deg)}
+.ghost{position:absolute;right:-120px;top:120px;font:900 1050px/.8 'Big Shoulders Display',sans-serif;color:rgba(255,255,255,.05)}
+.tbl{position:absolute;left:80px;top:440px;width:870px}
+.row{display:flex;align-items:center;height:104px;margin-bottom:10px;padding:0 28px;background:rgba(255,255,255,.06);border-radius:10px;font:700 46px 'Schibsted Grotesk',sans-serif;color:#EDE7E3}
+.row .n{width:90px;font:900 56px 'Big Shoulders Display';color:rgba(237,231,227,.55)}
+.row .c{flex:1}.row .pt{font:900 66px 'Big Shoulders Display';width:110px;text-align:right}
+.row.psm{outline:3px solid rgba(237,231,227,.5)}
+.row.hot{background:#D21F2C;color:#fff;transform:translateX(26px) rotate(-1.5deg);box-shadow:0 20px 40px rgba(210,31,44,.45)}
+.row.hot .n{color:#fff}
+.line{position:absolute;left:60px;top:787px;width:930px;height:6px;background:repeating-linear-gradient(90deg,#fff 0 26px,transparent 26px 44px)}
+.lbl{position:absolute;left:640px;top:1010px;font:700 34px 'Schibsted Grotesk';color:#fff;background:#0F0C0C;border:2px solid #fff;padding:10px 20px;border-radius:40px}
+.hero{position:absolute;left:80px;top:270px;font:900 120px/.9 'Big Shoulders Display';color:#fff;letter-spacing:-.01em}
+.hero span{color:#FF3B47}
+.cap{position:absolute;left:80px;width:870px;top:1230px;text-align:center}
+.cap .p{display:inline-block;background:rgba(10,8,8,.82);color:#fff;padding:16px 30px 18px;border-radius:18px;font:700 56px/1.15 'Schibsted Grotesk'}
+.cap .p em{font-style:normal;color:#FF3B47}
+.cap .en{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.25);font:500 30px 'Schibsted Grotesk';color:rgba(255,255,255,.78)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.handle .row2{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.rama{position:absolute;left:-20px;bottom:290px;height:400px;filter:drop-shadow(0 20px 24px rgba(0,0,0,.6))}
+</style></head><body><div id="stage">
+<div class="blk" style="left:-100px;top:1380px;width:1300px;height:900px"></div>
+<div class="blk" style="left:-100px;top:1330px;width:1300px;height:30px;background:#fff;opacity:.9"></div>
+<div class="ghost">34</div>
+<div class="hero">Poin sama.<br><span>Nasib beda.</span></div>
+<div class="tbl">
+ 
+ <div class="row psm"><span class="n">15</span><span class="c">PSM Makassar</span><span class="pt">34</span></div>
+ <div class="row hot"><span class="n">16</span><span class="c">Persis Solo</span><span class="pt">34</span></div>
+ <div class="row" style="opacity:.5"><span class="n">··</span><span class="c">PSBS Biak</span><span class="pt"></span></div><div class="row" style="opacity:.5"><span class="n">··</span><span class="c">Semen Padang</span><span class="pt"></span></div>
+</div>
+<div class="line"></div>
+<div class="lbl">kalah head to head</div>
+<div id="safe">
+ <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png"><div class="handle"><span class="row2"><svg viewBox="0 0 64 64" fill="none" width="28" height="28"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row2"><svg viewBox="0 0 64 64" fill="none" width="26" height="26"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+</div>
+<div class="cap"><span class="p">kalah <em>head to head</em>, degradasi<span class="en">lost on head to head, relegated</span></span></div>
+<img class="rama" src="../../../_shared/rama/stiker/rama-facepalm.png">
+</div></body></html>

@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Persis Solo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#120c0c; --card:#1c1414; --line:#3a2626; --ink:#f3ecea; --dim:#b5a3a0; --red:#E2333B; --gold:#E8B04A; --cy:#3DDCFF; --warn:#ffcf5a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 'Space Grotesk', system-ui, sans-serif; }
+header { padding:28px 32px 18px; border-bottom:1px solid var(--line); }
+h1 { margin:0 0 6px; font-size:30px; }
+.meta { font:13px 'IBM Plex Mono', monospace; color:var(--dim); display:flex; gap:22px; flex-wrap:wrap; }
+.meta b { color:var(--gold); font-weight:500; }
+button { margin-top:14px; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font:500 13px 'IBM Plex Mono', monospace; cursor:pointer; }
+button.on { border-color:var(--cy); color:var(--cy); }
+.wrap { padding:22px 32px 40px; display:grid; gap:18px; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; }
+.panel h2 { margin:0 0 10px; font-size:17px; }
+.panel ul { margin:0; padding-left:18px; color:var(--dim); }
+.panel li { margin:3px 0; } .panel li b { color:var(--ink); font-weight:600; }
+.babak { font:600 13px 'IBM Plex Mono', monospace; color:var(--gold); letter-spacing:.08em; margin:10px 0 -6px; }
+.scene { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; grid-template-columns:270px 1fr; gap:22px; }
+.sk { width:270px; height:480px; border-radius:8px; display:block; }
+.sk .safe { display:none; } body.showsafe .sk .safe { display:inline; }
+.act { font:500 12px 'IBM Plex Mono', monospace; color:var(--red); letter-spacing:.04em; }
+h3 { margin:2px 0 0; font-size:19px; }
+.vo { margin:8px 0 10px; font-size:16px; line-height:1.55; }
+.vo .t { font:500 12px 'IBM Plex Mono', monospace; color:var(--gold); margin-left:8px; white-space:nowrap; }
+dl { display:grid; grid-template-columns:120px 1fr; gap:4px 12px; font-size:14px; margin:0; }
+dt { color:var(--dim); font:500 12px 'IBM Plex Mono', monospace; padding-top:2px; }
+dd { margin:0; } dd em { color:var(--cy); font-style:normal; } dd.mv { color:#ffe1a0; }
+.note { color:var(--warn); }
+@media (max-width:760px) { .scene { grid-template-columns:1fr; } header, .wrap { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Persis Solo: pendiri PSSI, tujuh kali juara, turun kasta karena head to head</h1>
+  <div class="meta"><span>Kisah Klub <b>#?</b></span><span id="m-sc"></span><span id="m-w"></span><span id="m-d"></span><span id="m-avg"></span><span>latar <b>animasi 3D Blender</b></span></div>
+  <button id="bs">garis safe zone</button>
+</header>
+<div class="wrap">
+
+<div class="panel">
+  <h2>Aturan gerak (revisi: tidak ada shot diam)</h2>
+  <ul>
+    <li><b>Setiap shot = sekuens animasi Blender</b> (15 fps, diputar di canvas), bukan satu frame kunci yang di-zoom. Kamera Blender selalu bergerak (dolly, crane, orbit, drone, tracking), dan di setiap shot ada objek yang beraksi.</li>
+    <li><b>Shot pendek 2,5–5 dtk</b>, ganti shot di ketukan kalimat. VO tetap 8 paragraf yang sudah disetujui; hanya dipecah menjadi beberapa shot.</li>
+    <li><b>Transisi dibawa gerak</b>: kamera menembus objek (debu, pintu lemari, lampu), whip-pan, atau cut di ketukan. Pindah era memakai sapuan debu sepia → warna.</li>
+    <li><b>Gerak di atas render</b> (HTML): subtitle per kata ID + EN, angka yang menghitung (1→7, 0→34), stempel, label menempel di objek 3D lewat proyeksi.</li>
+    <li>Kolom <span style="color:#ffe1a0">gerak di Blender</span> di tiap kartu = apa yang benar-benar dianimasikan di 3D.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>Pola narasi dan retensi</h2>
+  <ul>
+    <li><b>Hook 0–3 dtk</b>: kontradiksi (pendiri PSSI + 7 juara) lawan kejatuhan yang terasa tidak adil (poin sama, kalah head to head).</li>
+    <li><b>Open loop</b>: baris Persis mulai merosot di hook, tapi baru patah dan jatuh di babak 2026.</li>
+    <li><b>Benang merah</b>: papan klasemen raksasa di Manahan (hook, 2026, CTA) dan warna merah Persis yang hilang di era sepia lalu kembali di 2021.</li>
+  </ul>
+</div>
+
+<div id="scenes" style="display:grid;gap:18px"></div>
+
+<div class="panel">
+  <h2>Dunia 3D yang dibangun (builder baru, bukan salinan Brawijaya/koreo)</h2>
+  <ul>
+    <li><b>Manahan malam</b>: mangkuk stadion beratap, tribun merah, 4 menara lampu, penonton, layar besar, papan klasemen raksasa berdiri di lapangan (baris bisa geser, patah, jatuh).</li>
+    <li><b>Lapangan 1923</b>: rumput-tanah sepia, gawang kayu tanpa jaring, pagar bambu, pemain berseragam lama, bola kulit bertali, debu melayang.</li>
+    <li><b>Ruang rapat 1930</b>: meja panjang, kursi, lampu gantung yang berayun, kertas dan stempel.</li>
+    <li><b>Lemari trofi</b>: 7 piala emas bertanda tahun, pintu kaca yang terbuka, sorot lampu per piala.</li>
+    <li><b>Final 2021</b>: stadion final ilustrasi, papan skor yang berganti angka, pemain melompat, kembang api merah, konfeti.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>Catatan jujur</h2>
+  <ul>
+    <li><b>Fakta bersumber</b>: 8 Nov 1923 VVB, 19 April 1930 pendiri PSSI, 7 juara Perserikatan (1935, 1936, 1939, 1940, 1941, 1942, 1943), Laskar Sambernyawa, Manahan: <i>persissolo.id/about</i> + Wikipedia. Final Liga 2 30 Des 2021, 2-1 atas RANS Cilegon: <i>Kemenpora</i>. Degradasi 2025/26, peringkat 16, 34 poin sama dengan PSM, kalah head to head, menang 3-1 atas Persita 23 Mei 2026: <i>I.League</i>.</li>
+    <li class="note">Gol di shot 13 dan 16 adalah ilustrasi gerak, bukan rekonstruksi gol asli (pencetak gol tidak disebut).</li>
+    <li class="note">Tidak dipakai: tanggal ganti nama PERSIS, jumlah klub pendiri PSSI, pencetak gol final 2021.</li>
+    <li><b>Hak cipta</b>: logo Persis, PSSI, liga, dan klub lain tidak ditiru; nama ditulis sebagai teks. Semua tempat dan piala adalah ilustrasi.</li>
+    <li>Pengucapan VO: "Vorstenlandsche Voetbal Bond" ditulis seperti diucapkan di vo-script.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+// sketsa 270x480: r rect, c lingkaran, t teks, p bidang, a panah gerak (kamera/objek), R kotak Rama
+const SEPIA = '#cdb68c', NIGHT = '#0b0912', GRASS = '#1a3a1f';
+const S = [
+ { b:'HOOK', title:'Drone menukik ke Manahan', vo:'Klub ini ikut mendirikan PSSI dan tujuh kali juara.',
+   cam:'Drone dari langit kota menukik ke atap Manahan, menembus celah atap ke lapangan.', mv:'Menara lampu menyala berurutan, penonton berdiri, papan klasemen raksasa naik dari lapangan.', ov:'<em>pendiri PSSI</em> dan <em>7×</em> menempel di papan', rama:'kanan, 400 px, wave', sfx:'whoosh drone',
+   sh:[['r',0,0,270,480,NIGHT],['p','M0 330 Q135 270 270 330 L270 480 L0 480Z',GRASS],['r',70,230,130,70,'#2a1c1c'],['a','M135 40 L135 200'],['R',170,340,90,110]] },
+ { b:'', title:'Baris Persis merosot', vo:'Tapi Mei lalu, mereka turun kasta',
+   cam:'Push-in cepat ke papan klasemen, kamera sedikit miring (dutch).', mv:'Baris Persis bergeser turun satu baris, lampu papan berkedip merah.', ov:'stempel kecil <em>turun kasta</em>', rama:'kanan, 400 px, shocked', sfx:'glitch pendek',
+   sh:[['r',0,0,270,480,NIGHT],['r',30,150,210,28,'#3a2c2c'],['r',30,190,210,28,'#E2333B'],['a','M135 220 L135 280'],['R',170,340,90,110]] },
+ { b:'', title:'34 lawan 34', vo:'cuma gara-gara head to head. Kisah Klub, Persis Solo.',
+   cam:'Orbit 90° mengelilingi papan, dua baris saling berhadapan.', mv:'Angka 34 di baris PSM dan Persis menyala bersamaan, papan berputar pelan.', ov:'<em>head to head</em> di antara dua baris; judul <em>Persis Solo</em>', rama:'kanan, 400 px, arms-crossed', sfx:'pop saat 34 menyala',
+   sh:[['r',0,0,270,480,NIGHT],['r',20,170,110,40,'#3a2c2c'],['r',140,170,110,40,'#E2333B'],['t',75,196,'34','#fff',18],['t',195,196,'34','#fff',18],['a','M40 300 Q135 360 230 300'],['R',170,340,90,110]] },
+
+ { b:'1923 · LAHIR', title:'Mundur ke 1923', vo:'Delapan November seribu sembilan ratus dua puluh tiga.',
+   cam:'Kamera menembus awan debu sepia, turun pelan ke lapangan tua.', mv:'Papan kayu "1923" berdiri naik dari tanah, debu tersapu angin.', ov:'tanggal <em>8 Nov 1923</em> diukir di papan', rama:'sembunyi', sfx:'whoosh pindah era',
+   sh:[['r',0,0,270,480,SEPIA],['p','M0 290 L270 270 L270 480 L0 480Z','#9c8a5a'],['t',135,240,'1923','#3a2a18',46],['a','M135 60 L135 170']] },
+ { b:'', title:'VVB lahir', vo:'Di Solo lahir Vorstenlandsche Voetbal Bond,',
+   cam:'Dolly rendah setinggi mata menyusuri pagar bambu.', mv:'Pemain berseragam lama berlari ke gawang kayu, bola kulit menggelinding ke lensa.', ov:'papan nama <em>VVB</em> di pagar', rama:'kiri, 380 px, present', sfx:'klik kamera tua',
+   sh:[['r',0,0,270,480,SEPIA],['p','M0 290 L270 270 L270 480 L0 480Z','#9c8a5a'],['r',200,180,6,100,'#5a4128'],['c',140,370,13,'#6b4a2a'],['a','M30 250 L230 250'],['R',10,340,90,110]] },
+ { b:'', title:'Siapa saja boleh main', vo:'dengan keyakinan sepak bola boleh dimainkan siapa saja.',
+   cam:'Crane naik dari bola ke atas lapangan.', mv:'Orang-orang beragam masuk dari pinggir lapangan dan ikut menendang bola.', ov:'<em>siapa saja</em>', rama:'kiri, 380 px, present-2', sfx:'tendangan bola',
+   sh:[['r',0,0,270,480,SEPIA],['p','M0 260 L270 250 L270 480 L0 480Z','#9c8a5a'],['c',60,320,7,'#3a2a18'],['c',100,300,7,'#3a2a18'],['c',160,330,7,'#3a2a18'],['c',210,300,7,'#3a2a18'],['a','M135 430 L135 120'],['R',10,340,90,110]] },
+
+ { b:'1930 · PSSI', title:'Lampu rapat berayun', vo:'Tujuh tahun kemudian, sembilan belas April seribu sembilan ratus tiga puluh,',
+   cam:'Kamera turun vertikal ke meja rapat, berputar pelan jadi top-down.', mv:'Lampu gantung berayun, kursi-kursi ditarik, kertas dibagikan di meja.', ov:'<em>19 April 1930</em>', rama:'kanan, 380 px, think', sfx:'derit kursi',
+   sh:[['r',0,0,270,480,'#2a2016'],['r',95,90,80,300,'#6b4a2a'],['c',135,60,14,'#FFD98A'],['a','M60 40 Q135 90 210 40'],['R',170,340,90,110]] },
+ { b:'', title:'Stempel PSSI', vo:'mereka ikut mendirikan PSSI.',
+   cam:'Dolly cepat sepanjang meja, berhenti di kertas.', mv:'Stempel menghantam kertas, kertas-kertas di sekitar terangkat dan beterbangan.', ov:'stempel <em>19 · IV · 1930</em>', rama:'kanan, 380 px, present', sfx:'stempel',
+   sh:[['r',0,0,270,480,'#2a2016'],['r',80,220,110,80,'#efe4c8'],['t',135,268,'1930','#B31B1B',20],['a','M135 120 L135 210'],['R',170,340,90,110]] },
+
+ { b:'ERA EMAS', title:'Pintu lemari terbuka', vo:'Lalu datang era emas.',
+   cam:'Kamera maju menembus pintu kaca lemari yang terbuka.', mv:'Dua pintu kaca terbuka, sorot lampu menyapu ke dalam.', ov:'tanpa teks dunia, kilau emas saja', rama:'sembunyi', sfx:'whoosh, kilau',
+   sh:[['r',0,0,270,480,'#2a0b0d'],['r',30,120,100,260,'#3a1a10'],['r',140,120,100,260,'#3a1a10'],['a','M100 250 L40 250'],['a','M170 250 L230 250']] },
+ { b:'', title:'Tujuh piala naik', vo:'Tujuh gelar Perserikatan antara tiga puluh lima dan empat puluh tiga.',
+   cam:'Tracking tele menyusuri rak, lalu pull-out melihat ketujuh piala.', mv:'Piala naik satu per satu dari alas, plakat tahun menyala bergantian.', ov:'hitung <em>1→7</em>, tahun <em>1935 … 1943</em>', rama:'kiri, 380 px, cheer', sfx:'pop per piala (7×)',
+   sh:[['r',0,0,270,480,'#2a0b0d'],['r',10,260,250,8,'#6b4a2a'],['c',30,240,10,'#E8B04A'],['c',65,240,10,'#E8B04A'],['c',100,240,10,'#E8B04A'],['c',135,240,10,'#E8B04A'],['c',170,240,10,'#E8B04A'],['c',205,240,10,'#E8B04A'],['c',240,240,10,'#E8B04A'],['a','M20 200 L250 200'],['R',10,340,90,110]] },
+ { b:'', title:'Laskar Sambernyawa', vo:'Julukannya Laskar Sambernyawa.',
+   cam:'Whip-pan dari lemari ke tribun lama.', mv:'Bendera merah raksasa berkibar di tribun, suporter mengangkat syal.', ov:'<em>Laskar Sambernyawa</em>', rama:'kiri, 380 px, thumbs', sfx:'sorak tribun',
+   sh:[['r',0,0,270,480,'#1a0808'],['p','M20 140 Q80 110 140 140 T250 140 L250 240 Q190 210 130 240 T20 240Z','#E2333B'],['a','M250 330 L30 330'],['R',10,340,90,110]] },
+
+ { b:'REDUP', title:'Lampu padam satu per satu', vo:'Setelah itu, puluhan tahun meredup di bawah bayang-bayang klub lain.',
+   cam:'Kamera mundur jauh melintasi Manahan yang kosong.', mv:'Menara lampu padam berurutan, kursi kosong, debu melayang di sorot terakhir.', ov:'tanpa angka; gerak yang bercerita', rama:'sembunyi (sendu)', sfx:'klik padam ×4, nada rendah',
+   sh:[['r',0,0,270,480,'#07070a'],['p','M0 320 Q135 260 270 320 L270 480 L0 480Z','#101a12'],['r',20,60,8,180,'#222'],['r',242,60,8,180,'#222'],['c',246,60,10,'#FFD98A'],['a','M135 200 L135 120']] },
+
+ { b:'2021 · BANGKIT', title:'Gol final', vo:'Tiga puluh Desember dua ribu dua puluh satu, Persis mengalahkan RANS Cilegon dua satu di final Liga 2.',
+   cam:'Worm\'s eye dari rumput, naik ke papan skor.', mv:'Bola masuk gawang, jaring bergetar, papan skor berganti 1-1 → 2-1, pemain melompat.', ov:'<em>30 Des 2021</em>, <em>Persis 2–1 RANS Cilegon</em>, <em>Final Liga 2</em>', rama:'kanan, 400 px, shocked', sfx:'whoosh, sorak',
+   sh:[['r',0,0,270,480,'#140a14'],['r',50,120,170,70,'#111'],['t',135,166,'2 – 1','#fff',34],['p','M0 360 L270 330 L270 480 L0 480Z',GRASS],['a','M135 420 L135 210'],['R',170,340,90,110]] },
+ { b:'', title:'Kembang api merah', vo:'Mereka juara dan naik kasta.',
+   cam:'Crane naik melewati atap.', mv:'Kembang api merah meledak, konfeti jatuh, trofi diangkat ke atas.', ov:'<em>juara</em> · <em>naik kasta</em>', rama:'kanan, 420 px, cheer', sfx:'success, kembang api',
+   sh:[['r',0,0,270,480,'#140a14'],['c',70,90,30,'#E2333B'],['c',190,120,24,'#E8B04A'],['c',130,60,18,'#E2333B'],['a','M135 400 L135 200'],['R',170,340,90,110]] },
+
+ { b:'2026 · JATUH', title:'Poin sama', vo:'Empat musim kemudian, poinnya sama dengan PSM, tiga puluh empat.',
+   cam:'Kembali ke papan klasemen Manahan, dolly menyamping.', mv:'Baris PSM dan Persis meluncur berdampingan, angka menghitung 0 → 34 bersamaan.', ov:'<em>34 = 34</em>', rama:'kiri, 400 px, think', sfx:'tik angka',
+   sh:[['r',0,0,270,480,NIGHT],['r',30,170,210,28,'#3a2c2c'],['r',30,206,210,28,'#E2333B'],['t',135,140,'34 = 34','#E8B04A',26],['a','M30 280 L240 280'],['R',10,340,90,110]] },
+ { b:'', title:'Menang 3-1, belum cukup', vo:'Persis menang tiga satu di laga terakhir,',
+   cam:'Layar besar stadion, kamera push-in ke layar.', mv:'Di layar: bola masuk, skor berganti ke 3-1, penonton tribun bersorak.', ov:'<em>3-1 vs Persita</em>', rama:'kiri, 400 px, present', sfx:'sorak singkat',
+   sh:[['r',0,0,270,480,NIGHT],['r',40,120,190,110,'#222'],['t',135,186,'3 – 1','#fff',32],['a','M135 330 L135 250'],['R',10,340,90,110]] },
+ { b:'', title:'Baris Persis patah', vo:'tapi kalah head to head dan finis di peringkat enam belas. Degradasi.',
+   cam:'Close-up baris Persis, kamera terguncang lalu ikut jatuh.', mv:'Baris Persis retak, patah, dan jatuh ke zona merah di bawah papan; stempel DEGRADASI menghantam.', ov:'<em>kalah head to head</em>, <em>peringkat 16</em>, stempel <em>DEGRADASI</em>', rama:'kiri, 400 px, facepalm', sfx:'glitch, benturan',
+   sh:[['r',0,0,270,480,NIGHT],['r',30,150,210,26,'#3a2c2c'],['r',60,250,200,26,'#E2333B'],['p','M0 320 L270 320 L270 360 L0 360Z','#5a1014'],['a','M150 180 L160 245'],['R',10,340,90,110]] },
+
+ { b:'CTA', title:'Balik cepat atau lama?', vo:'Persis bakal langsung balik musim depan, atau butuh waktu lama?',
+   cam:'Drone naik keluar dari Manahan.', mv:'Layar stadion menampilkan dua pilihan yang menyala bergantian; lampu stadion menyala lagi satu per satu.', ov:'<em>langsung balik</em> / <em>butuh lama</em>', rama:'tengah, 480 px, shrug', sfx:'pop',
+   sh:[['r',0,0,270,480,'#06060c'],['c',135,270,80,'#1c1414'],['c',135,270,50,GRASS],['r',40,110,90,40,'#E2333B'],['r',140,110,90,40,'#333'],['a','M135 330 L135 400'],['R',85,330,100,130]] },
+ { b:'', title:'Follow', vo:'Tulis di komentar, dan follow buat kisah klub berikutnya.',
+   cam:'Drone terus mundur sampai Manahan jadi titik merah di antara lampu kota.', mv:'Lampu kota berkelip, mobil bergerak di jalan sekitar stadion.', ov:'ajakan <em>komentar</em> + <em>follow</em>', rama:'tengah, 540 px, point-down', sfx:'success',
+   sh:[['r',0,0,270,480,'#06060c'],['c',135,260,24,'#E2333B'],['c',60,200,3,'#FFD98A'],['c',210,320,3,'#FFD98A'],['c',90,360,3,'#FFD98A'],['a','M135 230 L135 150'],['R',85,320,100,140]] },
+];
+const words = s => s.trim().split(/\s+/).length;
+const draw = ([k, ...v]) => k === 'r' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" fill="${v[4]}"/>`
+  : k === 'R' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" rx="10" fill="none" stroke="#9aa" stroke-dasharray="5 4"/><text x="${v[0] + v[2] / 2}" y="${v[1] + v[3] / 2}" fill="#9aa" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">Rama</text>`
+  : k === 'c' ? `<circle cx="${v[0]}" cy="${v[1]}" r="${v[2]}" fill="${v[3]}"/>`
+  : k === 'p' ? `<path d="${v[0]}" fill="${v[1]}"/>`
+  : k === 'a' ? `<path d="${v[0]}" stroke="#3DDCFF" stroke-width="3" fill="none" stroke-dasharray="7 4" marker-end="url(#ah)"/>`
+  : `<text x="${v[0]}" y="${v[1]}" fill="${v[3]}" font-size="${v[4]}" text-anchor="middle" font-weight="700" font-family="Space Grotesk">${v[2]}</text>`;
+// waktu: kata per shot / 2,5; jeda 0,4 hanya di akhir paragraf VO (kalimat berakhir . atau ?)
+let t = 0, tot = 0; const box = document.getElementById('scenes');
+S.forEach((s, i) => {
+  if (s.b) box.insertAdjacentHTML('beforeend', `<div class="babak">${s.b}</div>`);
+  const w = words(s.vo), d = w / 2.5; tot += w;
+  const a = t, b = t + d; const endPara = i === S.length - 1 || S[i + 1].b !== '' ; t = b + (endPara ? 0.4 : 0);
+  const safe = `<rect class="safe" x="20" y="45" width="217.5" height="322.5" fill="none" stroke="#3DDCFF" stroke-dasharray="4 3"/>`;
+  const hdr = `<rect x="20" y="30" width="22" height="22" fill="#E2333B"/><rect x="190" y="30" width="60" height="22" rx="5" fill="#ffffff22"/>`;
+  const cap = `<rect x="30" y="300" width="200" height="28" rx="6" fill="#000a"/><text x="130" y="319" fill="#fff" font-size="11" text-anchor="middle" font-family="Space Grotesk">subtitle ID + EN</text>`;
+  const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3DDCFF"/></marker></defs>`;
+  box.insertAdjacentHTML('beforeend', `<div class="scene"><svg class="sk" viewBox="0 0 270 480">${defs}${s.sh.map(draw).join('')}${hdr}${cap}${safe}</svg>
+  <div><div class="act">shot ${String(i + 1).padStart(2, '0')} · ${a.toFixed(1).replace('.', ',')}–${b.toFixed(1).replace('.', ',')} dtk</div><h3>${s.title}</h3>
+  <p class="vo">${s.vo}<span class="t">${w} kata · ${d.toFixed(1).replace('.', ',')} dtk</span></p>
+  <dl><dt>kamera</dt><dd>${s.cam}</dd><dt>gerak di Blender</dt><dd class="mv">${s.mv}</dd><dt>teks di dunia</dt><dd>${s.ov}</dd><dt>Rama</dt><dd>${s.rama}</dd><dt>SFX</dt><dd>${s.sfx}</dd></dl></div></div>`);
+});
+const dur = t - 0.4;
+document.getElementById('m-sc').innerHTML = `<b>${S.length}</b> shot animasi`;
+document.getElementById('m-w').innerHTML = `<b>${tot}</b> kata`;
+document.getElementById('m-d').innerHTML = `estimasi <b>± ${Math.round(dur)} dtk</b>`;
+document.getElementById('m-avg').innerHTML = `rata-rata <b>${(dur / S.length).toFixed(1).replace('.', ',')} dtk</b>/shot`;
+document.getElementById('bs').onclick = e => { document.body.classList.toggle('showsafe'); e.target.classList.toggle('on'); };
+</script>
+</body>
+</html>

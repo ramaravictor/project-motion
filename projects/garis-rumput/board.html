@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board garis rumput</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0d1410; --card:#152019; --line:#26362b; --ink:#eef3ee; --dim:#9db0a2; --cyan:#3DDCFF; --or:#FF5500; --ok:#7fe08a; --warn:#ffcf5a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 'Space Grotesk', system-ui, sans-serif; }
+header { padding:28px 32px 18px; border-bottom:1px solid var(--line); }
+h1 { margin:0 0 6px; font-size:30px; font-weight:700; }
+.meta { font-family:'IBM Plex Mono', monospace; font-size:13px; color:var(--dim); display:flex; gap:22px; flex-wrap:wrap; }
+.meta b { color:var(--cyan); font-weight:500; }
+.bar { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+button { background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font:500 13px 'IBM Plex Mono', monospace; cursor:pointer; }
+button.on { border-color:var(--cyan); color:var(--cyan); }
+.wrap { padding:22px 32px 40px; display:grid; gap:18px; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; }
+.panel h2 { margin:0 0 10px; font-size:17px; }
+.panel ul { margin:0; padding-left:18px; color:var(--dim); }
+.panel li { margin:3px 0; }
+.panel li b { color:var(--ink); font-weight:600; }
+.scene { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; grid-template-columns:auto 1fr; gap:20px; }
+.frames { display:flex; gap:8px; }
+.fr { position:relative; width:216px; aspect-ratio:9/16; border-radius:8px; overflow:hidden; background:#000; }
+.fr img { width:100%; height:100%; object-fit:cover; display:block; }
+.fr .tag { position:absolute; left:6px; top:6px; font:500 11px 'IBM Plex Mono', monospace; background:#000a; padding:2px 6px; border-radius:4px; }
+.fr .safe { position:absolute; left:7.41%; top:9.375%; width:80.55%; height:67.19%; border:1px dashed var(--cyan); display:none; }
+.fr .cap { position:absolute; left:7.41%; right:12%; top:62%; text-align:center; font:700 17px 'Space Grotesk'; text-shadow:0 2px 6px #000; }
+.fr .cap em { color:var(--cyan); font-style:normal; }
+body.showsafe .fr .safe { display:block; }
+.fr .arr { position:absolute; top:44%; font:700 54px "Space Grotesk"; color:var(--cyan); text-shadow:0 2px 8px #000; }
+.info h3 { margin:0; font-size:19px; }
+.info .act { font:500 12px 'IBM Plex Mono', monospace; color:var(--or); letter-spacing:.04em; }
+.vo { margin:8px 0 10px; font-size:16px; line-height:1.55; }
+.vo .t { font:500 12px 'IBM Plex Mono', monospace; color:var(--cyan); margin-left:8px; }
+.grid { display:grid; grid-template-columns:110px 1fr; gap:4px 12px; font-size:14px; }
+.grid dt { color:var(--dim); font:500 12px 'IBM Plex Mono', monospace; padding-top:2px; }
+.grid dd { margin:0; }
+.note { color:var(--warn); }
+@media (max-width:760px) { .scene { grid-template-columns:1fr; } .fr { width:46vw; } header, .wrap { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kenapa rumput lapangan bergaris dua warna?</h1>
+  <div class="meta">
+    <span>Edukasi Stadion <b>#3</b></span><span>9 scene</span><span><b>152</b> kata</span><span>estimasi <b>± 64 dtk</b> (2,5 kata/dtk + jeda 0,4)</span><span>gaya A · siang · stadion koreo suporter</span>
+  </div>
+  <div class="bar"><button id="bs">garis safe zone</button></div>
+</header>
+<div class="wrap">
+
+<div class="panel">
+  <h2>Pola narasi dan strategi retensi (dari data channel)</h2>
+  <ul>
+    <li><b>Hook 0–3 dtk</b>: pertanyaan visual yang semua orang pernah lihat, lalu <b>open loop</b> "bukan buat gaya-gayaan", baru dibayar di s07.</li>
+    <li><b>Bukti di s03</b>: kamera berputar 180°, pita terang jadi gelap. Penonton membuktikan sendiri, bukan diberi tahu.</li>
+    <li><b>Re-hook di detik ± 35</b> (akhir s05): "Tapi kenapa harus melintang? Ada aturannya."</li>
+    <li><b>Twist angka s06</b>: 3 × 5,5 m = 16,5 m, persis kotak penalti.</li>
+    <li>Ganti visual tiap 2–3 dtk; video terlaris channel berdurasi 0,55–1,25 menit, target 62–68 dtk.</li>
+    <li>CTA berupa pilihan dua kubu (terang/gelap) supaya mudah dijawab di komentar, plus follow.</li>
+  </ul>
+</div>
+
+<div class="scene">
+  <div class="frames"><div class="fr"><img src="style-options/studi-siang/s01-drone.jpg"><span class="tag">s01 drone</span><div class="safe"></div><div class="cap">dua <em>warna?</em></div></div></div>
+  <div class="info"><div class="act">HOOK · 0,0–6,8</div><h3>Rumput yang kelihatan dua warna</h3>
+    <p class="vo">Rumput lapangan ini kelihatan dua warna, kan? Padahal rumputnya sama persis. Dan garisnya ternyata bukan buat gaya-gayaan.<span class="t">17 kata · 6,8 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Drone tinggi, push-in pelan sambil turun menuju lapangan. Stadion penuh, siang.</dd>
+    <dt>di dunia 3D</dt><dd>Garis cyan menggambar sendiri di batas dua pita, label "rumput sama" di atas keduanya.</dd>
+    <dt>Rama</dt><dd>kanan bawah, <code>shh</code> saat "bukan buat gaya-gayaan"</dd><dt>SFX</dt><dd>whoosh masuk</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames"><div class="fr"><img src="style-options/studi-siang/s02-tribun.jpg"><span class="tag">s02 balik kursi</span><div class="safe"></div><div class="cap">dicat? <em>salah</em></div></div></div>
+  <div class="info"><div class="act">SALAH KAPRAH · 7,2–11,6</div><h3>Dua jenis rumput? Dicat?</h3>
+    <p class="vo">Banyak yang ngira ini dua jenis rumput, atau dicat. Dua-duanya salah.<span class="t">11 kata · 4,4 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Dari balik bahu penonton di tribun bawah, pan kanan pelan.</dd>
+    <dt>di dunia 3D</dt><dd>Dua stempel "2 JENIS RUMPUT" dan "DICAT" mendarat di lapangan, lalu dicoret ✕.</dd>
+    <dt>Rama</dt><dd>kiri, <code>shrug</code></dd><dt>SFX</dt><dd>click per stempel</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames">
+    <div class="fr"><img src="style-options/studi-siang/s03a-selatan.jpg"><span class="tag">s03 awal (selatan)</span><div class="safe"></div></div>
+    <div class="fr"><img src="style-options/studi-siang/s03b-utara.jpg"><span class="tag">s03 akhir (utara)</span><div class="safe"></div><div class="cap"><em>tertukar</em></div></div>
+  </div>
+  <div class="info"><div class="act">BUKTI · MOMEN ISTIMEWA · 12,0–18,0</div><h3>Pindah sisi, warnanya tertukar</h3>
+    <p class="vo">Lihat. Kalau kamera pindah ke sisi seberang, garis terang jadi gelap, yang gelap jadi terang.<span class="t">15 kata · 6,0 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Orbit 180° keliling mangkuk, <b>dirender sungguhan di Blender</b> (sekuens 15 fps), bukan dipalsukan di HTML.</dd>
+    <dt>diukur</dt><dd>Luminans pita dari piksel: selatan genap 103 / ganjil 169, utara genap 167 / ganjil 98. Tertukar.</dd>
+    <dt>di dunia 3D</dt><dd>Satu pita ditandai label cyan "pita 6" yang ikut berputar, supaya jelas pita yang sama berganti warna.</dd>
+    <dt>Rama</dt><dd>sembunyi (biar mata ke lapangan)</dd><dt>SFX</dt><dd>whoosh panjang</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames">
+    <div class="fr"><video src="style-options/anim-potong.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block"></video><span class="tag">s04 animasi 7,2 dtk</span><div class="safe"></div></div>
+    <div class="fr"><img src="style-options/anim-potong/0020.jpg"><span class="tag">A · close-up potong</span><div class="safe"></div><div class="cap">roller <em>berat</em></div></div>
+    <div class="fr"><img src="style-options/anim-potong/0100.jpg"><span class="tag">B · arah potongan</span><div class="safe"></div><div class="arr" style="left:24%">↓</div><div class="arr" style="left:56%">↑</div><div class="cap">arah <em>bolak-balik</em></div></div>
+  </div>
+  <div class="info"><div class="act">CARA KERJA · ANIMASI BLENDER · 18,4–25,2</div><h3>Rumput dipotong, lalu direbahkan roller</h3>
+    <p class="vo">Rahasianya di mesin potong. Rodanya ada roller berat yang merebahkan rumput. Bolak-balik, rumput rebah ke arah berlawanan.<span class="t">17 kata · 6,8 dtk</span></p>
+    <dl class="grid"><dt>shot A 0–3,6</dt><dd>Close-up rendah (kamera ± 30 cm dari tanah, ± 1 m di belakang reel), ikut mesin. Helai rumput terlihat satu per satu (± 20 ribu helai/m²). Di depan reel helai rumput tinggi dan tegak; begitu reel lewat helai jadi pendek, ujungnya rata, dan rebah searah jalan mesin. Reel berputar, roller menggelinding, serpihan rumput terlempar ke bak.</dd>
+    <dt>shot B 3,6–7,2</dt><dd>Kamera diam di belakang, mesin menjauh. Lajur kiri dipotong ke arah kamera (gelap), lajur mesin dipotong menjauh (terang), lajur kanan belum dipotong. Diukur dari piksel: kiri 14–24, lajur mesin 102–106, belum dipotong 48.</dd>
+    <dt>di dunia 3D</dt><dd>Callout menempel di roller belakang; panah arah potongan ↓ / ↑ di tiap lajur saat shot B.</dd>
+    <dt>Rama</dt><dd>kanan, <code>present</code></dd><dt>SFX</dt><dd>pop saat callout</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames"><div class="fr"><img src="style-options/studi-siang/s05-makro.jpg"><span class="tag">s05 makro</span><div class="safe"></div><div class="cap">menjauh = <em>terang</em></div></div></div>
+  <div class="info"><div class="act">CAHAYA + RE-HOOK · 25,6–36,0</div><h3>Rumput rebah memantulkan cahaya</h3>
+    <p class="vo">Rumput yang rebah menjauhi kamu memantulkan cahaya, jadi terang. Yang rebah ke arah kamu kelihatan ujung dan bayangannya, jadi gelap. Tapi kenapa harus melintang? Ada aturannya.<span class="t">26 kata · 10,4 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Makro setinggi helai rumput tepat di batas dua pita, DOF dangkal, dolly maju pelan. 180 ribu helai.</dd>
+    <dt>di dunia 3D</dt><dd>Panah cyan arah rebah di tiap sisi + label "menjauh → terang" / "ke arah kamu → gelap". Saat re-hook, kamera melesat naik ke atas.</dd>
+    <dt>Rama</dt><dd>kiri, <code>point</code>, ganti <code>think</code> di "kenapa harus melintang?"</dd><dt>SFX</dt><dd>whoosh saat kamera naik</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames"><div class="fr"><img src="style-options/studi-siang/s06-atas.jpg"><span class="tag">s06 top-down</span><div class="safe"></div><div class="cap"><em>18</em> pita</div></div></div>
+  <div class="info"><div class="act">ATURAN + TWIST ANGKA · 36,4–46,0</div><h3>18 pita, 3 pita = kotak penalti</h3>
+    <p class="vo">Di laga UEFA, lapangan dibagi delapan belas pita. Empat pita dari garis gawang lebarnya lima koma lima meter. Tiga pita pas sama kotak penalti.<span class="t">24 kata · 9,6 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Top-down tegak lurus menembus atap, zoom ke satu ujung.</dd>
+    <dt>di dunia 3D</dt><dd>Hitungan 1–18 menyala per pita; penggaris cyan "5,50 m" ×4; kurung "3 × 5,5 = 16,5 m" menempel tepat di garis kotak penalti.</dd>
+    <dt>Rama</dt><dd>kanan, <code>shocked</code> di "pas sama kotak penalti"</dd><dt>SFX</dt><dd>click per hitungan, success di 16,5</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames"><div class="fr"><img src="style-options/studi-siang/s07-garis.jpg"><span class="tag">s07 sepanjang pita</span><div class="safe"></div><div class="cap">penggaris <em>raksasa</em></div></div></div>
+  <div class="info"><div class="act">JAWABAN OPEN LOOP · 46,4–52,0</div><h3>Biar rapi di kamera</h3>
+    <p class="vo">Kenapa diatur sedetail itu? Biar lapangan kelihatan rapi di kamera. Dua potongan terakhir bahkan wajib mengarah ke kamera utama.<span class="t">14 kata · 5,6 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Rendah, memandang sepanjang batas pita.</dd>
+    <dt>di dunia 3D</dt><dd>Garis cyan muncul tepat di tepi pita lalu memanjang, label "ditarik pakai tali".</dd>
+    <dt>Rama</dt><dd>tengah atas, <code>point</code></dd><dt>SFX</dt><dd>glitch kecil saat garis muncul</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames"><div class="fr"><img src="style-options/studi-siang/s08-pojok.jpg"><span class="tag">s08 sudut atas</span><div class="safe"></div><div class="cap">diagonal <em>✕</em></div></div></div>
+  <div class="info"><div class="act">LARANGAN · 52,4–56,4</div><h3>Pola diagonal dan melingkar dilarang</h3>
+    <p class="vo">Makanya pola diagonal atau melingkar nggak boleh di laga UEFA.<span class="t">10 kata · 4,0 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Pojok tingkat atas, diagonal menyeberang mangkuk.</dd>
+    <dt>di dunia 3D</dt><dd>Pola diagonal dan lingkaran "dicoba" sekilas di lapangan (overlay), lalu dicoret dan kembali ke pita melintang.</dd>
+    <dt>Rama</dt><dd>kiri, <code>arms-crossed</code></dd><dt>SFX</dt><dd>click saat dicoret</dd></dl></div>
+</div>
+
+<div class="scene">
+  <div class="frames"><div class="fr"><img src="style-options/studi-siang/s09-cta.jpg"><span class="tag">s09 lapangan</span><div class="safe"></div><div class="cap">terang atau <em>gelap?</em></div></div></div>
+  <div class="info"><div class="act">CTA · 56,8–64,0</div><h3>Tim garis terang atau gelap?</h3>
+    <p class="vo">Edukasi Stadion nomor tiga. Kamu tim garis terang atau gelap? Jawab di komentar, follow buat rahasia stadion berikutnya.<span class="t">18 kata · 7,2 dtk</span></p>
+    <dl class="grid"><dt>kamera</dt><dd>Setinggi mata dari pinggir lapangan, tilt naik ke layar raksasa yang menampilkan judul seri.</dd>
+    <dt>di dunia 3D</dt><dd>Dua tombol "TERANG" / "GELAP" berdiri di dua pita; layar raksasa "EDUKASI STADION #3".</dd>
+    <dt>Rama</dt><dd>tengah, <code>point-down</code> (sampai 580 px)</dd><dt>SFX</dt><dd>pop, success</dd></dl></div>
+</div>
+
+<div class="panel">
+  <h2>Catatan jujur</h2>
+  <ul>
+    <li><b>Fakta bersumber</b>: 18 pita melintang, 4 pita pertama 5,5 m, larangan diagonal/melingkar, mesin silinder dengan roller: <i>UEFA Pitch Quality Guidelines 2025 §4.3.1 (hlm. 21–22; tujuan pola: presentasi, dua potongan terakhir ke arah kamera utama)</i>. Kotak penalti 16,5 m: Laws of the Game.</li>
+    <li class="note">Penjelasan cahaya (rebah menjauh = terang) adalah pengetahuan umum perawatan rumput (allett.co.uk), bukan dokumen resmi. Di video disampaikan sebagai penjelasan, bukan kutipan aturan.</li>
+    <li class="note">Aturan pita berlaku untuk laga UEFA. Liga lain bisa beda; VO sudah menyebut "di laga UEFA".</li>
+    <li>Stadion fiktif (stadion koreo suporter). Papan iklan berisi merek fiktif dan brand channel (ChillDev, @ramarvctr_); tidak ada logo klub atau sponsor asli.</li>
+    <li>Penonton masih berbentuk balok sederhana (gaya low-poly stadion koreo); terbaca sebagai tribun penuh dari jauh, tidak untuk close-up wajah.</li>
+    <li>Frame di board dirender 40 %; render akhir 100 %. s03 akan jadi sekuens orbit asli dari Blender.</li>
+  </ul>
+</div>
+</div>
+<script>
+const b = document.getElementById('bs');
+b.onclick = () => { document.body.classList.toggle('showsafe'); b.classList.toggle('on'); };
+</script>
+</body>
+</html>

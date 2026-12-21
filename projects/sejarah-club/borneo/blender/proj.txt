@@ -1,0 +1,9 @@
+# Koordinat proyeksi titik 3D ke pelat 1296x2304 (dari log Blender, 10 Des 2026). Dipakai untuk label/pin di HTML.
+s01 hook    stadion [654,1176] atap [614,1061] layar [930,1117] tribun [619,1105] ujung_lorong [683,1220]
+s02 sungai  stadion [648,474] atap [648,313] sungai [648,1625] islamic [185,797] layar [878,451] pesut [802,1423] tribun [648,356]
+s03 tribun  stadion [633,1232] sungai [1024,1078] jembatan [580,963] ujung_lorong [803,1162]
+s04 lahir   atap [398,1028] tribun [443,1201]
+s05 peta    samarinda [739,863] gianyar [554,1664] kalimantan [421,750]
+s06 lorong  stadion [648,1164] atap [648,948] tribun [648,1083] ujung_lorong [648,1152]
+s07 layar   layar [648,1165] layar_tl [447,1067] layar_br [859,1267]
+s08 fajar   stadion [899,1192] islamic [82,1055] pesut [861,1272] tribun [920,1171]

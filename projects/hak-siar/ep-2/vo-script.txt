@@ -1,0 +1,30 @@
+# Ep 2 · Mesin uang klub Liga Indonesia — VO untuk OmniVoice (clone suara Bagas, ref-suara-bagas.wav, sama dengan Ep 1)
+# Nada: komentator bisnis santai, yakin; naik di "kebalik total" dan "dua puluh tujuh miliar", tegas di CTA.
+# 12 paragraf = 12 shot Blender (s01–s12). 182 kata ≈ 75–82 dtk (tempo Bagas ±2,2–2,4 kata/dtk), --gap 0.6.
+# Cara baca: ti vi = TV, ka we = KW, dua ribu dua puluh enam dua puluh tujuh = 2026/27. Angka ditulis seperti diucapkan.
+# Fakta: 19 → 27 miliar = porsi tetap dana kontribusi I.League 2026/27 (detikSport 27 Agu 2026, CNN Indonesia 26 Agu 2026);
+#   bonus variabel = rating TV, posisi akhir, pemain U-23. "Puluhan miliar" sengaja tanpa angka pasti (tidak ada sumber biaya nyata).
+
+Di Episode satu, kita tahu klub Inggris kaya raya dari hak siar ti vi.
+
+Nah... gimana nasib klub Liga Indonesia?
+
+Ternyata, mesinnya kebalik total!
+
+Di sini, uang hak siar dan sponsor liga dikumpulkan operator, lalu dibagi ke klub sebagai dana kontribusi.
+
+Kabar baiknya, musim dua ribu dua puluh enam dua puluh tujuh, jatah tetapnya naik dari sembilan belas, jadi dua puluh tujuh miliar rupiah per klub!
+
+Dan itu baru porsi tetap. Di atasnya, ada bonus variabel.
+
+Makin tinggi peringkat, makin banyak penonton ti vi, dan makin berani mainin pemain muda, makin gede cairnya.
+
+Masalahnya, biaya operasional klub top kita bisa tembus puluhan miliar semusim. Artinya, dana dari liga saja belum cukup!
+
+Makanya klub Indonesia masih mati-matian hidup dari sponsor di jersey, dan tiket stadion.
+
+Bahkan banyak klub lokal bikin merek jersey sendiri, biar untungnya utuh.
+
+Tapi mereka masih harus perang lawan salah satu musuh terbesar sepak bola kita: jersey ka we, yang duitnya nggak masuk ke klub.
+
+Jadi kalau mau klub lokal kita suatu hari bisa sekaya klub Eropa, rumusnya simpel: tonton siaran resminya, penuhin stadionnya, dan stop beli jersey ka we!

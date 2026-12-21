@@ -55,3 +55,6 @@ projects/_upload/shot/
 
 # Frame Blender hasil render (berat; buat ulang dengan blender/anim.py + build-pins.mjs)
 projects/**/seq/
+
+# Aset Poly Haven (CC0, bisa diunduh ulang)
+**/assets/polyhaven/

@@ -1,0 +1,26 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Opsi A Siang 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_parts/base.css">
+<style>
+body{background:#BFD6EE}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,22,40,.55) 0,rgba(10,22,40,0) 18%,rgba(10,22,40,0) 70%,rgba(10,22,40,.5) 100%)}
+.handle{color:#fff;background:rgba(10,22,40,.38);border:1.5px solid rgba(255,255,255,.3)}
+/* label 3D berdiri di dunia */
+#call{position:absolute;left:150px;top:520px;transform:perspective(900px) rotateY(-18deg) rotateX(6deg);font:800 150px/.86 'Bricolage Grotesque',sans-serif;color:#fff;letter-spacing:-.03em;text-shadow:0 2px 0 #c9d4de,0 4px 0 #a9b6c2,0 6px 0 #8d9aa6,0 10px 0 #72808c,0 26px 40px rgba(0,0,0,.45)}
+#call small{display:block;font-size:64px;color:#E7F9FF;margin-top:14px}
+/* caption per kata, kata kunci kotak sian */
+#cap{position:absolute;left:0;right:0;top:1130px;text-align:center;font:800 76px/1.1 'Bricolage Grotesque',sans-serif;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55)}
+#cap b{display:inline-block;background:#12C8E8;color:#06202A;padding:2px 22px 8px;border-radius:14px;text-shadow:none;transform:rotate(-2deg)}
+#rama{left:620px;top:1450px;height:420px}
+</style></head><body>
+<div id="stage">
+  <img id="bg" src="stadion/full/02-sudut-atas.png"><div id="shade"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div id="call">1 KURSI<small>= 1 PIKSEL</small></div>
+    <div id="cap">satu kursi, <b>satu piksel</b></div>
+  </div>
+  <img id="rama" src="../../_shared/rama/stiker/rama-present.png">
+</div>
+<script>window.seekTo = () => {}; window.OPENER = { ready: true };</script>
+</body></html>

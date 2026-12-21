@@ -1,0 +1,24 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>PSM opsi C</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&family=DM+Serif+Display&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css"><style>
+/* Opsi C — Retro/analog: senja Pantai Losari, matahari bergaris, grid, scanline VHS */
+#stage{background:linear-gradient(#1B1035 0%,#5B1A3E 38%,#C8372D 62%,#F29B38 78%,#2A1640 78.2%,#120A24 100%)}
+.handle{color:#FFF1DC;background:rgba(255,241,220,.1);border:1.5px solid rgba(255,241,220,.3)}
+.sun{position:absolute;left:190px;top:800px;width:700px;height:700px;border-radius:50%;background:linear-gradient(#FFD27A,#E84A2C 70%);
+ -webkit-mask:linear-gradient(#000 52%,transparent 52% 56%,#000 56% 64%,transparent 64% 69%,#000 69% 75%,transparent 75% 82%,#000 82%)}
+.grid{position:absolute;left:-400px;right:-400px;top:1500px;height:600px;transform:perspective(500px) rotateX(62deg);transform-origin:50% 0;
+ background-image:linear-gradient(rgba(255,120,160,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(255,120,160,.55) 2px,transparent 2px);background-size:80px 80px}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.18) 3px 4px);z-index:6;pointer-events:none}
+.big{position:absolute;left:0;top:200px;font:400 190px/.95 'DM Serif Display',serif;color:#FFF1DC;text-shadow:5px 0 rgba(255,60,90,.6),-5px 0 rgba(60,220,255,.45)}
+.lab{position:absolute;left:6px;top:600px;font:500 38px 'Space Grotesk',sans-serif;color:#FFE0B8}
+.osd{position:absolute;left:6px;top:1150px;font:600 30px 'Space Grotesk',sans-serif;color:#FFF1DC;letter-spacing:.06em}
+</style></head><body><div id="stage"><div class="sun"></div><div class="grid"></div>
+<div id="safe">
+ <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+ <div class="big">23 tahun<br>menunggu</div>
+ <div class="lab">2000 → 2023, akhirnya juara lagi</div>
+ <div class="osd">▶ PLAY&nbsp;&nbsp;2022/23</div>
+</div>
+<img class="rama" src="../../_shared/rama/stiker/rama-cheer.png" style="right:-20px;top:1000px;height:420px">
+<div class="scan"></div>
+</div><script>window.OPENER={ready:true}</script></body></html>

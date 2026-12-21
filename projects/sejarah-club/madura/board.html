@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madura United video board</title>
+<style>
+:root{--bg:#F4EEE4;--ink:#1E1A16;--mut:#6E6254;--card:#FFFBF4;--line:#DCCFBC;--red:#C8231A;--acc:#B8860B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#13110E;--ink:#EFE7DA;--mut:#A79A88;--card:#1D1A15;--line:#3A332A;--red:#E8574C;--acc:#E0B04A}}
+:root[data-theme="dark"]{--bg:#13110E;--ink:#EFE7DA;--mut:#A79A88;--card:#1D1A15;--line:#3A332A;--red:#E8574C;--acc:#E0B04A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;padding:24px 16px 60px;max-width:1500px;margin:0 auto}
+h1{font:700 26px/1.2 Georgia,serif}
+.meta{color:var(--mut);margin:6px 0 18px}.meta b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;font-size:13px}
+.legend span{padding:3px 10px;border-radius:99px;border:1.5px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:120px 1fr;gap:12px}
+.card.map{border-left:5px solid var(--acc)}.card.std{border-left:5px solid var(--red)}
+.sk{width:120px;height:213px;border-radius:6px;overflow:hidden;background:#000}
+.sk svg{width:100%;height:100%;display:block}
+.id{font:700 12px ui-monospace,monospace;color:var(--mut)}
+.babak{display:inline-block;font:700 11px ui-monospace,monospace;letter-spacing:.06em;padding:2px 7px;border-radius:5px;background:var(--line);margin-left:6px}
+.t{float:right;font:600 11px ui-monospace,monospace;color:var(--mut)}
+.vo{font-style:italic;margin:6px 0;font-size:14px}
+.row{font-size:12.5px;color:var(--mut);margin-top:3px}.row b{color:var(--ink);font-weight:600}
+.notes{margin-top:26px;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.notes h2{font:700 18px Georgia,serif;margin:10px 0 8px}.notes h2:first-child{margin-top:0}
+.notes li{margin:4px 0 4px 18px}
+@media (max-width:420px){.card{grid-template-columns:1fr}.sk{width:150px;height:267px}}
+</style>
+</head>
+<body>
+<h1>Madura United · Kisah Klub #19 · video board</h1>
+<p class="meta" id="meta"></p>
+<div class="legend"><span style="border-color:var(--acc)">Babak peta: perjalanan Pelita Jaya keliling Jawa (3D)</span><span style="border-color:var(--red)">Babak stadion: Madura (3D)</span></div>
+<div class="grid" id="grid"></div>
+
+<div class="notes">
+<h2>Dunia 3D (Blender), dua dunia</h2>
+<ul>
+<li><b>Peta 3D Jawa + Madura</b> (s01–s08): pulau low-poly di laut malam, kota-kota sebagai stadion mini yang menyala. Satu <b>token klub bercahaya</b> berjalan Jakarta → Solo → Cilegon → Purwakarta → Bandung → Karawang → Bandung → Bekasi, meninggalkan garis rute. Tiap kota yang ditinggal meredup. Penghitung "PINDAH 1…8" berdiri di peta.</li>
+<li><b>Momen istimewa s08</b>: token menyeberang Selat Madura lewat jembatan Suramadu (low-poly, ilustrasi), lalu kamera turun ke Pamekasan.</li>
+<li><b>Stadion Madura</b> (s09–s14): stadion buatan sendiri bergaya Gelora Madura Ratu Pamelingan (tribun terbuka, dibuka 2016), malam. Dua <b>sapi karapan low-poly buatan sendiri</b> berlari di lintasan (julukan Sapeh Kerrab). Papan skor 3D untuk peringkat 3 (2016), semifinal 4–2, final agregat 1–6, dan "SELAMAT 2 POIN".</li>
+<li>Kamera: drone di atas peta, top-down rute, tele mengikuti token, close-up stadion mini; di Madura: drone, setinggi mata di lintasan sapi, mendongak ke papan skor, tribun penuh siluet suporter, drone mundur untuk CTA.</li>
+<li>Pola render sama dengan PSIS: sekuens Blender per shot (10–15 fps) + label 3D lewat pins.json, teks dan foto di HTML.</li>
+</ul>
+<h2>Foto asli per scene (semua berlisensi bebas, kredit di assets/foto/KREDIT.txt)</h2>
+<ul>
+<li><b>s04 Milla</b>: milla.jpg (Jmex60, 2008, CC BY-SA 3.0). Foto masa tua, jadi diberi label tahun "2008".</li>
+<li><b>s05 Kempes</b>: kempes-1978.jpg (El Gráfico, final Piala Dunia 1978, domain publik). Cocok persis dengan kalimat "juara dunia 78".</li>
+<li><b>s08 Suramadu</b>: suramadu-1.jpg (Sakurai Midori, CC BY 3.0) muncul saat token menyeberang, lalu larut ke jembatan 3D.</li>
+<li><b>s09 Sapeh Kerrab</b>: karapan.jpg + karapan-2.jpg (Ivuvisual / LonNyoe, CC BY-SA 4.0) berdampingan dengan sapi 3D.</li>
+<li><b>s09/s13 Stadion</b>: stadion-1/2/3.jpg (fasad 2022, CC BY-SA 4.0) sebagai kartu foto + stadion 3D yang meniru fasadnya; bangkalan-1/2.jpg untuk kandang kedua (s11, final leg kedua di Bangkalan).</li>
+<li>Belum ada foto bebas: Pelita Jaya era Galatama, Achsanul Qosasi, final 2024. Untuk itu tetap kartu nama/papan skor 3D.</li>
+</ul>
+<h2>Catatan jujur</h2>
+<ul>
+<li>Nomor episode <b>#19</b> diasumsikan: #17 Persis Solo (Min 20 Des), #18 Persita (Sen 21 Des), #19 Madura (Sel 22 Des). Mohon dikonfirmasi karena Persis/Persita dikerjakan agent lain.</li>
+<li>"8 kali pindah" dihitung dari Jakarta: Solo, Cilegon, Purwakarta, Bandung, Karawang, Bandung lagi, Bekasi, Madura (en.wikipedia). Bandung dihitung dua kali karena klub pergi lalu kembali.</li>
+<li>"Umur 40 tahun": 1986–2026, dengan anggapan klub yang sama (lisensi berlanjut). Penonton bisa berdebat soal ini, dan justru itu bahan CTA.</li>
+<li>Roger Milla 23 laga 23 gol hanya dari satu artikel, jadi <b>tidak disebut di VO</b>; yang disebut hanya umur 42 dan legenda Piala Dunia.</li>
+<li>Hook s01 memakai klasemen musim berjalan: <b>peringkat 5, 24 poin</b> setelah pekan 15 BRI Super League 2026/27 (kalah 0–1 dari Persija, 16 Des 2026; ileague.id, 17 Des 2026). Video tayang 22 Des, jadi angka ini <b>dicek ulang sebelum render</b> kalau ada laga pekan 16 di antaranya.</li>
+<li>Rincian dan status tiap fakta di <code>riset/fakta.md</code>. Klasemen 2025/26 belum terverifikasi, tidak dipakai.</li>
+<li>Logo Pelita Jaya, Madura United, Persib, Borneo dipakai untuk identifikasi (sama seperti seri sebelumnya). Logo kelompok suporter tidak dipakai. Foto Milla/Kempes perlu dicari yang berlisensi bebas; kalau tidak ada, diganti kartu nama tanpa foto.</li>
+<li>Durasi: estimasi 83 detik pada tempo baca biasa. Dengan <code>--speed 1.15</code> seperti VO PSIS, jadi ± 72 detik, masih dalam target 60–75 detik.</li>
+</ul>
+</div>
+
+<script>
+// [id, babak, VO (seperti diucapkan), visual + teks layar, kamera 3D, Rama, dunia]
+const S = [
+ ['s01','Hook','Madura United lagi di peringkat enam Super League, dua puluh empat poin. Klub ini baru lahir dua ribu enam belas, tapi umurnya sudah empat puluh tahun, dan sudah delapan kali pindah rumah.','Papan klasemen 3D [#5 · 24 POIN · SUPER LEAGUE 2026/27] + logo Madura United → angka [2016] dicoret jadi [1986] · penghitung [8× PINDAH]','Buka di papan klasemen menyala di atas Madura, lalu kamera naik jadi drone tinggi di atas peta Jawa malam, semua kota menyala sekaligus lalu padam','kanan · shocked','map'],
+ ['s02','Pembuka','Kisah Klub nomor sembilan belas. Semuanya berawal di Jakarta, sembilan belas delapan puluh enam: Pelita Jaya, klub milik keluarga Bakrie.','KISAH KLUB #19 · [Pelita Jaya] · JAKARTA 1986 · logo Pelita Jaya','Push-in ke Jakarta, token klub menyala di stadion mini','kiri · present','map'],
+ ['s03','Jaya','Pelita Jaya tiga kali juara Galatama: delapan puluh delapan, sembilan puluh, dan sembilan puluh empat.','3 trofi low-poly naik dari stadion Jakarta · [1988/89] [1990] [1993/94]','Orbit pelan stadion mini Jakarta','kanan · cheer','map'],
+ ['s04','Bintang 1','Bintangnya bukan main. Roger Milla, legenda Piala Dunia asal Kamerun, datang di umur empat puluh dua.','Kartu pemain [ROGER MILLA · 42 TAHUN] · bendera Kamerun','Close-up stadion, sorot lampu','kiri · shocked','map'],
+ ['s05','Bintang 2','Lalu Mario Kempes, juara dunia tujuh puluh delapan bersama Argentina.','Kartu [MARIO KEMPES · JUARA DUNIA 1978]','Tele menyamping, sorot kedua menyala','kanan · point','map'],
+ ['s06','Nomaden 1','Tapi sejak dua ribu, klub ini tak punya rumah tetap. Solo, Cilegon, Purwakarta, Bandung, Karawang.','Token melompat kota ke kota, garis rute tergambar · label kota + tahun · penghitung [1]…[5]','Top-down rute, kamera ikut token','kiri · shrug','map'],
+ ['s07','Nomaden 2','Balik ke Bandung jadi Pelita Bandung Raya, lalu ke Bekasi jadi Persipasi Bandung Raya.','Nama klub berganti di atas token · penghitung [6] [7] · kota lama meredup','Tele mengikuti token, guncang kecil tiap lompat','kanan · facepalm','map'],
+ ['s08','Menyeberang','Sepuluh Januari dua ribu enam belas, lisensinya diambil alih Achsanul Qosasi dan dibawa menyeberang ke Madura.','Stempel [10 JAN 2016] · token menyeberang jembatan · penghitung [8] · nama [ACHSANUL QOSASI]','MOMEN ISTIMEWA: kamera terbang di samping token melintasi Suramadu, turun ke Madura','kiri · point','map'],
+ ['s09','Lahir','Lahirlah Madura United, Laskar Sapeh Kerrab, julukan dari karapan sapi.','Logo Madura United · [Sapeh Kerrab] · dua sapi karapan berlari','Setinggi mata di lintasan, sapi melintas, lampu stadion menyala','kanan · cheer','std'],
+ ['s10','Naik','Musim pertamanya langsung peringkat tiga. Delapan tahun kemudian, mereka tembus final Championship Series.','Papan skor 3D [#3 · 2016] → [SEMIFINAL 4–2] · logo Borneo','Mendongak ke papan skor, push-in','kiri · thumbs','std'],
+ ['s11','Jatuh','Tapi di final, Persib terlalu kuat. Kalah agregat satu-enam.','[0–3] · [1–3] → [AGREGAT 1–6] · logo Persib · lampu meredup','Drone turun ke tengah lapangan gelap','kanan · sad','std'],
+ ['s12','Nyaris','Semusim kemudian, mereka nyaris degradasi, cuma selamat dua poin.','Tangga klasemen: penanda Madura berhenti di [15], garis merah zona degradasi tepat di bawah · [SELAMAT 2 POIN]','Tele samping, penanda bergoyang di tepi garis','kiri · shocked','std'],
+ ['s13','Punchline','Delapan kali pindah rumah, akhirnya ketemu rumah di Madura.','Tribun penuh siluet suporter, bendera merah-putih-emas (tanpa logo kelompok suporter) · rute 8 kota muncul samar di langit','Tribun dari lapangan, wide, pelan mundur','kanan · heart','std'],
+ ['s14','CTA','Menurutmu, Madura United ini klub baru, atau klub tua yang pindah rumah? Tulis di kolom komentar.','Dua kartu [KLUB BARU] vs [KLUB TUA] · ikon komentar','Drone mundur dari stadion ke peta Jawa–Madura','tengah · point-down','std'],
+];
+const words = S.reduce((n, s) => n + s[2].split(/\s+/).length, 0);
+let t = 0; const T = S.map(s => { const d = s[2].split(/\s+/).length / 2.5; const a = t; t += d + 0.4; return [a, t - 0.4]; });
+document.getElementById('meta').innerHTML = `Dari Pelita Jaya Jakarta ke Pamekasan · <b>${S.length} scene</b> · <b>${words} kata</b> · estimasi <b>± ${t.toFixed(0)} detik</b> (2,5 kata/dtk + jeda 0,4) · latar 3D Blender: peta Jawa–Madura + stadion Madura · VO OmniVoice suara Bagas`;
+const sketch = (rama, w, i) => {
+  const map = w === 'map';
+  const bg = map ? '#08131F' : '#0B0E16';
+  let mid;
+  if (map) {
+    const city = [[40,250],[150,262],[25,240],[60,255],[80,262],[65,248],[80,262],[52,250]];
+    const k = Math.min(8, Math.max(0, i - 4));
+    mid = `<path d="M5 230 C60 215 160 225 230 245 L235 285 C160 290 70 285 5 275Z" fill="#2E4A2C"/>
+      <path d="M200 215 C225 208 255 210 268 216 L266 230 C245 232 220 232 200 228Z" fill="#3A5A34"/>
+      ${city.map(([x,y],j)=>`<circle cx="${x}" cy="${y}" r="5" fill="${j<k?'#6B5A3A':'#FFC94A'}"/>`).join('')}
+      ${i>=7?'<path d="M215 240 L235 222" stroke="#DDD" stroke-width="3"/><circle cx="235" cy="220" r="8" fill="#FF5A3C"/>':''}`;
+  } else {
+    mid = `<path d="M-10 300 Q135 230 280 300 L280 340 Q135 290 -10 340Z" fill="#7A1E1A"/>
+      <ellipse cx="135" cy="380" rx="160" ry="50" fill="#245A2E"/>
+      <g fill="#FFF3C4"><circle cx="20" cy="90" r="6"/><circle cx="250" cy="90" r="6"/></g>
+      ${i===8?'<g fill="#5A3A22"><rect x="70" y="350" width="40" height="18" rx="6"/><rect x="130" y="355" width="40" height="18" rx="6"/></g>':''}
+      ${i>=9&&i<=11?'<rect x="80" y="190" width="110" height="60" fill="#05070C" stroke="#FFC23A" stroke-width="3"/>':''}`;
+  }
+  const rx = rama.startsWith('kiri') ? 30 : rama.startsWith('tengah') ? 95 : 160;
+  return `<svg viewBox="0 0 270 480"><rect width="270" height="480" fill="${bg}"/>${mid}
+  <rect x="20" y="45" width="230" height="40" fill="#F4EEE4" opacity=".9"/>
+  <rect x="${rx}" y="380" width="80" height="100" rx="30" fill="#E8DCC4"/>
+  <rect x="20" y="45" width="217" height="323" fill="none" stroke="#33CCFF" stroke-dasharray="4 4"/></svg>`;
+};
+document.getElementById('grid').innerHTML = S.map(([id,b,vo,vis,cam,rama,w],i)=>`<div class="card ${w}"><div class="sk">${sketch(rama,w,i)}</div><div>
+<span class="id">${id}</span><span class="babak">${b}</span><span class="t">${T[i][0].toFixed(1)}–${T[i][1].toFixed(1)} s</span>
+<p class="vo">"${vo}"</p>
+<p class="row"><b>Visual:</b> ${vis}</p><p class="row"><b>Kamera 3D:</b> ${cam}</p><p class="row"><b>Rama:</b> ${rama}</p></div></div>`).join('');
+</script>
+</body>
+</html>

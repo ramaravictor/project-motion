@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Board Sriwijaya v2</title>
+<style>
+body{margin:0;background:#141416;color:#e8e8e8;font:15px/1.45 Arial,sans-serif;padding:28px}
+h1{margin:0 0 4px;font-size:26px}
+.meta{color:#aaa;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{display:flex;gap:14px;background:#1f1f23;border:1px solid #333;border-radius:10px;padding:14px}
+.card svg{flex:none;background:#2a2a2e;border-radius:6px}
+.b{font-size:12px;letter-spacing:.08em;color:#f0b44c;text-transform:uppercase}
+h2{margin:2px 0 6px;font-size:18px}
+.vo{background:#111;border-left:3px solid #f0b44c;padding:6px 9px;margin:6px 0}
+.row{margin:3px 0;color:#ccc}.row b{color:#fff}
+.warn{color:#ff8a7a}
+.note{margin-top:20px;background:#1f1f23;border:1px solid #444;border-radius:10px;padding:14px}
+</style>
+</head>
+<body>
+<h1>Kejatuhan Raksasa Sriwijaya FC · video board v2 (cerita lengkap)</h1>
+<div class="meta" id="meta"></div>
+<div class="grid" id="grid"></div>
+<div class="note">
+<b>Fakta</b>: sumber di <code>riset/fakta.md</code> (Wikipedia en/id). <span class="warn">Belum terverifikasi, dipakai atas persetujuan: "2 poin dari 21 laga", "36 putusan NDRC".</span>
+Script awal menyebut "Liga 3"; Wikipedia: <b>Liga Nusantara</b>.<br>
+<b>Aset asli</b>: logo SFC 2004 / 2005 / 2009 (fair use, keputusan pemilik channel), foto skuad pertama & 2019, foto stadion, trofi 2008, parade, suporter (CC). Logo Persijatim tidak ditemukan → koin bertulisan "PERSIJATIM".<br>
+<b>3D Blender, semua shot beranimasi</b>: stadion Jakabaring realistis, bola dunia + peta Natural Earth, tangga divisi, foto & logo sebagai objek di dunia 3D.
+</div>
+<script>
+const S = [
+ ['Hook', 'Dari puncak ke Liga 4', 'Satu-satunya klub Indonesia yang pernah meraih Double Winner, kini terlempar ke Liga 4. Bagaimana raksasa Sriwijaya FC bisa jatuh sejauh ini?',
+  '[DOUBLE WINNER] → [LIGA 4]', 'Drone malam mengitari Jakabaring, logo SFC melayang di atas lapangan, lalu retak; kamera jatuh menembus tangga divisi Liga 1→4.', 'Logo SFC 2009', 'sembunyi', 'stadion'],
+ ['Akar 1', 'Lahir di Jakarta Timur', 'Ceritanya tidak dimulai di Palembang. Tahun seribu sembilan ratus tujuh puluh enam, lahir Persijatim di Jakarta Timur.',
+  '[1976] Persijatim', 'Bola dunia berputar, zoom ke Indonesia lalu Jakarta Timur; pin menancap, koin PERSIJATIM muncul.', 'Peta Natural Earth', 'kiri · think', 'globe'],
+ ['Akar 2', 'Dijual ke Solo', 'Dua ribu dua, klub itu dijual dan pindah ke Solo, jadi Persijatim Solo FC. Tapi utangnya menumpuk.',
+  '[2002] → Solo', 'Garis busur Jakarta→Solo di peta asli; tumpukan kertas utang tumbuh di bawah koin.', 'Peta', 'kanan · shrug', 'peta'],
+ ['Akar 3', 'Palembang butuh klub', 'Di Sumatera Selatan, sejak Krama Yudha Tiga Berlian bubar tahun sembilan puluh dua, tak ada lagi klub di kasta tertinggi. Padahal stadion megah Jakabaring baru selesai untuk PON dua ribu empat.',
+  '[1992] kosong · [PON 2004]', 'Stadion Jakabaring kosong di siang hari, kamera tilt ke atap melengkung; papan "PON 2004".', 'Foto Gelora Sriwijaya', 'sembunyi', 'stadion'],
+ ['Lahir', '23 Oktober 2004', 'Dua puluh tiga Oktober dua ribu empat, Pemprov Sumsel membeli Persijatim Solo FC dan memboyongnya ke Palembang. Namanya diambil dari kerajaan Sriwijaya.',
+  '[23 OKT 2004] Pemprov Sumsel', 'Berkas akuisisi distempel; koin terbang Solo→Palembang melewati Jembatan Ampera; koin berubah jadi logo SFC 2004.', 'Logo 2004', 'kanan · point', 'peta'],
+ ['Awal', 'Musim pertama berat', 'Musim pertama berat. Pelatih dipecat di tengah jalan, tim sempat masuk zona degradasi, dan finis kesembilan wilayah barat.',
+  '[KE-9] Wilayah Barat', 'Klasemen 3D: balok SFC merosot ke zona merah lalu naik ke peringkat 9; logo berganti ke versi garuda 2005.', 'Foto skuad pertama, logo 2005', 'kiri · facepalm', 'tangga'],
+ ['Puncak 1', 'Double Winner 2008', 'Lalu Rahmad Darmawan datang. Sepuluh Februari dua ribu delapan, final melawan PSMS Medan, menang tiga satu lewat perpanjangan waktu. Ditambah Copa Indonesia, Sriwijaya jadi klub pertama dan satu-satunya peraih Double Winner.',
+  '[3–1] PSMS · [DOUBLE WINNER]', 'Papan skor 1–1 → 3–1; dua trofi naik dari lantai stadion malam, kembang api; foto trofi 2008 sebagai bingkai.', 'Foto trofi 2008', 'tengah · cheer', 'trofi'],
+ ['Puncak 2', 'Raja Copa, ke Asia', 'Copa Indonesia mereka kuasai tiga musim beruntun, rekor yang belum ada tandingannya. Mereka juga tampil di Liga Champions Asia, bertemu Gamba Osaka dan FC Seoul.',
+  '[3×] Copa · [ACL 2009]', 'Tiga trofi Copa jatuh beruntun membentuk menara; bola dunia zoom out ke Asia, garis ke Osaka dan Seoul.', 'Peta Asia', 'kanan · point', 'globe'],
+ ['Puncak 3', 'Juara ISL 2012', 'Musim dua ribu sebelas dua belas, bersama duet Kayamba dan Hilton, Sriwijaya juara ISL dengan dua puluh lima kemenangan, terbanyak dalam satu musim kasta tertinggi Indonesia.',
+  '[25 MENANG] rekor', 'Menara trofi lengkap, kamera drone naik mengitari; 25 bola menyala satu per satu di tribun; foto parade.', 'Foto parade, Zah Rahan & Keith', 'kiri · thumbs', 'trofi'],
+ ['Runtuh 1', '2018: belanja besar', 'Dua ribu delapan belas, belanja besar: dua belas pemain baru, Rahmad Darmawan kembali. Tapi saat presiden klub kalah di pemilihan gubernur, pemain kunci dan pelatih pergi di tengah musim.',
+  '[12] pemain baru → pergi', 'Dua belas figur masuk lorong pemain, lalu berbalik keluar; kursi pelatih kosong berputar; retak menjalar di menara trofi.', '—', 'kanan · shocked', 'stadion'],
+ ['Runtuh 2', 'Degradasi pertama', 'Peringkat enam belas. Untuk pertama kalinya, sang raksasa terdegradasi ke Liga 2.',
+  '[PERINGKAT 16] → [LIGA 2]', 'Tangga divisi: lantai Liga 1 ambrol, emblem dan trofi jatuh ke anak tangga Liga 2.', '—', 'kiri · sad', 'tangga'],
+ ['Terendah 1', 'Terjebak di Liga 2', 'Bertahun-tahun di Liga 2, mereka gagal kembali. Musim dua ribu dua puluh lima dua puluh enam, cuma dua poin dari dua puluh satu laga. Finis kesepuluh grup, turun ke Liga Nusantara.',
+  '[2 POIN / 21 LAGA]', 'Kalender musim berganti cepat; papan klasemen; emblem tergelincir ke anak tangga Liga Nusantara; foto skuad 2019 memudar.', 'Foto skuad 2019', 'sembunyi', 'tangga'],
+ ['Terendah 2', 'Mundur, Liga 4', 'November dua ribu dua puluh enam, dililit krisis keuangan dan tiga puluh enam putusan NDRC, Sriwijaya FC mundur dari Liga Nusantara. Otomatis terlempar ke Liga 4.',
+  '[36 PUTUSAN NDRC] · [LIGA 4]', '36 berkas berjatuhan, palu sidang menghantam, gelombang kejut; emblem terlempar ke dasar tangga Liga 4.', '—', 'kanan · angry', 'tangga'],
+ ['Refleksi', 'Stadion sepi', 'Dari Double Winner ke Liga 4 dalam delapan belas tahun. Pengingat keras: trofi sebanyak apa pun tak bisa menyelamatkan klub dari krisis manajemen.',
+  '[KRISIS MANAJEMEN]', 'Jakabaring kosong malam hari, satu lampu sorot berkedip, debu di berkas cahaya, trofi berdebu; kamera mundur ke langit.', 'Foto suporter 2024', 'tengah · arms-crossed', 'stadion'],
+ ['CTA', 'Bisakah bangkit?', 'Menurutmu, bisakah Laskar Wong Kito bangkit lagi? Tulis di kolom komentar, dan follow untuk kisah klub berikutnya.',
+  '[BANGKIT?]', 'Fajar menyingsing di atas Jakabaring, logo SFC menyala pelan.', 'Logo SFC', 'tengah · point-down', 'stadion'],
+];
+const words = s => s.trim().split(/\s+/).length;
+let tot = 0, wsum = 0;
+const sk = k => {
+  const base = '<rect x="0" y="0" width="135" height="240" fill="#2a2a2e"/>';
+  const d = {
+    stadion: '<ellipse cx="68" cy="150" rx="58" ry="26" fill="#555"/><ellipse cx="68" cy="150" rx="36" ry="14" fill="#4a7a4a"/><path d="M12 140 Q68 95 124 140" stroke="#bbb" stroke-width="5" fill="none"/>',
+    globe: '<circle cx="68" cy="120" r="48" fill="#35506e"/><path d="M40 110 q20 -10 40 5 q10 10 25 0" stroke="#8a8" stroke-width="5" fill="none"/><circle cx="84" cy="118" r="4" fill="#f0b44c"/>',
+    peta: '<path d="M20 70 L70 120 L60 135 L15 90Z" fill="#888"/><path d="M60 150 L125 165 L120 175 L58 162Z" fill="#999"/><path d="M95 160 Q70 110 45 105" stroke="#f0b44c" stroke-dasharray="4 3" stroke-width="2" fill="none"/>',
+    tangga: '<rect x="10" y="80" width="30" height="110" fill="#aaa"/><rect x="40" y="110" width="30" height="80" fill="#999"/><rect x="70" y="140" width="30" height="50" fill="#888"/><rect x="100" y="170" width="28" height="20" fill="#666"/><circle cx="84" cy="132" r="7" fill="#f0b44c"/>',
+    trofi: '<rect x="56" y="170" width="24" height="12" fill="#999"/><path d="M50 110 h36 l-6 40 h-24z" fill="#d8c070"/><rect x="64" y="150" width="8" height="20" fill="#d8c070"/>'
+  }[k];
+  return `<svg width="135" height="240" viewBox="0 0 135 240">${base}${d}<rect x="10" y="22" width="108" height="158" fill="none" stroke="#f0b44c55" stroke-dasharray="3 3"/></svg>`;
+};
+document.getElementById('grid').innerHTML = S.map(([b, j, vo, cap, g, aset, rama, k], i) => {
+  const w = words(vo), d = w / 2.5 + .4; tot += d; wsum += w;
+  return `<div class="card">${sk(k)}<div><div class="b">${i + 1} · ${b} · ±${d.toFixed(1)} dtk</div><h2>${j}</h2>
+  <div class="vo">${vo}</div><div class="row"><b>Caption:</b> ${cap}</div><div class="row"><b>Gerak 3D:</b> ${g}</div>
+  <div class="row"><b>Aset asli:</b> ${aset}</div><div class="row"><b>Rama:</b> ${rama}</div></div></div>`;
+}).join('');
+document.getElementById('meta').textContent = `${S.length} scene · ${wsum} kata · ±${Math.round(tot)} detik (2,5 kata/dtk) · 9:16 · VO suara Bagas`;
+</script>
+</body>
+</html>

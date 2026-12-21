@@ -1,0 +1,44 @@
+# Persik Kediri: juara, jatuh, bangkit — VO untuk OmniVoice
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: bola kisah, bercerita, tenang tapi bertenaga; tegang di babak jatuh (paragraf 11–13), naik lagi di babak bangkit (14–16)
+# Perkiraan durasi: ±70 detik, 18 paragraf = 18 shot (satu paragraf per shot, jeda --gap 0.6)
+# Cara baca: PSIS dibaca "Pesis"; back-to-back dibaca "bek tu bek"; angka tahun ditulis seperti diucapkan
+# Fakta: berdiri 9 Mei 1950; juara Divisi Dua 2000, Divisi Satu 2002, Divisi Utama 2003 dan 2006;
+#        final 2006 menang 1-0 atas PSIS; Liga Champions Asia 2004 dan 2007; degradasi 2010; diskualifikasi 2015;
+#        juara Liga 3 2018, juara Liga 2 2019
+
+Bayangin, tim yang baru promosi,
+
+langsung juara liga di musim pertamanya.
+
+Itu keajaiban yang dibikin Persik Kediri.
+
+Berdiri sejak sembilan belas lima puluh, tim berjuluk Macan Putih ini
+
+lama berkutat di kasta bawah.
+
+Tapi dari dua ribu sampai dua ribu tiga, mereka menyapu bersih:
+
+juara Divisi Dua, juara Divisi Satu, lalu langsung juara kasta tertinggi.
+
+Tiga tahun kemudian, mereka buktikan itu bukan kebetulan. Persik juara lagi di dua ribu enam,
+
+menaklukkan Pesis Semarang satu-nol di final,
+
+lalu dua kali tampil di Liga Champions Asia.
+
+Tapi roda nasib berputar tajam.
+
+Terdegradasi di dua ribu sepuluh, didiskualifikasi pada dua ribu lima belas,
+
+lalu terlempar sampai ke Liga Tiga.
+
+Alih-alih mati, Macan Putih bangkit.
+
+Juara Liga Tiga dua ribu delapan belas, lalu juara Liga Dua dua ribu sembilan belas.
+
+Promosi bek tu bek, kembali ke kasta tertinggi.
+
+Juara, jatuh ke dasar, lalu bangkit lagi. Persik Kediri bukti bahwa mental juara nggak pernah benar-benar hilang.
+
+Share ke teman Persikmania kamu, dan follow buat kisah klub berikutnya.

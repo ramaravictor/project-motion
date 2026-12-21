@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-/* Template v2 (AGENTS.md v2). Kerangka tetap: kanvas, safe zone, header ramping, Rama voxel, lip-sync, panel cek.
+/* Template v2 (AGENTS.md v2). Kerangka tetap: kanvas, safe zone, header ramping, Rama stiker, lip-sync, panel cek.
    Dunia visual (#world) dan teks scene (#copy) adalah PLACEHOLDER: ganti sesuai style brief Bang Motion.
    Dari folder part (projects/<seri>/part-1/), ubah semua "../_shared/" menjadi "../../_shared/". */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
@@ -37,11 +37,11 @@ html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
 .handle img{width:28px;height:28px;display:block}
 .handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
 
-/* Rama voxel: kanvas 580px, diskalakan per scene */
+/* Rama stiker: kanvas 580px, diskalakan per scene */
 #rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
 #rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
   -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
-#rama canvas{display:block;width:580px;height:580px}
+#rama-body img{position:absolute;bottom:0;left:50%;height:100%;width:auto;display:block;opacity:0;transform:translateX(-50%);transform-origin:50% 100%}
 
 #guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
 #stage.show-guides #guides{display:block}
@@ -84,7 +84,6 @@ body.render #ctrl,body.render #panel{display:none}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="../_shared/rama/voxel/rama-voxel.js"></script>
 <script>
 (() => {
   const Q = new URLSearchParams(location.search);
@@ -94,7 +93,7 @@ body.render #ctrl,body.render #panel{display:none}
   /* ===================== EDIT DI SINI ===================== */
   const DURATION = 46.65;               // detik, ikuti durasi vo.mp3 (+ end card bila ada)
   // rama.pos: 'kiri' | 'tengah' | 'kanan' | 'sembunyi' · size: 300–440 (CTA s.d. 580)
-  // rama.pose: 'present' | 'point' | 'thumbs' | 'shocked' · rama.look (opsional): -1 kiri layar … 1 kanan layar
+  // rama.pose: salah satu POSES (lihat AGENTS.md bagian 4) · rama.look (opsional): -1 kiri layar … 1 kanan layar
   const SCENES = [
     { id: 's01', t0: 0.00,  t1: 11.15, text: 'Satu kalimat hook yang besar', rama: { pos: 'kanan', size: 420, pose: 'present' } },
     { id: 's02', t0: 11.15, t1: 19.25, text: 'Masalahnya mulai kelihatan',   rama: { pos: 'kiri', size: 400, pose: 'shocked' } },
@@ -129,7 +128,7 @@ body.render #ctrl,body.render #panel{display:none}
   });
   tl.to({}, { duration: 0.01 }, DURATION);
 
-  // ---------- Rama voxel ----------
+  // ---------- Rama stiker ----------
   const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
   const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
   const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
@@ -138,8 +137,12 @@ body.render #ctrl,body.render #panel{display:none}
       if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
       pose = r.pose || pose;
       return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
-  const rv = RamaVoxel.create(580);
-  $('#rama-body').appendChild(rv.canvas);
+  // Rama stiker: 4 PNG pose di projects/_shared/rama/stiker/ (tanpa animasi mulut). Dari folder part: '../../_shared/rama/stiker/'
+  const STIKER = '../_shared/rama/stiker/';
+  const POSES = ['present', 'present-2', 'point', 'point-down', 'thumbs', 'shocked', 'think', 'sad', 'angry', 'facepalm',
+    'cheer', 'shrug', 'phone', 'arms-crossed', 'shh', 'wave', 'heart'];
+  const PIMG = Object.fromEntries(POSES.map(p => { const im = new Image(); im.alt = ''; im.src = STIKER + 'rama-' + p + '.png';
+    $('#rama-body').appendChild(im); return [p, im]; }));
   const lerp = (a, b, k) => a + (b - a) * k;
   const clamp01 = x => Math.max(0, Math.min(1, x));
   const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -160,10 +163,14 @@ body.render #ctrl,body.render #panel{display:none}
     const R = ramaAt(t);
     ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
     const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
-    const vol = AUDIO_ENV[fi] || 0;
-    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 18)) * (2 + vol * 3.5) : 0;
-    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) scale(${(1 + vol * 0.008).toFixed(4)})`;
-    rv.render({ t, vol, viseme: RamaVoxel.viseme(fi, vol, R.pose), blink: RamaVoxel.blink(t), pose: R.pose, fromPose: R.fromPose, k: R.k, look: R.look });
+    const vol = AUDIO_ENV[fi] || 0;                       // VO hanya untuk mantul kecil saat bicara
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 9)) * (3 + vol * 5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) rotate(${(R.look * 3 + Math.sin(t * 1.3) * 1.2).toFixed(2)}deg)`;
+    const same = R.fromPose === R.pose;
+    POSES.forEach(p => { const im = PIMG[p];
+      const a = p === R.pose ? (same ? 1 : R.k) : (p === R.fromPose ? 1 - R.k : 0);
+      const pop = p === R.pose && !same ? 1 + 0.06 * Math.sin(Math.PI * R.k) : 1;
+      im.style.opacity = a.toFixed(3); im.style.transform = `translateX(-50%) scale(${pop.toFixed(4)})`; });
     return R;
   }
 
@@ -262,7 +269,7 @@ body.render #ctrl,body.render #panel{display:none}
     add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
 
     // deterministik
-    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, hashStr(rv.canvas.toDataURL()),
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, POSES.map(p => PIMG[p].style.opacity + PIMG[p].style.transform).join(),
       ...[...stage.querySelectorAll('#world *, #copy *, .hdr')].map(e => e.style.transform + e.style.opacity)].join('|');
     const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
     let mismatch = 0;
@@ -272,9 +279,8 @@ body.render #ctrl,body.render #panel{display:none}
     // pose & lip-sync
     const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
     add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
-    const vset = new Set();
-    for (let f = 0; f < AUDIO_ENV.length; f++) vset.add(RamaVoxel.viseme(f, AUDIO_ENV[f] || 0, RAMA[sceneIdx(f / FPS)].pose));
-    add(vset.size >= 5 ? 'pass' : 'warn', 'Lip-sync memakai ≥ 5 viseme', [...vset].sort().join(', ') || 'envelope kosong');
+    const miss = POSES.filter(p => !PIMG[p].complete || !PIMG[p].naturalWidth);
+    add(miss.length ? 'fail' : 'pass', 'Stiker Rama termuat (17 pose)', miss.length ? 'tidak termuat: ' + miss.join(', ') : POSES.join(', '));
     add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
     const envGap = AUDIO_ENV.length / FPS - DURATION;
     add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');

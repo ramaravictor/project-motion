@@ -1,0 +1,55 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Kronik Peta</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter+Tight:wght@500;600;700&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#c{position:absolute;inset:0;overflow:hidden}
+.plate{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+#hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;justify-content:space-between;align-items:center}
+#rsr-logo{height:85px}
+.pill{display:flex;flex-direction:column;gap:4px;padding:10px 20px;border-radius:18px;background:rgba(255,255,255,.75);color:#0B3D3A;white-space:nowrap}
+.pill div{display:flex;align-items:center;gap:10px}
+.pill .a{font:800 26px 'Plus Jakarta Sans'}.pill .b{font:700 22px 'JetBrains Mono'}
+.pill svg{width:28px;height:28px}
+.rama{position:absolute;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+
+body{background:#EEF1EC}
+.paper{position:absolute;inset:0;background:#EEF1EC}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#0B3D3A14 1px,transparent 1px),linear-gradient(90deg,#0B3D3A14 1px,transparent 1px);background-size:60px 60px}
+.globe{position:absolute;left:60px;top:560px;width:960px;height:960px;border-radius:50%;overflow:hidden;box-shadow:0 30px 80px rgba(11,61,58,.35)}
+.globe img{width:120%;margin-left:-10%;margin-top:-34%}
+.yr{position:absolute;left:0;top:150px;white-space:nowrap;font:400 150px/1 'DM Serif Display';color:#0B3D3A}
+.yr span{color:#C8102E}
+.rule{position:absolute;left:0;top:330px;width:870px;height:2px;background:#0B3D3A}
+.tick{position:absolute;top:318px;width:2px;height:26px;background:#0B3D3A}
+.tl{position:absolute;top:350px;font:600 26px 'Inter Tight';color:#0B3D3A}
+.dot{position:absolute;top:322px;width:18px;height:18px;border-radius:50%;background:#C8102E}
+.sub{position:absolute;left:0;top:410px;width:820px;font:500 40px/1.3 'Inter Tight';color:#1B2B2A}
+.pin{position:absolute;font:700 30px 'Inter Tight';color:#fff;background:#0B3D3A;padding:8px 16px;border-radius:6px}
+.pin::after{content:'';position:absolute;left:18px;bottom:-12px;border:12px solid transparent;border-top-color:#0B3D3A;border-bottom:0}
+.cap{position:absolute;left:0;bottom:20px;font:700 56px 'Inter Tight';color:#0B3D3A;background:#fff;padding:12px 24px;border-bottom:6px solid #C8102E}
+.cap b{color:#C8102E}
+
+</style></head><body><div id="c"><div class="paper"></div><div class="grid"></div><div class="globe"><img src="plates/g4-jawa.jpg"></div><img class="rama" src="../../../_shared/rama/stiker/rama-think.png" style="height:360px;left:740px;top:1460px;transform:rotate(-3deg)">
+<div id="safe"><div id="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png">
+<div class="pill"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- YouTube satu warna, garis saja. Warna mengikuti `color` (currentColor). -->
+  <rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/>
+  <path d="M27 23.5v17l14-8.5z" fill="currentColor"/>
+</svg>
+<span class="a">ChillDev</span></div><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Instagram satu warna, garis saja. Warna mengikuti `color` (currentColor). -->
+  <rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/>
+  <circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/>
+  <circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/>
+</svg>
+<span class="b">@ramarvctr_</span></div></div></div>
+<div class="yr">1976 → <span>2004</span></div><div class="rule"></div>
+<div class="tick" style="left:0"></div><div class="tl" style="left:0">1976</div>
+<div class="tick" style="left:290px"></div><div class="tl" style="left:260px">2002</div>
+<div class="dot" style="left:572px"></div><div class="tl" style="left:540px;color:#C8102E">2004</div>
+<div class="tick" style="left:868px"></div><div class="tl" style="left:800px">2026</div>
+<div class="sub">Lahir di Jakarta Timur, dijual ke Solo, lalu diboyong ke Palembang.</div>
+<div class="pin" style="left:330px;top:820px">PALEMBANG</div><div class="pin" style="left:520px;top:1010px">JAKTIM</div><div class="pin" style="left:640px;top:1090px">SOLO</div>
+<div class="cap">dari <b>Persijatim</b> ke Sriwijaya</div></div></div></body></html>

@@ -1,0 +1,3 @@
+Citra satelit NASA (domain publik), diambil lewat NASA GIBS WMS, kotak lon 105.5–114.5, lat -9 – -5.5:
+- relief.jpg: BlueMarble_ShadedRelief_Bathymetry (NASA Earth Observatory)
+- malam.jpg: VIIRS_Black_Marble (NASA Earth Observatory / NOAA)

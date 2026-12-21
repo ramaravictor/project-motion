@@ -1,0 +1,20 @@
+# OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: bola berita/drama, komentator santai lalu tegas; paragraf 3-4 pelan dan berat; penutup lantang.
+# Perkiraan +- 45 detik, 7 scene.
+# Cara baca: "Tom Haye" = Thom Haye; "Paisyao" = Paixao; "Bobotoh" = suporter Persib.
+# Sumber fakta: gambar dari user 6 Des 2026 (grafik skor Bandung Football, story IG @thomhaye,
+#   poster Gondes Football soal Teja/Fitrah & Gledson). User menyatakan sumber valid. Agen tidak cek web.
+
+Persib menang tiga satu atas Persebaya. Tapi cerita paling panas, justru terjadi di lorong stadion.
+
+Laganya sudah keras sejak di lapangan. Duel demi duel, emosi terus naik.
+
+Setelah peluit panjang, saat sudah di dalam, Tom Haye mengaku dipukul dari belakang, oleh pemain nomor empat puluh Persebaya.
+
+Kata Tom, tidak ada tindakan yang lebih pengecut, daripada menyerang seseorang dari belakang.
+
+Kabarnya, Teja Paku Alam dan Fitrah Maulana, juga ikut kena pukul.
+
+Persebaya dikabarkan akan memberhentikan Gledson Paisyao. Tom percaya, pihak berwenang akan mengambil tindakan yang tepat.
+
+Usut tuntas! Ayo kawal terus, Bobotoh. Share dan follow, buat kabar berikutnya.

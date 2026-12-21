@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa rumput lapangan bergaris dua warna?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Edukasi Stadion #3 — gaya A (style-options/style-brief.md), versi siang di stadion koreo suporter.
+   Space Grotesk 600 + IBM Plex Mono 500/600, aksen ukur cyan #3DDCFF, kapur #F4F6F1, gelap #0A0F0C.
+   Dunia: sekuens kamera Blender (blender/sekuens.py + potong.py) di canvas; garis ukur menempel lewat proyeksi 3D (assets/proj.json).
+   File ini DIBANGKITKAN: edit index.src.html lalu jalankan python3 make-index.py. */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#050806;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0A0F0C}
+#world{position:absolute;inset:0;overflow:hidden}
+#cv,#ov{position:absolute;left:0;top:0;width:1080px;height:1920px;display:block}
+#grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,6,.62) 0%,rgba(4,8,6,0) 17%,rgba(4,8,6,0) 54%,rgba(4,8,6,.78) 100%)}
+#grain{position:absolute;inset:0;width:1080px;height:1920px;opacity:.10;mix-blend-mode:overlay}
+#copy{position:absolute;inset:0}
+#copy > div{position:absolute;display:none}
+.cap{left:0;width:870px;text-align:center;font:600 60px/1.14 'Space Grotesk',sans-serif;color:#F4F6F1;letter-spacing:-.01em}
+.cap .plate{display:inline-block;padding:14px 26px 18px;border-radius:22px;background:rgba(10,15,12,.66)}
+.cap .w{display:inline-block;opacity:0;transform-origin:0 100%}
+.cap .w.k{color:#3DDCFF}
+.cap .plate{max-width:870px;box-sizing:border-box}
+.cap .en{display:block;margin-top:8px;padding-top:8px;border-top:1px solid rgba(244,246,241,.24);font:500 32px/1.22 'Space Grotesk',sans-serif;color:rgba(244,246,241,.8);letter-spacing:0}
+.cap .e{opacity:0}
+.hero{font:600 132px/.96 'Space Grotesk',sans-serif;color:#F4F6F1;letter-spacing:-.035em;text-shadow:0 6px 40px rgba(0,0,0,.55);white-space:nowrap}
+.hero em{font-style:normal;color:#3DDCFF}
+.pin{font:600 32px 'IBM Plex Mono',monospace;color:#0A0F0C;background:#3DDCFF;padding:8px 16px;border-radius:10px;white-space:nowrap;transform-origin:50% 100%}
+.pin.dark{color:#F4F6F1;background:rgba(10,15,12,.78);border:2px solid #3DDCFF}
+.stamp{font:700 46px 'IBM Plex Mono',monospace;color:#F4F6F1;padding:10px 22px;border:5px solid #F4F6F1;border-radius:12px;background:rgba(10,15,12,.55);white-space:nowrap}
+.num{font:600 34px 'IBM Plex Mono',monospace;color:#0A0F0C;background:#3DDCFF;width:52px;height:44px;line-height:44px;text-align:center;border-radius:8px}
+.btn{font:700 50px 'Space Grotesk',sans-serif;padding:14px 30px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.btn.t{color:#0A0F0C;background:#E9FFE2}.btn.g{color:#F4F6F1;background:#0D3B18;border:3px solid #E9FFE2}
+.cta{font:700 44px 'Space Grotesk',sans-serif;color:#fff;background:#FF5500;padding:18px 30px;border-radius:20px;white-space:nowrap}
+/*@CSS@*/
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world"><canvas id="cv" width="1080" height="1920"></canvas><div id="grade"></div><canvas id="ov" width="1080" height="1920"></canvas><canvas id="grain" width="540" height="960"></canvas></div>
+  <div id="safe">
+<!--@HDR@-->
+    <div id="copy"></div>
+  </div>
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q);
+  const clamp01 = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k;
+  const easeOut = k => 1 - Math.pow(1 - k, 3), ease3 = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const sm = k => k * k * (3 - 2 * k), eo = easeOut, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const win = (u, a, b) => clamp01((u - a) / Math.max(1e-6, b - a));
+
+  const TIMING = /*@TIMING@*/null;
+  const WT = /*@WT@*/null;
+  const PROJ = /*@PROJ@*/null;
+  const AUDIO_ENV = /*ENV*/[]/*ENV*/;
+  const FPS = 30, BND = TIMING.BND, DURATION = TIMING.DURATION;
+
+  /* ===================== EDIT DI SINI ===================== */
+  const SC = [
+    { seq: 's01', cam: [1.0, 1.04], capY: 1080, rama: { pos: 'kanan', size: 380, pose: 'shh', look: -0.6 },
+      sub: 'Garis terang ini [rumput beda], [dicat], atau [trik kamera]? Tebak dulu sebelum jawabannya keluar. Edukasi Stadion nomor tiga.' },
+    { seq: 's02', cam: [1.02, 1.0], capY: 1080, rama: { pos: 'kiri', size: 380, pose: 'shrug', look: 0.6 },
+      sub: 'Banyak yang ngira ini [dua jenis rumput], atau [dicat]. Dua-duanya [salah].' },
+    { seq: 's03', cam: [1.0, 1.0], capY: 1080, rama: { pos: 'sembunyi' },
+      sub: 'Lihat. Kalau kamera pindah ke sisi seberang, garis terang jadi [gelap], yang gelap jadi [terang].' },
+    { seq: 's04', cam: [1.0, 1.02], capY: 160, rama: { pos: 'kanan', size: 380, pose: 'present', look: -0.6 },
+      sub: 'Rahasianya di [mesin potong]. Rodanya ada [roller berat] yang merebahkan rumput. Bolak-balik, rumput rebah ke [arah berlawanan].' },
+    { seq: 's05', cam: [1.0, 1.03], capY: 1080, rama: { pos: 'kiri', size: 380, pose: 'present-2', look: 0.6 },
+      sub: 'Rumput yang rebah menjauhi kamu memantulkan cahaya, jadi [terang]. Yang rebah ke arah kamu kelihatan ujung dan bayangannya, jadi [gelap]. Tapi kenapa harus [melintang]? Ada aturannya.' },
+    { seq: 's06', cam: [1.0, 1.0], capY: 1080, rama: { pos: 'kanan', size: 380, pose: 'shocked', look: -0.6 },
+      sub: 'Di laga UEFA, lapangan dibagi [18 pita]. Empat pita dari garis gawang lebarnya [5,5 meter]. Tiga pita pas sama [kotak penalti].' },
+    { seq: 's07', cam: [1.0, 1.03], capY: 160, rama: { pos: 'tengah', size: 360, pose: 'think', look: 0 },
+      sub: 'Kenapa diatur sedetail itu? Biar lapangan kelihatan [rapi di kamera]. Dua potongan terakhir bahkan wajib mengarah ke [kamera utama].' },
+    { seq: 's08', cam: [1.03, 1.0], capY: 1080, rama: { pos: 'kiri', size: 380, pose: 'arms-crossed', look: 0.6 },
+      sub: 'Makanya pola [diagonal] atau [melingkar] nggak boleh di laga UEFA.' },
+    { seq: 's09', cam: [1.0, 1.02], capY: 330, rama: { pos: 'tengah', size: 560, pose: 'point-down', look: 0 },
+      sub: 'Kamu tim garis [terang] atau [gelap]? Jawab di komentar, follow buat rahasia stadion berikutnya.' },
+  ];
+  const SEQN = { s01: 86, s02: 58, s03: 77, s04: 108, s05: 130, s06: 120, s07: 72, s08: 53, s09: 91 };
+  const BASE = { s04: 0 };                    // potong.py menulis 0000.jpg…, sekuens.py 0001.jpg…
+  /* =================== akhir bagian EDIT =================== */
+
+  const SCENES = SC.map((x, i) => ({ id: 's' + String(i + 1).padStart(2, '0'), t0: BND[i], t1: BND[i + 1], text: x.sub.replace(/[\[\]]/g, ''), rama: x.rama }));
+  const S = (i, u) => SCENES[i].t0 + (SCENES[i].t1 - SCENES[i].t0) * u;
+  const sceneIdx = t => { let i = 0; while (i < SCENES.length - 1 && t >= SCENES[i + 1].t0) i++; return i; };
+
+  const SFX = [];
+  SC.forEach((x, i) => { if (i) SFX.push({ t: BND[i] - .12, file: 'sfx_whoosh.wav', vol: .14 }); });
+  SFX.push({ t: S(0, .5), file: 'sfx_pop.wav', vol: .14 }, { t: S(1, .17), file: 'sfx_click.wav', vol: .15 }, { t: S(1, .37), file: 'sfx_click.wav', vol: .15 },
+           { t: S(1, .72), file: 'sfx_glitch.wav', vol: .14 }, { t: S(3, .16), file: 'sfx_pop.wav', vol: .14 }, { t: S(4, .2), file: 'sfx_pop.wav', vol: .14 },
+           { t: S(5, .5), file: 'sfx_click.wav', vol: .15 }, { t: S(5, .8), file: 'sfx_success.wav', vol: .15 }, { t: S(6, .3), file: 'sfx_glitch.wav', vol: .14 },
+           { t: S(7, .62), file: 'sfx_click.wav', vol: .15 }, { t: S(8, .15), file: 'sfx_pop.wav', vol: .14 }, { t: S(8, .7), file: 'sfx_success.wav', vol: .15 });
+  SFX.sort((a, b) => a.t - b.t);
+
+  // ---------- timeline GSAP (header masuk) ----------
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' }, .05);
+  tl.to({}, { duration: .01 }, DURATION);
+
+  // ---------- dunia: sekuens Blender di canvas, transisi push-through berblur ----------
+  const cv = $('#cv'), cx = cv.getContext('2d');
+  const cache = new Map();
+  function frameImg(key, f) {
+    const id = key + '/' + f; let e = cache.get(id);
+    if (e) { cache.delete(id); cache.set(id, e); return e; }
+    const im = new Image(); im.src = `seq/${key}/${String(f).padStart(4, '0')}.jpg`;
+    e = im.decode().then(() => im, () => null); cache.set(id, e);
+    if (cache.size > 120) cache.delete(cache.keys().next().value);
+    return e;
+  }
+  const XF = 0.32;
+  function pushAt(i, t) {           // 0 = diam, 1 = puncak push-through di batas scene
+    const s = SCENES[i]; let p = 0;
+    if (i < SCENES.length - 1 && t > s.t1 - XF) p = (t - (s.t1 - XF)) / XF;
+    if (i > 0 && t < s.t0 + XF) p = Math.max(p, 1 - (t - s.t0) / XF);
+    return clamp01(p);
+  }
+  let tok = 0;
+  function world(t) {
+    const i = sceneIdx(t), x = SC[i], s = SCENES[i], n = SEQN[x.seq], u = clamp01((t - s.t0) / (s.t1 - s.t0));
+    const f = Math.round(u * (n - 1)) + (BASE[x.seq] ?? 1), my = ++tok;
+    for (let d = 1; d <= 4; d++) frameImg(x.seq, Math.min(n - 1 + (BASE[x.seq] ?? 1), f + d));
+    return frameImg(x.seq, f).then(im => {
+      if (my !== tok) return;
+      const p = pushAt(i, t), z = lerp(x.cam[0], x.cam[1], u) * (1 + .24 * p * p);
+      cx.save(); cx.fillStyle = '#0A0F0C'; cx.fillRect(0, 0, 1080, 1920);
+      cx.filter = p > .01 ? `blur(${(18 * p).toFixed(1)}px)` : 'none';
+      cx.translate(540, 960); cx.scale(z, z); cx.translate(-540, -960);
+      if (im) cx.drawImage(im, 0, 0, 1080, 1920);
+      cx.restore();
+    });
+  }
+
+  // ---------- butiran (deterministik, 4 tile hash) ----------
+  const gr = $('#grain'), gx = gr.getContext('2d'), TILES = [];
+  const hsh = i => { const v = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
+  for (let k = 0; k < 4; k++) { const id = gx.createImageData(540, 960); for (let j = 0; j < 540 * 960; j++) { const v = hsh(j + k * 1e6) * 255; id.data[j * 4] = id.data[j * 4 + 1] = id.data[j * 4 + 2] = v; id.data[j * 4 + 3] = 255; } TILES.push(id); }
+  const grain = t => gx.putImageData(TILES[Math.floor(t * 15) % 4], 0, 0);
+
+  // ---------- titik proyeksi Blender (assets/proj.json, kanvas 1080x1920) ----------
+  function P(i, t) {
+    const J = PROJ[SC[i].seq]; if (!J) return {};
+    const s = SCENES[i], u = clamp01((t - s.t0) / (s.t1 - s.t0)), ff = u * (J.n - 1), a = Math.floor(ff), b = Math.min(J.n - 1, a + 1), k = ff - a;
+    const A = J.f[a], B = J.f[b], o = {};
+    for (const key in A) o[key] = { x: lerp(A[key][0], B[key][0], k), y: lerp(A[key][1], B[key][1], k), ok: A[key][2] && B[key][2] };
+    return o;
+  }
+  const inSafe = (q, m = 0) => q && q.ok && q.x > 80 + m && q.x < 950 - m && q.y > 330 + m && q.y < 1470 - m;
+
+  // ---------- overlay vektor (garis ukur) ----------
+  const ox = $('#ov').getContext('2d');
+  function seg(a, b, k, col = '#3DDCFF', w = 6) {
+    if (!a || !b || k <= 0) return;
+    ox.strokeStyle = col; ox.lineWidth = w; ox.lineCap = 'round';
+    ox.beginPath(); ox.moveTo(a.x, a.y); ox.lineTo(lerp(a.x, b.x, k), lerp(a.y, b.y, k)); ox.stroke();
+  }
+  function poly(pts, k, col, w, close) {
+    if (k <= 0 || pts.some(q => !q || !q.ok)) return;
+    const ring = close ? [...pts, pts[0]] : pts, L = []; let tot = 0;
+    for (let j = 1; j < ring.length; j++) { const d = Math.hypot(ring[j].x - ring[j - 1].x, ring[j].y - ring[j - 1].y); L.push(d); tot += d; }
+    let left = tot * k; ox.strokeStyle = col; ox.lineWidth = w; ox.lineCap = ox.lineJoin = 'round'; ox.beginPath(); ox.moveTo(ring[0].x, ring[0].y);
+    for (let j = 1; j < ring.length && left > 0; j++) { const r = Math.min(1, left / L[j - 1]); ox.lineTo(lerp(ring[j - 1].x, ring[j].x, r), lerp(ring[j - 1].y, ring[j].y, r)); left -= L[j - 1]; }
+    ox.stroke();
+  }
+  function arrow(a, b, k, col = '#3DDCFF') {
+    if (!a || !b || k <= 0) return;
+    const e = { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k) }; seg(a, e, 1, col, 9);
+    const g = Math.atan2(e.y - a.y, e.x - a.x); ox.fillStyle = col; ox.beginPath();
+    ox.moveTo(e.x + Math.cos(g) * 30, e.y + Math.sin(g) * 30);
+    ox.lineTo(e.x + Math.cos(g + 2.4) * 30, e.y + Math.sin(g + 2.4) * 30); ox.lineTo(e.x + Math.cos(g - 2.4) * 30, e.y + Math.sin(g - 2.4) * 30); ox.fill();
+  }
+  const clipY = (a, b) => (!a || !b || b.y <= 1440) ? [a, b] : [a, { x: lerp(a.x, b.x, (1440 - a.y) / (b.y - a.y)), y: 1440, ok: 1 }];
+
+  // ---------- elemen teks (di #copy, di-reset tiap seek) ----------
+  const copy = $('#copy'), EL = {};
+  const mk = (id, cls, html) => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; copy.appendChild(e); EL[id] = e; return e; };
+  const capEl = mk('cap', 'cap', '');
+  mk('h1', 'hero', 'Tebak <em>dulu.</em>'); mk('sama', 'pin', 'rumput beda?');
+  mk('st1', 'stamp', '2 JENIS RUMPUT'); mk('st2', 'stamp', 'DICAT');
+  mk('pita', 'pin', 'pita 6'); mk('rol', 'pin', 'roller berat');
+  mk('ter', 'pin', 'menjauh → terang'); mk('gel', 'pin dark', 'ke arah kamu → gelap'); mk('h5', 'hero', 'Kenapa<br><em>melintang?</em>');
+  for (let j = 1; j <= 18; j++) mk('n' + j, 'num', String(j));
+  mk('m55', 'pin', '5,50 m × 4'); mk('m165', 'pin', '3 × 5,5 = 16,5 m'); mk('off', 'pin', 'ditarik pakai tali');
+  mk('h8', 'hero', '<em style="color:#FF5A4E">Dilarang</em>');
+  mk('bt', 'btn t', 'TERANG'); mk('bg', 'btn g', 'GELAP'); mk('cta', 'cta', 'Follow buat rahasia<br>stadion berikutnya');
+  const OVL = Object.entries(EL).filter(([k]) => k !== 'cap').map(([, e]) => e);
+  function reset() { OVL.forEach(e => { e.style.display = 'none'; e.style.transform = ''; e.style.opacity = ''; e.style.left = ''; e.style.top = ''; }); }
+  function show(id, x, y, o = 1, tf = '') { const e = EL[id]; e.style.display = 'block'; e.style.left = (x - 80) + 'px'; e.style.top = (y - 180) + 'px'; e.style.opacity = o; e.style.transform = tf; return e; }
+  function pinAt(id, q, o, dy = -22) {   // label menempel di titik 3D, dijaga di dalam safe zone
+    const e = EL[id]; e.style.display = 'block'; const w = e.offsetWidth, h = e.offsetHeight;
+    const x = clamp(q.x - w / 2, 100, 930 - w), y = clamp(q.y + dy - h, 345, 1455 - h);   // margin untuk rotasi/scale
+    return show(id, x, y, o, `scale(${(.7 + .3 * eo(clamp01(o))).toFixed(4)})`);
+  }
+
+  // ---------- subtitle per kata (estimasi; Tahap 3 diganti waktu whisper WT) ----------
+  const TOK = SC.map(x => { const out = []; let key = false;
+    x.sub.split(/\s+/).forEach(w => { let k = key; if (w.startsWith('[')) { k = true; w = w.slice(1); } const end = w.includes(']'); w = w.replace(']', ''); out.push({ w, k: k || end }); key = k && !end; });
+    return out; });
+  const CHUNK = TOK.map(ws => { const c = []; let cur = []; ws.forEach((w, j) => { cur.push(j); if (/[.,?!]$/.test(w.w) || cur.length >= 5) { c.push(cur); cur = []; } }); if (cur.length) c.push(cur); return c; });
+  function wordT(i, j) {
+    const W = WT && WT[i];
+    if (W && W.length === TOK[i].length) return W[j];
+    const a = BND[i] + .25, b = BND[i + 1] - .55; return a + (b - a) * j / Math.max(1, TOK[i].length - 1);
+  }
+  // ---------- subtitle Inggris: satu terjemahan per kalimat ID ----------
+  const EN = [
+    ['Is this light stripe different grass, paint, or a camera trick?', 'Take a guess before the answer drops.', 'Stadium Education number three.'],
+    ["Many think it's two grass types, or paint.", 'Both are wrong.'],
+    ['Look.', 'Move the camera to the other side, and light stripes turn dark, dark ones turn light.'],
+    ['The secret is the mower.', 'Its heavy roller lays the grass down.', 'Back and forth, the grass leans in opposite directions.'],
+    ['Grass leaning away from you reflects light, so it looks bright.', 'Grass leaning toward you shows its tips and shadows, so it looks dark.', 'But why across the pitch?', "There's a rule."],
+    ['In UEFA matches, the pitch is split into 18 bands.', 'The four bands from the goal line are 5.5 metres wide.', 'Three bands fit the penalty area exactly.'],
+    ['Why so precise?', 'So the pitch looks neat on camera.', 'The final two cuts must even head toward the main camera.'],
+    ["That's why diagonal or circular patterns are banned in UEFA matches."],
+    ['Team light stripe or dark?', 'Tell us in the comments, follow for the next stadium secret.'],
+  ];
+  const SENT = TOK.map(ws => { const s = []; let a = 0; ws.forEach((w, j) => { if (/[.?!]$/.test(w.w) || j === ws.length - 1) { s.push([a, j]); a = j + 1; } }); return s; });
+  function subs(t) {
+    const i = sceneIdx(t), ws = TOK[i]; let ci = 0;
+    CHUNK[i].forEach((c, k) => { if (t >= wordT(i, c[0]) - .05) ci = k; });
+    const c = CHUNK[i][ci], key = i + ':' + ci;
+    const si = SENT[i].findIndex(([a, b]) => c[0] >= a && c[0] <= b), en = EN[i] && EN[i].length === SENT[i].length && si >= 0 ? EN[i][si].split(' ') : [];
+    if (capEl.dataset.k !== key) { capEl.dataset.k = key; capEl.innerHTML = '<span class="plate">' + c.map(j => `<span class="w${ws[j].k ? ' k' : ''}">${ws[j].w}</span>`).join(' ') + (en.length ? '<span class="en">' + en.map(w => `<span class="e">${w}</span>`).join(' ') + '</span>' : '') + '</span>'; }
+    if (en.length) { const [sa, sb] = SENT[i][si], a = wordT(i, sa), b = wordT(i, sb) + .3;
+      [...capEl.querySelectorAll('.e')].forEach((e, n) => { e.style.opacity = clamp01((t - (a + (b - a) * n / en.length)) / .2).toFixed(3); }); }
+    capEl.style.display = 'block'; capEl.style.top = SC[i].capY + 'px'; capEl.style.left = '0px';
+    capEl.style.opacity = (1 - pushAt(i, t)).toFixed(3);
+    [...capEl.querySelectorAll('.w')].forEach((e, n) => { const k = clamp01((t - wordT(i, c[n])) / .18);
+      e.style.opacity = k.toFixed(3); e.style.transform = `translateY(${((1 - eo(k)) * 26).toFixed(1)}px) scale(${(.92 + .08 * eo(k)).toFixed(4)})`; });
+  }
+
+  // ---------- overlay per scene ----------
+  function scene(t) {
+    ox.clearRect(0, 0, 1080, 1920); reset();
+    const i = sceneIdx(t), s = SCENES[i], u = clamp01((t - s.t0) / (s.t1 - s.t0)), q = P(i, t), fade = 1 - pushAt(i, t);
+    ox.globalAlpha = fade;
+    if (i === 0) {
+      const h = eo(win(u, 0, .12)) * (1 - win(u, .42, .5));
+      if (h > 0) show('h1', 120, 360, h, `translateY(${((1 - h) * 60).toFixed(1)}px) scale(${(1.25 - .25 * h).toFixed(4)})`);
+      seg(...clipY(q.b1, q.b0), sm(win(u, .12, .42)));
+      const k = win(u, .5, .6);
+      if (k > 0 && q.la && q.lb) { const m = { x: (q.la.x + q.lb.x) / 2, y: Math.min(q.la.y, q.lb.y) - 90, ok: 1 }; seg(m, q.la, k, '#3DDCFF', 4); seg(m, q.lb, k, '#3DDCFF', 4); pinAt('sama', m, k * fade, -8); }
+    } else if (i === 1) {
+      [['st1', q.st1, .15, -6], ['st2', q.st2, .35, 5]].forEach(([id, p, a, rot]) => {
+        const k = win(u, a, a + .07); if (k <= 0 || !p) return;
+        const e = pinAt(id, p, k * fade, -10); e.style.transform = `rotate(${rot}deg) scale(${(1 + 1.4 * (1 - eo(k))).toFixed(4)})`;
+        const L = e.offsetLeft + 80, T = e.offsetTop + 180, W = e.offsetWidth, H = e.offsetHeight;
+        seg({ x: L - 10, y: T - 10 }, { x: L + W + 10, y: T + H + 10 }, win(u, .7, .8), '#FF5A4E', 10);
+        seg({ x: L + W + 10, y: T - 10 }, { x: L - 10, y: T + H + 10 }, win(u, .78, .88), '#FF5A4E', 10);
+      });
+    } else if (i === 2) {
+      poly([q.q0, q.q1, q.q2, q.q3], sm(win(u, .05, .3)), '#3DDCFF', 6, true);
+      if (inSafe(q.c)) pinAt('pita', q.c, win(u, .2, .28) * fade, -12);
+    } else if (i === 3) {                      // shot A = paruh pertama (0–3,6 dtk dari 7,2)
+      if (u < .5 && inSafe(q.rol)) { const k = win(u, .16, .24) * (1 - win(u, .44, .5)), top = { x: q.rol.x + 60, y: q.rol.y - 170, ok: 1 }; seg(q.rol, top, k, '#3DDCFF', 4); pinAt('rol', top, k * fade, 0); }
+      if (u > .5) { arrow(...clipY(q.ka, q.kb), sm(win(u, .58, .78))); arrow(q.ma, q.mb, sm(win(u, .66, .86))); }
+    } else if (i === 4) {
+      const lab = 1 - win(u, .7, .76);
+      if (q.kiri) pinAt('ter', q.kiri, win(u, .2, .28) * lab * fade, -40);
+      if (q.kanan) pinAt('gel', q.kanan, win(u, .42, .5) * lab * fade, -40);
+      const h = eo(win(u, .76, .84)); if (h > 0) show('h5', 110, 420, h * fade, `translateY(${((1 - h) * -70).toFixed(1)}px)`);
+    } else if (i === 5) {
+      const num = 1 - win(u, .5, .56);
+      for (let j = 1; j <= 18; j++) { const p = q['n' + j], k = win(u, .08 + j * .018, .1 + j * .018) * num; if (k > 0 && inSafe(p)) show('n' + j, p.x - 26, p.y - 22, k * fade, `scale(${(.6 + .4 * eo(k)).toFixed(4)})`); }
+      const r = win(u, .5, .7);
+      if (r > 0) { for (let j = 0; j < 4; j++) seg(q['r' + j], q['r' + (j + 1)], clamp01(r * 4 - j), j % 2 ? '#F4F6F1' : '#3DDCFF', 10);
+        if (q.r2) pinAt('m55', { x: q.r2.x + 10, y: q.r2.y + 30, ok: 1 }, win(u, .6, .66) * (1 - win(u, .76, .8)) * fade, 0); }
+      const b = win(u, .78, .9);
+      if (b > 0 && q.pa && q.pb) { const o1 = { x: q.pa.x - 26, y: q.pa.y, ok: 1 }, o2 = { x: q.pb.x - 26, y: q.pb.y, ok: 1 }; poly([q.pa, o1, o2, q.pb], sm(b), '#3DDCFF', 7, false);
+        pinAt('m165', { x: o1.x - 10, y: (o1.y + o2.y) / 2 + 30, ok: 1 }, win(u, .84, .9) * fade, 0); }
+    } else if (i === 6) {
+      const a = q.o0, b = q.o1;
+      if (a && b) { const far = { x: b.x + (b.x - a.x) * 1.6, y: b.y + (b.y - a.y) * 1.6, ok: 1 }, k = sm(win(u, .12, .42));
+        seg(a, far, k, '#3DDCFF', 8); if (k > .4) pinAt('off', inSafe(far) ? far : b, win(u, .3, .38) * fade, -14); }
+    } else if (i === 7) {
+      seg(q.d0, q.d1, sm(win(u, .05, .3)), '#FF5A4E', 9);
+      const C = []; for (let k = 0; k < 24; k++) C.push(q['c' + k]); poly(C, sm(win(u, .25, .5)), '#FF5A4E', 9, true);
+      const h = eo(win(u, .58, .66)); if (h > 0) show('h8', 150, 380, h * fade, `rotate(-6deg) scale(${(1.6 - .6 * h).toFixed(4)})`);
+    } else if (i === 8) {
+      const k1 = win(u, .1, .18) * (1 - win(u, .42, .5)), k2 = win(u, .16, .24) * (1 - win(u, .42, .5));
+      if (k1 > 0 && inSafe(q.terang)) pinAt('bt', q.terang, k1 * fade, -30);
+      if (k2 > 0 && inSafe(q.gelap)) pinAt('bg', q.gelap, k2 * fade, -30);
+      // pill CTA dihapus: subtitle sudah membawa kalimat yang sama
+    }
+    ox.globalAlpha = 1;
+  }
+
+/*@RAMA@*/
+  // ---------- kontrak seek (Promise: selesai saat frame Blender tergambar) ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    const p = world(curT);
+    scene(curT); subs(curT); grain(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+    return p;
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: false, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+/*@CHECKS@*/
+  seekTo(Number(Q.get('t')) || 0);
+  const imgs = [...document.querySelectorAll('#stage img')];
+  Promise.all([document.fonts.load("600 120px 'Space Grotesk'"), document.fonts.load("700 50px 'Space Grotesk'"), document.fonts.load("600 32px 'IBM Plex Mono'"),
+    document.fonts.load("800 22px 'Plus Jakarta Sans'"), document.fonts.load("700 22px 'JetBrains Mono'"),
+    ...imgs.map(im => im.decode().catch(() => console.error('gambar gagal', im.src)))]).then(() => seekTo(curT)).then(() => { window.OPENER.ready = true; });
+})();
+</script>
+<!--@PREVIEW@-->
+</body>
+</html>

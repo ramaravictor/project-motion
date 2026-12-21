@@ -1,0 +1,13 @@
+# file lokal | judul Commons | pembuat | lisensi | halaman
+stadion-1.jpg | Gelora Madura Ratu Pamelingan.jpg | Sam Hidayat | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gelora_Madura_Ratu_Pamelingan.jpg
+stadion-2.jpg | Gelora Madura Ratu Pamelingan Stadium.jpg | Fandy Aprianto Rohman | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Gelora_Madura_Ratu_Pamelingan_Stadium.jpg
+stadion-3.jpg | Stadion Gelora Madura Ratu Pamelingan.jpg | Fandy Aprianto Rohman | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Stadion_Gelora_Madura_Ratu_Pamelingan.jpg
+stadion-4.jpg | Stadion Gelora Madura Ratu Pamelingan1.jpg | Caamiloo | CC0 | https://commons.wikimedia.org/wiki/File:Stadion_Gelora_Madura_Ratu_Pamelingan1.jpg
+bangkalan-1.jpg | Stadion Gelora Bangkalan.jpg | Maxdogil | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Stadion_Gelora_Bangkalan.jpg
+bangkalan-2.jpg | Stadion gelora bangkalan - panoramio.jpg | Syafii muhammad muni… | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Stadion_gelora_bangkalan_-_panoramio.jpg
+milla.jpg | Milla2008cropped.jpg | Jmex60 | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Milla2008cropped.jpg
+kempes-1978.jpg | Mario Kempes Argentina vs. Holanda.JPG | El Gráfico | Public domain | https://commons.wikimedia.org/wiki/File:Mario_Kempes_Argentina_vs._Holanda.JPG
+karapan.jpg | Karapan Sapi Madura (cropped).jpg | Ivuvisual | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Karapan_Sapi_Madura_(cropped).jpg
+karapan-2.jpg | Karapan sapi madura.jpg | LonNyoe | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Karapan_sapi_madura.jpg
+suramadu-1.jpg | Suramadu Bridge 5.JPG | Sakurai Midori | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Suramadu_Bridge_5.JPG
+suramadu-2.jpg | Jembatan suramadu,madura-surabaya,indonesia.jpg | Bella indahsyah wardana | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Jembatan_suramadu,madura-surabaya,indonesia.jpg

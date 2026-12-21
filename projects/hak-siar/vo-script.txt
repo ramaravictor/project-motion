@@ -1,0 +1,30 @@
+# Hak siar, mesin uang sepak bola — VO untuk OmniVoice (clone suara Bagas, ref-suara-bagas.wav)
+# Nada: komentator bisnis santai, yakin, sedikit dramatis di "Salah besar" dan "seratus juta".
+# 12 paragraf = 12 scene. Perkiraan 160 kata ≈ 78–82 dtk (tempo Bagas ±2 kata/dtk), --gap 0.6.
+# Cara baca: Naik = Nike, Premiyer Lig = Premier League, ti vi = TV, striming = streaming,
+#   paun sterling = Poundsterling. Angka ditulis seperti diucapkan.
+# Kartu 3 dan 11 memakai kalimat alternatif yang aman dari koreksi (85% dan "papan atas Italia/Jerman" tidak bisa dirujuk).
+
+Kamu pikir klub Eropa jadi kaya raya karena jualan tiket dan jersey bintangnya?
+
+Salah besar.
+
+Saat kamu beli jersey ori seharga jutaan rupiah, sebagian besar keuntungannya justru masuk ke kantong produsen seperti Naik, Adidas, atau Puma.
+
+Klub? Mereka cuma dapat royalti kecil, sekitar tujuh sampai lima belas persen saja, di luar kontrak tahunan.
+
+Jadi, dari mana uang triliunan itu datang? Jawabannya ada di kamera ini.
+
+Hak siar ti vi dan striming.
+
+Di level elite Eropa, hak siar menyumbang hampir empat puluh persen dari total pemasukan klub. Jauh mengalahkan penjualan tiket stadion.
+
+Dan yang paling gila ada di Premiyer Lig Inggris.
+
+Berbeda dengan liga lain yang uangnya numpuk di tim raksasa, enam puluh tujuh persen uang hak siar Inggris dibagi rata ke semua klub.
+
+Akibatnya? Tim juru kunci yang terdegradasi sekalipun, tetap dapat lebih dari seratus juta paun sterling!
+
+Itulah kenapa tim papan bawah Inggris sering lebih berani belanja pemain mahal, dibanding banyak klub di Italia atau Jerman.
+
+Karena di sepak bola modern, yang kamu tonton di layar... itulah tambang emasnya.

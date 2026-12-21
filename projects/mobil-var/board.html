@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board VAR Mobile</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Board mentah (desain kasar) untuk video "Cara kerja VAR Mobile Liga 1". Bukan video final; frame = sketsa komposisi 1/4 skala (270×480 = 1080×1920). */
+:root{--bg:#F3F1EC;--ink:#15171C;--mute:#6B6F78;--line:#DAD6CE;--card:#FFFFFF;--hl:#3FE0FF;--acc:#E8432E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111317;--ink:#ECEAE4;--mute:#9AA0AA;--line:#2A2E36;--card:#191C22}}
+:root[data-theme="dark"]{--bg:#111317;--ink:#ECEAE4;--mute:#9AA0AA;--line:#2A2E36;--card:#191C22}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 'Plus Jakarta Sans',sans-serif;padding:40px 16px 80px}
+.wrap{max-width:1560px;margin:0 auto}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:800;margin:36px 0 12px}
+.sub{color:var(--mute);max-width:900px;margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:700 12px 'JetBrains Mono',monospace;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.box li{margin-left:18px}
+.box p,.box li{font-size:14px}
+.box li+li{margin-top:4px}
+.refs{display:flex;gap:12px;flex-wrap:wrap}
+.refs figure{width:260px}
+.refs .ph{width:260px;height:170px;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font:700 12px 'JetBrains Mono',monospace;color:var(--mute);background:var(--card)}
+.refs img{width:260px;height:170px;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}
+.refs figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;font:700 12px 'JetBrains Mono',monospace;color:var(--mute)}
+.card .top b{color:var(--ink);font-size:13px}
+.act{font:700 11px 'JetBrains Mono',monospace;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.frame{position:relative;width:270px;height:480px;margin:0 auto;border-radius:12px;overflow:hidden;background:#070B14}
+.frame svg{position:absolute;inset:0}
+.frame .hdr{position:absolute;top:30px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
+.frame .hdr img{height:21px}
+.frame .pill{font:700 6px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:3px 5px;line-height:1.35}
+.frame .call{position:absolute;left:20px;right:32px;top:84px;font:800 22px/1 'Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);letter-spacing:-.02em}
+.frame .cap{position:absolute;left:20px;right:32px;top:300px;text-align:center;font:800 17px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.frame .cap span{background:var(--hl);color:#0B0D10;padding:0 4px;border-radius:3px;text-shadow:none}
+.frame .rama{position:absolute;bottom:0;height:100px}
+.frame .safe{position:absolute;left:20px;top:45px;width:217.5px;height:322.5px;outline:1px dashed rgba(63,224,255,.5);pointer-events:none}
+.frame .foto{position:absolute;left:24px;top:176px;width:118px;transform:rotate(-3deg);background:#fff;padding:3px 3px 12px;border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.frame .foto img,.frame .foto .ph{width:112px;height:74px;object-fit:cover;display:block}
+.frame .foto .ph{background:#2A2E36;color:#9AA0AA;font:700 6px/1.3 'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px}
+.frame .foto b{position:absolute;left:4px;bottom:2px;font:700 6px 'JetBrains Mono',monospace;color:#15171C}
+.vo{font-size:14px;line-height:1.5}
+.vo i{color:var(--mute);font-style:normal;font-weight:700;font-size:12px;display:block;font-family:'JetBrains Mono',monospace}
+.notes{font-size:12.5px;color:var(--mute);display:grid;grid-template-columns:62px 1fr;gap:2px 8px}
+.notes b{color:var(--ink);font-weight:700}
+.flag{font-size:12.5px;border-left:3px solid var(--acc);padding:4px 8px;background:var(--bg);border-radius:4px}
+.warn{border-left:3px solid var(--acc)}
+.toggle{position:fixed;top:12px;right:12px;font:700 12px 'JetBrains Mono',monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+@media (max-width:420px){.frame{transform:scale(.95)}}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="document.querySelectorAll('.safe').forEach(e=>e.style.display=e.style.display==='none'?'':'none')">safe zone</button>
+<div class="wrap">
+  <h1>Cara kerja VAR Mobile di Liga 1</h1>
+  <p class="sub">Board mentah dari <code>script_aset_3d_cara_kerja_var_mobile_liga_1.md</code>: 6 babak script dipecah jadi 12 kartu (satu sudut kamera per kalimat). VO tetap kata per kata dari script; dua kalimat yang saya sarankan diubah ditandai merah dan alternatifnya ada di kartunya.</p>
+  <div class="meta" id="meta"></div>
+
+  <h2>Pola narasi</h2>
+  <div class="cols">
+    <div class="box"><h3>Benang merah</h3><ul>
+      <li>Hook: gestur kotak TV wasit → "jawabannya ada di parkiran".</li>
+      <li>Kenapa truk? Infrastruktur stadion beda-beda → VAR Mobile.</li>
+      <li>Bedah truk (x-ray): 3 orang, 6 monitor, server, generator, 3 AC.</li>
+      <li>Alur data: kamera → kabel → server → <i>silent check</i> → push-to-talk → OFR.</li>
+      <li>Loop: kamera mundur lagi ke truk di parkiran (frame akhir ≈ frame kedua).</li>
+    </ul></div>
+    <div class="box"><h3>Dunia 3D (satu builder Blender)</h3><ul>
+      <li>Stadion malam (builder <code>stadion.py</code> dipakai ulang, diubah: lapangan Liga 1 umum, tanpa koreo) + area parkir.</li>
+      <li>Truk boks VAR Mobile: model baru, cutaway dua ruang (VOR + ruang teknis).</li>
+      <li>Ruang VAR permanen generik + peta Indonesia low-poly.</li>
+      <li>Figur wasit low-poly orisinal (tanpa wajah/nama wasit asli).</li>
+      <li>VFX di HTML: garis neon data, gelombang sinyal, partikel dingin AC (murah, deterministik).</li>
+    </ul></div>
+    <div class="box"><h3>Gaya kamera</h3><ul>
+      <li>Close-up → pull keluar stadion (hook).</li>
+      <li>Profil samping truk + sapuan x-ray (wipe garis sian).</li>
+      <li>Top-down lapangan untuk peta kamera.</li>
+      <li>Over the shoulder Replay Operator ke monitor.</li>
+      <li>Setinggi mata pinggir lapangan untuk OFR.</li>
+    </ul></div>
+  </div>
+
+  <h2>Foto referensi dari script</h2>
+  <div class="refs" id="refs"></div>
+
+  <h2>Board scene by scene</h2>
+  <div class="board" id="board"></div>
+
+  <h2>Catatan sebelum lanjut</h2>
+  <div class="cols">
+    <div class="box warn"><h3>Fakta yang perlu dicek</h3><ul>
+      <li>Semua angka (6 monitor, 3 AC: 1 ruang kerja + 2 ruang server, 3 personel, 11–13 kamera termasuk 2 GoPro, 3 permanen + 12 mobile, mulai Championship Series 2023/24) diambil dari bagian "Daftar Sumber Fakta" di script. Script tidak menyertakan link, dan saya <b>belum</b> mencocokkan ke berita/rilis LIB. Saya bisa mencarinya di web sebelum Tahap 2 kalau Anda mau.</li>
+      <li><b>Kartu 2 dan 12</b>: menurut protokol VAR, keputusan akhir tetap di wasit utama; VAR hanya merekomendasikan. "Keputusan golnya bukan datang dari dalam stadion" dan "nasib tim kamu ditentukan dari parkiran" bisa dikoreksi penonton di komentar. Alternatif ada di kartunya.</li>
+      <li>Durasi: VO 153 kata ≈ 66 detik pada 2,5 kata/detik, sedikit di atas target 55–60. Hook di script (0:00–0:04) berisi 22 kata, butuh ±9 detik. Kalau harus ≤ 60 detik, saya bisa memadatkan kartu 3 dan 7.</li>
+    </ul></div>
+    <div class="box warn"><h3>Aset & hak cipta</h3><ul>
+      <li>Dua foto referensi (eksterior truk, monitor OFR) tidak ikut tersimpan di folder; script hanya memuat tag gambar. Simpan sebagai <code>style-options/ref/truk.jpg</code> dan <code>ofr.jpg</code> supaya model truk dan tiang OFR proporsinya akurat. Foto yang sama tampil sebagai foto pendukung di kartu 2, 5, dan 11.</li>
+      <li>Foto asli di video final perlu jelas sumbernya: foto Anda sendiri, atau foto rilis/berita dengan kredit kecil di pojok kartu foto (mis. "Foto: PT LIB"). Foto berita tanpa izin berisiko klaim hak cipta.</li>
+      <li>Truk memakai tulisan <b>VAR MOBILE</b> + "PT. LIGA INDONESIA BARU" sebagai teks biasa. Logo LIB, logo Liga 1, dan logo sponsor tidak dimodelkan.</li>
+      <li>Ruang VAR Eropa dibuat generik (tanpa logo liga/kompetisi). Klub dan pemain di lapangan fiktif.</li>
+    </ul></div>
+    <div class="box"><h3>Rencana produksi</h3><ul>
+      <li>Rama stiker berjersey krem semua (tanpa <code>point</code>/<code>angry</code> hijau dan <code>sad</code>).</li>
+      <li>Script tidak punya CTA. Saya biarkan berakhir di loop truk; kalau mau, tambah 1 kartu share/follow (±4 detik).</li>
+      <li>Urutan berikutnya: board disetujui → studi sudut kamera Blender (truk, stadion, cutaway) → 3 pilihan style (Tahap 1) → HTML + vo-script.txt (Tahap 2) → VO Bagas + render (Tahap 3).</li>
+    </ul></div>
+  </div>
+</div>
+
+<script>
+const R = '../_shared/rama/stiker/';
+const REFS = [['truk-pameran.jpg','GIIAS 2024: "VAR MOBILE – PT. LIGA INDONESIA BARU" (KTB Fuso)'],['truk.jpg','Profil samping saat laga: tangga lipat, ventilasi, livery BRImo VAR CAR (KTB Fuso)'],['truk-depan.jpg','Depan: Mitsubishi Fuso Canter FE 84 G (KTB Fuso)'],['interior.jpg','Ruang VOR: 3 monitor atas + 3 monitor meja (KTB Fuso)']];
+// [babak, judul, VO, caption ([] = kata kunci), callout 3D, sketsa, kamera, pose, posisi Rama, SFX, catatan fakta]
+const S = [
+ ['Hook','Gestur kotak TV','Saat wasit Liga 1 bikin gestur ini...','gestur [ini]','','ref','Close-up wasit low-poly menggambar kotak TV di udara; garis jari meninggalkan jejak cahaya sian','shocked','kanan','whoosh',''],
+ ['Hook','Truk di parkiran','keputusan golnya sebenarnya bukan datang dari dalam stadion, tapi dari dalam truk boks di parkiran.','truk boks [di parkiran]','VAR MOBILE','truck','Pull cepat: tembus tribun, keluar atap, turun ke parkiran, berhenti di profil samping truk','shh','kiri','whoosh','Alternatif: "…rekomendasi buat wasit sebenarnya datang dari truk boks di parkiran."'],
+ ['Curiosity','Ruang VAR permanen','Beda sama liga Eropa yang punya ruang VAR permanen, stadion di Indonesia punya infrastruktur yang beda-beda.','ruang VAR [permanen]','','split','Split atas-bawah: atas ruang VAR permanen (dinding monitor, push-in); bawah stadion kecil Indonesia','present-2','kanan','pop',''],
+ ['Curiosity','Truk keliling','Makanya, Liga 1 pakai VAR Mobile.','[VAR Mobile]','3 PERMANEN<br>12 MOBILE','map','Top-down peta Indonesia low-poly, beberapa truk meluncur di jalur putus-putus antar-stadion','present','kiri','click','Angka 3 + 12 dari script, belum dicek.'],
+ ['X-Ray','Bedah truk','Kalau dinding truk ini kita bedah, isinya mirip markas rahasia.','[markas] rahasia','','xray','Profil truk diam, garis sian menyapu dari kiri; bodi jadi wireframe transparan, interior terlihat','shh','kanan','glitch',''],
+ ['X-Ray','Tiga orang, enam monitor','Ada tiga orang di depan enam monitor, lengkap sama server dan generator sendiri.','[enam] monitor','VAR · AVAR · RO','interior','Masuk ke cutaway, tele sepanjang meja konsol; label peran menempel di tiap kursi (pin proyeksi Blender)','present-2','kiri','pop',''],
+ ['X-Ray','Tiga AC','Bahkan ada tiga AC sekaligus—dua di antaranya khusus mendinginkan server biar nggak overheat.','biar nggak [overheat]','3 AC','ac','Pan ke ruang belakang: rak server LED berkedip, 2 AC mengembuskan partikel biru; generator di kompartemen bawah','shocked','kiri','whoosh',''],
+ ['Data','Belasan kamera','Begini cara kerjanya: sinyal dari belasan kamera stadion—termasuk kamera mini di gawang—langsung ditarik ke server di dalam truk.','belasan [kamera]','11–13 KAMERA','flow','Balik ke lapangan, top-down tinggi: titik kamera menyala satu per satu, garis neon mengalir lewat kabel keluar ke truk','present','kanan','click','11–13 kamera + 2 GoPro dari script, belum dicek.'],
+ ['Data','Silent check','Setiap ada gol atau pelanggaran keras, mereka langsung melakukan silent check tanpa kamu sadar.','[silent check]','SILENT CHECK','silent','Over the shoulder Replay Operator: monitor memutar gol slow-motion, garis offside menggambar sendiri','think','kiri','pop',''],
+ ['Klimaks','Push-to-talk','Kalau ada kejanggalan, wasit VAR tekan tombol komunikasi ke telinga wasit utama.','tombol [komunikasi]','PUSH-TO-TALK','ptt','Close-up jari menekan tombol; potong ke luar: gelombang sinyal dari atap truk melesat ke earpiece wasit','present-2','kanan','click',''],
+ ['Klimaks','On-Field Review','Sinyal tayangan ulang langsung dikirim balik ke layar pinggir lapangan untuk On-Field Review.','[On-Field Review]','OFR','ofr','Setinggi mata pinggir lapangan: wasit berjalan ke monitor OFR (tiang meruncing, sun hood), layar menyala','present','kiri','whoosh',''],
+ ['Payoff','Kembali ke parkiran','Jadi lain kali laga berhenti lama, ingat: nasib tim kamu sebenarnya lagi ditentukan dari parkiran stadion.','[dari parkiran] stadion','','penalty','Wasit menunjuk titik penalti; pull-back panjang keluar stadion, berhenti di truk (frame sama dengan kartu 2 → loop)','arms-crossed','kanan','success','Alternatif: "…nasib tim kamu sebenarnya lagi diperiksa dari parkiran stadion."'],
+];
+
+// Foto asli pendukung per kartu (indeks 0-based): [file, label di foto, cara tampil di video]
+const FOTO = {
+  1: ['truk-pameran.jpg', 'FOTO: KTB FUSO', 'Foto asli truk (tulisan VAR MOBILE – PT. LIGA INDONESIA BARU, GIIAS 2024) menempel miring di samping truk 3D ±1,5 dtk saat kata "truk boks", lalu terbang keluar frame'],
+  4: ['truk.jpg', 'FOTO: KTB FUSO', 'Momen istimewa: frame mulai dari foto asli profil samping truk, garis x-ray menyapu dan mengubahnya jadi model 3D yang terbuka'],
+  5: ['interior.jpg', 'FOTO: KTB FUSO', 'Foto asli ruang VOR (3 monitor atas + 3 bawah) muncul sekilas di kata "enam monitor", lalu menyusut ke meja konsol 3D'],
+};
+
+// ---------- sketsa komposisi (SVG 270×480) ----------
+const C = '#3FE0FF', W = '#F4F1E8', G = '#2F7A3E', D = '#1A2030';
+const truck = (x, y, s = 1, label = true) => `<g transform="translate(${x} ${y}) scale(${s})">
+  <rect x="0" y="0" width="150" height="62" rx="3" fill="${W}"/><rect x="150" y="18" width="38" height="44" rx="5" fill="#DCDCDC"/><rect x="160" y="24" width="22" height="16" rx="2" fill="#3A4A60"/>
+  <rect x="118" y="8" width="26" height="44" fill="none" stroke="#9AA0AA" stroke-width="1"/>${[0,1,2,3,4,5].map(i => `<line x1="120" y1="${12 + i * 7}" x2="142" y2="${12 + i * 7}" stroke="#9AA0AA" stroke-width="1"/>`).join('')}
+  ${label ? `<text x="10" y="30" font-family="Plus Jakarta Sans" font-weight="800" font-size="15" fill="#15171C">VAR MOBILE</text><text x="10" y="42" font-family="JetBrains Mono" font-size="5" fill="#15171C">PT. LIGA INDONESIA BARU</text>` : ''}
+  <rect x="60" y="34" width="20" height="28" fill="none" stroke="#9AA0AA"/><line x1="64" y1="62" x2="58" y2="74" stroke="#9AA0AA" stroke-width="2"/><line x1="76" y1="62" x2="70" y2="74" stroke="#9AA0AA" stroke-width="2"/>
+  <circle cx="30" cy="66" r="9" fill="#111"/><circle cx="105" cy="66" r="9" fill="#111"/><circle cx="170" cy="66" r="9" fill="#111"/></g>`;
+const ref = (x, y, s = 1, arm = '') => `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-30" r="10" fill="#C99A72"/><rect x="-14" y="-18" width="28" height="40" rx="5" fill="#F2C14E"/><rect x="-12" y="22" width="10" height="36" fill="#111"/><rect x="2" y="22" width="10" height="36" fill="#111"/>${arm}</g>`;
+const field = (y0 = 380) => `<rect x="0" y="${y0}" width="270" height="${480 - y0}" fill="${G}"/>`;
+const stands = (y0 = 140, y1 = 380) => { let s = ''; for (let r = 0; r < 10; r++) { const y = y0 + r * (y1 - y0) / 10; s += `<rect x="0" y="${y}" width="270" height="${(y1 - y0) / 10 - 2}" fill="${r % 2 ? '#2A3140' : '#323A4C'}"/>`; } return s; };
+function sketch(m) {
+  switch (m) {
+    case 'ref': return stands(130, 420) + field(420) + `<rect width="270" height="480" fill="#000" opacity=".35"/>` + ref(135, 320, 2.6, `<rect x="-34" y="-58" width="68" height="44" fill="none" stroke="${C}" stroke-width="2" stroke-dasharray="3 2"/><circle cx="-34" cy="-58" r="3" fill="#C99A72"/><circle cx="34" cy="-14" r="3" fill="#C99A72"/>`);
+    case 'truck': return `<ellipse cx="135" cy="150" rx="150" ry="40" fill="#252C3A"/><ellipse cx="135" cy="150" rx="90" ry="20" fill="${G}"/><rect y="200" width="270" height="280" fill="#2B2F36"/>${[0,1,2,3,4].map(i => `<line x1="${20 + i * 60}" y1="215" x2="${10 + i * 60}" y2="450" stroke="#555B66" stroke-width="2"/>`).join('')}` + truck(28, 215, .98);
+    case 'split': return `<rect width="270" height="240" fill="#3A2C1E"/>${[0,1,2,3,4,5].map(i => `<rect x="${22 + (i % 3) * 78}" y="${130 + Math.floor(i / 3) * 44}" width="68" height="38" rx="2" fill="#1A2B48" stroke="#D4A84B"/>`).join('')}<rect y="240" width="270" height="4" fill="${C}"/>` + `<rect y="244" width="270" height="236" fill="#141A26"/>` + stands(260, 360) + field(360) + truck(150, 375, .55, false);
+    case 'map': return `<rect width="270" height="480" fill="#0B2236"/>` + [[30,200,45,16],[85,250,30,22],[130,215,26,18],[170,255,18,10],[210,240,40,22],[70,300,60,10]].map(([x,y,rx,ry]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#2E5A44"/>`).join('') + `<path d="M40 205 Q90 230 85 255 T130 220 M130 220 Q180 230 210 245" stroke="${C}" stroke-width="1.5" stroke-dasharray="4 3" fill="none"/>` + [[40,205],[85,255],[130,220],[210,245]].map(([x,y]) => `<rect x="${x - 6}" y="${y - 4}" width="12" height="7" fill="${W}"/><circle cx="${x}" cy="${y - 10}" r="3" fill="#F2C14E"/>`).join('');
+    case 'xray': return `<rect y="300" width="270" height="180" fill="#2B2F36"/>` + truck(25, 220, 1.05, false) + `<rect x="26" y="221" width="${100}" height="64" fill="#0B1A2A" opacity=".9"/><rect x="26" y="221" width="100" height="64" fill="none" stroke="${C}" stroke-width="1.5"/>` + [0,1,2].map(i => `<rect x="${34 + i * 30}" y="232" width="24" height="14" fill="#1E4D7A" stroke="${C}" stroke-width=".6"/>`).join('') + `<line x1="128" y1="150" x2="128" y2="320" stroke="${C}" stroke-width="3"/><rect x="128" y="150" width="20" height="170" fill="${C}" opacity=".15"/>`;
+    case 'interior': return `<rect width="270" height="480" fill="#0D1118"/><rect y="300" width="270" height="20" fill="#232A36"/>` + [0,1,2,3,4,5].map(i => `<rect x="${12 + i * 42}" y="${170 + (i % 2) * 0}" width="38" height="26" rx="2" fill="#163A5C" stroke="${C}" stroke-width=".7"/>`).join('') + [0,1,2,3,4,5].map(i => `<rect x="${12 + i * 42}" y="200" width="38" height="26" rx="2" fill="#163A5C" stroke="${C}" stroke-width=".7"/>`).join('').slice(0, 0) + [55, 135, 215].map(x => `<rect x="${x - 16}" y="250" width="32" height="40" rx="6" fill="#30384A"/><circle cx="${x}" cy="240" r="9" fill="#C99A72"/>`).join('') + [['VAR',55],['AVAR',135],['RO',215]].map(([t,x]) => `<rect x="${x - 18}" y="206" width="36" height="12" rx="3" fill="${C}"/><text x="${x}" y="215" font-family="JetBrains Mono" font-weight="700" font-size="8" text-anchor="middle" fill="#0B0D10">${t}</text>`).join('');
+    case 'ac': { let s = `<rect width="270" height="480" fill="#0D1118"/><rect x="150" y="150" width="70" height="200" fill="#1B212C" stroke="#3A4456"/>`; for (let i = 0; i < 18; i++) s += `<circle cx="${160 + (i % 3) * 22}" cy="${165 + Math.floor(i / 3) * 30}" r="2" fill="${i % 4 ? '#4CFF8A' : '#FF5A4A'}"/>`; s += [[40,140],[40,200],[230,120]].map(([x,y]) => `<rect x="${x - 26}" y="${y}" width="52" height="18" rx="3" fill="#E6E9EE"/>`).join(''); for (let i = 0; i < 22; i++) s += `<circle cx="${30 + (i * 37) % 110}" cy="${170 + (i * 19) % 110}" r="${1 + i % 3}" fill="#7FD4FF" opacity=".7"/>`; s += `<rect x="0" y="360" width="270" height="40" fill="#20262F" stroke="#4A5466"/><text x="135" y="385" font-family="JetBrains Mono" font-size="8" text-anchor="middle" fill="#8892A3">GENERATOR</text>`; return s; }
+    case 'flow': { let s = `<rect width="270" height="480" fill="#141A26"/><rect x="30" y="120" width="210" height="300" fill="${G}" stroke="${W}" stroke-width="1.2"/><line x1="30" y1="270" x2="240" y2="270" stroke="${W}"/><circle cx="135" cy="270" r="26" fill="none" stroke="${W}"/><rect x="105" y="120" width="60" height="6" fill="${W}"/><rect x="105" y="414" width="60" height="6" fill="${W}"/>`; const cams = [[20,140],[20,200],[20,270],[20,340],[20,400],[250,150],[250,230],[250,310],[250,390],[135,108],[135,432],[112,126],[158,414]]; cams.forEach(([x,y], i) => { s += `<path d="M${x} ${y} Q${x < 135 ? 5 : 265} ${y + 40} 230 465" stroke="${C}" stroke-width=".8" fill="none" opacity=".75"/><circle cx="${x}" cy="${y}" r="${i > 10 ? 3 : 4}" fill="${i > 10 ? '#F2C14E' : C}"/>`; }); return s + truck(200, 455, .32, false); }
+    case 'silent': return `<rect width="270" height="480" fill="#0D1118"/><rect x="40" y="150" width="190" height="120" rx="4" fill="#123050" stroke="${C}"/><rect x="48" y="158" width="174" height="104" fill="${G}"/><line x1="60" y1="258" x2="200" y2="168" stroke="#FF5A4A" stroke-width="1.5"/><circle cx="150" cy="210" r="5" fill="${W}"/><text x="215" y="174" font-family="JetBrains Mono" font-size="9" text-anchor="end" fill="${W}">0.25×</text><circle cx="40" cy="380" r="40" fill="#30384A"/><circle cx="40" cy="320" r="22" fill="#2A1F18"/>`;
+    case 'ptt': return `<rect width="270" height="480" fill="#0D1118"/><rect x="20" y="170" width="120" height="80" rx="6" fill="#1B212C"/><circle cx="80" cy="210" r="20" fill="#FF5A4A" stroke="${W}" stroke-width="2"/><rect x="72" y="150" width="16" height="45" rx="7" fill="#C99A72"/>` + [0,1,2].map(i => `<path d="M${150 + i * 18} 190 q14 20 0 40" stroke="${C}" stroke-width="2.5" fill="none" opacity="${1 - i * .25}"/>`).join('') + ref(220, 260, 1.4, `<circle cx="9" cy="-30" r="3.5" fill="${C}"/>`);
+    case 'ofr': return stands(120, 300) + field(300) + `<rect x="150" y="190" width="70" height="50" rx="3" fill="#111" stroke="#333"/><rect x="156" y="196" width="58" height="38" fill="#1E4D7A"/><polygon points="181,240 189,240 193,350 177,350" fill="#111"/><rect x="170" y="350" width="30" height="6" fill="#111"/><line x1="185" y1="356" x2="270" y2="372" stroke="#555" stroke-width="2"/>` + ref(110, 330, 1.5);
+    case 'penalty': return stands(120, 280) + field(280) + `<rect x="60" y="280" width="150" height="60" fill="none" stroke="${W}"/><circle cx="135" cy="360" r="3" fill="${W}"/>` + ref(90, 380, 1.4, `<line x1="14" y1="-12" x2="44" y2="-22" stroke="#F2C14E" stroke-width="7" stroke-linecap="round"/>`) + `<rect x="190" y="130" width="70" height="30" rx="4" fill="#000" opacity=".55"/>` + truck(196, 136, .3, false);
+  }
+  return '';
+}
+function frame(sc, i) {
+  const [, , , cap, call, sk, , pose, pos] = sc;
+  const f = FOTO[i];
+  const foto = f ? `<div class="foto"><img src="style-options/ref/${f[0]}" alt="${f[1]}" onerror="this.outerHTML='<div class=ph>foto asli<br>ref/${f[0]}<br>belum ada</div>'"><b>${f[1]}</b></div>` : '';
+  const capH = cap.replace(/\[(.+?)\]/g, '<span>$1</span>');
+  const side = pos === 'kiri' ? 'left:-6px' : pos === 'kanan' ? 'right:-6px' : 'left:85px';
+  return `<div class="frame"><svg viewBox="0 0 270 480" width="270" height="480"><rect width="270" height="480" fill="#070B14"/>${sketch(sk)}</svg>
+    <div class="hdr"><img src="../_shared/brand/monogram/rsr-header.png" alt=""><div class="pill">▶ ChillDev<br>◎ @ramarvctr_</div></div>
+    ${call ? `<div class="call">${call}</div>` : ''}${foto}<div class="cap">${capH}</div>
+    <img class="rama" style="${side}" src="${R}rama-${pose}.png" alt="Rama ${pose}"><div class="safe"></div></div>`;
+}
+
+// ---------- isi board ----------
+let t = 0, words = 0;
+const board = document.getElementById('board');
+S.forEach((sc, i) => {
+  const [act, title, vo, , , , cam, pose, pos, sfx, flag] = sc;
+  const n = vo.split(/\s+/).length, d = n / 2.5 + .4; words += n;
+  const el = document.createElement('div'); el.className = 'card';
+  el.innerHTML = `<div class="top"><b>${String(i + 1).padStart(2, '0')} · ${title}</b><span class="act">${act}</span></div>
+    ${frame(sc, i)}
+    <div class="vo"><i>VO · ±${t.toFixed(1)}–${(t + d).toFixed(1)} dtk</i>${vo}</div>
+    ${flag ? `<div class="flag">${flag}</div>` : ''}
+    <div class="notes"><b>Kamera</b><span>${cam}</span><b>Rama</b><span>${pose}, ${pos}</span>${FOTO[i] ? `<b>Foto</b><span>${FOTO[i][2]}</span>` : ''}${sfx ? `<b>SFX</b><span>sfx_${sfx}</span>` : ''}</div>`;
+  board.appendChild(el); t += d;
+});
+document.getElementById('meta').innerHTML = [`${S.length} kartu · 6 babak`, `± ${Math.round(t)} dtk (estimasi 2,5 kata/dtk)`, `${words} kata VO`, '9:16 · 1080×1920', 'VO: suara Bagas (OmniVoice)', 'nada: komentator santai, sedikit misterius'].map(x => `<span class="chip">${x}</span>`).join('');
+document.getElementById('refs').innerHTML = REFS.map(([f, c]) => `<figure><img src="style-options/ref/${f}" alt="${c}" onerror="this.outerHTML='<div class=ph>belum ada<br>style-options/ref/${f}</div>'"><figcaption>${c}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

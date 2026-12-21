@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Board · Rahasia Stadion Mandala</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E0F13;--card:#171920;--ln:#2A2D38;--tx:#E9EAF0;--mut:#8D92A3;--red:#D0202E;--gold:#E8B04B;--sea:#1E6FA8;--hill:#2F7D45}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.45 'DM Sans',sans-serif;padding:36px;width:1280px}
+h1{font-size:34px;font-weight:700}
+.meta{color:var(--mut);margin:6px 0 18px;font-family:'JetBrains Mono',monospace;font-size:15px}
+.meta b{color:var(--gold)}
+button{background:var(--red);color:#fff;border:0;border-radius:8px;padding:7px 14px;font:700 14px 'DM Sans';cursor:pointer;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;display:grid;grid-template-columns:270px 1fr;gap:16px}
+.card svg{width:270px;height:480px;border-radius:8px;background:#05070c}
+.guide{display:none}
+body.guides .guide{display:inline}
+.tag{display:inline-block;font:700 12px 'JetBrains Mono';background:var(--red);padding:2px 8px;border-radius:6px;margin-right:6px}
+.tag.t{background:#2A2D38;color:var(--gold)}
+h2{font-size:21px;margin:8px 0 6px}
+.vo{background:#0F1117;border-left:3px solid var(--gold);padding:8px 10px;border-radius:6px;font-size:15.5px;margin-bottom:8px}
+.k{color:var(--mut);font:700 11px 'JetBrains Mono';text-transform:uppercase;letter-spacing:.06em;margin-top:7px}
+.v{font-size:14.5px}
+.v em{font-style:normal;color:var(--gold)}
+.notes{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:16px;font-size:15px}
+.box h3{font-size:18px;margin-bottom:8px}
+.box li{margin:0 0 6px 18px}
+.warn{color:#FBBF24}.bad{color:#F87171}
+</style>
+</head>
+<body>
+<h1>Kenapa Stadion Mandala jadi "kuburan" tim tamu?</h1>
+<div class="meta" id="meta"></div>
+<button onclick="document.body.classList.toggle('guides')">Garis safe zone</button>
+<div class="grid" id="grid"></div>
+
+<div class="notes">
+  <div class="box">
+    <h3>Catatan fakta (jujur)</h3>
+    <ul>
+      <li class="warn">Semua angka diambil dari markdown kamu. <b>Belum saya cek sendiri</b> karena pengecekan lewat browser-use dibatalkan. Akan dicek sebelum VO dibuat.</li>
+      <li class="bad">"Juara bertahan <b>Asia</b>": Kuwait SC juara bertahan <b>Piala AFC</b> (2012 & 2013), bukan juara Asia/Liga Champions AFC. Di VO board sudah saya ganti jadi "juara bertahan Piala AFC".</li>
+      <li class="warn">"Satu-satunya klub Indonesia yang… menembus semifinal Piala AFC": klaim "satu-satunya" perlu dicek. Kalau tidak terbukti, kalimatnya dilunakkan.</li>
+      <li class="warn">Kapasitas "20 ribuan", jarak 3.700 km, terbang 5+ jam, selisih +2 jam (WIB→WIT): perlu dicek.</li>
+      <li class="warn">Angin laut dan kelembapan "menguras stamina" itu analisis, bukan data terukur. VO menyebutnya sebagai faktor, bukan angka.</li>
+      <li>Skor 6-1 Kuwait SC (26 Agu 2014, PF leg 2) dan 9-2 Yangon United (16 besar 2014) dicek di Wikipedia sebelum masuk VO.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Rencana produksi & yang dihindari</h3>
+    <ul>
+      <li>Blender: diorama Jayapura (bukit curam, Teluk, jalan pesisir, Stadion Mandala stilisasi), peta Indonesia low-poly + jalur terbang, 4 bintang emas. Satu frame kunci per scene, HTML yang menggerakkan kamera.</li>
+      <li>Stadion <b>stilisasi</b>, bukan replika presisi. Foto referensi dari markdown (tag gambar) tidak ada di disk. Kalau ada foto Mandala, kirim supaya bentuk atap dan bukitnya mendekati aslinya.</li>
+      <li>Logo Persipura <b>tidak</b> dibuat ulang di 3D. Kalau perlu, pakai file logo berlisensi (Commons) sebagai kartu foto.</li>
+      <li>Tanpa flare/suar. Papan skor dan bintang = HUD buatan sendiri.</li>
+      <li>VO: OmniVoice suara Bagas. Subtitle per kata dari whisper. Backsound orisinal (make-bgm.py).</li>
+      <li>Palet turunan: merah-hitam Mutiara Hitam, biru teluk, hijau bukit, emas bintang.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const SC = [
+ { babak:'Hook', judul:'Skor yang tak masuk akal',
+   vo:'Juara bertahan Piala AFC pernah dibantai 6-1 di stadion ini. Ada juga tim yang pulang dengan skor 9-2. Apa rahasia Stadion Mandala?',
+   cap:'[6-1] · [9-2] · rahasia [Mandala]?', callout:'HUD papan skor: PERSIPURA 6-1 KUWAIT SC → 9-2 YANGON UNITED',
+   cam:'Close-up papan skor melayang → pull-back menembus awan, drone memperlihatkan Mandala di tepi laut',
+   rama:'kiri · shocked', sfx:'pop tiap skor, whoosh pull-back', draw:'hook' },
+ { babak:'Masalah 1', judul:'Kalah sebelum main',
+   vo:'Banyak yang mengira tim tamu kalah cuma karena jagoan Papua. Padahal, kekalahan sering dimulai sebelum turun ke lapangan. Tim tamu harus terbang lebih dari lima jam, melintasi dua zona waktu.',
+   cap:'kalah [sebelum] main · [5+ jam]', callout:'3.700 KM | 5+ JAM | +2 JAM (WIT) berdiri di atas peta',
+   cam:'Top-down peta Indonesia low-poly, pesawat terbang Jakarta → Jayapura di garis menyala; kamera mengikuti pesawat (tilt miring)',
+   rama:'kanan · think', sfx:'whoosh pesawat, tik jam', draw:'peta' },
+ { babak:'Masalah 2', judul:'Terjepit bukit dan laut',
+   vo:'Begitu mendarat, mereka disambut benteng unik. Mandala terjepit di antara perbukitan dan laut. Kelembapan pesisir dan angin laut dari sisi terbuka stadion menguras stamina pemain yang belum beradaptasi.',
+   cap:'[bukit] + [laut]', callout:'label 3D: BUKIT · TELUK · ANGIN LAUT (garis aliran udara biru)',
+   cam:'Drone menukik dari teluk ke diorama; garis angin mengalir masuk ke sisi tribun terbuka',
+   rama:'kiri · point', sfx:'angin pelan', draw:'diorama' },
+ { babak:'Masalah 3', judul:'Tempo super cepat',
+   vo:'Ditambah lagi, Persipura era emas bermain dengan tempo super cepat di rumput Zoysia matrella. Di depan pendukung Mutiara Hitam, tim tamu yang lelah langsung kehabisan napas.',
+   cap:'tempo [super cepat] · [Mutiara Hitam]', callout:'label rumput: ZOYSIA MATRELLA · gelombang suara merah memantul dari bukit',
+   cam:'Setinggi mata dari tengah lapangan, berputar pelan ke tribun penuh merah-hitam (FPV)',
+   rama:'sembunyi', sfx:'riuh penonton tipis', draw:'atmosfer' },
+ { babak:'Puncak', judul:'Dinasti empat bintang',
+   vo:'Hasilnya? Stadion ini jadi pondasi dinasti empat bintang Persipura, yang menguasai liga hampir satu dekade dan menembus semifinal Piala AFC.',
+   cap:'[4 bintang] · semifinal [AFC 2014]', callout:'4 bintang emas muncul satu per satu: 2005 · 2009 · 2011 · 2013, lalu SEMIFINAL AFC CUP 2014',
+   cam:'Mendongak (worm\'s eye) ke bintang di atas stadion malam, push-in ke bintang terakhir',
+   rama:'kanan · cheer', sfx:'ding × 4, success', draw:'bintang' },
+ { babak:'Punchline / CTA', judul:'Benteng paling angker',
+   vo:'Di atas kertas, Mandala cuma stadion tiga puluh ribu kursi. Tapi di lapangan, inilah benteng paling angker sepak bola Indonesia.',
+   cap:'cuma [30 ribu] · benteng paling [angker]', callout:'label kecil: KAPASITAS 30.000',
+   cam:'Pull-back tinggi ke langit Jayapura saat matahari terbenam, Mandala menyala di tepi teluk (loop ke hook)',
+   rama:'tengah · arms-crossed', sfx:'whoosh pull, pop CTA', draw:'payoff' },
+];
+const words = s => s.trim().split(/\s+/).length;
+let t = 0;
+SC.forEach(s => { s.n = words(s.vo); s.d = s.n / 2.5; s.t0 = t; t += s.d + .4; s.t1 = t - .4; });
+const tot = SC.reduce((a, s) => a + s.n, 0);
+document.getElementById('meta').innerHTML = `${SC.length} scene · <b>${tot} kata</b> · estimasi <b>${t.toFixed(1)} detik</b> (2,5 kata/detik + jeda 0,4) · target markdown 55–60 detik`;
+
+// sketsa 270×480 = kanvas 1080×1920 ×0,25. Safe zone x20 y45 w217.5 h322.5
+const SAFE = '<g class="guide"><rect x="20" y="45" width="217.5" height="322.5" fill="none" stroke="#33CCFF" stroke-dasharray="4 3"/><rect x="0" y="367.5" width="270" height="112.5" fill="rgba(255,60,60,.15)"/><rect x="237.5" y="0" width="32.5" height="367.5" fill="rgba(255,60,60,.15)"/></g>';
+const HDR = '<rect x="20" y="30" width="22" height="21" fill="#D0202E" rx="3"/><rect x="190" y="31" width="60" height="20" rx="5" fill="none" stroke="#888"/>';
+const RAMA = pos => pos === 'sembunyi' ? '' : `<rect x="${{kiri:30,kanan:180,tengah:105}[pos]}" y="${pos==='tengah'?330:350}" width="${pos==='tengah'?60:50}" height="${pos==='tengah'?125:105}" rx="20" fill="#3BA55C" opacity=".85"/><text x="${{kiri:55,kanan:205,tengah:135}[pos]}" y="${pos==='tengah'?400:410}" fill="#fff" font-size="10" text-anchor="middle" font-family="DM Sans">Rama</text>`;
+const TXT = (y, a, b) => `<text x="30" y="${y}" fill="#fff" font-size="26" font-family="DM Sans" font-weight="700">${a}</text><text x="30" y="${y + 18}" fill="#ddd" font-size="11" font-family="DM Sans">${b}</text>`;
+const D = {
+ hook: `<rect width="270" height="480" fill="#0b1a2e"/><rect y="300" width="270" height="180" fill="#1E6FA8"/><path d="M0 300 Q60 230 120 280 T270 260 V300Z" fill="#2F7D45"/><ellipse cx="150" cy="310" rx="60" ry="18" fill="#7a7a80"/><ellipse cx="150" cy="308" rx="42" ry="11" fill="#3a8a3a"/>
+   <rect x="45" y="150" width="185" height="70" rx="8" fill="#111" stroke="#E8B04B" stroke-width="2"/><text x="137" y="182" fill="#E8B04B" font-size="13" text-anchor="middle" font-family="JetBrains Mono">PERSIPURA 6-1 KUWAIT SC</text><text x="137" y="205" fill="#888" font-size="11" text-anchor="middle" font-family="JetBrains Mono">→ 9-2 YANGON UTD</text>${TXT(100,'Dibantai 6-1','juara bertahan Piala AFC')}`,
+ peta: `<rect width="270" height="480" fill="#071420"/><g fill="#1f4a3a" stroke="#3fa07a"><path d="M20 240 l40 -10 20 15 -30 15z"/><path d="M75 255 l50 5 -5 10 -45 -5z"/><path d="M120 215 l25 -10 10 25 -25 10z"/><path d="M160 225 l20 0 5 20 -20 5z"/><path d="M200 220 l45 5 5 30 -45 -5z"/></g>
+   <path d="M80 262 Q150 160 230 235" stroke="#E8B04B" stroke-width="3" fill="none" stroke-dasharray="6 4"/><path d="M150 190 l14 6 -14 6 3 -6z" fill="#fff"/><circle cx="80" cy="262" r="4" fill="#fff"/><circle cx="230" cy="235" r="5" fill="#D0202E"/>
+   <rect x="40" y="290" width="190" height="28" rx="6" fill="#111" stroke="#E8B04B"/><text x="135" y="309" fill="#E8B04B" font-size="11" text-anchor="middle" font-family="JetBrains Mono">3.700 KM | 5+ JAM | +2 JAM</text>${TXT(100,'Kalah sebelum main','Jakarta → Jayapura')}`,
+ diorama: `<rect width="270" height="480" fill="#f3b27a"/><path d="M0 170 L70 120 L140 175 L200 110 L270 160 V330 H0Z" fill="#2F7D45"/><rect y="320" width="270" height="160" fill="#1E6FA8"/><path d="M40 300 h190 v30 h-190z" fill="#9a9590"/><path d="M60 290 Q135 260 210 290 V302 H60Z" fill="#555"/><rect x="85" y="303" width="100" height="22" fill="#3a8a3a"/>
+   <g stroke="#bfe6ff" stroke-width="2" fill="none" opacity=".9"><path d="M10 360 Q80 350 120 315"/><path d="M30 380 Q100 365 150 318"/><path d="M60 400 Q140 380 175 320"/></g>${TXT(100,'Bukit + laut','benteng di tepi Teluk')}`,
+ atmosfer: `<rect width="270" height="480" fill="#1a0f12"/><path d="M0 120 L270 100 V250 H0Z" fill="#2F7D45" opacity=".6"/><path d="M0 230 Q135 190 270 230 V330 H0Z" fill="#701018"/><g fill="#111"><circle cx="30" cy="250" r="5"/><circle cx="70" cy="240" r="5"/><circle cx="120" cy="235" r="5"/><circle cx="170" cy="238" r="5"/><circle cx="220" cy="245" r="5"/></g>
+   <rect y="330" width="270" height="150" fill="#3a8a3a"/><g stroke="#ff4b5c" fill="none" stroke-width="2" opacity=".8"><path d="M90 200 Q135 175 180 200"/><path d="M70 185 Q135 150 200 185"/></g><text x="200" y="420" fill="#fff" font-size="9" font-family="JetBrains Mono">ZOYSIA MATRELLA</text>${TXT(100,'Tempo super cepat','Mutiara Hitam')}`,
+ bintang: `<rect width="270" height="480" fill="#05070e"/><ellipse cx="135" cy="380" rx="120" ry="40" fill="#2a2a33"/><ellipse cx="135" cy="378" rx="80" ry="22" fill="#2e6b33"/>
+   ${[0,1,2,3].map(i=>`<path transform="translate(${60+i*50} 230) scale(1.5)" d="M0 -10 L3 -3 L10 -3 L4 2 L6 10 L0 5 L-6 10 L-4 2 L-10 -3 L-3 -3Z" fill="#E8B04B"/><text x="${60+i*50}" y="262" fill="#E8B04B" font-size="10" text-anchor="middle" font-family="JetBrains Mono">${['2005','2009','2011','2013'][i]}</text>`).join('')}
+   <rect x="65" y="285" width="140" height="22" rx="11" fill="#D0202E"/><text x="135" y="300" fill="#fff" font-size="10" text-anchor="middle" font-family="DM Sans">SEMIFINAL AFC CUP 2014</text>${TXT(100,'4 bintang','hampir satu dekade')}`,
+ payoff: `<rect width="270" height="480" fill="url(#sun)"/><defs><linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a2350"/><stop offset=".55" stop-color="#e0705a"/><stop offset=".62" stop-color="#f6b27a"/></linearGradient></defs>
+   <path d="M0 300 L60 250 L120 290 L190 240 L270 280 V340 H0Z" fill="#1f3b2a"/><rect y="335" width="270" height="145" fill="#123a5a"/><ellipse cx="130" cy="335" rx="40" ry="10" fill="#fff3c4" opacity=".9"/>${TXT(100,'Benteng angker','kapasitas ±20.000')}`,
+};
+document.getElementById('grid').innerHTML = SC.map((s, i) => `<div class="card">
+  <svg viewBox="0 0 270 480">${D[s.draw]}${HDR}${RAMA(s.rama.split(' · ')[0])}${SAFE}</svg>
+  <div><span class="tag">S0${i + 1}</span><span class="tag t">${s.babak}</span><span class="tag t">${s.t0.toFixed(1)}–${s.t1.toFixed(1)} s · ${s.n} kata</span>
+  <h2>${s.judul}</h2><div class="vo">${s.vo}</div>
+  <div class="k">Caption</div><div class="v">${s.cap.replace(/\[(.+?)\]/g, '<em>$1</em>')}</div>
+  <div class="k">Callout di dunia 3D</div><div class="v">${s.callout}</div>
+  <div class="k">Kamera</div><div class="v">${s.cam}</div>
+  <div class="k">Rama · SFX</div><div class="v">${s.rama} · ${s.sfx}</div></div></div>`).join('');
+</script>
+</body>
+</html>

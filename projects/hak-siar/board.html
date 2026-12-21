@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Hak Siar</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Board mentah untuk video "Hak siar, mesin uang sepak bola". Frame = sketsa komposisi 1/4 skala (270×480 = 1080×1920). */
+:root{--bg:#F3F1EC;--ink:#15171C;--mute:#6B6F78;--line:#DAD6CE;--card:#FFFFFF;--hl:#F2B33D;--acc:#E8432E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#111317;--ink:#ECEAE4;--mute:#9AA0AA;--line:#2A2E36;--card:#191C22}}
+:root[data-theme="dark"]{--bg:#111317;--ink:#ECEAE4;--mute:#9AA0AA;--line:#2A2E36;--card:#191C22}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.5 'Plus Jakarta Sans',sans-serif;padding:40px 16px 80px}
+.wrap{max-width:1560px;margin:0 auto}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:800;margin:36px 0 12px}
+.sub{color:var(--mute);max-width:900px;margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:700 12px 'JetBrains Mono',monospace;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.box li{margin-left:18px}.box li+li{margin-top:4px}
+.box p,.box li{font-size:14px}
+.refs{display:flex;gap:12px;flex-wrap:wrap}
+.refs figure{width:260px}
+.refs img{width:260px;height:190px;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--line)}
+.refs figcaption{font-size:12px;color:var(--mute);margin-top:4px}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;font:700 12px 'JetBrains Mono',monospace;color:var(--mute)}
+.card .top b{color:var(--ink);font-size:13px}
+.act{font:700 11px 'JetBrains Mono',monospace;padding:2px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.frame{position:relative;width:270px;height:480px;margin:0 auto;border-radius:12px;overflow:hidden;background:#1B2438}
+.frame svg{position:absolute;inset:0}
+.frame .hdr{position:absolute;top:30px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center}
+.frame .hdr img{height:21px}
+.frame .pill{font:700 6px 'JetBrains Mono',monospace;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:5px;padding:3px 5px;line-height:1.35}
+.frame .call{position:absolute;left:20px;right:32px;top:84px;font:800 22px/1 'Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.7);letter-spacing:-.02em}
+.frame .cap{position:absolute;left:20px;right:32px;top:300px;text-align:center;font:800 17px/1.15 'Plus Jakarta Sans',sans-serif;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85)}
+.frame .cap span{background:var(--hl);color:#0B0D10;padding:0 4px;border-radius:3px;text-shadow:none}
+.frame .rama{position:absolute;bottom:0;height:100px}
+.frame .safe{position:absolute;left:20px;top:45px;width:217.5px;height:322.5px;outline:1px dashed rgba(242,179,61,.55);pointer-events:none}
+.frame .foto{position:absolute;left:24px;top:176px;width:118px;transform:rotate(-3deg);background:#fff;padding:3px 3px 12px;border-radius:2px;box-shadow:0 4px 14px rgba(0,0,0,.6)}
+.frame .foto img{width:112px;height:74px;object-fit:cover;display:block}
+.frame .foto b{position:absolute;left:4px;bottom:2px;font:700 6px 'JetBrains Mono',monospace;color:#15171C}
+.vo{font-size:14px;line-height:1.5}
+.vo i{color:var(--mute);font-style:normal;font-weight:700;font-size:12px;display:block;font-family:'JetBrains Mono',monospace}
+.notes{font-size:12.5px;color:var(--mute);display:grid;grid-template-columns:62px 1fr;gap:2px 8px}
+.notes b{color:var(--ink);font-weight:700}
+.flag{font-size:12.5px;border-left:3px solid var(--acc);padding:4px 8px;background:var(--bg);border-radius:4px}
+.warn{border-left:3px solid var(--acc)}
+.toggle{position:fixed;top:12px;right:12px;font:700 12px 'JetBrains Mono',monospace;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+@media (max-width:420px){.frame{transform:scale(.95)}}
+</style>
+</head>
+<body>
+<button class="toggle" onclick="document.querySelectorAll('.safe').forEach(e=>e.style.display=e.style.display==='none'?'':'none')">safe zone</button>
+<div class="wrap">
+  <h1>Hak siar, mesin uang sepak bola</h1>
+  <p class="sub">Board mentah dari <code>script_video_board_3d_bisnis_hak_siar_sepak_bola.md</code>: 5 scene script dipecah jadi 12 kartu (satu respons visual per kalimat). VO kata per kata dari script; kalimat yang berisiko dikoreksi penonton ditandai merah dengan alternatifnya.</p>
+  <div class="meta" id="meta"></div>
+
+  <h2>Pola narasi</h2>
+  <div class="cols">
+    <div class="box"><h3>Benang merah</h3><ul>
+      <li>Hook: mitos "klub kaya dari jersey & tiket" → "Salah besar".</li>
+      <li>Bukti 1: jersey dibelah, mayoritas ke produsen, klub dapat royalti kecil.</li>
+      <li>Jawaban: kamera siaran → satelit → layar di seluruh dunia (hak siar ±38% vs tiket ±18%).</li>
+      <li>Puncak: Premier League membagi rata, juru kunci tetap dapat £109,7 juta.</li>
+      <li>Payoff + loop: "yang kamu tonton di layar itulah tambang emasnya"; layar emas menyambung ke jersey di frame pertama.</li>
+    </ul></div>
+    <div class="box"><h3>Dunia 3D (satu builder Blender)</h3><ul>
+      <li>Panggung studio gelap (slate blue) dengan podium: jersey, koin, brankas, timbangan, koper.</li>
+      <li>Stadion mini (builder <code>stadion.py</code>) + spidercam 4 kabel + kamera broadcast pinggir lapangan.</li>
+      <li>Globe low-poly + satelit, pancaran data ke layar TV/HP.</li>
+      <li>Grafik 3D: pie 38/18, 20 batang Premier League vs liga pembanding.</li>
+      <li>Jersey, klub, dan produsen generik: tanpa logo Nike/Adidas/Puma, Premier League, atau lambang klub.</li>
+    </ul></div>
+    <div class="box"><h3>Gaya kamera</h3><ul>
+      <li>Dolly-in cepat ke jersey (hook), orbit 45° saat dibelah.</li>
+      <li>Whip-pan ke atas ke spidercam, zoom-out dari lensa sampai globe.</li>
+      <li>Zoom-in tajam ke Inggris di globe.</li>
+      <li>Tracking shot menyusuri 20 batang, berhenti di peringkat 20.</li>
+      <li>Pull-back menembus bingkai TV (penutup, loop).</li>
+    </ul></div>
+  </div>
+
+  <h2>Foto referensi dari script (Wikimedia Commons)</h2>
+  <div class="refs" id="refs"></div>
+
+  <h2>Board scene by scene</h2>
+  <div class="board" id="board"></div>
+
+  <h2>Catatan sebelum lanjut</h2>
+  <div class="cols">
+    <div class="box warn"><h3>Fakta yang perlu dicek</h3><ul>
+      <li><b>85% ke produsen (kartu 3)</b>: script menyebut "85% keuntungan", sumbernya hanya "model bisnis standar industri" tanpa laporan yang bisa dirujuk. Angka ini juga mengabaikan bagian toko/ritel. Alternatif yang lebih aman ada di kartunya.</li>
+      <li><b>Royalti 7–15% (kartu 4)</b>: kisaran umum dari analis (PR Marketing), bervariasi per kontrak. Aman bila disebut "sekitar".</li>
+      <li><b>38% vs 18% (kartu 7)</b>: dari Deloitte Football Money League (klub terkaya, bukan semua klub Eropa). Edisi dan musim yang dipakai belum saya cocokkan.</li>
+      <li><b>67%, £175,9 jt, £109,7 jt (kartu 9–10)</b>: musim 2023/24 (Manchester City juara, Sheffield United juru kunci). "67% dibagi rata" adalah porsi gabungan bagian rata domestik + internasional; belum saya cek ke rilis resmi.</li>
+      <li><b>Kartu 11</b>: "lebih kaya dari tim papan atas Italia/Jerman" tidak benar untuk Bayern, Inter, atau Juventus. Alternatif ada di kartunya.</li>
+      <li>Saya bisa mencocokkan semua angka di web sebelum Tahap 2 kalau Anda mau.</li>
+    </ul></div>
+    <div class="box warn"><h3>Durasi & audio</h3><ul>
+      <li>VO 165 kata ≈ 71 dtk pada 2,5 kata/dtk. Pengalaman VAR Mobile: 153 kata dengan suara Bagas jadi 77 dtk (±2 kata/dtk), jadi perkiraan nyata ±80–83 dtk, jauh di atas target 55–60. Kalau harus ≤ 60 dtk, kartu 3–4 dan 11 bisa dipadatkan.</li>
+      <li>BGM: script menyarankan Epidemic/Artlist. Default saya backsound orisinal dari <code>make-bgm.py</code> (aman hak cipta) dengan ducking saat VO. Lagu berlisensi bisa dipakai kalau Anda punya filenya.</li>
+      <li>SFX: whoosh, pop, click, glitch, success, crack, twinkle ada di <code>_shared/sfx</code>. Ka-ching, record scratch, laser slice, satellite ping, riser, dan deep boom belum ada; dibuat sintetis (<code>synth-sfx.mjs</code>) atau dari file Anda.</li>
+    </ul></div>
+    <div class="box"><h3>Aset & produksi</h3><ul>
+      <li>Foto Robycam dipakai sebagai foto pendukung di kartu 5 dengan kredit CC BY-SA. Foto spidercam memuat logo merek "spidercam", jadi hanya untuk acuan model.</li>
+      <li>Nike, Adidas, Puma, Premier League, Manchester City, Sheffield United disebut sebagai teks di layar (entitas yang disebut wajib tampil), tanpa logo.</li>
+      <li>Rama stiker berjersey krem semua. Script tidak punya CTA; video berakhir dengan loop.</li>
+      <li>Gaya harus beda dari VAR Mobile (gelap + neon sian): dibahas di Tahap 1.</li>
+      <li>Urutan berikutnya: board disetujui → studi kamera Blender → 3 pilihan style → HTML + vo-script.txt → VO Bagas + render.</li>
+    </ul></div>
+  </div>
+</div>
+
+<script>
+const R = '../_shared/rama/stiker/';
+const REFS = [['robycam.jpg','Robycam, kamera gantung 4 kabel (Victorpakhomov, CC BY-SA 4.0)'],['spidercam.jpg','Spidercam Piala Dunia 2010 (Jimmy Baikovicius, CC BY-SA 2.0)']];
+// [babak, judul, VO, caption ([] = kata kunci), callout 3D, sketsa, kamera, pose, posisi Rama, SFX, catatan]
+const S = [
+ ['Hook','Mitos jersey','Kamu pikir klub Eropa jadi kaya raya karena jualan tiket dan jersey bintangnya?','tiket & [jersey]?','','hook','Dolly-in cepat ke jersey mengilap yang berputar, tiket dan uang kertas melayang mengelilingi','think','kanan','ka-ching',''],
+ ['Hook','Salah besar','Salah besar.','[salah besar]','✕','x','Palang X merah neon menghantam jersey, jersey pecah jadi partikel; kamera tersentak','arms-crossed','kiri','record scratch + bass drop',''],
+ ['Jersey','Dibelah dua','Saat kamu beli jersey ori seharga jutaan rupiah, sekitar 85% keuntungannya justru masuk ke kantong produsen seperti Nike, Adidas, atau Puma.','85% ke [produsen]','85%','slice','Orbit 45°: laser membelah jersey vertikal, potongan besar 85% dan potongan tipis','shocked','kanan','laser slice','Alternatif: "…sebagian besar keuntungannya justru masuk ke produsen seperti Nike, Adidas, atau Puma." Nama produsen tampil sebagai teks, tanpa logo.'],
+ ['Jersey','Royalti klub','Klub? Mereka cuma dapat royalti kecil—sekitar 7 sampai 15 persen saja di luar kontrak tahunan.','royalti [7–15%]','PRODUSEN · KLUB','coins','Koin emas mengalir deras ke brankas PRODUSEN, beberapa koin jatuh ke kotak kecil KLUB; whip-pan ke atas di akhir','facepalm','kiri','coin clink',''],
+ ['Hak siar','Kamera ini','Jadi, dari mana uang triliunan itu datang? Jawabannya ada di kamera ini:','dari [mana]?','','spider','Mendarat dari whip-pan: spidercam 4 kabel menggantung di atas lapangan, mendongak ke kamera','think','kanan','whoosh','Foto asli Robycam muncul sekilas di kata "kamera ini" (kredit CC BY-SA).'],
+ ['Hak siar','Ke seluruh dunia','Hak Siar TV dan Streaming.','[hak siar] TV & streaming','HAK SIAR','globe','Zoom-out dari lensa kamera broadcast → stadion → satelit → globe; pancaran data ke layar TV dan HP','present-2','kiri','satellite ping',''],
+ ['Hak siar','38 vs 18','Di level elite Eropa, hak siar menyumbang hampir 40% dari total pemasukan klub—jauh mengalahkan penjualan tiket stadion.','hampir [40%]','38% · 18%','pie','Pie chart 3D melayang; irisan hak siar ±38% menyala emas, tiket ±18% kecil dan redup','present','kanan','pop','"Level elite" = klub terkaya di Deloitte Money League, bukan semua klub Eropa.'],
+ ['Premier League','Paling gila','Dan yang paling gila ada di Premier League Inggris.','[Premier League]','','uk','Globe berputar cepat lalu zoom-in tajam ke Inggris','shocked','kiri','whoosh + riser',''],
+ ['Premier League','Dibagi rata','Berbeda dengan liga lain yang uangnya numpuk di tim raksasa, 67% uang hak siar Inggris dibagi rata ke semua klub.','[67%] dibagi rata','67% RATA','bars','Dua deret batang: liga lain curam ke kanan, Inggris 20 batang hampir sejajar; batang naik hidrolik','present-2','kanan','hydraulic','67% dari musim 2023/24, belum dicek ke rilis resmi.'],
+ ['Premier League','Juru kunci','Akibatnya? Tim juru kunci yang terdegradasi sekalipun tetap dapat lebih dari 100 juta Poundsterling!','juru kunci [£109,7 jt]','£109,7 JUTA','case','Tracking shot dari batang 1 (£175,9 jt, Manchester City) ke batang 20; koper uang terbuka: £109,7 JUTA (Sheffield United)','shocked','kiri','deep boom',''],
+ ['Plot twist','Timbangan','Itulah kenapa tim papan bawah Inggris sering kali lebih kaya dan lebih berani belanja pemain mahal dibanding tim papan atas di Italia atau Jerman.','lebih [berani belanja]','','scale','Match-cut koper → timbangan raksasa: sisi Inggris papan bawah turun penuh emas, sisi Italia/Jerman terangkat','arms-crossed','kanan','duk','Alternatif: "…sering lebih berani belanja pemain mahal dibanding banyak klub di Italia atau Jerman." (Bayern, Inter, Juventus tetap jauh lebih kaya.)'],
+ ['Payoff','Tambang emas','Karena di sepak bola modern, yang kamu tonton di layar... itulah tambang emasnya.','itulah [tambang emasnya]','','tv','Pull-back menembus bingkai TV yang menayangkan laga; layar berubah jadi emas berkilau, lalu menyambung ke jersey berputar (loop ke kartu 1)','thumbs','kiri','twinkle',''],
+];
+
+// Foto pendukung per kartu (indeks 0-based)
+const FOTO = { 4: ['robycam.jpg', 'FOTO: VICTORPAKHOMOV · CC BY-SA'] };
+
+// ---------- sketsa komposisi (SVG 270×480) ----------
+const GOLD = '#F2B33D', RED = '#E8432E', W = '#F4F1E8', C = '#5CE1E6', SL = '#1B2438', G = '#2F7A3E';
+const shirt = (x, y, s, col = '#2C5BD8', tr = '') => `<g transform="translate(${x} ${y}) scale(${s}) ${tr}"><path d="M-30 -40 L-12 -48 Q0 -38 12 -48 L30 -40 L48 -16 L33 -6 L28 -18 L28 46 L-28 46 L-28 -18 L-33 -6 L-48 -16 Z" fill="${col}" stroke="#fff" stroke-width="1.6"/><path d="M-12 -48 Q0 -36 12 -48" fill="none" stroke="#fff" stroke-width="2"/></g>`;
+const coin = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${GOLD}" stroke="#B5801E" stroke-width="1.5"/>`;
+const floor = (y = 360) => `<ellipse cx="135" cy="${y}" rx="120" ry="22" fill="#26324B"/><ellipse cx="135" cy="${y - 4}" rx="90" ry="15" fill="#2F3D5C"/>`;
+const globe = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#123A66" stroke="${C}" stroke-width="1.2"/>${[-.5, 0, .5].map(k => `<ellipse cx="${cx}" cy="${cy}" rx="${r * Math.abs(Math.cos(k * 1.4)) || 1}" ry="${r}" fill="none" stroke="${C}" stroke-opacity=".5"/>`).join('')}${[-.5, 0, .5].map(k => `<line x1="${cx - r * Math.cos(k)}" y1="${cy + r * Math.sin(k)}" x2="${cx + r * Math.cos(k)}" y2="${cy + r * Math.sin(k)}" stroke="${C}" stroke-opacity=".5"/>`).join('')}<path d="M${cx - r * .4} ${cy - r * .3} q${r * .2} -${r * .3} ${r * .45} -${r * .1} t${r * .3} ${r * .4} q-${r * .3} ${r * .4} -${r * .6} ${r * .2}z" fill="#2F7A3E" opacity=".9"/>`;
+function sketch(m) {
+  switch (m) {
+    case 'hook': return floor() + shirt(135, 245, 1.7) + [[45, 170, -20], [220, 190, 15], [60, 300, 10], [215, 310, -12]].map(([x, y, r]) => `<rect x="${x - 18}" y="${y - 9}" width="36" height="18" rx="2" fill="${W}" transform="rotate(${r} ${x} ${y})"/><line x1="${x + 6}" y1="${y - 9}" x2="${x + 6}" y2="${y + 9}" stroke="#999" stroke-dasharray="2 2" transform="rotate(${r} ${x} ${y})"/>`).join('') + [[30, 230], [240, 250], [120, 150]].map(([x, y]) => `<rect x="${x - 14}" y="${y - 7}" width="28" height="14" fill="#5C9E5C" stroke="#cfe" stroke-width=".6"/>`).join('');
+    case 'x': { let s = floor() + shirt(135, 245, 1.7, '#2C5BD8', 'rotate(-6)'); for (let i = 0; i < 30; i++) s += `<rect x="${135 + Math.cos(i * 2.4) * (60 + i * 3)}" y="${245 + Math.sin(i * 2.4) * (50 + i * 2)}" width="5" height="5" fill="${i % 3 ? '#2C5BD8' : W}"/>`;
+      return s + `<g stroke="${RED}" stroke-width="16" stroke-linecap="round" opacity=".95"><line x1="70" y1="170" x2="200" y2="320"/><line x1="200" y1="170" x2="70" y2="320"/></g>`; }
+    case 'slice': return floor() + `<g transform="translate(-22 0)">${shirt(135, 245, 1.6)}</g><rect x="140" y="160" width="30" height="170" fill="${SL}"/><g transform="translate(150 0)"><clipPath id="cp"><rect x="-20" y="150" width="20" height="200"/></clipPath><g clip-path="url(#cp)">${shirt(0, 245, 1.6)}</g></g><line x1="140" y1="140" x2="140" y2="350" stroke="${RED}" stroke-width="3"/><text x="78" y="385" font-family="Plus Jakarta Sans" font-weight="800" font-size="20" fill="${W}">85%</text><text x="160" y="385" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="${GOLD}">7–15%</text>`;
+    case 'coins': { let s = `<rect x="20" y="170" width="140" height="160" rx="8" fill="#39465F" stroke="#8A96AD" stroke-width="2"/><circle cx="90" cy="250" r="26" fill="none" stroke="#8A96AD" stroke-width="5"/><text x="90" y="320" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="${W}">PRODUSEN</text><rect x="190" y="290" width="56" height="40" rx="4" fill="#5A4632"/><text x="218" y="345" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="9" fill="${W}">KLUB</text>`;
+      for (let i = 0; i < 14; i++) s += coin(150 - i * 4, 130 + i * 9); s += coin(212, 270) + coin(226, 282); return s; }
+    case 'spider': return `<rect width="270" height="480" fill="#22304A"/><path d="M0 160 L270 160 L270 200 L0 200Z" fill="#3B4A66"/>` + `<rect y="330" width="270" height="150" fill="${G}"/><line x1="0" y1="400" x2="270" y2="400" stroke="#fff" stroke-opacity=".6"/>` + [[0, 140], [270, 140], [10, 320], [260, 320]].map(([x, y]) => `<line x1="${x}" y1="${y}" x2="135" y2="235" stroke="#cfd6e4" stroke-width="1.2"/>`).join('') + `<rect x="118" y="222" width="34" height="22" rx="4" fill="#111"/><circle cx="135" cy="252" r="9" fill="#111" stroke="${C}" stroke-width="2"/>`;
+    case 'globe': return globe(135, 360, 95) + `<rect x="120" y="140" width="30" height="16" fill="#C9D1DE"/><rect x="92" y="145" width="26" height="6" fill="${C}"/><rect x="152" y="145" width="26" height="6" fill="${C}"/>` + [[50, 290], [110, 270], [180, 280], [225, 320]].map(([x, y]) => `<line x1="135" y1="158" x2="${x}" y2="${y}" stroke="${GOLD}" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="${x - 8}" y="${y - 6}" width="16" height="11" rx="1.5" fill="#0B0D10" stroke="${W}"/>`).join('');
+    case 'pie': { const arc = (a0, a1, r, col) => { const p = a => [135 + r * Math.cos(a), 240 + r * Math.sin(a)]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `<path d="M135 240 L${x0} ${y0} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${x1} ${y1}Z" fill="${col}"/>`; };
+      const T = 2 * Math.PI, s0 = -Math.PI / 2; return floor(380) + arc(s0, s0 + .38 * T, 92, GOLD) + arc(s0 + .38 * T, s0 + .56 * T, 80, '#6B7A96') + arc(s0 + .56 * T, s0 + T, 80, '#3B4A66') + `<text x="175" y="215" font-family="Plus Jakarta Sans" font-weight="800" font-size="17" fill="#15171C">38%</text><text x="92" y="300" font-family="JetBrains Mono" font-weight="700" font-size="10" fill="${W}">tiket 18%</text>`; }
+    case 'uk': return globe(135, 300, 190) + `<path d="M120 190 l12 -20 l10 6 l-4 18 l14 16 l-6 22 l-22 6 l-8 -14 l8 -14z" fill="${GOLD}" stroke="#fff" stroke-width="1.5"/><circle cx="135" cy="215" r="48" fill="none" stroke="${GOLD}" stroke-width="2" stroke-dasharray="5 4"/>`;
+    case 'bars': { let s = floor(390); for (let i = 0; i < 10; i++) { const h = 120 * Math.pow(.72, i) + 8; s += `<rect x="${20 + i * 11}" y="${200 - h}" width="8" height="${h}" fill="#6B7A96"/>`; }
+      s += `<text x="20" y="215" font-family="JetBrains Mono" font-size="8" fill="#9AA0AA">liga lain</text>`;
+      for (let i = 0; i < 20; i++) { const h = 110 - i * 1.9; s += `<rect x="${20 + i * 11.5}" y="${370 - h}" width="8.5" height="${h}" fill="${GOLD}"/>`; }
+      return s + `<text x="20" y="384" font-family="JetBrains Mono" font-size="8" fill="${GOLD}">Inggris · 20 klub</text>`; }
+    case 'case': return floor(380) + `<rect x="62" y="230" width="146" height="100" rx="8" fill="#3A2A1C" stroke="#8B6A44" stroke-width="3"/><rect x="62" y="180" width="146" height="56" rx="8" fill="#4A3624" stroke="#8B6A44" stroke-width="3" transform="rotate(-18 62 236)"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${74 + i * 26}" y="240" width="22" height="48" fill="#5C9E5C" stroke="#cfe" stroke-width=".6"/>`).join('')}<rect x="118" y="322" width="34" height="8" fill="#8B6A44"/>`;
+    case 'scale': return `<polygon points="135,200 120,370 150,370" fill="#8B93A1"/><rect x="95" y="370" width="80" height="10" fill="#8B93A1"/><line x1="40" y1="230" x2="230" y2="170" stroke="#C9D1DE" stroke-width="5"/><line x1="40" y1="230" x2="40" y2="290" stroke="#C9D1DE"/><line x1="230" y1="170" x2="230" y2="215" stroke="#C9D1DE"/><path d="M10 290 h60 l-8 18 h-44z" fill="#C9D1DE"/><path d="M200 215 h60 l-8 18 h-44z" fill="#C9D1DE"/>` + [0, 1, 2, 3, 4, 5].map(i => coin(22 + (i % 3) * 13, 284 - Math.floor(i / 3) * 9, 6)).join('') + `<text x="40" y="330" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="8" fill="${W}">Inggris bawah</text><text x="230" y="255" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="8" fill="${W}">Italia/Jerman</text>`;
+    case 'tv': return `<rect x="22" y="150" width="226" height="150" rx="8" fill="#0B0D10" stroke="#C9D1DE" stroke-width="6"/><rect x="32" y="160" width="206" height="130" fill="${G}"/>` + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => coin(60 + (i * 41) % 170, 200 + (i * 23) % 70, 11)).join('') + `<rect x="32" y="160" width="206" height="130" fill="${GOLD}" opacity=".35"/><rect x="115" y="300" width="40" height="30" fill="#C9D1DE"/>`;
+  }
+  return '';
+}
+function frame(sc, i) {
+  const [, , , cap, call, sk, , pose, pos] = sc;
+  const capH = cap.replace(/\[(.+?)\]/g, '<span>$1</span>');
+  const side = pos === 'kiri' ? 'left:-6px' : pos === 'kanan' ? 'right:-6px' : 'left:85px';
+  const f = FOTO[i], foto = f ? `<div class="foto"><img src="style-options/ref/${f[0]}" alt=""><b>${f[1]}</b></div>` : '';
+  return `<div class="frame"><svg viewBox="0 0 270 480" width="270" height="480"><defs><radialGradient id="bgg${i}" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#2A3A5E"/><stop offset="1" stop-color="#121A2B"/></radialGradient></defs><rect width="270" height="480" fill="url(#bgg${i})"/>${sketch(sk)}</svg>
+    <div class="hdr"><img src="../_shared/brand/monogram/rsr-header.png" alt=""><div class="pill">▶ ChillDev<br>◎ @ramarvctr_</div></div>
+    ${call ? `<div class="call">${call}</div>` : ''}${foto}<div class="cap">${capH}</div>
+    <img class="rama" style="${side}" src="${R}rama-${pose}.png" alt="Rama ${pose}"><div class="safe"></div></div>`;
+}
+
+let t = 0, words = 0;
+const board = document.getElementById('board');
+S.forEach((sc, i) => {
+  const [act, title, vo, , , , cam, pose, pos, sfx, flag] = sc;
+  const n = vo.split(/\s+/).length, d = n / 2.5 + .4; words += n;
+  const el = document.createElement('div'); el.className = 'card';
+  el.innerHTML = `<div class="top"><b>${String(i + 1).padStart(2, '0')} · ${title}</b><span class="act">${act}</span></div>
+    ${frame(sc, i)}
+    <div class="vo"><i>VO · ±${t.toFixed(1)}–${(t + d).toFixed(1)} dtk</i>${vo}</div>
+    ${flag ? `<div class="flag">${flag}</div>` : ''}
+    <div class="notes"><b>Kamera</b><span>${cam}</span><b>Rama</b><span>${pose}, ${pos}</span>${sfx ? `<b>SFX</b><span>${sfx}</span>` : ''}</div>`;
+  board.appendChild(el); t += d;
+});
+document.getElementById('meta').innerHTML = [`${S.length} kartu · 5 babak`, `± ${Math.round(t)} dtk (estimasi 2,5 kata/dtk)`, `${words} kata VO`, '9:16 · 1080×1920', 'VO: suara Bagas (OmniVoice)', 'nada: dokumenter santai, sedikit menantang'].map(x => `<span class="chip">${x}</span>`).join('');
+document.getElementById('refs').innerHTML = REFS.map(([f, c]) => `<figure><img src="style-options/ref/${f}" alt="${c}"><figcaption>${c}</figcaption></figure>`).join('');
+</script>
+</body>
+</html>

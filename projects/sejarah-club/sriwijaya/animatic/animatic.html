@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Animatic Sriwijaya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:540px;height:960px;overflow:hidden;background:#111}
+#stage{position:absolute;inset:0;width:540px;height:960px}
+canvas{display:block}
+.ov{position:absolute;left:14px;right:14px;font-family:Arial,sans-serif;color:#eee;text-shadow:0 1px 3px #000}
+#tag{top:12px;font-size:12px;letter-spacing:.08em;color:#bbb}
+#tc{top:12px;text-align:right;font-size:12px;color:#bbb}
+#title{top:30px;font-size:22px;font-weight:700}
+#shot{top:60px;font-size:15px;color:#ccc}
+#vo{bottom:24px;font-size:17px;line-height:1.35;background:rgba(0,0,0,.6);padding:8px 10px;border-radius:6px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="ov" id="tag">ANIMATIC KASAR · ABU POLOS · BUKAN FINAL</div>
+  <div class="ov" id="tc"></div>
+  <div class="ov" id="title"></div>
+  <div class="ov" id="shot"></div>
+  <div class="ov" id="vo"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+const W = 540, H = 960;
+const BAB = [['Hook', 8], ['Asal-usul', 8.5], ['Puncak', 12], ['Runtuh 2018', 8.5], ['Titik terendah', 12], ['Refleksi', 7]];
+const BB = [0]; BAB.forEach(b => BB.push(BB[BB.length - 1] + b[1]));
+const DURATION = BB[BB.length - 1];
+
+// ---------- util ----------
+const clamp = x => Math.max(0, Math.min(1, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eIn = x => { x = clamp(x); return x * x; };
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const seg = (u, a, b) => clamp((u - a) / (b - a));
+const hsh = (i, s = 0) => { const v = Math.sin(i * 12.9898 + s * 78.233) * 43758.5453; return v - Math.floor(v); };
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+// ---------- renderer ----------
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.shadowMap.enabled = true;
+document.getElementById('stage').prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, W / H, .1, 1000);
+const C = (p, l) => { cam.position.copy(p); cam.lookAt(l); };
+const hemi = new THREE.HemisphereLight(0xffffff, 0x404040, .6); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffffff, .8); sun.position.set(30, 60, 25); sun.castShadow = true;
+sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 200 });
+scene.add(sun);
+
+const G = (c = 0xb4b4b4, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .85, metalness: 0 }, o));
+const mesh = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+const box = (w, h, d, c, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), G(c), x, y, z);
+function label(txt, h = 1.4) {
+  const c = document.createElement('canvas'), x0 = c.getContext('2d'); x0.font = 'bold 92px Arial';
+  const w = Math.ceil(x0.measureText(txt).width + 80), CW = w + 8;
+  c.width = CW; c.height = 192; const x = c.getContext('2d'); x.font = 'bold 92px Arial';
+  x.fillStyle = 'rgba(25,25,27,.88)'; x.fillRect(4, 20, w, 152);
+  x.fillStyle = '#f0f0f0'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(txt, CW / 2, 98);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthTest: false }));
+  s.userData.h = h; s.userData.ar = CW / 192; s.scale.set(h * s.userData.ar, h, 1); s.renderOrder = 10; return s;
+}
+const popLabel = (s, k) => { const v = Math.max(.001, eOut(k) * s.userData.h); s.visible = k > 0; s.scale.set(v * s.userData.ar, v, 1); };
+function trophy(s = 1) {
+  const g = new THREE.Group(), m = G(0xd2d2d2, { side: THREE.DoubleSide, roughness: .5 });
+  g.add(mesh(new THREE.BoxGeometry(1.2, .4, 1.2), G(0x858585), 0, .2, 0));
+  g.add(mesh(new THREE.CylinderGeometry(.15, .25, .8, 12), m, 0, .8, 0));
+  const pts = []; for (let i = 0; i <= 10; i++) { const v = i / 10; pts.push(new THREE.Vector2(.12 + .72 * Math.sin(v * Math.PI * .55), v * 1.3)); }
+  g.add(mesh(new THREE.LatheGeometry(pts, 20), m, 0, 1.2, 0));
+  for (const sx of [-1, 1]) { const hd = mesh(new THREE.TorusGeometry(.33, .07, 8, 16, Math.PI), m, sx * .82, 1.9, 0); hd.rotation.z = sx > 0 ? -Math.PI / 2 : Math.PI / 2; g.add(hd); }
+  g.scale.setScalar(s); return g;
+}
+function figure(c = 0x5a5a5a) {
+  const g = new THREE.Group(), m = G(c);
+  g.add(mesh(new THREE.CylinderGeometry(.32, .38, 1.4, 10), m, 0, 1.1, 0));
+  g.add(mesh(new THREE.SphereGeometry(.3, 12, 10), m, 0, 2.1, 0));
+  const la = mesh(new THREE.BoxGeometry(.18, .9, .18), m, -.45, 1.4, 0), ra = mesh(new THREE.BoxGeometry(.18, .9, .18), m, .45, 1.4, 0);
+  for (const l of [-.15, .15]) g.add(mesh(new THREE.BoxGeometry(.2, .8, .2), m, l, .4, 0));
+  g.add(la, ra); g.userData.arms = [la, ra]; return g;
+}
+function emblem(txt = 'SFC') {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(1, 1, .4, 24), G(0x6e6e6e), 0, .2, 0));
+  g.add(mesh(new THREE.CylinderGeometry(.7, .7, .45, 6), G(0x9a9a9a), 0, .25, 0));
+  const l = label(txt, .7); l.position.y = 1.3; g.add(l); return g;
+}
+function stadium() {
+  const g = new THREE.Group(), flashes = [];
+  g.add(box(80, .2, 60, 0x8c8c8c, 0, -.1, 0));
+  g.add(box(34, .1, 22, 0xbcbcbc, 0, .05, 0));
+  const N = 52, rx = 25, rz = 17;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2;
+    for (let k = 0; k < 4; k++) {
+      const s = 1 + k * .1, hh = (k + 1) * 1.3;
+      const b = box(2 * Math.PI * rx * s / N * 1.05, hh, 2.2, k % 2 ? 0x9e9e9e : 0xa8a8a8, Math.cos(a) * rx * s, hh / 2, Math.sin(a) * rz * s);
+      b.rotation.y = -(a + Math.PI / 2); g.add(b);
+    }
+  }
+  for (const sz of [-1, 1]) for (let i = 0; i <= 22; i++) {
+    const x = -27 + i * 54 / 22, y = 9 + 3.5 * Math.cos(Math.PI * x / 56);
+    const r = box(2.6, .35, 9, 0xc8c8c8, x, y, sz * (rz + 5)); r.rotation.x = sz * .18; g.add(r);
+  }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(box(.8, 22, .8, 0x7a7a7a, sx * 34, 11, sz * 26));
+  for (let i = 0; i < 36; i++) {
+    const a = hsh(i, 2) * Math.PI * 2, s = 1.05 + hsh(i, 3) * .3;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(.25, .25, .25), new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffffff, emissiveIntensity: 0 }));
+    m.position.set(Math.cos(a) * rx * s, 2 + hsh(i, 4) * 3.5, Math.sin(a) * rz * s); g.add(m); flashes.push(m);
+  }
+  return { g, flashes };
+}
+const fall = (y0, dt, floor) => Math.max(floor, y0 - 22 * dt * dt);
+const WD = [];
+
+// ========== DUNIA 0 · HOOK: lemari trofi + lantai bolong ==========
+{
+  const g = new THREE.Group();
+  g.add(box(14, 1, 8, 0x9a9a9a, 0, -.5, 0));
+  const l1 = label('LIGA 1', 1.0); l1.position.set(0, 7.5, .6); g.add(l1);
+  g.add(box(8, 7, .4, 0x777777, 0, 3.5, -1.6));
+  for (const x of [-4, 4]) g.add(box(.3, 7, 3, 0x7f7f7f, x, 3.5, -.2));
+  for (const y of [.2, 3.2, 6.9]) g.add(box(8.3, .25, 3, 0x8a8a8a, 0, y, -.2));
+  const T = [[-2.6, .32], [0, .32], [2.6, .32], [0, 3.32]].map(([x, y], i) => { const t = trophy(i === 3 ? 1.15 : 1); t.position.set(x, y, -.3); g.add(t); return t; });
+  const shards = [];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) {
+    const m = mesh(new THREE.BoxGeometry(2.6, 1.7, .05), G(0xf0f0f0, { transparent: true, opacity: .42, roughness: .1 }), -2.67 + c * 2.67, .95 + r * 1.75, 1.35);
+    m.castShadow = false; m.userData.p0 = m.position.clone(); g.add(m); shards.push(m);
+  }
+  const spots = [-2.6, 0, 2.6].map(x => { const s = new THREE.SpotLight(0xffffff, 2.6, 30, .45, .5); s.position.set(x, 11, 5);
+    s.target.position.set(x, 1.5, -.3); g.add(s, s.target); return s; });
+  for (let n = 2; n <= 4; n++) {
+    const y = -(n - 1) * 10;
+    if (n < 4) { g.add(box(30, 1, 12, 0x8e8e8e, 0, y, 3)); g.add(box(30, 1, 12, 0x8e8e8e, 0, y, 21)); g.add(box(12, 1, 6, 0x8e8e8e, -9, y, 12)); g.add(box(12, 1, 6, 0x8e8e8e, 9, y, 12)); }
+    else g.add(box(30, 1, 30, 0x5e5e5e, 0, y, 12));
+    const l = label('LIGA ' + n, n < 4 ? 1.4 : .9); l.position.set(n < 4 ? 5.5 : 0, y + (n < 4 ? 1.2 : 1.8), n < 4 ? 15.5 : 10); g.add(l);
+  }
+  const em = emblem(); em.position.set(0, -29.5, 12); g.add(em);
+  const dl = label('DOUBLE WINNER', 1.1); dl.position.set(0, 8.8, -.2); g.add(dl);
+  WD.push({ g, bg: 0x1c1c1e, hemi: .3, sun: .3, anim(t) {
+    spots.forEach((s, i) => { const off = 2.3 + i * .25; s.intensity = t < off ? 2.6 : (t < off + .08 ? 1.2 : 0); });
+    popLabel(dl, seg(t, .2, .6) * (1 - seg(t, 2.2, 2.4)));
+    const k = seg(t, 2.4, 3.8);
+    shards.forEach((m, i) => { const r = hsh(i, 7); m.position.copy(m.userData.p0);
+      m.position.z += k * (1 + r * 2); m.position.y -= k * k * (2 + r * 4); m.position.x += (hsh(i, 8) - .5) * 2 * k;
+      m.rotation.set(k * r * 2, k * hsh(i, 9) * 2, k * (r - .5) * 3); m.visible = m.position.y > -1; });
+    T.forEach((tr, i) => { tr.rotation.y = t * .4 + i; });
+  } });
+}
+
+// ========== DUNIA 1 · ASAL-USUL: peta, berkas akuisisi, Ampera, stadion ==========
+{
+  const g = new THREE.Group();
+  const P = (lon, lat) => [(lon - 108) * 4, (lat + 4) * 4];
+  g.add(box(400, .2, 300, 0x5c5c5c, -20, -.1, 0));
+  const isl = (pts, c) => { const sh = new THREE.Shape(pts.map(p => new THREE.Vector2(...P(...p))));
+    const m = mesh(new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false }), G(c)); m.rotation.x = -Math.PI / 2; g.add(m); };
+  isl([[95.3, 5.5], [98, 4], [100.5, 2], [103.5, -1], [104.5, -2.5], [106, -3], [105.8, -5.9], [104.5, -5.9], [102, -4], [100, -1.5], [98.5, 1], [96, 3.5]], 0xa6a6a6);
+  isl([[105.2, -6.8], [106, -5.9], [108.3, -6.3], [110.4, -6.9], [112.6, -6.9], [114.4, -7.7], [114.4, -8.6], [112.5, -8.4], [110.5, -8.1], [108.5, -7.8], [106.4, -7.4]], 0xb0b0b0);
+  const W3 = (lon, lat) => { const [x, y] = P(lon, lat); return V(x, 1, -y); };
+  const J = W3(106.85, -6.2), So = W3(110.82, -7.57), Pa = W3(104.75, -2.98);
+  const labs = [[J, 'JAKARTA TIMUR · 1976'], [So, 'SOLO'], [Pa, 'PALEMBANG · 2004']].map(([p, t]) => {
+    g.add(mesh(new THREE.CylinderGeometry(.35, .35, 1.6, 10), G(0x777777), p.x, 1.8, p.z));
+    const l = label(t, .9); l.position.set(p.x, 4, p.z); g.add(l); return l; });
+  // berkas akuisisi + stempel
+  const DC = V(So.x, 1, So.z - 6.5);
+  const doc = box(6, .12, 4.2, 0xe4e4e4, DC.x, 1.06, DC.z); g.add(doc);
+  const d1 = label('OKTOBER 2004', .9); d1.position.set(DC.x, 1.6, DC.z - 1); g.add(d1);
+  const d2 = label('PEMPROV SUMSEL', .9); d2.position.set(DC.x, 1.6, DC.z + .2); g.add(d2);
+  const d3 = label('DIAKUISISI', 1.0); d3.position.set(DC.x + .3, 1.9, DC.z + 1.5); g.add(d3);
+  const mark = box(1.3, .02, 1.3, 0x2a2a2a, DC.x + 1.2, 1.13, DC.z + 1.4); g.add(mark);
+  const stamp = new THREE.Group(); stamp.add(box(1.4, .5, 1.4, 0x555555, 0, .25, 0));
+  stamp.add(mesh(new THREE.CylinderGeometry(.25, .3, 1.6, 10), G(0x666666), 0, 1.3, 0)); stamp.add(mesh(new THREE.SphereGeometry(.45, 12, 10), G(0x666666), 0, 2.3, 0)); g.add(stamp);
+  // Jembatan Ampera
+  const ang = Math.atan2(Pa.z - So.z, Pa.x - So.x);
+  const BP = V(lerp(So.x, Pa.x, .8), 1, lerp(So.z, Pa.z, .8));
+  const amp = new THREE.Group(); amp.position.copy(BP); amp.rotation.y = -ang;
+  amp.add(box(3.4, .06, 40, 0x3a3a3a, 0, .03, 0));
+  amp.add(box(12, .4, 1.8, 0x9a9a9a, 0, 1.2, 0));
+  for (const tx of [-2.6, 2.6]) { for (const tz of [-.8, .8]) amp.add(box(.4, 4.5, .4, 0x8a8a8a, tx, 2.25, tz)); amp.add(box(.5, .5, 2, 0x8a8a8a, tx, 4.5, 0)); }
+  g.add(amp);
+  const al = label('JEMBATAN AMPERA', .9); al.position.set(BP.x, 7, BP.z); g.add(al);
+  // stadion tumbuh
+  const ring = [];
+  for (let i = 0; i < 30; i++) { const a = i / 30 * Math.PI * 2; const b = box(1.2, 2.6, .9, 0x9c9c9c, Pa.x + Math.cos(a) * 4.2, 1, Pa.z + Math.sin(a) * 3.2);
+    b.rotation.y = -(a + Math.PI / 2); b.geometry.translate(0, 1.3, 0); g.add(b); ring.push(b); }
+  const emP = emblem('PERSIJATIM'), emS = emblem('SFC'); g.add(emP, emS);
+  const sl = label('SRIWIJAYA FC', 1.5); sl.position.set(Pa.x, 7.2, Pa.z); g.add(sl);
+  const lw = label('LASKAR WONG KITO', 1.0); lw.position.set(Pa.x, 5.6, Pa.z); g.add(lw);
+  const arc = (a, b, h, k) => V(lerp(a.x, b.x, k), lerp(a.y, b.y, k) + .5 + Math.sin(Math.PI * k) * h, lerp(a.z, b.z, k));
+  const Wo = { g, bg: 0x333336, hemi: .55, sun: .8, J, So, Pa, DC, e: V(), anim(t) {
+    let e;
+    if (t < 1.6) e = arc(J, J, .8, (t * 1.4) % 1);
+    else if (t < 3.2) e = arc(J, So, 3, ease(seg(t, 1.7, 3.0)));
+    else if (t < 5) e = arc(So, So, 0, 0);
+    else if (t < 6.7) e = arc(So, Pa, 9, ease(seg(t, 5, 6.6)));
+    else e = V(Pa.x, Pa.y + .5 + 1.5 * ease(seg(t, 6.9, 7.5)), Pa.z);
+    const sw = t >= 7.05; emP.visible = !sw; emS.visible = sw;
+    const em = sw ? emS : emP; em.position.copy(e); em.rotation.y = t > 6.9 ? (t - 6.9) * 5 : 0;
+    em.scale.setScalar(1 + .35 * Math.sin(Math.PI * seg(t, 6.9, 7.4)));
+    Wo.e = e;
+    popLabel(labs[0], seg(t, .1, .4)); popLabel(labs[1], seg(t, 2.9, 3.2)); popLabel(labs[2], seg(t, 6.4, 6.7) * (1 - seg(t, 6.9, 7.1)));
+    const kd = eOut(seg(t, 3.2, 3.5)); doc.visible = kd > 0; doc.scale.set(Math.max(.001, kd), 1, Math.max(.001, kd));
+    popLabel(d1, seg(t, 3.4, 3.6)); popLabel(d2, seg(t, 3.55, 3.75)); popLabel(d3, seg(t, 4.05, 4.3));
+    stamp.visible = t > 3.5 && t < 6; mark.visible = t > 4.05;
+    stamp.position.set(DC.x + 1.2, 1.12 + 7 * (1 - eIn(seg(t, 3.7, 4.05))) + 3 * ease(seg(t, 4.3, 4.8)), DC.z + 1.4);
+    popLabel(al, seg(t, 5.8, 6.1) * (1 - seg(t, 6.8, 7)));
+    ring.forEach((b, i) => { const k = eOut(seg(t, 7.0 + i * .02, 7.5 + i * .02)); b.scale.y = Math.max(.001, k); b.visible = k > 0; });
+    popLabel(sl, seg(t, 7.4, 7.7)); popLabel(lw, seg(t, 7.8, 8.1));
+  } };
+  WD.push(Wo);
+}
+
+// ========== DUNIA 2 · PUNCAK: mahkota + menara trofi ==========
+{
+  const st = stadium(), g = st.g;
+  const CC = V(-7, 0, 4); const coin = emblem('SFC'); coin.position.copy(CC); g.add(coin);
+  const crown = new THREE.Group(), cm = G(0xd0d0d0, { side: THREE.DoubleSide, roughness: .4 });
+  crown.add(mesh(new THREE.CylinderGeometry(.9, .9, .6, 16, 1, true), cm, 0, .3, 0));
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2; crown.add(mesh(new THREE.ConeGeometry(.22, .7, 6), cm, Math.cos(a) * .85, .95, Math.sin(a) * .85)); }
+  g.add(crown);
+  const rl = label('SANG RAJA', 1.1); rl.position.set(CC.x, 4, CC.z); g.add(rl);
+  const YRS = ['2007/08 · LIGA', '2007/08 · COPA', '2008/09 · COPA', '2010 · COPA', '2011/12 · ISL'], TL = [2.9, 3.5, 5.9, 6.9, 8.9];
+  const TR = YRS.map((y, k) => { const t = trophy(1.2); g.add(t); const l = label(y, .65); g.add(l); return { t, l, k }; });
+  const dw = label('DOUBLE WINNER 2007/08', 1.0); dw.position.set(0, 7.6, 2); g.add(dw);
+  const fig = figure(); fig.position.set(3.4, 0, 2.2); g.add(fig);
+  WD.push({ g, bg: 0x29292b, hemi: .5, sun: .7, CC, anim(t) {
+    const tc = 1.3;
+    crown.position.set(CC.x, t < .4 ? 12 : t < tc ? .48 + 11.5 * (1 - eIn((t - .4) / .9)) : .48 + Math.abs(Math.sin((t - tc) * 9)) * .8 * Math.exp(-(t - tc) * 5), CC.z);
+    crown.rotation.y = t * .8;
+    popLabel(rl, seg(t, 1.4, 1.7) * (1 - seg(t, 2.3, 2.5)));
+    TR.forEach(({ t: tr, l, k }) => {
+      const tl = TL[k], ly = .1 + k * 3.0;
+      let y; if (t < tl) y = ly + 20 * (tl - t) * (tl - t); else { const dt = t - tl; y = ly + Math.abs(Math.sin(dt * 9)) * 1.4 * Math.exp(-dt * 5); }
+      tr.visible = y < 60; tr.position.set(0, y, 0); tr.rotation.y = t < tl ? (tl - t) * 4 : 0;
+      l.position.set(k % 2 ? -2.2 : 2.2, ly + 1.6, 0); popLabel(l, seg(t, tl, tl + .35));
+    });
+    popLabel(dw, seg(t, 3.8, 4.1) * (1 - seg(t, 5.3, 5.5)));
+    const kf = seg(t, 9.5, 9.9); fig.visible = kf > 0; fig.scale.setScalar(Math.max(.001, eOut(kf)));
+    fig.userData.arms.forEach((a, i) => { const q = seg(t, 9.8, 10.6); a.rotation.z = (i ? -1 : 1) * lerp(0, 2.6, q); a.position.y = lerp(1.4, 2.2, q); });
+    st.flashes.forEach((m, i) => { m.material.emissiveIntensity = t > 8.5 && hsh(i, Math.floor(t * 7)) > .82 ? 3 : 0; });
+  } });
+}
+
+// ========== DUNIA 3 · RUNTUH 2018: retak, eksodus, kursi kosong, ambrol ==========
+{
+  const g = new THREE.Group();
+  const Q = [[-4, -4], [4, -4], [-4, 4], [4, 4]].map(([x, z]) => { const b = box(7.9, 1, 7.9, 0x969696, x, -.5, z); g.add(b); return b; });
+  g.add(box(20, 1, 4, 0x8a8a8a, 18, -.5, 0));
+  g.add(box(4, 5, 5, 0x6a6a6a, 27, 2, 0)); g.add(box(.1, 3.6, 3.4, 0x1e1e1e, 24.95, 1.3, 0));
+  g.add(box(40, 1, 40, 0x707070, 0, -14, 0));
+  const pl = box(5, 1, 5, 0x8e8e8e, -14, -.5, 0); g.add(pl);
+  const lB = label('LIGA 2', 1.6); lB.position.set(-8, -12, 10); g.add(lB);
+  const TW = [0, 1, 2, 3, 4].map(() => { const t = trophy(1.1); g.add(t); return t; });
+  const em = emblem(); g.add(em);
+  const papers = [...Array(16)].map(() => { const m = mesh(new THREE.PlaneGeometry(.9, 1.2), G(0xe8e8e8, { side: THREE.DoubleSide })); g.add(m); return m; });
+  const figs = [...Array(7)].map((_, i) => { const f = figure(i === 6 ? 0x3e3e3e : 0x5a5a5a); g.add(f); return f; });
+  const ex = label('EKSODUS TENGAH MUSIM', .55); ex.position.set(19.4, 4, .8); g.add(ex);
+  const CR = [];
+  for (const [sa, sx] of [[.7, .8], [2.6, -.8]]) { let cx = sx, cz = .9, ca = sa;
+    for (let i = 0; i < 6; i++) { ca += (hsh(i + sa * 10, 11) - .5) * 1.4; const L = .9, nx = cx + Math.cos(ca) * L, nz = cz + Math.sin(ca) * L;
+      const m = box(L, .04, .1, 0x141414, (cx + nx) / 2, .03, (cz + nz) / 2); m.castShadow = false; m.rotation.y = -ca; m.userData.i = i; g.add(m); CR.push(m); cx = nx; cz = nz; } }
+  const ch = new THREE.Group(); ch.position.set(-14, 0, 0);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2, l = box(.9, .12, .15, 0x555555, Math.cos(a) * .45, .15, Math.sin(a) * .45); l.rotation.y = -a; ch.add(l); }
+  ch.add(mesh(new THREE.CylinderGeometry(.08, .08, .9, 8), G(0x555555), 0, .6, 0));
+  ch.add(box(1.3, .25, 1.3, 0x3e3e3e, 0, 1.1, 0)); ch.add(box(1.3, 1.5, .2, 0x3e3e3e, 0, 1.95, -.6)); g.add(ch);
+  const cl = label('PELATIH PERGI', .6); cl.position.set(-14, 3.6, 0); g.add(cl);
+  WD.push({ g, bg: 0x252527, hemi: .45, sun: .7, anim(t) {
+    const cr = seg(t, .3, 6.3), tf = Math.max(0, t - 6.3);
+    CR.forEach(m => { const k = eOut(seg(t, .3 + m.userData.i * .2, .5 + m.userData.i * .2)); m.visible = k > 0 && t < 6.3; m.scale.x = Math.max(.001, k); });
+    Q.forEach((b, i) => { const [sx, sz] = [[-1, -1], [1, -1], [-1, 1], [1, 1]][i];
+      const gap = eOut(seg(t, 5.6, 6.4)) * .6;
+      b.position.set(sx * (4 + gap), fall(-.5, Math.max(0, tf - i * .08), -13.1 + i * .05), sz * (4 + gap));
+      const r = clamp(tf * .9); b.rotation.set(sz * r * .5, 0, -sx * r * .6); });
+    TW.forEach((tr, k) => { const sway = cr * (k + 1) * .05, y0 = k * 2.75, drop = Math.max(0, tf - .05 - k * .04);
+      tr.position.set(Math.sin(k * 2.1) * sway * 6 + drop * (k - 2) * 1.2, fall(y0, drop, -13.5 + k * .3), Math.cos(k * 1.7) * sway * 4);
+      tr.rotation.set(Math.sin(k + t * 3) * cr * .12 + drop * (k % 2 ? 1 : -1) * 1.5, k, Math.cos(k * 3 + t * 4) * cr * .15 + drop * .8); });
+    em.position.set(4 + Math.min(2, tf), fall(0, Math.max(0, tf - .15), -13.5), 3); em.rotation.x = Math.min(3, tf * 2);
+    papers.forEach((m, i) => { const a = t * (1.2 + hsh(i) * .8) + i * 2.3, r = 5 + (i % 4) * 1.5;
+      m.visible = t > 2; m.position.set(Math.cos(a) * r, 1.5 + ((i * 1.7 + t * 1.4) % 9), Math.sin(a) * r); m.rotation.set(t * 3 + i, t * 2 + i * .5, t * 1.5); });
+    figs.forEach((f, i) => { const w = Math.max(0, t - 1.9 - i * .2);
+      f.position.set(9 + w * 5, Math.abs(Math.sin(t * 9 + i)) * .12, -1.2 + (i % 3) * 1.2); f.rotation.y = -Math.PI / 2; f.visible = f.position.x < 25; });
+    popLabel(ex, seg(t, 2.3, 2.6) * (1 - seg(t, 4.1, 4.2)));
+    ch.rotation.y = t * .7; ch.position.y = fall(0, Math.max(0, tf - .3), -13.5); pl.position.y = fall(-.5, Math.max(0, tf - .3), -14);
+    popLabel(cl, seg(t, 4.4, 4.7) * (1 - seg(t, 6.1, 6.2)));
+    popLabel(lB, seg(t, 7.2, 7.5));
+  } });
+}
+
+// ========== DUNIA 4 · TITIK TERENDAH: piramida kasta, berkas NDRC, palu ==========
+{
+  const g = new THREE.Group();
+  const TX = n => n * 8, TY = n => (4 - n) * 4;
+  for (let n = 0; n < 4; n++) {
+    g.add(box(8, TY(n), 10, [0xa8a8a8, 0x999999, 0x8a8a8a, 0x666666][n], TX(n), TY(n) / 2, 0));
+    const l = label('LIGA ' + (n + 1), 1.2); l.position.set(TX(n), TY(n) - 1.4, 5.6); g.add(l);
+  }
+  g.add(box(70, .2, 50, 0x4a4a4a, 12, -.1, 0));
+  const em = emblem(); g.add(em);
+  const sb = label('2 POIN / 21 LAGA', 1.4); sb.position.set(11.5, 15.5, 0); g.add(sb);
+  const FL = [...Array(36)].map((_, i) => { const m = box(1.6, .1, 2.1, i % 2 ? 0xdedede : 0xcfcfcf, 17.5 + (hsh(i, 5) - .5) * .35, 9, -3.5 + (hsh(i, 6) - .5) * .35);
+    m.rotation.y = (hsh(i, 7) - .5) * .4; g.add(m); return m; });
+  const gav = new THREE.Group();
+  gav.add(box(7.4, .4, .4, 0x6a5a4a, -3.7, 0, 0)); gav.add(box(1.6, 1.6, 3, 0x5a4a3a, -7.6, 0, 0)); g.add(gav);
+  const nd = label('36 PUTUSAN NDRC', 1.1); nd.position.set(17.5, 12.6, -3.5); g.add(nd);
+  const wave = new THREE.Mesh(new THREE.RingGeometry(.9, 1.1, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, side: THREE.DoubleSide }));
+  wave.rotation.x = -Math.PI / 2; wave.position.set(16, 8.15, 0); g.add(wave);
+  WD.push({ g, bg: 0x2d2d2f, hemi: .5, sun: .75, anim(t) {
+    let p;
+    if (t < 1) p = V(8, 12, 0);
+    else if (t < 2.6) p = V(lerp(8, 10.6, ease(seg(t, 1, 2.6))), 12, 0);
+    else if (t < 3.4) { const k = seg(t, 2.6, 3.4); p = V(lerp(10.6, 16, k), lerp(12, 8, eIn(k)) + Math.sin(Math.PI * k) * 1.2, 0); }
+    else if (t < 8.6) p = V(16, 8, 0);
+    else if (t < 10) { const k = seg(t, 8.6, 10); p = V(lerp(16, 24, k), lerp(8, 4, k) + Math.sin(Math.PI * k) * 6, 0); }
+    else { const k = seg(t, 10, 11); p = V(24, 4 + Math.abs(Math.sin(k * Math.PI * 2)) * (1 - k) * 1.2, 0); }
+    em.position.copy(p);
+    em.rotation.z = (t > 1 && t < 2.6) ? Math.sin(t * 18) * .12 : (t > 8.6 && t < 10 ? (t - 8.6) / 1.4 * Math.PI * 2 : 0);
+    em.scale.set(1, t < 8.3 ? 1 : t < 8.45 ? .55 : lerp(.55, 1, seg(t, 8.45, 8.7)), 1);
+    popLabel(sb, seg(t, .4, .8) * (1 - seg(t, 3.8, 4)));
+    FL.forEach((m, i) => { const dt = 4.3 + i * .05 - t; m.visible = dt < .7; m.position.y = 8.06 + i * .12 + (dt > 0 ? 30 * dt * dt : 0); });
+    popLabel(nd, seg(t, 4.6, 5) * (1 - seg(t, 8.5, 8.7)));
+    gav.visible = t > 5.5; gav.position.set(24, 9.4 + 12 * (1 - eOut(seg(t, 5.6, 6.4))), 0);
+    gav.rotation.z = t < 6.4 ? -.25 : t < 7.9 ? lerp(-.25, -1.1, ease(seg(t, 6.4, 7.9))) : t < 8.3 ? lerp(-1.1, 0, eIn(seg(t, 7.9, 8.3))) : lerp(0, -.35, ease(seg(t, 9, 9.6)));
+    const kw = seg(t, 8.3, 9.6); wave.visible = kw > 0 && kw < 1; wave.scale.setScalar(1 + kw * 12); wave.material.opacity = 1 - kw;
+  } });
+}
+
+// ========== DUNIA 5 · REFLEKSI: stadion sepi ==========
+{
+  const st = stadium(), g = st.g;
+  g.add(box(2.6, .8, 1.6, 0x777777, 0, .4, 0));
+  [-.6, .6].forEach(x => { const t = trophy(.9); t.position.set(x, .8, 0); g.add(t); });
+  const L = new THREE.SpotLight(0xfff2dd, 3, 120, .22, .6, 1); L.position.set(-34, 22, -26); L.target.position.set(0, 0, 0); L.castShadow = true; g.add(L, L.target);
+  const N = 500, pos = new Float32Array(N * 3), dust = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xdddddd, size: .14, transparent: true, opacity: .8 }));
+  dust.geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.add(dust);
+  const km = label('KRISIS MANAJEMEN', 1.3); km.position.set(0, 5, 0); g.add(km);
+  WD.push({ g, bg: 0x111113, hemi: .12, sun: .06, anim(t) {
+    L.intensity = hsh(Math.floor(t * 11), 3) < .14 ? .6 : 3 + Math.sin(t * 7) * .3;
+    for (let i = 0; i < N; i++) { const h = hsh(i, 1);
+      const x = lerp(-34, 0, h), y = lerp(22, 0, h), z = lerp(-26, 0, h), sp = (1 - h) * 2.2 + .4;
+      pos[i * 3] = x + (hsh(i, 2) - .5) * 2 * sp + Math.sin(t * .4 + i) * .4;
+      pos[i * 3 + 1] = y + (hsh(i, 3) - .5) * 2 * sp + ((t * .25 + hsh(i, 4) * 3) % 3) - 1.5;
+      pos[i * 3 + 2] = z + (hsh(i, 5) - .5) * 2 * sp + Math.cos(t * .3 + i) * .4; }
+    dust.geometry.attributes.position.needsUpdate = true;
+    popLabel(km, seg(t, 4.2, 4.9));
+  } });
+}
+
+// ========== 21 SHOT: [dunia, durasi, isi, potongan VO, kamera(k, t, dunia)] ==========
+const SHOTS = [
+  [0, 2, 'Lemari trofi di lantai Liga 1', 'Satu-satunya klub Indonesia yang pernah meraih Double Winner,',
+    k => { const a = lerp(-.6, .1, k); C(V(Math.sin(a) * 15, 4.5, Math.cos(a) * 15), V(0, 3.6, 0)); }],
+  [0, 2, 'Close-up kaca pecah, lampu padam', 'kini terlempar…',
+    k => C(V(lerp(2.6, 1.6, k), lerp(3.9, 3.5, k), lerp(7.5, 5.8, k)), V(0, 3.4, 1))],
+  [0, 2, 'Kamera jatuh menembus lantai', '…ke Liga 4.',
+    k => { const y = lerp(8, -26.5, eIn(k) * .8 + k * .2); C(V(0, y, 12), V(0, y - 30, 11.4)); cam.rotateZ(k * 2.4); }],
+  [0, 2, 'Koin SFC di dasar, kamera mendongak', 'Bagaimana raksasa Sriwijaya FC bisa runtuh sejauh ini?',
+    k => C(V(lerp(3.2, 2.4, k), -29, lerp(16.8, 15.6, k)), V(0, lerp(-28.7, -26.5, k), 12))],
+  [1, 1.6, 'Persijatim di Jakarta Timur', 'Semua berawal dari Persijatim…',
+    (k, t, w) => C(w.J.clone().add(V(lerp(-3, -1.5, k), 13, 16)), w.J.clone().add(V(0, 1, 0)))],
+  [1, 1.6, 'Koin pindah ke Solo', '…Solo FC.',
+    (k, t, w) => C(w.e.clone().add(V(0, 12, 14)), w.e)],
+  [1, 1.8, 'Berkas akuisisi distempel', 'Oktober 2004, Pemprov Sumsel mengakuisisinya',
+    (k, t, w) => C(V(w.DC.x, lerp(13, 10.5, k), w.DC.z + 4), V(w.DC.x, 1, w.DC.z))],
+  [1, 1.7, 'Terbang ke Palembang lewat Ampera', 'dan memboyongnya ke Palembang.',
+    (k, t, w) => C(w.e.clone().add(V(9, 7, 9)), w.e)],
+  [1, 1.8, 'Stadion tumbuh, lahir Sriwijaya FC', 'Lahirlah Sriwijaya FC, Laskar Wong Kito.',
+    (k, t, w) => { const a = -.3 + .5 * k, r = lerp(12, 20, ease(k)); C(V(w.Pa.x + Math.sin(a) * r, lerp(9, 20, ease(k)), w.Pa.z + Math.cos(a) * r), V(w.Pa.x, 2.5, w.Pa.z)); }],
+  [2, 2.5, 'Mahkota jatuh ke koin SFC', 'Mereka langsung jadi raja.',
+    (k, t, w) => C(w.CC.clone().add(V(lerp(4, 3, k), lerp(3, 2.3, k), lerp(7, 5.6, k))), w.CC.clone().add(V(0, 1.3, 0)))],
+  [2, 3, 'Dua trofi 2007/08', 'Musim 2007/08, Double Winner pertama di Indonesia.',
+    k => C(V(lerp(2, 1, k), 5, lerp(20, 18, k)), V(0, 3.6, 0))],
+  [2, 3, 'Trofi Copa jatuh beruntun', 'Tiga kali beruntun juara Piala Indonesia,',
+    k => C(V(12, lerp(8, 11, k), 10), V(0, lerp(6.5, 9, k), 0))],
+  [2, 3.5, 'Menara trofi, selebrasi', 'lalu juara ISL 2011/12.',
+    k => { const a = .3 + k * 2.1, r = lerp(26, 17, ease(k)); C(V(Math.sin(a) * r, lerp(6, 17, ease(k)), Math.cos(a) * r), V(0, lerp(6, 9, k), 0)); }],
+  [3, 2, 'Retak menjalar di kaki menara', 'Tapi di 2018,',
+    (k, t) => { const sh = Math.sin(t * 47) * .04; C(V(lerp(5, 4, k) + sh, lerp(4.6, 3.6, k), lerp(6, 5, k)), V(1, .8, 1.2)); }],
+  [3, 2.2, 'Pemain berjalan ke terowongan', 'pemain kunci…',
+    k => C(V(lerp(5, 7.5, k), 3.2, 4.6), V(22, 1.6, 0))],
+  [3, 2, 'Kursi pelatih kosong berputar', '…dan pelatih pergi di tengah musim.',
+    k => C(V(-14 + lerp(5, 4, k), lerp(3.2, 2.8, k), lerp(6, 5, k)), V(-14, 1.8, 0))],
+  [3, 2.3, 'Lantai ambrol ke Liga 2', 'Untuk pertama kalinya, sang raksasa terdegradasi ke Liga 2.',
+    k => { const e = ease(seg(k, .15, .85)); C(V(lerp(15, 13, k), lerp(9, -4, e), lerp(17, 21, k)), V(lerp(3, 1, e), lerp(3, -13, e), 0)); }],
+  [4, 4, '2 poin / 21 laga, tergelincir ke Liga 3', '2026, cuma 2 poin dari 21 laga. Mereka jatuh ke Liga 3.',
+    k => C(V(11.5, lerp(17, 15.5, k), lerp(33, 31, k)), V(11.5, 10.5, 0))],
+  [4, 4.5, '36 berkas jatuh, palu sidang menghantam', 'November, dililit 36 putusan NDRC,',
+    k => { const e = ease(seg(k, .45, .65)); C(V(lerp(22, 15, e), 13, lerp(7, 24, e)), V(lerp(17.5, 18, e), 10, lerp(-3.5, 0, e))); }],
+  [4, 3.5, 'Gelombang kejut, terlempar ke Liga 4', 'Sriwijaya FC mundur, dan terlempar ke Liga 4.',
+    (k, t) => { const sh = (t > 8.3 && t < 9.4) ? (1 - seg(t, 8.3, 9.4)) * .8 : 0;
+      C(V(lerp(14, 17, k) + Math.sin(t * 61) * sh, lerp(17, 14, k) + Math.cos(t * 53) * sh, lerp(32, 29, k)), V(20, 7, 0)); }],
+  [5, 7, 'Trofi berdebu, stadion kosong', 'Pengingat keras bagi sepak bola kita: trofi sebanyak apa pun tak bisa menyelamatkan klub dari krisis manajemen.',
+    k => { const e = ease(seg(k, .25, 1)); C(V(lerp(1.9, 32, e), lerp(1.5, 26, e), lerp(2.8, 36, e)), V(lerp(-.4, 0, e), lerp(1.5, 2, e), 0)); }],
+];
+const acc = BAB.map(() => 0);
+const SH = SHOTS.map(([w, d, name, vo, fn], n) => { const s = { n: n + 1, w, d, name, vo, fn, tw: acc[w], t0: BB[w] + acc[w] }; acc[w] += d; return s; });
+acc.forEach((a, i) => { if (Math.abs(a - BAB[i][1]) > 1e-6) console.error('durasi babak tidak cocok', i, a); });
+
+WD.forEach(w => { w.g.visible = false; scene.add(w.g); });
+const $ = id => document.getElementById(id);
+function seekTo(sec) {
+  const t = Math.max(0, Math.min(DURATION - 1e-6, +sec || 0));
+  let i = 0; for (let j = 0; j < SH.length; j++) if (t >= SH[j].t0) i = j;
+  const s = SH[i], w = WD[s.w], T = t - BB[s.w];
+  WD.forEach((x, j) => x.g.visible = j === s.w);
+  scene.background = new THREE.Color(w.bg); scene.fog = new THREE.Fog(w.bg, 90, 320);
+  hemi.intensity = w.hemi; sun.intensity = w.sun;
+  w.anim(T);
+  cam.up.set(0, 1, 0);
+  s.fn(clamp((t - s.t0) / s.d), T, w);
+  renderer.render(scene, cam);
+  $('title').textContent = 'SHOT ' + String(s.n).padStart(2, '0') + '/21 · ' + BAB[s.w][0];
+  $('shot').textContent = s.name;
+  $('vo').textContent = s.vo;
+  $('tc').textContent = t.toFixed(2) + ' / ' + DURATION.toFixed(1) + ' s';
+}
+window.seekTo = seekTo;
+window.OPENER = { ready: true, DURATION, FPS: 15, WIDTH: W, HEIGHT: H, SCENES: SH.map(s => ({ n: s.n, t0: s.t0, t1: s.t0 + s.d, name: s.name })), seek: seekTo };
+seekTo(Number(new URLSearchParams(location.search).get('t')) || 0);
+})();
+</script>
+</body>
+</html>

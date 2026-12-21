@@ -1,0 +1,146 @@
+[
+ {
+  "id": "s01",
+  "dur": 2.4,
+  "t0": 0,
+  "t1": 2.4,
+  "words": 5,
+  "vo": "Bayangin, tim yang baru promosi"
+ },
+ {
+  "id": "s02",
+  "dur": 2.8,
+  "t0": 2.4,
+  "t1": 5.2,
+  "words": 6,
+  "vo": "langsung juara liga di musim pertamanya."
+ },
+ {
+  "id": "s03",
+  "dur": 2.8,
+  "t0": 5.2,
+  "t1": 8.0,
+  "words": 6,
+  "vo": "Itu keajaiban yang dibikin Persik Kediri."
+ },
+ {
+  "id": "s04",
+  "dur": 4.8,
+  "t0": 8.0,
+  "t1": 12.8,
+  "words": 11,
+  "vo": "Berdiri sejak sembilan belas lima puluh, tim berjuluk Macan Putih ini"
+ },
+ {
+  "id": "s05",
+  "dur": 2.4,
+  "t0": 12.8,
+  "t1": 15.2,
+  "words": 5,
+  "vo": "lama berkutat di kasta bawah."
+ },
+ {
+  "id": "s06",
+  "dur": 4.8,
+  "t0": 15.2,
+  "t1": 20.0,
+  "words": 11,
+  "vo": "Tapi dari dua ribu sampai dua ribu tiga, mereka menyapu bersih:"
+ },
+ {
+  "id": "s07",
+  "dur": 4.8,
+  "t0": 20.0,
+  "t1": 24.8,
+  "words": 11,
+  "vo": "juara Divisi Dua, juara Divisi Satu, lalu langsung juara kasta tertinggi."
+ },
+ {
+  "id": "s08",
+  "dur": 6.4,
+  "t0": 24.8,
+  "t1": 31.2,
+  "words": 15,
+  "vo": "Tiga tahun kemudian, mereka buktikan itu bukan kebetulan. Persik juara lagi di dua ribu enam,"
+ },
+ {
+  "id": "s09",
+  "dur": 3.2,
+  "t0": 31.2,
+  "t1": 34.4,
+  "words": 7,
+  "vo": "menaklukkan Pesis Semarang satu-nol di final,"
+ },
+ {
+  "id": "s10",
+  "dur": 3.6,
+  "t0": 34.4,
+  "t1": 38.0,
+  "words": 8,
+  "vo": "lalu dua kali tampil di Liga Champions Asia."
+ },
+ {
+  "id": "s11",
+  "dur": 2.4,
+  "t0": 38.0,
+  "t1": 40.4,
+  "words": 5,
+  "vo": "Tapi roda nasib berputar tajam."
+ },
+ {
+  "id": "s12",
+  "dur": 4.8,
+  "t0": 40.4,
+  "t1": 45.2,
+  "words": 11,
+  "vo": "Terdegradasi di dua ribu sepuluh, didiskualifikasi pada dua ribu lima belas,"
+ },
+ {
+  "id": "s13",
+  "dur": 2.8,
+  "t0": 45.2,
+  "t1": 48.0,
+  "words": 6,
+  "vo": "lalu terlempar sampai ke Liga Tiga."
+ },
+ {
+  "id": "s14",
+  "dur": 2.8,
+  "t0": 48.0,
+  "t1": 50.8,
+  "words": 6,
+  "vo": "Alih-alih mati, Macan Putih bangkit."
+ },
+ {
+  "id": "s15",
+  "dur": 6.4,
+  "t0": 50.8,
+  "t1": 57.2,
+  "words": 15,
+  "vo": "Juara Liga Tiga dua ribu delapan belas, lalu juara Liga Dua dua ribu sembilan belas."
+ },
+ {
+  "id": "s16",
+  "dur": 3.6,
+  "t0": 57.2,
+  "t1": 60.8,
+  "words": 8,
+  "vo": "Promosi bek tu bek, kembali ke kasta tertinggi."
+ },
+ {
+  "id": "s17",
+  "dur": 7.6,
+  "t0": 60.8,
+  "t1": 68.4,
+  "words": 18,
+  "vo": "Juara, jatuh ke dasar, lalu bangkit lagi. Persik Kediri bukti bahwa mental juara nggak pernah benar-benar hilang."
+ },
+ {
+  "id": "s18",
+  "dur": 4.8,
+  "t0": 68.4,
+  "t1": 73.2,
+  "words": 11,
+  "vo": "Share ke teman Persikmania kamu, dan follow buat kisah klub berikutnya."
+ }
+]

@@ -1,0 +1,23 @@
+# Edukasi Stadion #3 — Kenapa rumput lapangan bergaris dua warna?
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: penjelas santai, penasaran di hook, tegas di angka; tempo normal (--speed 1.0, --gap 0.6)
+# Perkiraan: 9 scene, 152 kata, ± 64 detik
+# Cara baca: UEFA ditulis "yu-efa" (tidak ada di kamus PRONOUNCE); angka sudah ditulis seperti diucapkan
+
+Garis terang ini rumput beda, dicat, atau trik kamera? Tebak dulu sebelum jawabannya keluar. Edukasi Stadion nomor tiga.
+
+Banyak yang ngira ini dua jenis rumput, atau dicat. Dua-duanya salah.
+
+Lihat. Kalau kamera pindah ke sisi seberang, garis terang jadi gelap, yang gelap jadi terang.
+
+Rahasianya di mesin potong. Rodanya ada roller berat yang merebahkan rumput. Bolak-balik, rumput rebah ke arah berlawanan.
+
+Rumput yang rebah menjauhi kamu memantulkan cahaya, jadi terang. Yang rebah ke arah kamu kelihatan ujung dan bayangannya, jadi gelap. Tapi kenapa harus melintang? Ada aturannya.
+
+Di laga yu-efa, lapangan dibagi delapan belas pita. Empat pita dari garis gawang lebarnya lima koma lima meter. Tiga pita pas sama kotak penalti.
+
+Kenapa diatur sedetail itu? Biar lapangan kelihatan rapi di kamera. Dua potongan terakhir bahkan wajib mengarah ke kamera utama.
+
+Makanya pola diagonal atau melingkar nggak boleh di laga yu-efa.
+
+Kamu tim garis terang atau gelap? Jawab di komentar, follow buat rahasia stadion berikutnya.

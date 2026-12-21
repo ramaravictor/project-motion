@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ep 2 style frame · Brankas emas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+/* Style frame Ep 2 (seri "Brankas emas", sama dengan Ep 1): plat = render Blender s07 frame terakhir (ep2.py, 1080×1920).
+   Palet #0B1411/#1C3229 hijau brankas, #E9B949 emas, #F6F1E4 krem. Bodoni Moda 700 angka + Sora 600 kalimat.
+   Label menempel ke titik proyeksi Blender (proj.json): tetap 274,823 · variabel 663,857 · tuas 517/632/753. */
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:#0B1411;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#plate{position:absolute;inset:0;width:1080px;height:1920px;filter:sepia(.12) saturate(.95)}
+#vig{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,13,.95) 0%,rgba(8,16,13,.82) 17%,rgba(8,16,13,.3) 32%,rgba(8,16,13,0) 42%,rgba(8,16,13,0) 70%,rgba(8,16,13,.8) 100%)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.line{position:absolute;left:0;top:150px;width:870px;font:600 84px/1.04 'Sora',sans-serif;letter-spacing:-.03em;color:#F6F1E4;text-shadow:0 4px 26px rgba(0,0,0,.75)}
+.line em{font-style:normal;color:#E9B949}
+.pin{position:absolute;transform:translate(-50%,-100%);font:600 30px 'Sora',sans-serif;color:#E9B949;background:rgba(11,20,17,.86);border:2px solid #E9B949;padding:6px 18px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.pin b{font:700 34px 'Bodoni Moda',serif}
+.pin.w{color:#F6F1E4;border-color:rgba(246,241,228,.7)}
+svg{position:absolute;inset:0}
+.chip{position:absolute;transform:translate(-50%,0);font:600 27px 'Sora',sans-serif;color:#0B1411;background:#E9B949;padding:7px 16px;border-radius:12px;white-space:nowrap}
+#rama{position:absolute;right:-30px;bottom:-40px;height:400px;transform:rotate(-3deg);filter:drop-shadow(0 26px 28px rgba(0,0,0,.5))}
+</style>
+</head>
+<body>
+<div id="stage">
+  <img id="plate" src="sf-tuas.jpg">
+  <div id="vig"></div>
+  <svg viewBox="0 0 1080 1920"><g stroke="#E9B949" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round">
+    <path d="M517 1112 L300 1300"/><path d="M632 1130 L560 1300"/><path d="M753 1148 L820 1300"/></g>
+    <g fill="#E9B949"><circle cx="517" cy="1100" r="7"/><circle cx="632" cy="1117" r="7"/><circle cx="753" cy="1135" r="7"/></g></svg>
+  <div class="pin" style="left:274px;top:805px">TETAP <b>Rp 27 M</b></div>
+  <div class="pin w" style="left:663px;top:840px">+ VARIABEL</div>
+  <div class="chip" style="left:300px;top:1302px">Peringkat</div>
+  <div class="chip" style="left:560px;top:1302px">Rating TV</div>
+  <div class="chip" style="left:820px;top:1302px">Pemain U-23</div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="position:static;width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="position:static;width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div>
+    </div>
+    <div class="line">Makin tinggi peringkat,<br>makin <em>gede cairnya</em></div>
+  </div>
+  <img id="rama" src="../../../_shared/rama/stiker/rama-present-2.png">
+</div>
+</body>
+</html>

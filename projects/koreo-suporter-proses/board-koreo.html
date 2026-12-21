@@ -1,0 +1,151 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Koreo HA HA</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Instrument+Serif&family=Bangers&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F1EA;--ink:#17191C;--mut:#6B6F76;--card:#FFFFFF;--line:#DCD8CE;--g:#1E9E4A;--k:#121212;--w:#F4F4F0;--seat:#D9450D;--hole:#3A3D42}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121417;--ink:#ECEBE6;--mut:#9AA0A8;--card:#1B1E22;--line:#2C3036}}
+:root[data-theme="dark"]{--bg:#121417;--ink:#ECEBE6;--mut:#9AA0A8;--card:#1B1E22;--line:#2C3036}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:500 15px/1.5 'Space Grotesk',sans-serif;padding:28px 16px 60px}
+main{max-width:1360px;margin:0 auto}
+h1{font:400 54px/1 'Instrument Serif',serif;margin-bottom:6px}h1 i{color:var(--g)}
+h2{font:700 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 10px}
+.sub{color:var(--mut);max-width:880px;margin-bottom:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;border-radius:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.row2{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}.legend b{width:16px;height:16px;border-radius:3px;display:inline-block;border:1px solid var(--line)}
+.persp{perspective:1400px;background:#0b0e16;border-radius:8px;padding:30px 10px 10px}
+.persp canvas{transform:rotateX(38deg) scaleY(1.15);transform-origin:50% 100%}
+ul{padding-left:18px}li{margin:3px 0}
+.stat{font:700 28px 'Space Grotesk'}.stats{display:flex;gap:28px;flex-wrap:wrap}.stats div small{display:block;color:var(--mut);font-weight:500}
+</style></head><body><main>
+<h1>Koreo <i>HA ☺ HA</i></h1>
+<p class="sub">Board desain sebelum dibuat di 3D. Satu kotak = satu kursi tribun bawah utara di model Blender: 22 baris, celah tangga tiap 7 m, dan lubang vomitory di baris 6–13. Desain fiktif dengan warna hijau-putih, terinspirasi pola tulisan tertawa di tribun. Warnanya sengaja kontras dengan subtitle video yang merah-putih.</p>
+
+<div class="card"><h2>1 · Peta kertas tribun bawah (dilihat dari depan)</h2><canvas id="map"></canvas>
+<div class="legend"><span><b style="background:var(--w)"></b>putih</span><span><b style="background:var(--g)"></b>hijau</span><span><b style="background:var(--k)"></b>hitam (garis tepi + wajah)</span><span><b style="background:var(--hole)"></b>tangga / vomitory (tanpa kursi)</span><span><b style="background:#FF3B47"></b>kursi B · 12 · 07</span></div></div>
+
+<div class="row2">
+ <div class="card"><h2>2 · Perkiraan dari lapangan</h2><div class="persp"><canvas id="persp"></canvas></div></div>
+ <div class="card"><h2>Hitungan kertas</h2><div class="stats" id="stats"></div>
+  <ul style="margin-top:14px">
+   <li>Huruf ditaruh di 5 zona yang tidak terpotong vomitory: <b>H · A · ☺ · H · A</b>.</li>
+   <li>Huruf hijau diberi garis hitam satu kursi supaya terbaca dari seberang.</li>
+   <li>Baris dibuat 1,3× lebih tinggi dari ukuran asli, karena dari lapangan tribun terlihat memendek.</li>
+   <li>Alamat contoh: <b>B · 12 · 07</b> = sektor B (tribun utara), baris 12 dari depan, kursi ke-7 dari tangga.</li>
+  </ul></div>
+</div>
+
+<div class="row2">
+ <div class="card"><h2>3 · Kain raksasa tribun atas (60 × 18 m)</h2><canvas id="kain"></canvas><p class="sub" style="margin:10px 0 0">Komposisinya mengikuti referensi. Tokoh dipotong seperti stiker dengan garis tepi putih tebal, tanpa latar hitam, menempel di atas lajur kertas penonton yang menyambung penuh: hitam di atas, putih di tengah, hijau di bawah. Tokohnya buatan sendiri: <b>Pak Haha</b>, suporter tua bertopi hijau dan berkacamata hitam yang tertawa lebar, satu tangan membentuk huruf V dan tangan lain memanggul karung berisi kertas koreo.</p></div>
+ <div class="card"><h2>4 · Spanduk balkon (80 × 2,4 m)</h2><canvas id="span"></canvas><p class="sub" style="margin:10px 0 0">Spanduk putih panjang di balkon, tepat di bawah kain raksasa. Teksnya <b>WANT TO SAY "HORE!"</b> dengan huruf komik gelembung miring: isi kuning, garis tepi dan bayangan hijau tua, plus cipratan cat hijau di huruf W. Di kiri dan kanannya ada spanduk kelompok hitam-putih.</p></div>
+</div>
+</main>
+<script>
+// ---- geometri kursi = stadion.py (sisi lurus utara, path(d + D*.45, sp=.52)) ----
+const SX = 42, K = Math.round(2 * SX / 0.52), ROWS = 22;
+const AIS = []; for (let x = -38.5; x <= 38.6; x += 7) AIS.push(x);
+const VOM = [-28, -14, 14, 28];
+const XS = []; for (let i = 0; i < K; i++) { const x = SX - 2 * SX * (i + .5) / K; if (Math.abs(x) <= 38.6) XS.push(x); }
+XS.reverse();                                   // kiri → kanan dilihat dari lapangan (+x = kanan)
+const near = (x, arr, tol) => arr.some(a => Math.abs(x - a) < tol);
+const seatAt = (x, r) => !near(x, AIS, .55) && !(r >= 6 && r <= 13 && near(x, VOM, 1.8));
+
+// ---- desain (meter x, tinggi baris y = baris × 0,95 / 1,3) ----
+const RY = 0.95 / 1.3, HW = 1.15, OL = 0.7;
+const seg = (px, py, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1]; let u = ((px - a[0]) * dx + (py - a[1]) * dy) / (dx * dx + dy * dy); u = Math.max(0, Math.min(1, u)); return Math.hypot(px - a[0] - u * dx, py - a[1] - u * dy); };
+const Y0 = 2.2, Y1 = 14.6;
+const H = c => [[[c - 3, Y0], [c - 3, Y1]], [[c + 3, Y0], [c + 3, Y1]], [[c - 3, 8.4], [c + 3, 8.4]]];
+const A = c => [[[c, Y1], [c - 3.5, Y0]], [[c, Y1], [c + 3.5, Y0]], [[c - 2.1, 6.4], [c + 2.1, 6.4]]];
+const LET = [...H(-34.2), ...A(-21), ...H(21), ...A(34.2)];
+function color(x, r) {
+  const y = r * RY; let d = Infinity; for (const [a, b] of LET) d = Math.min(d, seg(x, y, a, b));
+  if (d < HW) return 'g'; if (d < HW + OL) return 'k';
+  for (const ex of [-4.2, 4.2]) if (Math.hypot((x - ex) / 1.3, y - 12.2) < 1.35) return 'k';          // mata
+  const cx = 0, cy = 9.6, R = 7.2, ang = Math.atan2(y - cy, x - cx), rr = Math.hypot(x - cx, y - cy);
+  if (ang < -0.35 && ang > -Math.PI + 0.35 && Math.abs(rr - R) < 1.1) return 'k';                   // senyum
+  return 'w';
+}
+const COL = { w: '#F4F4F0', g: '#1E9E4A', k: '#121212' };
+const ADDR = { r: 11, x: (() => { let c = 0; for (const x of XS) if (x > 3.5 && seatAt(x, 11) && ++c === 7) return x; })() };
+const GRID = Array.from({ length: ROWS }, (_, r) => XS.map(x => seatAt(x, r) ? color(x, r) : null));
+window.KOREO = { xs: XS, rows: ROWS, grid: GRID, addr: ADDR };
+
+function drawMap(cv, cw, ch, gap) {
+  cv.width = XS.length * cw; cv.height = ROWS * ch; const c = cv.getContext('2d');
+  c.fillStyle = '#3A3D42'; c.fillRect(0, 0, cv.width, cv.height);
+  GRID.forEach((row, r) => row.forEach((v, i) => { if (!v) return; const y = (ROWS - 1 - r) * ch;
+    c.fillStyle = (r === ADDR.r && XS[i] === ADDR.x && cv.id === 'map') ? '#FF3B47' : COL[v]; c.fillRect(i * cw + gap, y + gap, cw - 2 * gap, ch - 2 * gap); }));
+}
+drawMap(document.getElementById('map'), 9, 20, 1);
+drawMap(document.getElementById('persp'), 6, 13, .6);
+const n = { w: 0, g: 0, k: 0 }; GRID.flat().forEach(v => v && n[v]++);
+document.getElementById('stats').innerHTML = [['total', n.w + n.g + n.k], ['putih', n.w], ['hijau', n.g], ['hitam', n.k]].map(([a, b]) => `<div><span class="stat">${b.toLocaleString('id')}</span><small>${a}</small></div>`).join('');
+
+// ---- kain raksasa: latar hitam + tokoh Pak Haha, diapit lajur kertas hitam/putih/hijau ----
+(() => { const cv = document.getElementById('kain'), W = 900, H = 270; cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const K = '#121212', G = '#1E9E4A', WH = '#F4F4F0', SK = '#C98F63';
+  c.fillStyle = '#26282C'; c.fillRect(0, 0, W, 90); c.fillStyle = WH; c.fillRect(0, 90, W, 90); c.fillStyle = G; c.fillRect(0, 180, W, 90);
+  c.strokeStyle = 'rgba(0,0,0,.18)'; c.lineWidth = 1; for (let x = 0; x < W; x += 6) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke(); }
+  for (let y = 0; y < H; y += 8) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+  const main = c, off = document.createElement('canvas'); off.width = W; off.height = H;
+  { const c = off.getContext('2d');
+  const shape = (fill, f, lw = 5) => { c.beginPath(); f(); c.fillStyle = fill; c.fill(); c.lineWidth = lw; c.strokeStyle = K; c.lineJoin = 'round'; c.stroke(); };
+  // karung kertas koreo (kiri)
+  shape('#8E9196', () => c.ellipse(318, 168, 66, 78, -.25, 0, Math.PI * 2));
+  for (const [x, y, col] of [[300, 92, WH], [322, 86, G], [342, 94, WH], [312, 100, K]]) shape(col, () => c.rect(x - 10, y - 14, 20, 22), 2);
+  shape(G, () => c.ellipse(322, 104, 30, 9, -.25, 0, Math.PI * 2), 4);
+  // badan + kerah
+  shape(WH, () => { c.moveTo(385, 200); c.lineTo(515, 200); c.lineTo(560, H + 5); c.lineTo(340, H + 5); c.closePath(); });
+  shape(G, () => { c.moveTo(400, 196); c.lineTo(450, 232); c.lineTo(500, 196); c.lineTo(486, 188); c.lineTo(450, 212); c.lineTo(414, 188); c.closePath(); }, 4);
+  // syal belang
+  for (let i = 0; i < 6; i++) shape(i % 2 ? WH : G, () => c.rect(398 + i * 17.5, 178, 17.5, 16), 3);
+  // lengan kiri ke karung, lengan kanan ke tanda V
+  c.lineCap = 'round';
+  for (const [x1, y1, x2, y2] of [[392, 210, 352, 140], [508, 210, 566, 128]]) { c.strokeStyle = K; c.lineWidth = 30; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
+    c.strokeStyle = SK; c.lineWidth = 21; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+  shape(SK, () => c.ellipse(350, 136, 18, 15, 0, 0, Math.PI * 2), 4);
+  for (const [dx, ang] of [[-7, -.32], [8, .18]]) { c.save(); c.translate(568 + dx, 118); c.rotate(ang); shape(SK, () => { c.roundRect(-6, -46, 13, 48, 6); }, 4); c.restore(); }
+  shape(SK, () => c.ellipse(568, 126, 19, 16, 0, 0, Math.PI * 2), 4);
+  // kepala
+  shape(SK, () => c.arc(450, 124, 58, 0, Math.PI * 2));
+  shape(SK, () => c.ellipse(392, 130, 9, 15, 0, 0, Math.PI * 2), 4); shape(SK, () => c.ellipse(508, 130, 9, 15, 0, 0, Math.PI * 2), 4);
+  // topi bucket hijau
+  shape(G, () => { c.moveTo(398, 86); c.quadraticCurveTo(450, 28, 502, 86); c.closePath(); });
+  shape(G, () => c.ellipse(450, 88, 76, 15, 0, 0, Math.PI * 2));
+  shape(WH, () => c.rect(406, 74, 88, 9), 3);
+  // kacamata hitam bulat
+  for (const ex of [427, 473]) { shape(K, () => c.arc(ex, 118, 17, 0, Math.PI * 2), 4); c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(ex - 6, 112, 5, 3, -.5, 0, Math.PI * 2); c.fill(); }
+  c.strokeStyle = K; c.lineWidth = 5; c.beginPath(); c.moveTo(444, 116); c.lineTo(456, 116); c.stroke();
+  // pipi, mulut tertawa
+  shape('#5A0F12', () => { c.moveTo(418, 146); c.quadraticCurveTo(450, 196, 482, 146); c.closePath(); }, 5);
+  shape(WH, () => c.rect(426, 146, 48, 9), 2);
+  shape('#D9545F', () => c.ellipse(450, 172, 14, 7, 0, 0, Math.PI * 2), 2);
+  c.fillStyle = 'rgba(255,120,110,.35)'; for (const x of [412, 488]) { c.beginPath(); c.arc(x, 148, 9, 0, Math.PI * 2); c.fill(); }
+}
+  const ol = document.createElement('canvas'); ol.width = W; ol.height = H; const o = ol.getContext('2d');
+  for (let k = 0; k < 36; k++) { const g = k / 36 * 2 * Math.PI; o.drawImage(off, Math.cos(g) * 10, Math.sin(g) * 10); }   // garis tepi putih stiker
+  o.globalCompositeOperation = 'source-in'; o.fillStyle = '#FFFFFF'; o.fillRect(0, 0, W, H);
+  main.save(); main.shadowColor = 'rgba(0,0,0,.45)'; main.shadowBlur = 16; main.shadowOffsetY = 6; main.drawImage(ol, 0, 0); main.restore();
+  main.drawImage(off, 0, 0);
+})();
+// ---- spanduk balkon: WANT TO SAY "HORE!" (putih, huruf gelembung kuning, garis + bayangan hijau tua, cipratan hijau) ----
+(() => { const cv = document.getElementById('span'), W = 1400, Hh = 120; cv.width = W; cv.height = Hh; const c = cv.getContext('2d');
+  c.clearRect(0, 0, W, Hh);
+  const side = (x, w, inv) => { c.fillStyle = inv ? '#F4F4F0' : '#121212'; c.fillRect(x, 26, w, 68);
+    c.fillStyle = inv ? '#121212' : '#F4F4F0'; c.font = '900 30px Space Grotesk'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('HA HA', x + w / 2, 60); };
+  side(8, 120, false); side(W - 128, 120, true);
+  c.fillStyle = '#F7F7F3'; c.fillRect(140, 14, W - 280, 92);
+  const DG = '#0E4D2E', txt = 'WANT TO SAY "HORE!"';
+  c.font = '76px Bangers'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+  c.save(); c.translate(W / 2, 62); c.transform(1, 0, -0.16, 1, 0, 0);
+  const tw = c.measureText(txt).width, x0 = -tw / 2;
+  c.fillStyle = '#1E9E4A';                                                             // cipratan hijau di huruf W
+  for (const [dx, dy, r] of [[18, -6, 30], [-6, 18, 14], [44, 22, 11], [-10, -26, 9], [52, -30, 7], [2, 34, 6], [-24, 4, 8]]) { c.beginPath(); c.arc(x0 + dx, dy, r, 0, Math.PI * 2); c.fill(); }
+  c.lineWidth = 14; c.strokeStyle = DG; c.strokeText(txt, 5, 6); c.fillStyle = DG; c.fillText(txt, 5, 6);
+  c.lineWidth = 9; c.strokeText(txt, 0, 0);
+  c.fillStyle = '#FFD21F'; c.fillText(txt, 0, 0);
+  c.save(); c.beginPath(); c.rect(-W, -36, 2 * W, 16); c.clip(); c.fillStyle = '#FFF4A8'; c.fillText(txt, 0, 0); c.restore();
+  c.restore(); })();
+</script></body></html>
