@@ -1,0 +1,1890 @@
+{{Short description|17th Season of 2nd tier of football in Indonesia}}
+{{Infobox football league season
+| image               = 
+| image_size          = 
+
+| name                = [[Championship (Indonesia)|Championship]]
+| dates               = 11 September 2026 – 9 May 2027
+
+| season              = [[2026–27 in Indonesian football|2026–27]]
+| champions           = 
+| promoted            = 
+| relegated           = 
+| matches             = 134
+| goals               = 401
+| top_goalscorer      = [[Javier Siverio]]<br>(15 goals)
+| best_player         = 
+
+| biggest_home_win    = [[Persis Solo|Persis]] 7–0 [[PSBS Biak|PSBS]]<br><small>(20 September 2026)</small>
+| biggest_away_win    = PSBS 0–6 [[Kendal Tornado F.C.|Kendal Tornado]]<br><small>(20 November 2026)</small>
+| highest_scoring     = Persis 7–0 PSBS<br><small>(20 September 2026)</small><br>PSBS 1–6 [[Persipura Jayapura|Persipura]]<br><small>(17 October 2026)</small>
+| longest_winning_run = [[PSPS Pekanbaru|PSPS]]<br><small>(6 games)</small>
+| longest_unbeaten_run = Kendal Tornado<br><small>(14 games)</small>
+| longest_winless_run = PSBS<br><small>(13 games)</small>
+| longest_losing_run  = PSBS<br><small>(13 games)</small>
+
+| highest_attendance  = 15,123<br>[[Semen Padang F.C.|Semen Padang]] 0–1 PSPS<br><small>(4 October 2026)</small>
+| lowest_attendance   = 43<br>[[Persiku Kudus|Persiku]] 1–2 [[PSGC Ciamis|PSGC]]<br><small>(3 October 2026)</small>
+| total_attendance    = 87,521
+| average_attendance  = 4,376
+
+| prev_season         = [[2025–26 Championship (Indonesia)|2025–26]]
+| next_season         = ''<!--[[2027–28 Championship (Indonesia)|2027–28]]-->2027–28''
+| updated             = 19 December 2026
+}}
+
+The '''2026–27 Championship''' (also known as the '''2026–27 Pegadaian Championship''' for sponsorship reasons) is the second season of the [[Championship (Indonesia)|Championship]] for men's football, under its current name, and the 17th season under its current [[Indonesian football league system|league structure]]. The season began on 11 September 2026 and will conclude in 9 May 2027.<ref>{{Cite web |last=Lewokeda |first=Aloysius |date=24 August 2026 |title=Championship 2026/2027 bergulir 11 September, dibuka PSIS Lawan PSPS |url=https://www.antaranews.com/berita/5709589/championship-2026-2027-bergulir-11-september-dibuka-psis-lawan-psps |access-date=3 September 2026 |website=ANTARA News Agency |language=id}}</ref>
+
+== Overview ==
+=== General ===
+20 teams will compete in the league – the fourteen teams from the previous season, three teams relegated from the [[2025–26 Super League (Indonesia)|Super League]] and three teams promoted from [[2025–26 Liga Nusantara|Liga Nusantara]].<ref>{{Cite web |last=Reza |first=Bagas |date=25 May 2026 |title=20 Klub Peserta Championship 2026-2027 dan Pembagiannya, Potensi Derbi Jateng dan Papua di Grup Timur |url=https://www.bolasport.com/read/314382115/20-klub-peserta-championship-2026-2027-dan-pembagiannya-potensi-derbi-jateng-dan-papua-di-grup-timur?page=all |access-date=25 May 2026 |website=Bolasport.com |language=id}}</ref>
+==== Teams promoted to Super League ====
+[[Garudayaksa F.C.|Garudayaksa]] and [[PSS Sleman|PSS]] became the first two teams to be promoted in the final matchweek. Garudayaksa defeated [[Persikad Depok (2025)|Persikad]] on 2 May 2026, while PSS defeated [[PSIS Semarang|PSIS]] on 3 May 2026 requiring both to stay in the second division for just one season. For Garudayaksa, this marked their first season as their current entity after acquiring [[PSKC Cimahi|PSKC]] in the previous season.<ref>{{Cite web |date=3 May 2026 |title=Profil Garudayaksa FC, Klub Pertama Rebut Promosi ke Super League |url=https://www.cnnindonesia.com/olahraga/20260503000400-142-1354491/profil-garudayaksa-fc-klub-pertama-rebut-promosi-ke-super-league |access-date=3 May 2026 |website=CNN Indonesia |language=id-ID}}</ref><ref>{{Cite web |date=3 May 2026 |title=PSS Sleman Promosi ke BRI Super League 2026/2027 |url=https://www.bola.net/indonesia/pss-sleman-promosi-ke-bri-super-league-2026-2027-bd3537.html |access-date=3 May 2026 |website=Bola.net |language=id}}</ref>
+
+[[Adhyaksa F.C.|Adhyaksa Banten]] became the last team to be promoted after winning over [[Persipura Jayapura|Persipura]] in the promotion playoff on 8 May 2026, which ended their two-season stay in the second division.<ref>{{Cite web |date=8 May 2026 |title=Hasil Championship: Tekuk Persipura, Adhyaksa FC Lolos ke Super League |url=https://www.cnnindonesia.com/olahraga/20260508162801-142-1356649/hasil-championship-tekuk-persipura-adhyaksa-fc-lolos-ke-super-league |access-date=8 May 2026 |website=CNN Indonesia |language=id-ID}}</ref>
+
+==== Teams relegated from Super League ====
+[[PSBS Biak|PSBS]] and [[Semen Padang F.C.|Semen Padang]] return to second division after both spent two seasons in the top division. In the matchweek 31, PSBS suffered a defeat to [[Persebaya Surabaya|Persebaya]] on 2 May 2026 while Semen Padang lost to [[Dewa United Banten F.C.|Dewa United Banten]] on 3 May 2026.<ref>{{Cite web |last=Mandalika |first=Alfa |date=2 May 2026 |title=Hasil Persebaya vs PSBS Biak: PSBS Biak Terdegradasi Usai Kalah Telak 4-0 di Surabaya |url=https://www.medcom.id/olahraga/liga-indonesia/Gbm0q5eN-hasil-persebaya-vs-psbs-biak-psbs-biak-terdegradasi-usai-kalah-telak-4-0-di-surabaya |access-date=2 May 2026 |website=medcom.id |language=id}}</ref><ref>{{Cite web |last=Caniago |first=Halbert |date=3 May 2026 |title=Kalah dari Dewa United, Semen Padang FC Degradasi ke Liga 2 |url=https://sumsel.idntimes.com/sport/soccer/kalah-1-0-dari-dewa-united-semen-padang-fc-degradasi-ke-liga-2-00-6srcb-5gg8cx |access-date=3 May 2026 |website=IDN Times Sumsel |language=id}}</ref>
+
+[[Madura United F.C.|Madura United]]'s victory over [[PSM Makassar|PSM]] in the final matchweek on 23 May 2026 saw [[Persis Solo|Persis]] return to the second division after spending four seasons in the top division despite their victory over [[Persita Tangerang|Persita]].<ref>{{Cite web |last=Rusdi K |first=Putra |date=23 May 2026 |title=Persis Susul Semen Padang dan PSBS Degradasi dari Super League |url=https://sport.detik.com/sepakbola/liga-indonesia/d-8501686/persis-susul-semen-padang-dan-psbs-degradasi-dari-super-league |access-date=23 May 2026 |website=detikSport |language=id-ID}}</ref>
+
+==== Teams promoted from Liga Nusantara ====
+[[Dejan F.C.|Dejan]] and [[RANS Nusantara F.C.|RANS Nusantara]] became the first two teams to be promoted after reaching the final on 3 February 2026 and both teams returned after one season absence. In the semifinals, Dejan defeated [[PSGC Ciamis|PSGC]] while RANS Nusantara defeated [[Persiba Bantul]].<ref>{{Cite web |last=Saputra |first=Imam Yuda |date=3 February 2026 |title=Dejan FC Kembali ke Liga 2 Usai Tekuk PSGC Ciamis di Semifinal |url=https://sport.espos.id/dejan-fc-kembali-ke-liga-2-usai-tekuk-psgc-ciamis-di-semifinal-2186247 |access-date=3 February 2026 |website=Espos Indonesia}}</ref><ref>{{Cite web |last=Saputra |first=Imam Yuda |date=3 February 2026 |title=Dramatis! Gol Bunuh Diri Persiba Bikin RANS Lolos Final Liga Nusantara 2026 |url=https://sport.espos.id/dramatis-gol-bunuh-diri-persiba-bikin-rans-lolos-final-liga-nusantara-2026-2186323 |access-date=3 February 2026 |website=Espos Indonesia}}</ref>
+
+The victory over Persiba Bantul on penalties in the promotion playoff on 7 February 2026 made PSGC the last team to be promoted and return to the second division after six seasons absence.<ref>{{Cite web |last=Rahmanda |first=Taufani |date=7 February 2026 |title=Sempat Ditunda dan Ditentukan Penalti, PSGC Raih Tiket Terakhir Promosi Kalahkan Persiba |url=https://skor.id/posts/742041/sempat-ditunda-dan-ditentukan-penalti-psgc-raih-tiket-terakhir-promosi-kalahkan-persiba |access-date=8 February 2026 |website=SKOR Indonesia |language=id}}</ref>
+
+==== Teams relegated to Liga Nusantara ====
+The defeat against [[Sumsel United F.C.|Sumsel United]] in matchweek 21 held on 28 February 2026 resulted in [[Sriwijaya FC|Sriwijaya]] being the first team to be relegated after spending seven seasons in the second division and recording the lowest points record since the [[Championship (Indonesia)|Championship]] was formed as the second division in the current Indonesian football league pyramid.<ref>{{Cite web |last=Febri |first=Irwan |date=1 March 2026 |title=Selamat Tinggal, Sriwijaya FC Degradasi ke Liga 3 |url=https://www.suara.com/bola/2026/03/01/102503/selamat-tinggal-sriwijaya-fc-degradasi-ke-liga-3 |access-date=1 March 2026 |website=Suara.com |language=id}}</ref>
+
+[[Persipal Palu F.C.|Persipal]] became the second team to be relegated after losing to [[Deltras F.C.|Deltras]] in the matchweek 24 on 12 April 2026. Persipal was relegated after spending four seasons in the second division as their current entity after acquiring [[Muba Babel United F.C.|Muba Babel United]] in [[2022–23 Liga 2 (Indonesia)|2022–23]] season.<ref>{{Cite web |last=Hary Prasetya |first=Mochamad |date=12 April 2026 |title=Hasil Championship 2025/2026 - Persipal Degradasi, Adhyaksa FC Geser Klub Prabowo |url=https://www.bolasport.com/read/314370255/hasil-championship-20252026-persipal-degradasi-adhyaksa-fc-geser-klub-prabowo |access-date=12 April 2026 |website=BolaSport.com |language=id}}</ref>
+
+[[Persekat Tegal|Persekat]] became the last team to be relegated after losing to [[Persiba Balikpapan]] in the relegation playoff on 8 May 2026, ending their six-season stay in the second division.<ref>{{Cite web |last=Adnan |first=Muhamad Rais |date=8 May 2026 |title=Adhyaksa FC Promosi ke Super League, Persekat Tegal Degradasi |url=https://skor.id/posts/755858/adhyaksa-fc-promosi-ke-super-league-persekat-tegal-degradasi |access-date=8 May 2026 |website=SKOR Indonesia |language=id}}</ref>
+
+=== Grouping ===
+This is the second season of the two-region system since its reintroduction in [[2025–26 Championship (Indonesia)|previous season]]. West Group consists of 10 teams based in [[Sumatra]] and the western part of [[Java]], while East Group consists of 10 teams based in the eastern part of Java, [[Kalimantan]], and [[Western New Guinea|Papua]] region. Teams that hold a [[Super League (Indonesia)|Super League]] level license are written in '''bold'''.<ref>{{Cite web |last=Rais Adnan |first=Muhamad |title=Hasil Lisensi Klub Super League 2025-2026, Hanya PSBS Biak yang Gagal Lolos |url=https://skor.id/posts/756888/hasil-lisensi-klub-super-league-2025-2026-hanya-psbs-biak-yang-gagal-lolos |date=13 May 2026 |access-date=15 May 2026 |website=SKOR Indonesia |language=id}}</ref>
+
+However, [[De Red F.C.|de Red]], [[Persiku Kudus|Persiku]] and [[PSIS Semarang|PSIS]] moved their regions when the draw was announced.<ref>{{Cite web |last=Saputro |first=Sasongko Dwi |date=18 June 2026 |title=Ini Pembagian Grup Championship 2026/2027, PSIS Semarang Pindah Wilayah dan Ada Derbi Papua |url=https://www.bolasport.com/read/314388813/ini-pembagian-grup-championship-20262027-psis-semarang-pindah-wilayah-dan-ada-derbi-papua?page=all |access-date=21 June 2026 |website=Bolasport.com |language=id}}</ref>
+
+{| class="wikitable sortable"
+|-
+! West Group
+! East Group
+|-
+|[[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]]<br>[[Persikad Depok (2025)|Persikad]]<br>[[Persiku Kudus|Persiku]]<br>[[Persiraja Banda Aceh|Persiraja]]<br>[[PSGC Ciamis|PSGC]]<br>[[PSIS Semarang|PSIS]]<br>'''[[PSMS Medan|PSMS]]'''<br>'''[[PSPS Pekanbaru|PSPS]]'''<br>'''[[Semen Padang F.C.|Semen Padang]]'''<br>[[Sumsel United F.C.|Sumsel United]]
+| '''[[PS Barito Putera|Barito Putera]]'''<br>[[De Red F.C.|de Red]]<br>'''[[Deltras F.C.|Deltras]]'''<br>[[Kendal Tornado F.C.|Kendal Tornado]]<br>[[Persela Lamongan|Persela]]<br>[[Persiba Balikpapan|Persiba]]<br>'''[[Persipura Jayapura|Persipura]]'''<br>'''[[Persis Solo|Persis]]'''<br>[[PSBS Biak|PSBS]]<br>[[RANS Nusantara F.C.|RANS Nusantara]]
+|}
+
+== Teams ==
+=== Changes ===
+The following teams changed division since the 2025–26 season.
+{|
+|- style="vertical-align:top"
+|
+{| class="wikitable"
+|+ To Championship
+|-
+! {{Decrease}} Relegated from [[2025–26 Super League (Indonesia)|Super League]] 
+|-
+|
+* [[PSBS Biak|PSBS]]
+* [[Semen Padang F.C.|Semen Padang]]
+* [[Persis Solo|Persis]]
+|-
+! {{Increase}} Promoted from [[2025–26 Liga Nusantara|Liga Nusantara]]
+|-
+| 
+* [[RANS Nusantara F.C.|RANS Nusantara]]
+* [[De Red F.C.|de Red]]{{efn|formerly Dejan}}
+* [[PSGC Ciamis|PSGC]]
+|}
+|
+{| class="wikitable"
+|+ From Championship
+|-
+! {{Increase}} Promoted to [[2026–27 Super League (Indonesia)|Super League]] 
+|-
+| 
+* [[Garudayaksa F.C.|Garudayaksa]]
+* [[PSS Sleman|PSS]]
+* [[Isenmulang Kalteng F.C.|Adhyaksa Banten]]
+|-
+! {{Decrease}} Relegated to [[2026–27 Liga Nusantara|Liga Nusantara]] 
+|-
+|
+* [[Sriwijaya F.C.|Sriwijaya]]
+* [[Donggala United F.C.|Persipal]]
+* [[Persekat Tegal|Persekat]]
+|}
+|}
+
+Notes:
+{{notelist}}
+
+=== Name changes and relocated teams ===
+Clubs can no longer relocate their home base once they have obtained an I-League license. Any club that violates this rule will be deducted one point.<ref>{{Cite web |last=Prasetya |first=Mochamad Hary |date=14 May 2026 |title=Klub Super League dan Championship Dilarang Pindah Kandang Musim Depan, akan Ada Hukuman Menanti |url=https://www.bolasport.com/read/314379322/klub-super-league-dan-championship-dilarang-pindah-kandang-musim-depan-akan-ada-hukuman-menanti?page=all |access-date=28 June 2026 |website=Bolasport.com |language=id}}</ref><ref>{{Cite web |last=Robbani |first=Muhammad |date=26 August 2026 |title=I.League Jelaskan Skema Pengurangan Poin Klub yang Tidak Lolos Lisensi |url=https://sport.detik.com/sepakbola/liga-indonesia/d-8635759/i-league-jelaskan-skema-pengurangan-poin-klub-yang-tidak-lolos-lisensi |access-date=3 September 2026 |website=Detik.com |language=id}}</ref>
+
+* FC Bekasi City changed its official name to [[Adhyaksa F.C. Bekasi|Adhyaksa Football Club Bekasi]] as of this season, following a takeover by the [[Public Prosecution Service of Indonesia]].<ref>{{Cite web |date=4 August 2026 |title=𝗛𝗮𝗹𝗮𝗺𝗮𝗻 𝗯𝗮𝗿𝘂 𝘀𝘂𝗱𝗮𝗵 𝗱𝗶𝗯𝘂𝗸𝗮. ‼️💚💛 ᴀᴅʜʏᴀᴋꜱᴀ ꜰᴄ — 𝗡𝗲𝘄 𝗖𝗵𝗮𝗽𝘁𝗲𝗿, ᴘᴇɢᴀᴅᴀɪᴀɴ ᴄʜᴀᴍᴘɪᴏɴꜱʜɪᴘ 2026/27 ʟᴇᴛ'ꜱ ᴡʀɪᴛᴇ ʜɪꜱᴛᴏʀʏ. 🏆 |url=https://www.instagram.com/adhyaksafcbekasi/p/DbnOTdpIJjJ/ |access-date=5 August 2026 |website=Instagram |publisher=Adhyaksa FC Bekasi |language=id}}</ref>
+
+* Dejan has relocated to [[East Java]] and will be using the [[Gelora 10 November Stadium]] in [[Surabaya]] as its home base starting this season, after the club's ownership was handed over to the East Java Regional Leadership of the [[Indonesian Democratic Party of Struggle]].<ref>{{Cite web |author=Tim Kompas.com |date=9 June 2026 |title=I.League Umumkan Hasil Penilaian Stadion Championship Liga 2 2026-2027, Berikut Daftarnya |url=https://bola.kompas.com/read/2026/06/09/04445088/ileague-umumkan-hasil-penilaian-stadion-championship-liga-2-2026-2027-berikut |access-date=10 August 2026 |website=Kompas.com |language=id}}</ref><ref>{{Cite web |last=Reza |first=Bagas |date=6 August 2026 |title=De Red FC, Klub Ubahan Dejan FC Berafiliasi Parpol Siap Ramaikan Championship 2026-2027 dan Dilatih Aji Santoso|url=https://www.bolasport.com/read/314402197/de-red-fc-klub-ubahan-dejan-fc-berafiliasi-parpol-siap-ramaikan-championship-2026-2027-dan-dilatih-aji-santoso?page=all|access-date=9 August 2026 |website=Bolasport |language=id}}</ref> As part of the acquisition, the club has been renamed [[de Red F.C.|de Red Football Club]], with the new identity being ratified at the 2026 PSSI General Congress.<ref>{{Cite web |last=Fahmi |first=Januar |date=5 August 2026 |title=PSSI Tetapkan de Red FC Bermarkas Resmi di Surabaya |url=https://rri.co.id/surabaya/sepak-bola/2628982/pssi-tetapkan-de-red-fc-bermarkas-resmi-di-surabaya |access-date=5 August 2026 |website=Radio Republik Indonesia |language=id}}</ref><ref>{{Cite web |last=Azmi |first=Faiq |date=24 August 2026 |title=Bibit Muda Banteng Jatim Akan Diorbitkan ke De Red FC-Putra Sang Fajar |url=https://www.detik.com/jatim/sepakbola/d-8633216/bibit-muda-banteng-jatim-akan-diorbitkan-ke-de-red-fc-putra-sang-fajar |access-date=17 September 2026 |website=Detik.com |language=id}}</ref>
+
+===Teams by province===
+{| class="wikitable" style="text-align:center"
+|-
+! Number 
+! [[Provinces of Indonesia|Province]]
+! Team(s)
+|-
+|rowspan="2"|4
+|style="text-align:left"|{{#invoke:flag|Central Java}}
+|[[Kendal Tornado F.C.|Kendal Tornado]], [[Persiku Kudus|Persiku]], [[Persis Solo|Persis]], and [[PSIS Semarang|PSIS]]
+|-
+|style="text-align:left"|{{#invoke:flag|East Java}}
+|[[De Red F.C.|de Red]], [[Deltras F.C.|Deltras]], [[Persela Lamongan|Persela]], and [[RANS Nusantara F.C.|RANS Nusantara]]
+|-
+|3
+|style="text-align:left"|{{#invoke:flag|West Java}}
+|[[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]], [[Persikad Depok (2025)|Persikad]], and [[PSGC Ciamis|PSGC]]
+|-
+|2
+|style="text-align:left"|{{#invoke:flag|Papua}}
+|[[Persipura Jayapura|Persipura]] and [[PSBS Biak|PSBS]]
+|-
+|rowspan="7"|1
+|style="text-align:left"|{{#invoke:flag|Aceh}}
+|[[Persiraja Banda Aceh|Persiraja]]
+|-
+|style="text-align:left"|{{#invoke:flag|East Kalimantan}}
+|[[Persiba Balikpapan|Persiba]]
+|-
+|style="text-align:left"|{{#invoke:flag|North Sumatra}}
+|[[PSMS Medan|PSMS]]
+|-
+|style="text-align:left"|{{#invoke:flag|Riau}}
+|[[PSPS Pekanbaru|PSPS]]
+|-
+|style="text-align:left"|{{#invoke:flag|South Kalimantan}}
+|[[PS Barito Putera|Barito Putera]]
+|-
+|style="text-align:left"|{{#invoke:flag|South Sumatra}}
+|[[Sumsel United F.C.|Sumsel United]]
+|-
+|style="text-align:left"|{{#invoke:flag|West Sumatra}}
+|[[Semen Padang F.C.|Semen Padang]]
+|}
+
+=== Location and stadiums ===
+{{#invoke:Transcludable section|main|section=2026–27 Liga 2 map|text=
+{{Location map+ |Indonesia |float=left |width=900 |caption=Locations of teams in the 2026–27 Championship.<br>
+[[File:Red pog.svg|8px]] Red: West Group; [[File:Blue pog.svg|8px]] Blue: East Group |alt=Championship teams in Indonesia |places=
+{{Location map~ |Indonesia |lat=5.565427 |long=95.341267 |label={{nowrap|[[Persiraja Banda Aceh|Persiraja]]}} |label_size=80 |position=right}}
+{{Location map~ |Indonesia |lat=3.564722 |long=98.695556 |label={{nowrap|[[PSMS Medan|PSMS]]}} |label_size=80 |position=right}}
+{{location map~ |Indonesia |lat=-0.929261 |long=100.358282 |label=[[Semen Padang F.C.|Semen Padang]] |label_size=80 |position=left}}
+{{Location map~ |Indonesia |lat=0.57261 |long= 101.430684 |label={{nowrap|[[PSPS Pekanbaru|PSPS]]}} |label_size=80 |position=top}}
+{{Location map~ |Indonesia |lat=-2.9794372 |long= 104.5794001 |label={{nowrap|[[Sumsel United F.C.|Sumsel United]]}} |label_size=80 |position=bottom}}
+{{Location map~ |Indonesia |lat=-3.317011 |long= 114.5775401 |label={{nowrap|[[PS Barito Putera|Barito Putera]]}} |label_size=80 |position=bottom |mark=Blue pog.svg}}
+{{Location map~ |Indonesia |lat=-1.233167 |long=116.943333 |label={{nowrap|[[Persiba Balikpapan|Persiba]]|mark=Red pog.svg}}|label_size=80 |position=bottom |mark=Blue pog.svg}}
+{{Location map~ |Indonesia |lat=-1.1800201 |long= 136.0843524 |label={{nowrap|[[PSBS Biak|PSBS]]}} |label_size=80 |position=top |mark=Blue pog.svg}}
+{{Location map~ |Indonesia |lat=-2.530556 |long=140.723611 |label={{nowrap|[[Persipura Jayapura|Persipura]]}} |label_size=80 |position=left |mark=Blue pog.svg}}
+}}
+}}
+
+{{#invoke:Transcludable section|main|section=2026–27 Liga 2 map|text=
+{{Location map+ |Indonesia Java |float=left |width=900 |caption=Locations of teams in the 2026–27 Championship from Java region.<br>
+[[File:Red pog.svg|8px]] Red: West Group; [[File:Blue pog.svg|8px]] Blue: East Group |alt=Championship teams in Java |places= 
+{{Location map~ |Indonesia Java |lat=-6.2396928 |long=106.9892291 |label={{nowrap|[[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]]}}|label_size=80 |position=right}}
+{{Location map~ |Indonesia Java |lat=-7.334069 |long=108.356474 |label={{nowrap|[[PSGC Ciamis|PSGC]]}}|label_size=80 |position=bottom}}
+{{Location map~ |Indonesia Java |lat=-7.0260826 |long=110.4071112 |label={{nowrap|[[PSIS Semarang|PSIS]]}}|label_size=80 |position=right}}
+{{Location map~ |Indonesia Java |lat=-6.8160152 |long=110.8483101 |label={{nowrap|[[Persiku Kudus|Persiku]]}}|label_size=80 |position=right}}
+{{Location map~ |Indonesia Java |lat=-7.5555789 |long=110.8039585 |label='''Surakarta''' |label_size=80 |position=bottom|mark=Black pog.svg}}
+{{Location map~ |Indonesia Java |lat=-7.1133473 |long=112.4263315 |label={{nowrap|[[Persela Lamongan|Persela]]}}|label_size=80 |position=bottom |mark=Blue pog.svg}}
+{{Location map~ |Indonesia Java|lat=-7.867100 |long=112.523903|label={{nowrap|[[RANS Nusantara F.C.|RANS Nusantara]]}}|label_size=80 |position=bottom |mark=Blue pog.svg}}
+{{Location map~ |Indonesia Java |lat=-7.447554 |long=112.7033685 |label={{nowrap|[[Deltras F.C.|Deltras]]}}|label_size=80 |position=bottom |mark=Blue pog.svg}}
+{{Location map~ |Indonesia Java |lat=-7.252160 |long=112.756851 |label={{nowrap|[[De Red F.C.|de Red]]}}|label_size=80 |position=right |mark=Blue pog.svg}}
+{{Location map~ |Indonesia Java |lat=-6.389444 |long=106.806667 |label={{nowrap|[[Persikad Depok (2025)|Persikad]]}} |label_size=80 |position=bottom|mark=Red pog.svg}}
+{{Location map~ |Indonesia Java |mark=TransparentPlaceholder.png |marksize=1 |lat=-5 |long=106 |label_size=70 |label=
+{{nowrap|'''[[Surakarta]] teams'''}}<br />
+{{nowrap|[[File:Blue pog.svg|8px]] [[Kendal Tornado F.C.|Kendal Tornado]]<br /> [[File:Blue pog.svg|8px]] [[Persis Solo|Persis]]}}
+|position=right}}
+}}
+}}
+
+{| class="wikitable sortable" 
+|-
+! Team
+! Location
+! Stadium
+! Capacity
+! 2025–26 season
+|-
+| [[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]]
+| [[Bekasi]]
+| [[Patriot Stadium (Indonesia)|Patriot Candrabhaga]]
+| align="center"|30,000
+| [[2025–26 Championship (Indonesia)|3rd in Group 1]]
+|-
+| [[PS Barito Putera|Barito Putera]]
+| [[Banjarmasin]]
+| [[17th May Stadium|17th May]]{{efn|Barito Putera have also registered the [[Demang Lehman Stadium]] at [[Banjarbaru]] as an alternate venue.<ref name="Championship Stadiums">{{Cite web |date=8 June 2026 |title=I.League Umumkan Hasil Penilaian Stadion Championship dalam Club Licensing Cycle 2025/26 |url=https://www.ileague.id/news/detail/i-league-umumkan-hasil-penilaian-stadion-championship-dalam-club-licensing-cycle-2026-27 |access-date=15 June 2026 |website=I-League |language=id}}</ref>}}
+| align="center"|30,000
+| [[2025–26 Championship (Indonesia)|3rd in Group 2]]
+|-
+| [[De Red F.C.|de Red]]<sup>↑</sup>
+| [[Surabaya]]
+| [[Gelora 10 November Stadium|Gelora 10 November]]
+| align="center"|20,000
+| [[2025–26 Liga Nusantara|Liga Nusantara runner-up]]
+|-
+| [[Deltras F.C.|Deltras]]
+| [[Sidoarjo Regency|Sidoarjo]]
+| [[Gelora Delta Stadium|Gelora Delta]]
+| align="center"|19,400
+| [[2025–26 Championship (Indonesia)|5th in Group 2]]
+|-
+| [[Kendal Tornado F.C.|Kendal Tornado]]
+| [[Kendal Regency|Kendal]]
+| Sriwedari, at [[Surakarta]]{{efn|Due to the ongoing renovation of Kebondalem Stadium, Kendal Tornado will play their home matches at Sriwedari Stadium in [[Surakarta]].<ref name="Championship Stadiums" />}}
+| align="center"|23,000
+| [[2025–26 Championship (Indonesia)|4th in Group 2]]
+|-
+| [[Persela Lamongan|Persela]]
+| [[Lamongan Regency|Lamongan]]
+| [[Surajaya Stadium|Surajaya]]
+| align="center"|12,097
+| [[2025–26 Championship (Indonesia)|6th in Group 2]]
+|-
+| rowspan="2"|[[Persiba Balikpapan|Persiba]]
+| rowspan="2"|[[Balikpapan]]{{efn|Due to pitch works at [[Batakan Stadium]], Persiba will hold their home matches at [[Surajaya Stadium]] in [[Lamongan Regency|Lamongan]] and [[Manahan Stadium]] in [[Surakarta]] for this season.<ref>{{Cite web |last=Ainun |first=Fakhrudin |title=Persela Lamongan Berbagi Kandang dengan Persiba Balikpapan|url=https://beritajatim.com/persela-lamongan-berbagi-kandang-dengan-persiba-balikpapan|date=16 August 2026 |access-date=16 August 2026 |website=Berita Jatim |language=id}}</ref><ref>{{Cite web |last=Rahmawati |first=Rika |title=Selain Persela Lamongan, Persiba Balikpapan juga Jadikan Stadion Surajaya Sebagai Homebase |url=https://radarlamongan.jawapos.com/persela/2608170001/selain-persela-lamongan-persiba-balikpapan-juga-jadikan-stadion-surajaya-sebagai-homebase|date=17 August 2026 |access-date=18 August 2026 |website=Radar Lamongan |language=id}}</ref><ref>{{Cite web | author=Glen |title=Laga Persiba Balikpapan Vs PSBS Biak Pindah ke Stadion Manahan Solo|url=https://www.inibalikpapan.com/laga-persiba-balikpapan-vs-psbs-biak-pindah-ke-stadion-manahan-solo/|date=28 October 2026 |access-date=2 November 2026 |website=Ini Balikpapan |language=id}}</ref>}}
+| Surajaya, at [[Lamongan Regency|Lamongan]]
+| align="center"|12,097
+| rowspan="2"|[[2025–26 Championship (Indonesia)#Relegation play-off|Relegation playoff winner]]
+|-
+| [[Manahan Stadium|Manahan]], at [[Surakarta]]
+| align="center"|20,000
+|-
+| [[Persikad Depok (2025)|Persikad]]
+| [[Depok]]
+| [[Pakansari Stadium|Pakansari]], at [[Bogor Regency|Bogor]]{{efn|Due to [[Merpati Stadium]] not meeting the league requirements, Persikad will play their home matches at [[Pakansari Stadium]] in [[Bogor Regency|Bogor]].<ref name="Championship Stadiums" />}}
+| align="center"|30,000
+| [[2025–26 Championship (Indonesia)|8th in Group 1]]
+|-
+| [[Persiku Kudus|Persiku]]
+| [[Kudus Regency|Kudus]]
+| [[Sultan Agung Stadium|Sultan Agung]], at [[Bantul Regency|Bantul]]{{efn|Due to the [[Wergu Wetan Stadium]] being rebuilt, Persiku will hold their home matches at [[Sultan Agung Stadium]] in [[Bantul Regency|Bantul]] for this season.<ref>{{Cite web |last=Asnawi |first=Hasyim |title=Stadion Wergu Wetan Kandang Persiku Kudus Dibongkar Total Bulan Depan, Dibangun Ulang Standar AFC |url=https://muria.suaramerdeka.com/muria-raya/0716977025/stadion-wergu-wetan-kandang-persiku-kudus-dibongkar-total-bulan-depan-dibangun-ulang-standar-afc |date=10 April 2026 |access-date=12 April 2026 |website=Suara Merdeka Muria |language=id}}</ref>}}
+| align="center"| 25,000
+| [[2025–26 Championship (Indonesia)|7th in Group 2]]
+|-
+| [[Persipura Jayapura|Persipura]]
+| [[Jayapura]]
+| [[Lukas Enembe Stadium|Lukas Enembe]]{{efn|Persipura will play their home games for the first half of the season at [[Gelora Delta Stadium]] in [[Sidoarjo Regency|Sidoarjo]] due to PSSI sanctions over riots that occurred after last season's promotion play-off match.<ref>{{Cite web|title=Persipura Bermarkas di Gelora Delta Sidoarjo|url=https://cenderawasihpos.jawapos.com/olahraga/persipura/08/08/2026/persipura-bermarkas-di-gelora-delta-sidoarjo/|date=8 August 2026 |access-date=9 August 2026 |website=Cenderawasih Pos |language=id}}</ref>}}
+| align="center"|40,263
+| [[2025–26 Championship (Indonesia)#Promotion play-off|4th in Championship]]
+|-
+| [[Persiraja Banda Aceh|Persiraja]]
+| [[Banda Aceh]]
+| [[H. Dimurthala Stadium|H. Dimurthala]]
+| align="center"|7,000
+| [[2025–26 Championship (Indonesia)|5th in Group 1]]
+|-
+| [[Persis Solo|Persis]]<sup>↓</sup>
+| [[Surakarta]]
+| Manahan
+| align="center"|20,000
+| [[2025–26 Super League (Indonesia)|16th in Super League]]
+|-
+| [[PSBS Biak|PSBS]]<sup>↓</sup>
+| [[Biak Numfor Regency|Biak Numfor]]
+| Sriwedari, at [[Surakarta]]{{efn|Due to [[Cendrawasih Stadium]] not meeting the league requirements, PSBS will play their home matches at Sriwedari Stadium in [[Surakarta]].<ref name="Championship Stadiums" /><ref>{{Cite web|title=🏟️ 𝓣𝓱𝓮 𝓥𝓮𝓷𝓾𝓮 Kick-off tinggal dua hari lagi. Sudah tahu stadion mana saja yang akan digunakan sebagai markas oleh klub-klub peserta Pegadaian Championship 2026/27?|url=https://www.instagram.com/p/DdDI3QxDH3y/?hl=en&img_index=2|date=9 September 2026 |access-date=9 September 2026 |website=Instagram |language=id}}</ref>}}
+| align="center"|23,000
+| [[2025–26 Super League (Indonesia)|18th in Super League]]
+|-
+| [[PSGC Ciamis|PSGC]]<sup>↑</sup>
+| [[Ciamis Regency|Ciamis]]
+| [[Galuh Stadium|Galuh]]
+| align="center"|20,000
+| [[2025–26 Liga Nusantara|Promotion playoff winner]]
+|-
+| [[PSIS Semarang|PSIS]]
+| [[Semarang]]
+| [[Jatidiri Stadium|Jatidiri]]
+| align="center"|18,000
+| [[2025–26 Championship (Indonesia)|8th in Group 2]]
+|-
+| [[PSMS Medan|PSMS]]
+| [[Medan]]
+| [[North Sumatra Stadium|North Sumatra Main]], at [[Deli Serdang Regency|Deli Serdang]]{{efn|Due to the ongoing renovation of [[Teladan Stadium]], PSMS will play their home matches at [[North Sumatra Stadium|North Sumatra Main Stadium]] in [[Deli Serdang Regency|Deli Serdang]].<ref name="Championship Stadiums" />}}
+| align="center"|26,000
+| [[2025–26 Championship (Indonesia)|7th in Group 1]]
+|-
+| [[PSPS Pekanbaru|PSPS]]
+| [[Pekanbaru]]
+| [[Kaharudin Nasution Rumbai Stadium|Kaharudin Nasution]]
+| align="center"|25,000
+| [[2025–26 Championship (Indonesia)|6th in Group 1]]
+|-
+| [[RANS Nusantara F.C.|RANS Nusantara]]<sup>↑</sup>
+| [[Batu, Indonesia|Batu]]
+| [[Kanjuruhan Stadium|Kanjuruhan]], at [[Malang Regency|Malang]]{{efn|Due to [[Brantas Stadium]] not meeting the league requirements, RANS Nusantara will play their home matches at [[Kanjuruhan Stadium]] in [[Malang Regency|Malang]].<ref name="Championship Stadiums" />}}
+| align="center"|21,603
+| [[2025–26 Liga Nusantara|Liga Nusantara champion]]
+|-
+| [[Semen Padang F.C.|Semen Padang]]<sup>↓</sup>
+| [[Padang]]
+| Patriot Candrabhaga, at Bekasi{{efn|Due to the renovation of [[Gelora Haji Agus Salim Stadium]], Semen Padang will hold their home matches at [[Patriot Stadium (Indonesia)|Patriot Candrabhaga Stadium]] for this season.<ref>{{Cite web |last=Purtama |first=Adetio |date=4 June 2026 |title=Semen Padang FC Gunakan Stadion Patriot Candrabhaga Bekasi sebagai Homebase Liga 2 2026/2027 |url=https://padek.jawapos.com/olahraga/2606040028/semen-padang-fc-gunakan-stadion-patriot-candrabhaga-bekasi-sebagai-homebase-liga-2-20262027 |access-date=4 June 2026 |website=Padang Ekspres |language=id}}</ref> Semen Padang have also registered the [[Gelora Bandung Lautan Api Stadium]] at [[Bandung]] as an alternate venue.<ref name="Championship Stadiums" />}}{{efn|Semen Padang played their home game against [[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]] on November 8 at [[Gelora Bung Karno Madya Stadium]] in [[Jakarta]] due to [[Patriot Stadium (Indonesia)|Patriot Candrabhaga Stadium]] being unavailable at that time as it was hosting the 2026 West Java Provincial Sports Week.<ref>{{Cite web|title=SAATNYA KELUARGA BESAR IKM DAN PENDUKUNG KABAU SIRAH MERAMAIKAN STADION MADYA GBK Jakarta.!|url=https://www.instagram.com/p/DfO3OLboEkQ/?img_index=1|date=2 November 2026 |access-date=6 November 2026 |website=Instagram |language=id}}</ref>}}
+| align="center"|30,000
+| [[2025–26 Super League (Indonesia)|17th in Super League]]
+|-
+| [[Sumsel United F.C.|Sumsel United]]
+| [[Palembang]]
+| [[Gelora Sriwijaya Stadium|Gelora Sriwijaya]]{{efn|Sumsel United have also registered the [[Bumi Sriwijaya Stadium]] as an alternate venue.<ref name="Championship Stadiums" />}}
+| align="center"|23,000
+| [[2025–26 Championship (Indonesia)|4th in Group 1]]
+|}
+
+{| class="wikitable" style="font-size:85%;" 
+|-
+| <sup>↓</sup>
+| Relegated from the [[2025–26 Super League (Indonesia)|Super League]]
+|-
+| <sup>↑</sup>
+| Promoted from the [[2025–26 Liga Nusantara|Liga Nusantara]]
+|}
+
+{{smalldiv|'''Location notes''':
+{{Notelist}}}}
+
+=== Personnel and kits ===
+<small>Note: Flags indicate national team as has been defined under [[FIFA]] eligibility rules. Players may hold more than one non-FIFA nationality. No foreign coaches are allowed.</small>
+{| class="wikitable " style="text-align: left;"
+|+
+! rowspan="2"| Team
+! rowspan="2"| Manager
+! rowspan="2"| Captain
+! rowspan="2"| Kit manufacturer
+! colspan="2"| Kit sponsors
+|-
+! Main
+! Other(s){{0}}
+|-
+| {{Nowrap|Adhyaksa Bekasi}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Amirul Mukminin (caretaker)}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Delvin Rumbino]]}}
+| {{#invoke:flag|icon|IDN}} Calma<ref>{{Cite web |title=𝙒𝙚𝙡𝙘𝙤𝙢𝙚 𝙖𝙗𝙤𝙖𝙧𝙙, 𝘾𝙖𝙡𝙢𝙖. 🤝 ʀᴇꜱᴍɪ ᴊᴀᴅɪ ᴏꜰꜰɪᴄɪᴀʟ ᴀᴘᴘᴀʀᴇʟ ᴘᴀʀᴛɴᴇʀ ᴀᴅʜʏᴀᴋꜱᴀ ꜰᴄ ʙᴇᴋᴀꜱɪ ᴍᴜꜱɪᴍ ɪɴɪ.|url=https://www.instagram.com/p/Db20LHHT4vT/?hl=en|access-date=2026-08-10 |website=www.instagram.com}}</ref>
+| [[Bank Tabungan Negara|balé by BTN]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' [[Siloam Hospitals]], [[Bank Mandiri]]
+* '''Back:''' PStore, RS EMC Pekayon
+* '''Sleeves:''' Air Alam
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Barito Putera}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Djadjang Nurdjaman]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Bayu Pradana]]}}
+| {{#invoke:flag|icon|IDN}} Eazywear<ref>{{Cite web |title=
+𝙎𝙖𝙩𝙪 𝙩𝙖𝙣𝙖𝙝. 𝙎𝙖𝙩𝙪 𝙞𝙙𝙚𝙣𝙩𝙞𝙩𝙖𝙨. 💛🖤 𝙀𝙖𝙯𝙮𝙬𝙚𝙖𝙧 × 𝙋𝙎 𝘽𝙖𝙧𝙞𝙩𝙤 𝙋𝙪𝙩𝙚𝙧𝙖 #eazywear #psbaritoputera
+|url=https://www.instagram.com/p/DcF2YSWSREQ/|access-date=2026-08-18 |website=www.instagram.com}}</ref>
+| [[Hasnur Group]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' TCT, [[:id:Bank Kalsel|AKSEL by Bank Kalsel]], [[Haji Isam|Jhonlin Group]]
+* '''Back:''' [[Perusahaan Listrik Negara|PLN]]
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|de Red}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Aji Santoso]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Wisal El Burji}}
+| {{#invoke:flag|icon|IDN}} RMB Apparel<ref>{{Cite web |title=De Red FC Rilis Jersey Musim 2026/2027, Usung Konsep Sederhana untuk Bangun Identitas Klub dari Nol|url=https://beritajatim.com/de-red-fc-rilis-jersey-musim-2026-2027-usung-konsep-sederhana-untuk-bangun-identitas-klub-dari-nol?doing_wp_cron=1789038647.4501490592956542968750|access-date=2026-09-10 |website=Berita Jatim}}</ref>
+| Myze Hotel
+| {{collapsible list|{{smalldiv|
+* '''Front:''' ''None''
+* '''Back:''' ''None''
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Deltras}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Leonard Tupamahu]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Muhammad Idris}}
+| {{#invoke:flag|icon|IDN}} Made by club<ref>{{Cite web |title=KEMBALI KE HATI DARJO❤️|url=https://www.instagram.com/p/Dc7nzJ2pVO9/?hl=en|access-date=2026-09-06 |website=www.instagram.com}}</ref>
+| [[:id:Santos Jaya Abadi|Kopi Ya!]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' Sumber Urip Sejati
+* '''Back:''' [[:id:Mitra Keluarga|Mitra Orphys]]
+* '''Sleeves:''' Sungai Indah Group
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Kendal Tornado}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Stefan Keltjes}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Dimas Sukarno}}
+| {{#invoke:flag|icon|IDN}} Calma<ref>{{Cite web |title=Tonight we showcased the Kendal Tornado FC 2026/2027. New season, new jersey, new spirit 🧡🌪️|url=https://www.instagram.com/reel/DdJReoczTVw/|access-date=2026-09-11 |website=www.instagram.com}}</ref>
+| [[Bank Rakyat Indonesia|Bank BRI]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' DigiNIX, Agung Prakarsa Metalindo, Baja Indoraya, Charlie Hospital
+* '''Back:''' Charlie Sport Center
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Persela}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Bima Sakti]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Dendy Sulistyawan]]}}
+| {{#invoke:flag|icon|IDN}} Octagon{{ref|n1|1}}<ref>{{Cite web |title=Dulu, yang sempat terhenti, kini kembali lagi. Kami menyadari, semua lini akan berjalan bersinergi, termasuk diantara kami. 𝗔 𝗦𝘁𝗿𝗼𝗻𝗴𝗲𝗿 𝗖𝗵𝗮𝗽𝘁𝗲𝗿 𝗕𝗲𝗴𝗶𝗻𝘀. #persela #cojt|url=https://www.instagram.com/p/Da7xeNfPvFj/?hl=en |access-date=2026-07-18 |website=www.instagram.com}}</ref>
+| Duta Merpati
+| {{collapsible list|{{smalldiv|
+* '''Front:''' Altop Group, DR.SHIELD, M-Truss, Toserba Pesantren Sunan Drajat
+* '''Back:''' DOWA Ecosystem, Greda
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Persiba}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Yus Arfandy Djafar|Yus Arfandy]] (caretaker)
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Meru Kimura]]}}
+| {{#invoke:flag|icon|IDN}} Arche<ref>{{Cite web |title=Persiba Balikpapan Perpanjang Kerja Sama dengan Arche sebagai Official Apparel|url=https://www.inibalikpapan.com/persiba-balikpapan-perpanjang-kerja-sama-dengan-arche-sebagai-official-apparel/|access-date=2026-08-02 |website=Ini Balikpapan}}</ref>
+| MBSS
+| {{collapsible list|{{smalldiv|
+* '''Front:''' ''None''
+* '''Back:''' ''None''
+* '''Sleeves:''' BT Pacific
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Persikad}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Achmad Zulkifli}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Herwin Tri Saputra]]}}
+| {{#invoke:flag|icon|IDN}} XTen<ref>{{Cite web |title=Musim baru, apparel baru. 🐺⚡|url=https://www.instagram.com/p/DcS8PbMTaRL/?hl=en|access-date=2026-08-21 |website=www.instagram.com}}</ref>
+| [[Bank Tabungan Negara|Bank Syariah Nasional]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' ''None''
+* '''Back:''' [[:id:Mitra Keluarga|Mitra Orphys]]
+* '''Sleeves:''' [[Bank Tabungan Negara|Bank Syariah Nasional]]
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Persiku}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Ridwan Oesman}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Nurhidayat]]}}
+| {{#invoke:flag|icon|IDN}} Total Sportswear<ref>{{Cite web |title=STILL WITH US!🔵|url= https://www.instagram.com/reel/Dc99ZSNh5mW/|access-date=2026-09-07 |website=www.instagram.com}}</ref>
+| ''None''
+| {{collapsible list|{{smalldiv|
+* '''Front:''' ''None''
+* '''Back:''' ''None''
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Persipura}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Regi Aditya}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Ruben Sanadi]]}}
+| {{#invoke:flag|icon|IDN}} Cendrawasih Karsa{{ref|n1|1}}<ref>{{Cite web |title=𝐍𝐲𝐚𝐥𝐚𝐤𝐚𝐧 𝐊𝐞𝐛𝐚𝐧𝐠𝐠𝐚𝐚𝐧🔥 Jersey Pre Season Persipura yang akan digunakan dalam persiapan tim sebelum mengarungi musim 2026/27. #SatuHatiSatuTujuan #SemangatBaru|url=https://www.instagram.com/p/DbCuBg3D6lL/?hl=en&img_index=1|access-date=2026-07-21 |website=www.instagram.com}}</ref>
+| [[:id:Santos Jaya Abadi|Kapal Api]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' [[:id:Bank Papua|Bank Papua]]
+* '''Back:''' Ulam Laut
+* '''Sleeves:''' SAGA Supermarket
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Persiraja}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Muhammad Ridwan]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Jayus Hariono]]}}
+| {{#invoke:flag|icon|IDN}} Trops<ref>{{Cite web |title=𝐎𝐅𝐅𝐈𝐂𝐈𝐀𝐋 𝐀𝐏𝐏𝐀𝐑𝐄𝐋 𝐏𝐀𝐑𝐓𝐍𝐄𝐑 🤝 Persiraja Banda Aceh dengan bangga memperkenalkan kembali Trops Apparel sebagai Official Apparel Partner untuk musim ini. Kebersamaan ini memasuki tahun ketujuh, menjadi bukti komitmen, kepercayaan, dan sinergi yang terus terjalin dalam mendukung perjalanan Laskar Rencong.|url=https://www.instagram.com/p/Da5OdTqTbLy/ |access-date=2026-07-17 |website=www.instagram.com}}</ref>
+| [[Bank Tabungan Negara|Bank Syariah Nasional]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' The Kaluna Resort, Dek Gam Foundation, Mifa Bersaudara, ARI 98
+* '''Back:''' Moya, [[:id:Perusahaan Daerah Air Minum|PDAM Tirta Daroy]]
+* '''Sleeves:''' Muraya Hotel Aceh
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Persis}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Nurcholis (caretaker)}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Asep Berlian]]}}
+| {{#invoke:flag|icon|IDN}} Made by club<ref>{{Cite web |title=𝗔 𝗻𝗲𝘄 𝘀𝗽𝗶𝗿𝗶𝘁 𝘁𝗼 𝗯𝗲𝗮𝘁 𝗲𝘃𝗲𝗿𝘆 𝘀𝘁𝗼𝗿𝗺. 💯|url=https://www.instagram.com/p/DdG1gexgW03|access-date=2026-09-10 |website=www.instagram.com}}</ref>
+| Aladin Bank
+| {{collapsible list|{{smalldiv|
+* '''Front:''' [[Call of Duty: Mobile]]
+* '''Back:''' ''None''
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|PSBS}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Miskardi}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Patrias Rumere}}
+| {{#invoke:flag|icon|IDN}} ADSport<ref>{{Cite web |title=New Face New Hope New Era|url= https://www.instagram.com/reel/DcuzZNEpnZv/|access-date=2026-09-01|website=www.instagram.com}}</ref>
+| ''None''
+| {{collapsible list|{{smalldiv|
+* '''Front:''' ''None''
+* '''Back:''' ''None''
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|PSGC}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Herry Kiswanto]]}}
+| {{nobreak|{{#invoke:flag|fbicon|TCD}} [[Ezechiel N'Douassel]]}}
+| {{#invoke:flag|icon|IDN}} Zestien<ref>{{Cite web |title=PSGC Ciamis Siap Tempur di Liga 2, Usung Semangat “Ngaraksa Galuh Jeung Kawanina!”|url=https://mediasakti.id/2026/09/08/psgc-ciamis-siap-tempur-di-liga-2-usung-semangat-ngaraksa-galuh-jeung-kawanina/|access-date=2026-09-08 |website=Media Sakti Indonesia}}</ref>
+| RSOP Ciamis{{ref|n2|2}}
+| {{collapsible list|{{smalldiv|
+* '''Front:''' [[:id:Bank BJB|Bank BJB]], [[Indofood]]
+* '''Back:''' ''None''
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|PSIS}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Anang Dwita (caretaker)}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Komang Tri]]}}
+| {{#invoke:flag|icon|IDN}} RIORS<ref>{{Cite web |title=Ikatan itu tak pernah pudar. Energi, Keharmonisan, dan Kebanggaanlah yang kembali menyatukan kota ini. Bangkitkan kembali kebanggan, selamat datang kembali RIORS! 🌟 |url=https://www.instagram.com/psisfcofficial/reel/DYzRviFPhxB/ |access-date=2026-05-26 |website=www.instagram.com}}</ref>
+| Belikopi
+| {{collapsible list|{{smalldiv|
+* '''Front:''' Lyly Bakery, Immoderma, PStore, [[Indomie]], Cordova Edupartment
+* '''Back:''' [[Yamaha Motor Company|Yamaha Mataram Sakti]], Titan Home
+* '''Sleeves:''' SanQua Water
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|PSMS}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Eko Purdjianto]]}}
+| {{nobreak|{{#invoke:flag|fbicon|POR}} [[Ângelo Meneses]]}}
+| {{#invoke:flag|icon|IDN}} DRX<ref>{{Cite web |title= Extended! ✍🏼 PSMS will continue with DRX as official apparel this season 💚 |url= https://www.instagram.com/reel/Da7hk9iJgSy/?igsh=MWVhMjBpOTFldmE5bQ== |access-date=2026-07-18|website=www.instagram.com}}</ref>
+| [[:id:Bank Sumut|Bank Sumut]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' ''None''
+* '''Back:''' [[Inalum]], Cap Angsa Terbang
+* '''Sleeves:''' [[:id:Perusahaan Daerah Air Minum|PDAM Tirtanadi]]
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|PSPS}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} Akhyar Ilyas}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Alfin Tuasalamony]]}}
+| {{#invoke:flag|icon|IDN}} Curva Sport<ref>{{Cite web |title=Kolaborasi kembali berlanjut. Ikatan dan energi untuk Identitas tim Askar Bertuah dalam bentuk seragam pertandingan masih akan dipercayakan kepada brand apparel karya anak Pekanbaru, Riau. CURVA SPORT APPAREL 👕✨️|url=https://www.instagram.com/p/DaDMEcKyoj6/ |access-date=2026-06-26 |website=www.instagram.com}}</ref>
+| PSF Group
+| {{collapsible list|{{smalldiv|
+* '''Front:''' [[:id:Primaya Hospital|RS Awal Bros]], Riau Petroleum
+* '''Back:''' ''None''
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|RANS Nusantara}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Kas Hartadi]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Dias Angga Putra]]}}
+| {{#invoke:flag|icon|IDN}} Reds!<ref>{{Cite web |title=New season, new energy, new kit! 💜❤️|url=https://www.instagram.com/p/Db0eUWNyXWj/ |access-date=2026-08-09 |website=www.instagram.com}}</ref>
+| [[RANS Entertainment|Cipung Land]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' Sigma Auto, FFAR
+* '''Back:''' ''None''
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Semen Padang}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Stefano Cugurra]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Safrudin Tahar]]}}
+| {{#invoke:flag|icon|IDN}} Calma<ref>{{Cite web |title=Dengan mengucapkan Bismillahirrahmanirrahim, kami umumkan Apparel Partner resmi untuk Semen Padang FC mengarungi Liga 2 musim 2026/2027 adalah: CALMA INDONESIA|url=https://www.instagram.com/p/DZK7g5jPGiX/?hl=en |access-date=2026-06-04 |website=www.instagram.com}}</ref>
+| [[Semen Padang (company)|Semen Padang]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' Ces Tailor, Do Rent, UPI YPTK, ENG Group, [[Telkom Indonesia|Indibiz]], UHA Group, Bank Nagari, CTV Trans Utama, Taspen, [[Bank Mandiri|Mandiri Taspen]]
+* '''Back:''' [[Indofood]], RS Premier Bintaro, Elif Air Mineral, Oxygen Denim
+* '''Sleeves:''' [[Semen Padang (company)|Semen Padang]]
+* '''Shorts:''' ''None''
+}}
+}}
+|-
+| {{Nowrap|Sumsel United}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Mohammad Nasuha]]}}
+| {{nobreak|{{#invoke:flag|fbicon|IDN}} [[Arif Satria]]}}
+| {{#invoke:flag|icon|IDN}} XTen<ref>{{Cite web |title=@xtenindonesia Officially Extended for Season 2.|url=https://www.instagram.com/p/Dca3DIPE9XI/?hl=en&img_index=1 |access-date=2026-08-25 |website=www.instagram.com}}</ref>
+| [[:id:Bank Sumsel Babel|Bank Sumsel Babel]]
+| {{collapsible list|{{smalldiv|
+* '''Front:''' [[:id:Adaro Andalan Indonesia|Adaro]], Serasan Coffee Community, [[:id:Pupuk Sriwidjaja Palembang|Pupuk Sriwidjaja]], [[MedcoEnergi]], PT Ayik Batu Gung
+* '''Back:''' PT Budi Gema Gempita, RMK Energy
+* '''Sleeves:''' ''None''
+* '''Shorts:''' ''None''
+}}
+}}
+|}
+
+# {{Note|n1}}Apparel made by club.
+# {{Note|n2}}PSGC lacked a main sponsor in Matchweek 1 before being sponsored by [[:id:Bank BJB|Bank BJB]] from Matchweek 2 to 4 and then RSOP Ciamis from Matchweek 5 onwards.
+
+=== Coaching changes ===
+==== Pre-season ====
+{| class="wikitable" style="font-size:86%;" 
+|-
+! Team
+! Outgoing head coach
+! {{Abbr|Manner|Manner of departure}}
+! Date of vacancy
+! Replaced by
+! Date of arrival
+|-
+|Deltras
+|{{#invoke:flag|icon|IDN}} Nurul Huda
+|align="center" |End of caretaker role
+|9 May 2026
+|{{#invoke:flag|icon|IDN}} [[Leonard Tupamahu]]
+|12 July 2026<ref name="Deltras">{{Cite web |title=𝗦𝗲𝗹𝗮𝗺𝗮𝘁 𝗗𝗮𝘁𝗮𝗻𝗴, 𝗖𝗼𝗮𝗰𝗵 𝗟𝗲𝗼!|url=https://www.instagram.com/p/DarimAciaZX/?hl=en&img_index=1 |date=12 July 2026 |access-date=12 July 2026 |website=Instagram.com |language=id}}</ref>
+|-
+|PSIS
+|{{#invoke:flag|icon|IDN}} [[Kas Hartadi]]
+|rowspan="5" align="center" |End of contract
+|18 May 2026
+|{{#invoke:flag|icon|IDN}} [[Widodo Cahyono Putro|Widodo C. Putro]]
+|18 May 2026<ref>{{Cite web|last=Rahmanda |first=Taufani |url=https://skor.id/posts/757899/garudayaksa-fc-pakai-pelatih-baru-untuk-super-league-widodo-c-putro-diangkut-psis |title=Garudayaksa FC Pakai Pelatih Baru untuk Super League, Widodo C Putro Diangkut PSIS |website=Skor.id |date=18 May 2026 |access-date=19 May 2026 |language=id}}</ref>
+|-
+|Persipura
+|{{#invoke:flag|icon|IDN}} [[Rahmad Darmawan]]
+|19 May 2026<ref>{{Cite web|url=https://www.borneotrend.com/2026/05/kontrak-coach-rd-di-persipura-berakhir.html|title=Kontrak Coach RD di Persipura Berakhir, Nasib Ditentukan Hasil Pertemuan dengan Pemilik |website=Borneo Trend |date=19 May 2026 |access-date=15 July 2026 |language=id}}</ref>
+|{{#invoke:flag|icon|IDN}} Andri Ramawi
+|15 July 2026<ref>{{Cite web|url=https://www.instagram.com/p/Da0LMf3pX7L/|title=𝙄𝙩𝙨 𝙤𝙛𝙛𝙞𝙘𝙞𝙖𝙡 ✍️ Persipura Jayapura menunjuk Coach @andriramawi_arpcoach sebagai 𝑷𝒆𝒍𝒂𝒕𝒊𝒉 𝑲𝒆𝒑𝒂𝒍𝒂 Mutiara Hitam musim 2026/2027 🙌|website=Instagram |date=15 July 2026 |access-date=15 July 2026 |language=id}}</ref>
+|-
+|Persis
+|{{#invoke:flag|icon|BIH}} [[Milomir Šešlija]]
+|23 May 2026
+|{{#invoke:flag|icon|IDN}} Ricky Nelson
+|15 June 2026<ref>{{Cite web|url=https://www.persissolo.id/berita/ricky-nelson-resmi-menjadi-pelatih-kepala-persis |title=Ricky Nelson Resmi Menjadi Pelatih Kepala PERSIS |website=Persis Solo |date=15 June 2026 |access-date=15 June 2026 |language=id}}</ref>
+|-
+|PSBS
+|{{#invoke:flag|icon|ROU}} [[Marian Mihail]]
+|23 May 2026
+|{{#invoke:flag|icon|IDN}} Miskardi
+|2 September 2026<ref>{{Cite web|url=https://www.bolasport.com/read/314412244/psbs-biak-berkekuatan-19-pemain-remaja-dan-4-senior-untuk-sambut-championship-persiapan-hanya-10-hari |title=PSBS Biak Berkekuatan 19 Pemain Remaja dan 4 Senior untuk Sambut Championship, Persiapan Hanya 10 Hari|website=Bolasport |date=12 September 2026 |access-date=12 September 2026 |language=id}}</ref>
+|-
+|Semen Padang
+|{{#invoke:flag|icon|IDN}} [[Imran Nahumarury]]
+|23 May 2026<ref>{{Cite web |last=Purniawan |first=Arif |title=Batal Gunakan Imran Lagi, Semen Padang FC Datangkan Pelatih Baru di Liga 2 Musim Depan |url=https://www.suaramerdeka.com/bola/0417204216/batal-gunakan-imran-lagi-semen-padang-fc-datangkan-pelatih-baru-di-liga-2-musim-depan |access-date=3 June 2026 |website=Suara Merdeka |language=id}}</ref>
+|{{#invoke:flag|icon|IDN}} [[Nilmaizar|Nil Maizar]]
+|3 June 2026<ref name="Semen Padang">{{Cite web |date=3 June 2026 |title=Kembali ke Rumah, Profil Nil Maizar dan Ikatan Panjang Bersama Semen Padang FC |url=https://langgam.id/kembali-ke-rumah-profil-nil-maizar-dan-ikatan-panjang-bersama-semen-padang-fc/ |access-date=3 June 2026 |website=Langgam.id |language=id}}</ref>
+|-
+|Sumsel United
+|{{#invoke:flag|icon|IDN}} [[Nilmaizar|Nil Maizar]]
+|align="center" |Signed by [[Semen Padang F.C.|Semen Padang]]
+|3 June 2026<ref name="Semen Padang" />
+|{{#invoke:flag|icon|IDN}} [[Mohammad Nasuha]]
+|9 July 2026<ref>{{Cite web |title=Setiap perjalanan besar dimulai dengan sebuah langkah berani. Hari ini kami memperkenalkan sosok yang akan menakhodai perjalanan tim menuju mimpi yang lebih besar. Bersama, kita percaya bahwa kerja keras, disiplin, dan kebersamaan akan menjadi fondasi setiap langkah. Selamat datang coach M Nasuha Saatnya memulai perjalanan baru. #Juaro|url=https://www.instagram.com/p/DakJWcsp2l6/ |access-date=9 July 2026 |website=Instagram |language=id}}</ref>
+|-
+|PSPS
+|{{#invoke:flag|icon|IDN}} [[Aji Santoso]]
+|align="center" |Resigned
+|6 June 2026<ref>{{Cite web |last=Wibowo |first=Herianto |title=Aji Santoso Mundur dari PSPS Pekanbaru |url=https://www.riauonline.co.id/bola/read/2026/06/08/aji-santoso-mundur-dari-psps-pekanbaru |access-date=8 June 2026 |website=Riau Online |language=id}}</ref>
+|{{#invoke:flag|icon|IDN}} Akhyar Ilyas
+|22 June 2026<ref>{{Cite web |title=Mantan Pelatih Persiraja Akhyar Ilyas Resmi Bergabung PSPS Pekanbaru|url=https://www.cakaplah.com/berita/baca/137317/2026/06/22/mantan-pelatih-persiraja-akhyar-ilyas-resmi-bergabung-psps-pekanbaru |access-date=23 June 2026 |website=Cakaplah.com |language=id}}</ref>
+|-
+|de Red
+|{{#invoke:flag|icon|IDN}} Nurcholis
+|align="center" |Signed by [[Persis Solo|Persis]]
+|7 July 2026<ref>{{Cite web |title=Satu kekuatan baru resmi bergabung di jajaran tim pelatih Laskar Sambernyawa! 🤝 Sugeng rawuh, Coach Nurcholis!|url=https://www.instagram.com/p/DafYYYWgYoL/?img_index=1 |access-date=7 July 2026 |website=Instagram |language=id}}</ref>
+|{{#invoke:flag|icon|IDN}} [[Aji Santoso]]
+|3 August 2026<ref>{{Cite web |title=Aji Santoso Resmi Latih de Red FC, Klub Baru Jawa Timur Pilih Stadion Gelora 10 November Surabaya|url=https://www.jawapos.com/sepak-bola-indonesia/2608050013/aji-santoso-resmi-latih-de-red-fc-klub-baru-jawa-timur-pilih-stadion-gelora-10-november-surabaya |access-date=8 August 2026 |website=[[Jawa Pos]] |language=id}}</ref>
+|-
+|Persiba
+|{{#invoke:flag|icon|IDN}} [[Leonard Tupamahu]]
+|align="center" |Signed by [[Deltras F.C.|Deltras]]
+|12 July 2026<ref name="Deltras" />
+|{{#invoke:flag|icon|IDN}} [[Sudirman (footballer, born 1969)|Sudirman]]
+|24 July 2026<ref>{{Cite web |title=WELCOME, COACH SUDIRMAN!|url=https://www.instagram.com/p/DbLNsDgGiFg/?igsh=OTZmdXV1em4ybGY5|access-date=24 July 2026 |website=Instagram |language=id}}</ref>
+|-
+|Barito Putera
+|{{#invoke:flag|icon|IDN}} [[Stefano Cugurra]]
+|rowspan="2" align="center" |End of contract
+|25 July 2026<ref>{{Cite web |title=Sampai jumpa di lain kesempatan, Staff Coach. Semoga sukses di mana pun langkah kalian selanjutnya! WASAKA🤝💛|url=https://www.instagram.com/p/DbN1-AuiNi3/?hl=en|access-date=25 July 2026 |website=Instagram |language=id}}</ref>
+|{{#invoke:flag|fbicon|IDN}} [[Hendri Susilo]]
+|{{nowrap|8 August 2026<ref>{{Cite web|url=https://www.instagram.com/reels/DbyFi8FCevz/|title=𝙏𝙝𝙚 𝙉𝙚𝙬 𝘾𝙝𝙖𝙥𝙩𝙚𝙧 𝙎𝙩𝙖𝙧𝙩𝙨. 🟡 Coach Hendri Susilo hadir dengan pengalaman, mental kompetitif, dan ambisi besar.|date=8 August 2026|website=instagram.com|language=id}}</ref>}}
+|-
+|Persiku
+|{{#invoke:flag|icon|IDN}} Bambang Pujo Sumantri
+|7 September 2026
+|{{#invoke:flag|fbicon|IDN}} Kahudi Wahyu
+|{{nowrap|7 September 2026<ref>{{Cite web|url= https://www.instagram.com/p/Dc_UjekHYOc/?img_index=1|title=Confirmed Coaching Staff Persiku 2026/2027 ✔️ |date=7 September 2026|website=instagram.com|language=id}}</ref>}}
+|}
+
+==== During the season ====
+{| class="wikitable" style="font-size:86%;" 
+|-
+! rowspan="2"|Team
+! rowspan="2"|Outgoing head coach
+! rowspan="2"|{{Abbr|Manner|Manner of departure}}
+! rowspan="2"|Date of vacancy
+! rowspan="2"|Week
+! colspan="2"|Position in table
+! rowspan="2"|Replaced by
+! rowspan="2"|Date of appointment
+|-
+! Group
+! Position
+|-
+| Persipura
+| {{#invoke:flag|icon|IDN}} Andri Ramawi
+| align="center" | Sacked
+| align="center" | 23 September 2026<ref>{{Cite web |title=Persipura Jayapura resmi mengakhiri kerjasama dengah Coach Andri Ramawi ✍️ |url= https://www.instagram.com/p/DdoFJUsJ0Z0/ |date=23 September 2026 |access-date=23 September 2026 |website=Instagram.com |language=id}}</ref>
+| align="center" | 2
+| align="center" | East
+| align="center" | 8th
+| {{#invoke:flag|icon|IDN}} Regi Aditya
+| align="center" | 23 September 2026<ref>{{Cite web |title=Persipura Jayapura resmi menunjuk Coach Regi Aditya sebagai Pelatih Kepala dalam lanjutan musim 2026/2027 |url= https://www.instagram.com/p/DeE9tdgParY/?srtk=MXNnczF6eGRkZGtkaQ== |date=23 September 2026 |website=Instagram.com |language=id}}</ref>
+|-
+| Persiraja
+| {{#invoke:flag|icon|IDN}} [[Jaya Hartono]]
+| align="center" | Sacked
+| align="center" | 27 September 2026
+| align="center" | 3
+| align="center" | West
+| align="center" style="background-color: #FFCCCC;" | 9th
+| {{#invoke:flag|icon|IDN}} [[Muhammad Ridwan]]
+| align="center" | 28 September 2026
+|-
+| Semen Padang
+| {{#invoke:flag|icon|IDN}} [[Nil Maizar]]
+| align="center" | Sacked
+| align="center" | 5 October 2026<ref>{{Cite web |title=Terima kasih atas segala dedikasi, kerja keras, dan pengabdian Coach Nil Maizar untuk Semen Padang FC|url= https://www.instagram.com/p/DeE9tdgParY/?srtk=MXNnczF6eGRkZGtkaQ==|date=5 October 2026 |access-date=9 October 2026 |website=Instagram.com |language=id}}</ref>
+| align="center" | 4
+| align="center" | West
+| align="center" | 5th
+| {{#invoke:flag|icon|IDN}} [[Stefano Cugurra]]
+| align="center" | 5 October 2026<ref>{{Cite web |title=Selamat Datang, Coach Teco!|url= https://www.instagram.com/p/DeHdNiTPLpe/?rpxt=MTFpdnlscGMxcXNnOQ== |website=Instagram.com |language=id}}</ref>
+|-
+| Barito Putera
+| {{#invoke:flag|fbicon|IDN}} [[Hendri Susilo]]
+| align="center" | Sacked
+| align="center" | 6 October 2026
+| align="center" | 4
+| align="center" | East
+| align="center" | 7th
+| {{#invoke:flag|icon|IDN}} Frans Sinatra (caretaker)
+| align="center" | 6 October 2026
+|-
+| Persiku
+| {{#invoke:flag|fbicon|IDN}} Kahudi Wahyu
+| align="center" | Became technical director
+| align="center" | 9 October 2026
+| align="center" | 4
+| align="center" | West
+| align="center" style="background-color: #FFAAAA;"   | 10th
+| {{#invoke:flag|icon|IDN}} Bambang Pujo (caretaker)
+| align="center" | 9 October 2026
+|-
+| Persiba
+| {{#invoke:flag|fbicon|IDN}} [[Sudirman (footballer, born 1969)|Sudirman]]
+| align="center" | Sacked
+| align="center" | 10 October 2026
+| align="center" | 5
+| align="center" | East
+| align="center" style="background-color: #FFCCCC;" | 9th
+| {{#invoke:flag|icon|IDN}} [[Yus Arfandy Djafar|Yus Arfandy]] (caretaker)
+| align="center" | 10 October 2026
+|-
+| Persis
+| {{#invoke:flag|fbicon|IDN}} [[Ricky Nelson]]
+| align="center" | Sacked
+| align="center" | 16 October 2026
+| align="center" | 5
+| align="center" | East
+| align="center" | 6th
+| {{#invoke:flag|icon|IDN}} Nurcholis (caretaker) 
+| align="center" | 16 October 2026
+|-
+| Barito Putera
+| {{#invoke:flag|fbicon|IDN}} Frans Sinatra (caretaker)
+| align="center" | End of caretaker role
+| align="center" | 20 October 2026
+| align="center" | 6
+| align="center" | East
+| align="center" | 5th
+| {{#invoke:flag|icon|IDN}} [[Djadjang Nurdjaman]]
+| align="center" | 20 October 2026
+|-
+| Persiku
+| {{#invoke:flag|fbicon|IDN}} Bambang Pujo (caretaker)
+| align="center" | End of caretaker role
+| align="center" | 22 October 2026
+| align="center" | 6
+| align="center" | West
+| align="center" style="background-color: #FFAAAA;"   | 10th
+| {{#invoke:flag|icon|IDN}} Agus Yuwono
+| align="center" | 22 October 2026
+|-
+| Adhyaksa Bekasi
+| {{#invoke:flag|fbicon|IDN}} Widyantoro
+| align="center" | Sacked
+| align="center" | 6 November 2026
+| align="center" | 8
+| align="center" | West
+| align="center" | 8th
+| {{#invoke:flag|fbicon|IDN}} Amirul Mukminin (caretaker)
+| align="center" | 6 November 2026
+|-
+| PSIS
+| {{#invoke:flag|fbicon|IDN}} [[Widodo Cahyono Putro]]
+| align="center" | Resigned
+| align="center" | 28 November 2026<ref>{{Cite web |last=Prihatnomo |title=Coach Widodo C Putro Hengkang dari PSIS Semarang |url=https://www.detik.com/jateng/sepakbola/d-8774088/coach-widodo-c-putro-hengkang-dari-psis-semarang |access-date=2026-11-28 |website=detikjateng |language=id-ID}}</ref>
+| align="center" | 10
+| align="center" | West
+| align="center" | 4th
+| {{#invoke:flag|fbicon|IDN}} Anang Dwita (caretaker)
+| align="center" | 28 November 2026 
+|-
+| Persiku
+| {{#invoke:flag|fbicon|IDN}} Agus Yuwono
+| align="center" | Sacked
+| align="center" | 29 November 2026
+| align="center" | 10
+| align="center" | West
+| align="center" style="background-color: #FFAAAA;"   | 10th
+| {{#invoke:flag|fbicon|IDN}} Ridwan Oesman
+| align="center" | 29 November 2026
+|}
+
+== Foreign players ==
+Starting from two seasons prior, [[I-League (Indonesia)|I-League]] announced an increase in the foreign player quota to three foreign players. All of them are allowed to be registered in the matchday squad and placed in the starting eleven at the same time.<ref>{{Cite web |last=Prasetya |first=Mochamad Hary |date=20 June 2026 |title=I.League Tegaskan Kuota Pemain Asing Super League dan Championship Tidak Berubah |url=https://www.bolasport.com/read/314389177/ileague-tegaskan-kuota-pemain-asing-super-league-dan-championship-tidak-berubah?page=all |access-date=28 June 2026 |website=Bolasport.com |language=id}}</ref>
+
+<div style="overflow-x:auto;">
+{| class="wikitable" style="font-size:80%;"
+|-
+! Team
+! Player 1
+! Player 2
+! Player 3
+! Unregistered players{{ref|1|1}}
+! Former players
+|-
+| Adhyaksa Bekasi
+| {{flagicon|BRA}} [[Artur Vieira]]
+| {{flagicon|JPN}} Tatsuhide Shimizu
+| {{flagicon|TRI}} [[Rundell Winchester]]
+|
+| 
+|-
+| Barito Putera
+| {{flagicon|BRA}} [[Murilo (footballer, born March 1995)|Murilo]]
+| {{flagicon|BRA}} [[Renan Alves]]
+| {{flagicon|JPN}} Kodai Nagashima
+| 
+|
+|-
+| de Red
+| {{flagicon|BRA}} Dimitri Lima
+| {{flagicon|BRA}} Fellipe Veloso
+| {{flagicon|BRA}} Keven Alleson
+| 
+|
+|-
+| Deltras
+| {{flagicon|BRA}} Rian Lopes
+| {{flagicon|IRN}} Taher Jahanbakhsh
+| {{flagicon|POR}} [[Mohcine Nader]]
+| 
+| {{flagicon|JPN}} ''[[Takuya Matsunaga]]''<br>{{flagicon|IRL}} ''[[Abdeen Abdul]]''
+|-
+| Kendal Tornado
+| {{flagicon|BRA}} Diego Dall’Oca
+| {{flagicon|BRA}} [[Patrick Cruz]]
+| {{flagicon|JPN}} [[Yushi Yamaya]]
+| 
+|
+|-
+| Persela
+| {{flagicon|BRA}} [[Caíque Souza]]
+| {{flagicon|BRA}} [[Daniel Gonçalves (footballer)|Daniel Gonçalves]]
+| {{flagicon|BRA}} [[Juninho Cabral]]
+| 
+|
+|-
+| Persiba
+| {{flagicon|JPN}} [[Ryohei Yoshihama]]
+| {{flagicon|JPN}} [[Takumu Nishihara]]
+| {{flagicon|JPN}} [[Tomoki Taniguchi]]
+| 
+|
+|-
+| Persikad
+| {{flagicon|BRA}} [[Gustavo França (footballer, born 2002)|Gustavo França]]
+| {{flagicon|COL}} [[Jhon Mena]]
+| {{flagicon|CIV}} [[Habib Fofana]]
+| 
+|
+|-
+| Persiku
+| {{flagicon|BLR}} [[Ivan Veras]]
+| {{flagicon|BRA}} [[Willian Correia]]
+| {{flagicon|PRT}} [[Vítor Barata]]
+| 
+|
+|-
+| Persipura
+| {{flagicon|BRA}} [[Alexsandro (footballer, born 1997)|Alexsandro]]
+| {{flagicon|BRA}} [[Ricardo Lima]]
+| {{flagicon|JPN}} [[Takuya Matsunaga]]
+| {{flagicon|ARG}} David Müller
+|
+|-
+| Persiraja
+| {{flagicon|BRA}} [[Daniel Alemão]]
+| {{flagicon|CIV}} [[Djakaridja Traoré]]
+| {{flagicon|URU}} [[Martín Cháves]]
+| 
+|
+|-
+| Persis
+| {{flagicon|ARM}} [[Wbeymar Angulo]]
+| {{flagicon|BRA}} [[Vico (footballer)|Vico Duarte]]
+| {{flagicon|CIV}} [[Bernard Doumbia]]
+| {{flagicon|MNE}} [[Slavko Damjanović]]
+| {{flagicon|ESP}} ''[[Juan Mera (footballer)|Juan Mera]]''
+|-
+| PSBS{{ref|2|2}}
+| 
+| 
+| 
+| 
+|
+|-
+| PSGC
+| {{flagicon|TCD}} [[Ezechiel N'Douassel]] 
+| {{flagicon|CRC}} [[Johan Bonilla]]
+| {{flagicon|KOR}} [[Kim Min-hyeok (footballer, born February 1992)|Kim Min-hyeok]]
+| 
+|
+|-
+| PSIS{{ref|3|3}}
+| {{flagicon|ARG}} [[Felipe Cadenazzi]]
+| {{flagicon|ARG}} [[Jonathan Bustos]]
+| {{flagicon|ENG}} [[Deri Corfe]]
+|
+| {{flagicon|BRA}} ''[[Rafinha (footballer, born March 1992)|Rafinha]]''
+|-
+| PSMS
+| {{flagicon|BRA}} [[Phillerson]]
+| {{flagicon|POR}} [[Ângelo Meneses]]
+| {{flagicon|ESP}} [[Javier Siverio]]
+|
+| 
+|-
+| PSPS
+| {{flagicon|BRA}} Antônio Gamaroni
+| {{flagicon|BRA}} Luiz Henrique Motta
+| {{flagicon|BRA}} [[Matheus Machado (footballer, born 1998)|Matheus Machado]]
+| 
+|
+|-
+| RANS Nusantara
+| {{flagicon|MLI}} [[Ladji Mallé]]
+| {{flagicon|NOR}} [[Martin Hoel Andersen]]
+| {{flagicon|SSD}} [[Amanhom Khamis]]
+| 
+|
+|-
+| Semen Padang{{ref|4|4}}
+| {{flagicon|BRA}} [[Júnior Batista]]
+| {{flagicon|BRA}} [[Sávio Roberto]]
+| {{flagicon|MNE}} [[Igor Ćuković]]
+| {{flagicon|SRB}} [[Lazar Zličić]]
+|
+|-
+| Sumsel United
+| {{flagicon|BRA}} [[Felipe Ryan]]
+| {{flagicon|JPN}} Hibiki Mochizuki
+| {{flagicon|NGA}} [[Kenneth Ngwoke]]
+| 
+| {{flagicon|BRA}} ''Gilberto Carrara''
+|}
+</div>
+
+'''Notes:'''
+# {{note|1}} Players who were still under contract but de-registered due to various reasons (such as injury).
+# {{note|2}} PSBS is banned from making transfers for 3 registration periods by FIFA.<ref>{{Cite web |last=Ula |first=Najm |date=9 September 2026 |title=Bukannya Bereskan Hukuman, PSBS Biak Malah Tambah Koleksi Sanksi FIFA Jelang Championship 2026/2027 |url=https://www.bolasport.com/read/314411452/bukannya-bereskan-hukuman-psbs-biak-malah-tambah-koleksi-sanksi-fifa-jelang-championship-20262027 |access-date=10 September 2026 |website=Bolasport.com |language=id}}</ref>
+# {{note|3}} PSIS was initially banned from making transfers for 3 registration periods by FIFA,<ref>{{Cite web |last=Yusuf |first=Muchamad Dafi |date=1 June 2026 |title=PSIS Kena Sanksi FIFA, Yoyok Sukawi: Saya Pastikan Tak Lepas Tangan |url=https://regional.kompas.com/read/2026/06/01/140621578/psis-kena-sanksi-fifa-yoyok-sukawi-saya-pastikan-tak-lepas-tangan |access-date=23 July 2026 |website=Kompas.com |language=id}}</ref> but their name was now removed from the FIFA Registration Bans website.<ref>{{Cite web |last=Prihatnomo |date=27 July 2026 |title=Sanksi FIFA Beres, PSIS Kini Gaspol Persiapan Tim |url=https://www.detik.com/jateng/sepakbola/d-8592812/sanksi-fifa-beres-psis-kini-gaspol-persiapan-tim |access-date=8 August 2026 |website=Detik.com |language=id}}</ref>
+# {{note|4}} Semen Padang is banned from making transfers by FIFA.<ref>{{Cite web |last=Setiawan |first=Arif |date=10 October 2026 |title=Klarifikasi Semen Padang FC soal Sanksi FIFA, Punya Tunggakan Capai Rp13 Miliar dari Era Lama |url=https://www.bolasport.com/read/314420100/klarifikasi-semen-padang-fc-soal-sanksi-fifa-punya-tunggakan-capai-rp13-miliar-dari-era-lama?page=all |access-date=10 October 2026 |website=Bolasport.com |language=id}}</ref>
+
+== League table ==
+A total of 20 teams will be divided into two groups based on the geographical location of their homebase. Each group consists of 10 teams, with each team playing against the other teams in their group three times in a triple round-robin format.
+=== West Group ===
+{{#invoke:Sports table|main|style=WDL|param1_valid=y
+|section=West Group
+|source=[https://www.ileague.id/table/index/PEGADAIAN_CHAMPIONSHIP_2026-27?lang=english Championship 2026–27]
+
+<!--Update team positions here-->
+|team_order= MDN, PKU, SMG, KAD, SMP, SSU, ACH, CMS, ADB, KDS
+
+<!-- Update team qualifications here (defined below)-->
+|result1=P |result2=PPO |result9=RPO |result10=R 
+
+<!--Update team results here and then (if needed) positions above. Don't forget to update the date (update parameter)-->
+
+|update = 19 December 2026
+|start_date = 11 September 2026
+|win_ADB=1|draw_ADB=6|loss_ADB=6|gf_ADB=12|ga_ADB=15|status_ADB= <!--Adhyaksa Bekasi-->
+|win_KAD=7|draw_KAD=1|loss_KAD=6|gf_KAD=23|ga_KAD=21|status_KAD= <!--Persikad-->
+|win_KDS=1|draw_KDS=1|loss_KDS=12|gf_KDS=10|ga_KDS=45|status_KDS= <!--Persiku-->
+|win_ACH=5|draw_ACH=3|loss_ACH=6|gf_ACH=16|ga_ACH=20|status_ACH= <!--Persiraja-->
+|win_CMS=3|draw_CMS=1|loss_CMS=10|gf_CMS=12|ga_CMS=25|status_CMS= <!--PSGC-->
+|win_SMG=7|draw_SMG=4|loss_SMG=2|gf_SMG=22|ga_SMG=11|status_SMG= <!--PSIS-->
+|win_MDN=9|draw_MDN=3|loss_MDN=2|gf_MDN=33|ga_MDN=11|status_MDN= <!--PSMS-->
+|win_PKU=9|draw_PKU=2|loss_PKU=2|gf_PKU=24|ga_PKU=13|status_PKU= <!--PSPS-->
+|win_SMP=6|draw_SMP=4|loss_SMP=4|gf_SMP=16|ga_SMP=13|status_SMP= <!--Semen Padang-->
+|win_SSU=6|draw_SSU=3|loss_SSU=4|gf_SSU=22|ga_SSU=16|status_SSU= <!--Sumsel United-->
+
+<!--Update team head-to-head where two or more teams had same points and have faced each other-->
+
+<!--Points deductions-->
+|startpoints_KDS=-2
+|startpoints_ACH=-1
+|startpoints_SMG=-1
+|startpoints_SSU=-1
+|startpoints_SMP=-1
+
+<!--Notes-->
+|note_KDS=Persiku had 2 points deduction due to licensing issues.<ref name="Championship Point Deductions">{{Cite web |last=Saputro |first=Sasongko Dwi |date=11 September 2026 |title=Termasuk PSBS Biak, 10 Klub Harus Memulai Championship 2026/2027 dari Poin Minus, Ada Apa? |url=https://www.bolasport.com/read/314411969/termasuk-psbs-biak-10-klub-harus-memulai-championship-20262027-dari-poin-minus-ada-apa?page=all |access-date=17 September 2026 |website=Bolasport.com |language=id}}</ref>
+|note_SMP=Semen Padang had 1 point deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+|note_ACH=Persiraja had 1 point deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+|note_SMG=PSIS had 1 point deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+|note_SSU=Sumsel United had 1 point deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+
+<!--Team definitions (wikilinks in table)-->
+|name_ADB=[[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]]
+|name_KAD=[[Persikad Depok (2025)|Persikad]]
+|name_KDS=[[Persiku Kudus|Persiku]]
+|name_ACH=[[Persiraja Banda Aceh|Persiraja]]
+|name_CMS=[[PSGC Ciamis|PSGC]]
+|name_SMG=[[PSIS Semarang|PSIS]]
+|name_MDN=[[PSMS Medan|PSMS]]
+|name_PKU=[[PSPS Pekanbaru|PSPS]]
+|name_SMP=[[Semen Padang F.C.|Semen Padang]]
+|name_SSU=[[Sumsel United F.C.|Sumsel United]]
+
+<!--Table settings and rules-->
+|show_limit=5
+|class_rules=1) Points; 2) Head-to-head points; 3) Head-to-head goal difference; 4) Head-to-head goals scored; 5) Goal difference; 6) Goals scored; 7) Fair-play points; 8) Draw.<ref name="Championship Regulations">{{cite web | url=https://assets.ileague.id/uploads/files/regulasi-pegadaian-championship-202627.pdf | title=Regulasi Kompetisi Pegadaian Championship-2026/27 | website=assets.ileague.id | publisher=Liga Utama Indonesia | language=id | date=August 2026}}</ref>
+
+<!--Qualification and relegation column definitions-->
+|res_col_header=PQR
+|col_P=green1 |text_P={{nowrap|Promotion to the [[2027–28 Super League]] and<br>qualification for the [[#Final|final]]}}
+|col_PPO=green3 |text_PPO={{nowrap|Qualification for the [[#Promotion play-off|promotion play-off]]}}
+|col_RPO=red3 |text_RPO= {{nowrap|Qualification for the [[#Relegation play-off|relegation play-off]]}}
+|col_R=red1 |text_R={{nowrap|Relegation to the [[2027–28 Liga Nusantara]]}}
+}}
+
+=== East Group ===
+{{#invoke:Sports table|main|style=WDL|param1_valid=y
+|section=East Group
+|source=[https://www.ileague.id/table/index/PEGADAIAN_CHAMPIONSHIP_2026-27?lang=english Championship 2026–27]
+
+<!--Update team positions here-->
+|team_order= TRD, RAN, PSL, BAR, PSP, RED, DTS, PSO, BPP, BIK
+
+<!-- Update team qualifications here (defined below)-->
+|result1=P |result2=PPO |result9=RPO |result10=R
+
+<!--Update team results here and then (if needed) positions above. Don't forget to update the date (update parameter)-->
+|hth_PSL=Ranked on head-to-head points: Persela 3, Barito Putera 0.
+|hth_BAR=PSL
+|hth_PSP=Ranked on head-to-head points: Persipura 3, De Red 0.
+|hth_RED=PSP
+
+|update = 19 December 2026
+|start_date = 12 September 2026
+|win_BAR=7|draw_BAR=3|loss_BAR=3|gf_BAR=23|ga_BAR=14|status_BAR= <!--Barito Putera-->
+|win_RED=5|draw_RED=5|loss_RED=4|gf_RED=21|ga_RED=14|status_RED= <!--de Red-->
+|win_DTS=4|draw_DTS=5|loss_DTS=5|gf_DTS=20|ga_DTS=24|status_DTS= <!--Deltras-->
+|win_TRD=9|draw_TRD=5|loss_TRD=0|gf_TRD=38|ga_TRD=10|status_TRD= <!--Kendal Tornado-->
+|win_PSL=7|draw_PSL=4|loss_PSL=3|gf_PSL=27|ga_PSL=16|status_PSL= <!--Persela-->
+|win_BPP=3|draw_BPP=0|loss_BPP=10|gf_BPP=14|ga_BPP=24|status_BPP= <!--Persiba-->
+|win_PSP=6|draw_PSP=3|loss_PSP=4|gf_PSP=27|ga_PSP=17|status_PSP= <!--Persipura-->
+|win_PSO=2|draw_PSO=7|loss_PSO=5|gf_PSO=22|ga_PSO=22|status_PSO= <!--Persis-->
+|win_BIK=0|draw_BIK=0|loss_BIK=13|gf_BIK=3|ga_BIK=61|status_BIK= <!--PSBS-->
+|win_RAN=7|draw_RAN=4|loss_RAN=3|gf_RAN=30|ga_RAN=23|status_RAN= <!--RANS Nusantara-->
+
+<!--Update team head-to-head where two or more teams had same points and have faced each other-->
+
+<!--Points deductions-->
+|startpoints_TRD=-1
+|startpoints_PSP=-1
+|startpoints_PSL=-1
+|startpoints_BPP=-4
+|startpoints_BIK=-4
+
+<!--Notes-->
+|note_PSP=Persipura had 1 point deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+|note_TRD=Kendal Tornado had 1 point deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+|note_PSL=Persela had 1 point deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+|note_BPP=Persiba had 4 points deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+|note_BIK=PSBS had 4 points deduction due to licensing issues.<ref name="Championship Point Deductions"/>
+
+<!--Team definitions (wikilinks in table)-->
+|name_BAR=[[PS Barito Putera|Barito Putera]]
+|name_RED=[[De Red F.C.|de Red]]
+|name_DTS=[[Deltras F.C.|Deltras]]
+|name_TRD=[[Kendal Tornado F.C.|Kendal Tornado]]
+|name_PSL=[[Persela Lamongan|Persela]]
+|name_BPP=[[Persiba Balikpapan|Persiba]]
+|name_PSP=[[Persipura Jayapura|Persipura]]
+|name_PSO=[[Persis Solo|Persis]]
+|name_BIK=[[PSBS Biak|PSBS]]
+|name_RAN=[[RANS Nusantara F.C.|RANS Nusantara]]
+
+
+<!--Table settings and rules-->
+|show_limit=5
+|class_rules=1) Points; 2) Head-to-head points; 3) Head-to-head goal difference; 4) Head-to-head goals scored; 5) Goal difference; 6) Goals scored; 7) Fair-play points; 8) Draw.<ref name="Championship Regulations"/>
+
+<!--Qualification and relegation column definitions-->
+|res_col_header=PQR
+|col_P=green1 |text_P={{nowrap|Promotion to the [[2027–28 Super League]] and<br>qualification for the [[#Final|final]]}}
+|col_PPO=green3 |text_PPO={{nowrap|Qualification for the [[#Promotion play-off|promotion play-off]]}}
+|col_RPO=red3 |text_RPO= {{nowrap|Qualification for the [[#Relegation play-off|relegation play-off]]}}
+|col_R=red1 |text_R={{nowrap|Relegation to the [[2027–28 Liga Nusantara]]}}
+}}
+
+== Results ==
+Teams play each other three times, twice in the first half of the season (home and away) and once in the second half of the season (either home or away) with each team playing 27 matches.
+
+=== West Group ===
+{{#invoke:sports results|main
+|source        = [https://www.ileague.id/fixtures/index/PEGADAIAN_CHAMPIONSHIP_2026-27 Championship 2026–27]
+|update        = 19 December 2026
+|start_date    = 11 September 2026
+|a_note        = yes
+|matches_style = FBR
+|multirowlegs  = y
+|solid_cell    = grey
+|legs          = 2
+|team_order    = ADB, KAD, KDS, ACH, CMS, SMG, MDN, PKU, SMP, SSU
+
+|name_ADB=[[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]]
+|name_KAD=[[Persikad Depok (2025)|Persikad]]
+|name_KDS=[[Persiku Kudus|Persiku]]
+|name_ACH=[[Persiraja Banda Aceh|Persiraja]]
+|name_CMS=[[PSGC Ciamis|PSGC]]
+|name_SMG=[[PSIS Semarang|PSIS]]
+|name_MDN=[[PSMS Medan|PSMS]]
+|name_PKU=[[PSPS Pekanbaru|PSPS]]
+|name_SMP=[[Semen Padang F.C.|Semen Padang]]
+|name_SSU=[[Sumsel United F.C.|Sumsel United]]
+
+<!-- Adhyaksa Bekasi -->
+|match1_ADB_KAD=1–2
+|match1_ADB_KDS=
+|match1_ADB_ACH=
+|match1_ADB_CMS=4–0
+|match1_ADB_SMG=
+|match1_ADB_MDN=0–1
+|match1_ADB_PKU=1–1
+|match1_ADB_SMP=2–2
+|match1_ADB_SSU=1–1
+
+|match2_ADB_KAD=
+|match2_ADB_KDS=
+|match2_ADB_ACH=
+|match2_ADB_CMS=
+|match2_ADB_SMG=
+|match2_ADB_MDN=
+|match2_ADB_PKU=
+|match2_ADB_SMP=
+|match2_ADB_SSU=
+
+<!-- Persikad -->
+|match1_KAD_ADB=1–0
+|match1_KAD_KDS=4–0
+|match1_KAD_ACH=2–1
+|match1_KAD_CMS=2–1
+|match1_KAD_SMG=
+|match1_KAD_MDN=1–3
+|match1_KAD_PKU=2–3
+|match1_KAD_SMP=2–1
+|match1_KAD_SSU=
+
+|match2_KAD_ADB=
+|match2_KAD_KDS=
+|match2_KAD_ACH=
+|match2_KAD_CMS=
+|match2_KAD_SMG=
+|match2_KAD_MDN=
+|match2_KAD_PKU=
+|match2_KAD_SMP=
+|match2_KAD_SSU=
+
+<!-- Persiku -->
+|match1_KDS_ADB=1–1
+|match1_KDS_KAD=0–5
+|match1_KDS_ACH=1–3
+|match1_KDS_CMS=
+|match1_KDS_SMG=0–3
+|match1_KDS_SMG_note=The Persiku vs PSIS match on 27 September 2026 did not take place as planned, and therefore PSIS won on walkover.<ref>{{Cite web |last=Prihatnomo |date=5 October 2026 |title=PSIS Diputuskan Menang WO atas Persiku Kudus 3-0 |url=https://www.detik.com/jateng/sepakbola/d-8693650/psis-diputuskan-menang-wo-atas-persiku-kudus-3-0 |access-date=5 October 2026 |website=Detik.com |language=id}}</ref>
+|match1_KDS_MDN=0–3
+|match1_KDS_PKU=
+|match1_KDS_SMP=1–2
+|match1_KDS_SSU=0–2
+
+|match2_KDS_ADB=
+|match2_KDS_KAD=
+|match2_KDS_ACH=
+|match2_KDS_CMS=
+|match2_KDS_SMG=
+|match2_KDS_MDN=
+|match2_KDS_PKU=
+|match2_KDS_SMP=
+|match2_KDS_SSU=
+
+<!-- Persiraja -->
+|match1_ACH_ADB=0–0
+|match1_ACH_KAD= 
+|match1_ACH_KDS=
+|match1_ACH_CMS=2–1
+|match1_ACH_SMG=0–0
+|match1_ACH_MDN=1–0
+|match1_ACH_PKU=2–2
+|match1_ACH_SMP=0–1
+|match1_ACH_SSU=1–2
+
+|match2_ACH_ADB=
+|match2_ACH_KAD=
+|match2_ACH_KDS=
+|match2_ACH_CMS=
+|match2_ACH_SMG=
+|match2_ACH_MDN=
+|match2_ACH_PKU=
+|match2_ACH_SMP=
+|match2_ACH_SSU=
+
+<!-- PSGC -->
+|match1_CMS_ADB=
+|match1_CMS_KAD=
+|match1_CMS_KDS=1–2
+|match1_CMS_ACH=0–2
+|match1_CMS_SMG=0–0
+|match1_CMS_MDN=1–2
+|match1_CMS_PKU=1–0
+|match1_CMS_SMP=0–2
+|match1_CMS_SSU=2–0
+
+|match2_CMS_ADB=
+|match2_CMS_KAD=
+|match2_CMS_KDS=
+|match2_CMS_ACH=
+|match2_CMS_SMG=
+|match2_CMS_MDN=
+|match2_CMS_PKU=
+|match2_CMS_SMP=
+|match2_CMS_SSU=
+
+<!-- PSIS -->
+|match1_SMG_ADB=1–0
+|match1_SMG_KAD=0–0
+|match1_SMG_KDS=4–2
+|match1_SMG_ACH=1–3
+|match1_SMG_CMS=4–1
+|match1_SMG_MDN=
+|match1_SMG_PKU=2–1
+|match1_SMG_SMP=1–0
+|match1_SMG_SSU=
+
+|match2_SMG_ADB=
+|match2_SMG_KAD=
+|match2_SMG_KDS=
+|match2_SMG_ACH=
+|match2_SMG_CMS=
+|match2_SMG_MDN=
+|match2_SMG_PKU=
+|match2_SMG_SMP=
+|match2_SMG_SSU=
+
+<!-- PSMS -->
+|match1_MDN_ADB=2–1
+|match1_MDN_KAD=4–0
+|match1_MDN_KDS=6–0
+|match1_MDN_ACH=5–0
+|match1_MDN_CMS=
+|match1_MDN_SMG=2–1
+|match1_MDN_PKU=
+|match1_MDN_SMP=
+|match1_MDN_SSU=1–1
+
+|match2_MDN_ADB=
+|match2_MDN_KAD=
+|match2_MDN_KDS=
+|match2_MDN_ACH=
+|match2_MDN_CMS=
+|match2_MDN_SMG=
+|match2_MDN_PKU=
+|match2_MDN_SMP=
+|match2_MDN_SSU=
+
+<!-- PSPS -->
+|match1_PKU_ADB=
+|match1_PKU_KAD=3–0
+|match1_PKU_KDS=4–1
+|match1_PKU_ACH=2–1
+|match1_PKU_CMS=2–1
+|match1_PKU_SMG=
+|match1_PKU_MDN=2–1
+|match1_PKU_SMP=1–0
+|match1_PKU_SSU=
+
+|match2_PKU_ADB=
+|match2_PKU_KAD=
+|match2_PKU_KDS=
+|match2_PKU_ACH=
+|match2_PKU_CMS=
+|match2_PKU_SMG=
+|match2_PKU_MDN=
+|match2_PKU_SMP=
+|match2_PKU_SSU=
+
+<!-- Semen Padang -->
+|match1_SMP_ADB=1–1
+|match1_SMP_KAD=2–1
+|match1_SMP_KDS=
+|match1_SMP_ACH=
+|match1_SMP_CMS=2–1
+|match1_SMP_SMG=1–1
+|match1_SMP_MDN=1–1
+|match1_SMP_PKU=0–1
+|match1_SMP_SSU=1–0
+
+|match2_SMP_ADB=
+|match2_SMP_KAD=
+|match2_SMP_KDS=
+|match2_SMP_ACH=
+|match2_SMP_CMS=
+|match2_SMP_SMG=
+|match2_SMP_MDN=
+|match2_SMP_PKU=
+|match2_SMP_SSU=
+
+<!-- Sumsel United -->
+|match1_SSU_ADB=2–0
+|match1_SSU_KAD=2–1
+|match1_SSU_KDS=5–1
+|match1_SSU_ACH=3–0
+|match1_SSU_CMS=
+|match1_SSU_SMG=1–4
+|match1_SSU_MDN=2–2
+|match1_SSU_PKU=1–2
+|match1_SSU_SMP=
+
+|match2_SSU_ADB=
+|match2_SSU_KAD=
+|match2_SSU_KDS=
+|match2_SSU_ACH=
+|match2_SSU_CMS=
+|match2_SSU_SMG=
+|match2_SSU_MDN=
+|match2_SSU_PKU=
+|match2_SSU_SMP=
+}}
+
+=== East Group ===
+{{#invoke:sports results|main
+|source        = [https://www.ileague.id/fixtures/index/PEGADAIAN_CHAMPIONSHIP_2026-27 Championship 2026–27]
+|update        = 19 December 2026
+|start_date    = 12 September 2026
+|a_note        = yes
+|matches_style = FBR
+|multirowlegs  = y
+|solid_cell    = grey
+|legs          = 2
+|team_order    = BAR, RED, DTS, TRD, PSL, BPP, PSP, PSO, BIK, RAN
+
+|name_BAR=[[PS Barito Putera|Barito Putera]]
+|name_RED=[[De Red F.C.|de Red]]
+|name_DTS=[[Deltras F.C.|Deltras]]
+|name_TRD=[[Kendal Tornado F.C.|Kendal Tornado]]
+|name_PSL=[[Persela Lamongan|Persela]]
+|name_BPP=[[Persiba Balikpapan|Persiba]]
+|name_PSP=[[Persipura Jayapura|Persipura]]
+|name_PSO=[[Persis Solo|Persis]]
+|name_BIK=[[PSBS Biak|PSBS]]
+|name_RAN=[[RANS Nusantara F.C.|RANS Nusantara]]
+
+<!-- Barito Putera -->
+|match1_BAR_RED=2–0
+|match1_BAR_DTS=
+|match1_BAR_TRD=
+|match1_BAR_PSL=0–1
+|match1_BAR_BPP=2–0
+|match1_BAR_PSP=3–2
+|match1_BAR_PSO=2–1
+|match1_BAR_BIK=
+|match1_BAR_RAN=1–1
+
+|match2_BAR_RED=
+|match2_BAR_DTS=
+|match2_BAR_TRD=
+|match2_BAR_PSL=
+|match2_BAR_BPP=
+|match2_BAR_PSP=
+|match2_BAR_PSO=
+|match2_BAR_BIK=
+|match2_BAR_RAN=
+
+<!-- de Red -->
+|match1_RED_BAR=0–2
+|match1_RED_DTS=3–0
+|match1_RED_TRD=0–1
+|match1_RED_PSL=0–0
+|match1_RED_BPP=
+|match1_RED_PSP=1–3
+|match1_RED_PSO=1–1
+|match1_RED_BIK=4–0
+|match1_RED_RAN=3–3
+
+|match2_RED_BAR=
+|match2_RED_DTS=
+|match2_RED_TRD=
+|match2_RED_PSL=
+|match2_RED_BPP=
+|match2_RED_PSP=
+|match2_RED_PSO=
+|match2_RED_BIK=
+|match2_RED_RAN=
+
+<!-- Deltras -->
+|match1_DTS_BAR=3–2
+|match1_DTS_RED=0–2
+|match1_DTS_TRD=0–4
+|match1_DTS_PSL=0–3
+|match1_DTS_BPP=2–0
+|match1_DTS_PSP=0–0
+|match1_DTS_PSO=3–3
+|match1_DTS_BIK=
+|match1_DTS_RAN=
+
+|match2_DTS_BAR=
+|match2_DTS_RED=
+|match2_DTS_TRD=
+|match2_DTS_PSL=
+|match2_DTS_BPP=
+|match2_DTS_PSP=
+|match2_DTS_PSO=
+|match2_DTS_BIK=
+|match2_DTS_RAN=
+
+<!-- Kendal Tornado -->
+|match1_TRD_BAR=2–2
+|match1_TRD_RED=
+|match1_TRD_DTS=2–2
+|match1_TRD_PSL=4–1
+|match1_TRD_BPP=1–0
+|match1_TRD_PSP=
+|match1_TRD_PSO=
+|match1_TRD_BIK=6–0
+|match1_TRD_RAN=4–2
+
+|match2_TRD_BAR=
+|match2_TRD_RED=
+|match2_TRD_DTS=
+|match2_TRD_PSL=
+|match2_TRD_BPP=
+|match2_TRD_PSP=
+|match2_TRD_PSO=
+|match2_TRD_BIK=
+|match2_TRD_RAN=
+
+<!-- Persela -->
+|match1_PSL_BAR=
+|match1_PSL_RED=2–2
+|match1_PSL_DTS=1–1
+|match1_PSL_TRD=3–3
+|match1_PSL_BPP=
+|match1_PSL_PSP=3–1
+|match1_PSL_PSO=2–0
+|match1_PSL_BIK=6–0
+|match1_PSL_RAN=3–1
+
+|match2_PSL_BAR=
+|match2_PSL_RED=
+|match2_PSL_DTS=
+|match2_PSL_TRD=
+|match2_PSL_BPP=
+|match2_PSL_PSP=
+|match2_PSL_PSO=
+|match2_PSL_BIK=
+|match2_PSL_RAN=
+
+<!-- Persiba -->
+|match1_BPP_BAR=0–1
+|match1_BPP_RED=0–1
+|match1_BPP_DTS=
+|match1_BPP_TRD=0–3
+|match1_BPP_PSL=0–1
+|match1_BPP_PSP=
+|match1_BPP_PSO=2–3
+|match1_BPP_BIK=3–1
+|match1_BPP_RAN=
+
+|match2_BPP_BAR=
+|match2_BPP_DJN=
+|match2_BPP_DTS=
+|match2_BPP_TRD=
+|match2_BPP_PSL=
+|match2_BPP_PSP=
+|match2_BPP_PSO=
+|match2_BPP_BIK=
+|match2_BPP_RNS=
+
+<!-- Persipura -->
+|match1_PSP_BAR=
+|match1_PSP_RED=
+|match1_PSP_DTS=2–1
+|match1_PSP_TRD=0–0
+|match1_PSP_PSL=3–1
+|match1_PSP_BPP=5–1
+|match1_PSP_PSO=1–1
+|match1_PSP_BIK=2–0
+|match1_PSP_RAN=1–3
+
+|match2_PSP_BAR=
+|match2_PSP_RED=
+|match2_PSP_DTS=
+|match2_PSP_TRD=
+|match2_PSP_PSL=
+|match2_PSP_BPP=
+|match2_PSP_PSO=
+|match2_PSP_BIK=
+|match2_PSP_RAN=
+
+<!-- Persis -->
+|match1_PSO_BAR=1–1
+|match1_PSO_RED=0–0
+|match1_PSO_DTS=1–1
+|match1_PSO_TRD=0–2
+|match1_PSO_PSL=
+|match1_PSO_BPP=1–2
+|match1_PSO_PSP=
+|match1_PSO_BIK=7–0
+|match1_PSO_RAN=2–2
+
+|match2_PSO_BAR=
+|match2_PSO_RED=
+|match2_PSO_DTS=
+|match2_PSO_TRD=
+|match2_PSO_PSL=
+|match2_PSO_BPP=
+|match2_PSO_PSP=
+|match2_PSO_BIK=
+|match2_PSO_RAN=
+
+<!-- PSBS -->
+|match1_BIK_BAR=0–3
+|match1_BIK_RED=0–4
+|match1_BIK_DTS=0–5
+|match1_BIK_TRD=0–6
+|match1_BIK_PSL=
+|match1_BIK_BPP=0–4
+|match1_BIK_PSP=1–6
+|match1_BIK_PSO=
+|match1_BIK_RAN=1–5
+
+|match2_BIK_BAR=
+|match2_BIK_RED=
+|match2_BIK_DTS=
+|match2_BIK_TRD=
+|match2_BIK_PSL=
+|match2_BIK_BPP=
+|match2_BIK_PSP=
+|match2_BIK_PSO=
+|match2_BIK_RAN=
+
+<!-- RANS Nusantara -->
+|match1_RAN_BAR=3–2
+|match1_RAN_RED=
+|match1_RAN_DTS=1–2
+|match1_RAN_TRD=0–0
+|match1_RAN_PSL=1–0
+|match1_RAN_BPP=3–2
+|match1_RAN_PSP=2–1
+|match1_RAN_PSO=3–1
+|match1_RAN_BIK=
+
+|match2_RAN_BAR=
+|match2_RAN_RED=
+|match2_RAN_DTS=
+|match2_RAN_TRD=
+|match2_RAN_PSL=
+|match2_RAN_BPP=
+|match2_RAN_PSP=
+|match2_RAN_PSO=
+|match2_RAN_BIK=
+}}
+
+== Relegation & promotion play-offs ==
+The play-offs will be played as a single match. If tied after regulation time, [[Overtime (sports)#Association football|extra time]] and, if necessary, a [[Penalty shoot-out (association football)|penalty shoot-out]] will be used to decide the winning team. Both promotion and relegation play-offs will be held at neutral venue.<ref>{{Cite web |last=Yudha |first=Pratama |date=20 June 2026 |editor-last=Bagaskara |editor-first=Sem |title=I.League: Musim Depan, Laga Playoff Promosi Digelar di Tempat Netral |url=https://bola.kompas.com/read/2026/06/20/21443558/ileague-musim-depan-laga-playoff-promosi-digelar-di-tempat-netral |access-date=25 August 2026 |website=KOMPAS.com}}</ref>
+
+=== Relegation play-off ===
+The loser will be relegated to the [[2027–28 Liga Nusantara]].
+{{#invoke:football box|main
+|id         = Relegation play-off
+|date       = {{Start date|2027|5|8|df=y}}
+|time       = 
+|team1      = 9th-place of West Group
+|score      = 
+|team2      = 9th-place of East Group
+|report     = 
+|goals1     = 
+|goals2     = 
+|stadium    = 
+|location   = 
+|attendance = 
+|referee    = 
+}}
+
+=== Promotion play-off ===
+The winner will be promoted to the [[2027–28 Super League]].
+{{#invoke:football box|main
+|id         = Promotion play-off
+|date       = {{Start date|2027|5|8|df=y}}
+|time       = 
+|team1      = Runner-up of West Group
+|score      = 
+|team2      = Runner-up of East Group
+|report     = 
+|goals1     = 
+|goals2     = 
+|stadium    = 
+|location   = 
+|attendance = 
+|referee    = 
+}}
+
+== Final ==
+{{Main|2027 Championship final}}
+The final will be played as a single match. If tied after regulation time, [[Overtime (sports)#Association football|extra time]] and, if necessary, a [[Penalty shoot-out (association football)|penalty shoot-out]] will be used to decide the winning team.
+{{#invoke:football box|main
+|id         = Final
+|date       = {{Start date|2027|5|9|df=y}}
+|time       = 
+|team1      = Winner of West Group
+|score      = 
+|team2      = Winner of East Group
+|report     = 
+|goals1     = 
+|goals2     = 
+|stadium    = 
+|location   = 
+|attendance = 
+|referee    = 
+}}
+
+== Attendances ==
+=== Overall ===
+{{Fb a header}}
+{{Fb a team|p=1 |t=[[PSIS Semarang|PSIS]]                      |s=33048 |h=14874 |l=8051 |a=11016 |pr=3265}}
+{{Fb a team|p=2 |t=[[Persela Lamongan|Persela]]                |s=27488 |h=11200 |l=5673 |a=9163 |pr=0 |nt=★}}
+{{Fb a team|p=3 |t=[[Semen Padang F.C.|Semen Padang]]          |s=25823 |h=15123 |l=10700 |a=12912 |pr=0 |nt=†}}
+{{Fb a team|p=4 |t=[[PSGC Ciamis|PSGC]]                        |s=20868 |h=11263 |l=9605 |a=10434 |pr=0 |nt=‡}}
+{{Fb a team|p=5 |t=[[PSPS Pekanbaru|PSPS]]                     |s=19545 |h=13040 |l=6505 |a=9773 |pr=5789}}
+{{Fb a team|p=6 |t=[[PS Barito Putera|Barito Putera]]          |s=16802 |h=6674 |l=4425 |a=5361 |pr=4958}}
+{{Fb a team|p=7 |t=[[Persis Solo|Persis]]                      |s=13875 |h=7062 |l=1215 |a=4625 |pr=0 |nt=†}}
+{{Fb a team|p=8 |t=[[Persiraja Banda Aceh|Persiraja]]          |s=7800 |h=5763 |l=2037 |a=3900 |pr=3450}}
+{{Fb a team|p=9 |t=[[PSMS Medan|PSMS]]                         |s=7277 |h=5160 |l=2117 |a=3639 |pr=2376}}
+{{Fb a team|p=10 |t=[[Persiba Balikpapan|Persiba]]             |s=6690 |h=6640 |l=50 |a=3345 |pr=2891}}
+{{Fb a team|p=11 |t=[[Deltras F.C.|Deltras]]                   |s=5449 |h=2732 |l=2718 |a=2725 |pr=2701}}
+{{Fb a team|p=12 |t=[[Sumsel United F.C.|Sumsel United]]       |s=4180 |h=1451 |l=1339 |a=1393 |pr=1266}}
+{{Fb a team|p=13 |t=[[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]]   |s=3323 |h=1333 |l=977 |a=1108 |pr=624}}
+{{Fb a team|p=14 |t=[[Persikad Depok (2025)|Persikad]]         |s=2683 |h=1062 |l=559 |a=894 |pr=780}}
+{{Fb a team|p=15 |t=[[RANS Nusantara F.C.|RANS Nusantara]]     |s=1783 |h=1565 |l=218 |a=892 |pr=0 |nt=‡}}
+{{Fb a team|p=16 |t=[[De Red F.C.|de Red]]                     |s=673 |h=333 |l=136 |a=224 |pr=0 |nt=‡}}
+{{Fb a team|p=17 |t=[[Kendal Tornado F.C.|Kendal Tornado]]     |s=401 |h=325 |l=76 |a=201 |pr=97}}
+{{Fb a team|p=18 |t=[[Persiku Kudus|Persiku]]                  |s=243 |h=200 |l=43 |a=122 |pr=2414}}
+{{Fb a team|p=19 |t=[[Persipura Jayapura|Persipura]]           |s=0 |h=0 |l=0 |a=0 |pr=14901}}
+{{Fb a team|p=20 |t=[[PSBS Biak|PSBS]]                         |s=0 |h=0 |l=0 |a=0 |pr=0 |nt=†}}
+{{Fb a footer                                                  
+|s=220914 |h=15123 |l=43 |a=3744 |pr=3034
+|source=[https://www.ileague.id/fixtures/index/PEGADAIAN_CHAMPIONSHIP_2026-27 Championship 2026–27] 
+|u=18 October 2026
+|date=2026
+|notes=<sup>†</sup> Teams played previous season in [[2025–26 Super League (Indonesia)|Super League]]
+<br/><sup>‡</sup> Teams played previous season in [[2025–26 Liga Nusantara|Liga Nusantara]]<br><sup>★</sup> Persela was sanctioned with a ban on having spectators attend all of its home matches last season.<ref >{{Cite web|last=Reggie |first=Farin |title=Persela Dijatuhi Sanksi Berat Usai Kerusuhan Lawan Persijap |url=https://rri.co.id/jawa-timur/sepak-bola/1346158/persela-dijatuhi-sanksi-berat-usai-kerusuhan-lawan-persijap |date=24 February 2025 |access-date=9 March 2025 |website=Radio Republik Indonesia |language=id-ID}}</ref><br>''Attendants who entered with free ticket are not counted.''}}
+
+=== Home match played ===
+{{updated|18 October 2026}}
+{| class="wikitable sortable" style="font-size:90%; text-align:center;"
+|-
+! style="width:76px;" rowspan="2"|{{nowrap|Team \ Match played}}
+! colspan="14"|Regular phase ||rowspan="2"|Play-offs & Final ||rowspan="2"|Total
+|-
+! align=center|1 !! align=center|2 !! align=center|3 !! align=center|4 !! align=center|5 !! align=center|6 !! align=center|7 !! align=center|8 !! align=center|9 !! align=center|10 !! align=center|11 !! align=center|12 !! align=center|13 !! align=center|14 
+|- align=center
+|align=left|{{Nowrap|[[Adhyaksa F.C. Bekasi|Adhyaksa Bekasi]]}} || 977 || 1,333 || 1,013 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''3,323'''
+|- align=center
+|align=left|{{Nowrap|[[PS Barito Putera|Barito Putera]]}} || 6,674 || 5,703 || 4,425 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''16,082'''
+|- align=center
+|align=left|{{Nowrap|[[De Red F.C.|de Red]]}} || 204 || 136 || 333 || 155 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''828'''
+|- align=center
+|align=left|{{Nowrap|[[Deltras F.C.|Deltras]]}} || 2,718 || 2,731 || 11,206 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''16,655'''
+|- align=center
+|align=left|{{Nowrap|[[Kendal Tornado F.C.|Kendal Tornado]]}} || 325 || 76 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''401'''
+|- align=center
+|align=left|{{Nowrap|[[Persela Lamongan|Persela]]}} || 10,615 || 5,673 || 11,200 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''27,488'''
+|- align=center
+|align=left|{{Nowrap|[[Persiba Balikpapan|Persiba]]}} || 6,640 || 50 || 0{{ref|n2|2}} ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''6,690'''
+|- align=center
+|align=left|{{Nowrap|[[Persikad Depok (2025)|Persikad]]}} || 1,062 || 559 || 1,061 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''2,683'''
+|- align=center
+|align=left|{{Nowrap|[[Persiku Kudus|Persiku]]}} || 200 || 43 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''243'''
+|- align=center
+|align=left|{{Nowrap|[[Persipura Jayapura|Persipura]]}} || 0{{ref|n2|1}} || 0{{ref|n2|1}} || 0{{ref|n2|1}} || 0{{ref|n2|1}} || 0{{ref|n2|1}} ||  ||  ||  ||  ||  ||  ||  ||  ||  || || '''0'''
+|- align=center
+|align=left|{{Nowrap|[[Persiraja Banda Aceh|Persiraja]]}} || 5,763 || 2,037 || 3,089 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''10,889'''
+|- align=center
+|align=left|{{Nowrap|[[Persis Solo|Persis]]}} || 7,062 || 5,598 || 1,215 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''13,875'''
+|- align=center
+|align=left|{{Nowrap|[[PSBS Biak|PSBS]]}} || 0{{ref|n2|2}} || 0{{ref|n2|2}} || 0{{ref|n2|2}} ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''0'''
+|- align=center
+|align=left|{{Nowrap|[[PSGC Ciamis|PSGC]]}} || 9,605 || 11,263 || 10,921 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''20,868'''
+|- align=center
+|align=left|{{Nowrap|[[PSMS Medan|PSMS]]}} || 2,117 || 5,160 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''7,277'''
+|- align=center
+|align=left|{{Nowrap|[[PSIS Semarang|PSIS]]}} || 14,874 || 10,123 || 8,051 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''33,048'''
+|- align=center
+|align=left|{{Nowrap|[[PSPS Pekanbaru|PSPS]]}} || 6,505 || 13,040 || 7,870 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''19,545'''
+|- align=center
+|align=left|{{Nowrap|[[RANS Nusantara F.C.|RANS Nusantara]]}} || 218 || 1,565 || 2,265 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''4,048'''
+|- align=center
+|align=left|{{Nowrap|[[Semen Padang F.C.|Semen Padang]]}} || 10,700 || 15,123 || 5,907 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''31,730'''
+|- align=center
+|align=left|{{Nowrap|[[Sumsel United F.C.|Sumsel United]]}} || 1,451 || 1,339 || 1,390 || 1,061 ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  ||  || '''5,241'''
+|-
+!! style="color:black; background:#dcf0fa;" colspan=16|League total ||style="color:black; background:#dcf0fa;"| 220,914
+|}
+<small> Source: [https://www.ileague.id/fixtures/index/PEGADAIAN_CHAMPIONSHIP_2026-27 Championship 2026–27] </small>
+
+;Notes
+# {{note|n1}} Based on Persipura's appeal result, Persipura received sanctions in the form of five home matches without spectators and a fine of IDR 200 million.<ref>{{Cite web |last=Najib |first=Yudha Riefwan |date=30 May 2026 |title=Hasil Banding Persipura: Hukuman Laga Tanpa Penonton Dipangkas, Denda Membengkak |url= https://bola.kompas.com/read/2026/05/30/10523718/hasil-banding-persipura-hukuman-laga-tanpa-penonton-dipangkas-denda-membengkak?page=all#page2/ |access-date=30 May 2026 |website=KOMPAS.com |language=id-ID}}</ref>
+# {{note|n2}} Match played behind closed doors.
+
+== Season statistics ==
+===Top scorers===
+{{Updated|1 December 2026}}
+{| class="wikitable plainrowheaders sortable"
+! Rank
+! Player
+! Club
+! Goals<ref name="season statistics">{{cite web |title=Season statistics|url=https://ileague.id/home/index/PEGADAIAN_CHAMPIONSHIP_2026-27#goals|website=ileague.id}}</ref>
+|-
+| rowspan="1" align="center"|1
+| {{flagicon|ESP}} [[Javier Siverio]]
+| [[PSMS Medan]]
+| rowspan="1" align="center"|15
+|-
+| rowspan="2" align="center"|2
+| {{flagicon|BRA}} Antônio Gamaroni
+| [[PSPS Pekanbaru]]
+| rowspan="2" align="center"|11
+|-
+| {{flagicon|NOR}} [[Martin Hoel Andersen]]
+| [[RANS Nusantara F.C.|Rans Nusantara]]
+|-
+| rowspan="1" align="center"|4
+| {{flagicon|BRA}} [[Juninho Cabral]]
+| [[Persela Lamongan]]
+| rowspan="1" align="center"|9
+|-
+| rowspan="2" align="center"|5
+| {{flagicon|CIV}} [[Bernard Doumbia]]
+| [[Persis Solo]]
+| rowspan="2" align="center"|8
+|-
+| {{flagicon|BRA}} [[Phillerson]]
+| [[PSMS Medan]]
+|-
+| rowspan="1" align="center"|7
+| {{flagicon|BRA}} [[Alexsandro (footballer, born 1997)|Alexsandro]]
+| [[Persipura Jayapura]]
+| rowspan="1" align="center"|7
+|-
+| rowspan="3" align="center"|8
+| {{flagicon|BRA}} [[Renan Alves]]
+| [[PS Barito Putera|Barito Putera]]
+| rowspan="3" align="center"|6
+|-
+| {{flagicon|BRA}} Fellipe Veloso
+| [[De Red F.C.|De Red]]
+|-
+| {{flagicon|BRA}} [[Patrick Cruz]]
+| [[Kendal Tornado F.C.|Kendal Tornado]]
+|-
+| rowspan="4" align="center"|11
+| {{flagicon|BRA}} [[Murilo (footballer, born March 1995)|Murilo]]
+| [[PS Barito Putera|Barito Putera]]
+| rowspan="4" align="center"|5
+|-
+| {{flagicon|INA}} [[Nico Sitepu]]
+| [[Persikad Depok (2025)|Persikad Depok]]
+|-
+| {{flagicon|TCD}} [[Ezechiel N'Douassel]]
+| [[PSGC Ciamis]]
+|-
+| {{flagicon|NGA}} [[Kenneth Ngwoke]]
+| [[Sumsel United F.C.|Sumsel United]]
+|-
+|}
+
+===Hat-tricks===
+{| class="wikitable plainrowheaders sortable"
+|-
+! Player !! For !! Against !! Result !! Date
+|-
+| {{flagicon|ESP}} [[Javier Siverio]] || [[PSMS Medan|PSMS]] || [[Persiku Kudus|Persiku]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-09-20/PSMS_MEDAN/PERSIKU_KUDUS 6–0 (H)] || rowspan="2"|20 September 2026
+|-
+| {{flagicon|CIV}} [[Bernard Doumbia]]<sup>4</sup> || [[Persis Solo|Persis]] || rowspan="2"|[[PSBS Biak|PSBS]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-09-20/PERSIS_SOLO/PSBS_BIAK 7–0 (H)]
+|-
+| {{flagicon|NOR}} [[Martin Hoel Andersen]] || [[RANS Nusantara F.C.|RANS Nusantara]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-10-03/PSBS_BIAK/RANS_Nusantara_FC 5–1 (A)] || rowspan="2"|3 October 2026
+|-
+| {{flagicon|ESP}} [[Javier Siverio]] || [[PSMS Medan|PSMS]] || [[Persikad Depok (2025)|Persikad]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-10-03/PSMS_MEDAN/PERSIKAD 4–0 (H)]
+|-
+| {{flagicon|BRA}} [[Alexsandro (footballer, born 1997)|Alexsandro]] || [[Persipura Jayapura|Persipura]] || [[PSBS  Biak|PSBS]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-10-17/PSBS_BIAK/PERSIPURA_JAYAPURA 6–1 (A)] || 17 October 2026
+|-
+| {{flagicon|CIV}} [[Bernard Doumbia]] || [[Persis Solo|Persis]] || [[Deltras F.C.|Deltras]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-10-18/DELTRAS_FC/PERSIS_SOLO 3–3 (A)] || 18 October 2026
+|-
+| {{flagicon|BRA}} Fellipe Veloso<sup>4</sup> || [[De Red F.C.|de Red]] || [[PSBS Biak|PSBS]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-11-07/DE_RED_FC/PSBS_BIAK 4–0 (H)] || rowspan="2"|7 November 2026
+|-
+| {{flagicon|ESP}} [[Javier Siverio]]<sup>4</sup> || [[PSMS Medan|PSMS]] || [[Persiraja Banda Aceh|Persiraja]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-11-07/PSMS_MEDAN/PERSIRAJA_BANDA_ACEH 5–0 (H)]
+|-
+| {{flagicon|BRA}} Fellipe Veloso || [[De Red F.C.|de Red]] || [[PSBS Biak|PSBS]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-12-06/PSBS_BIAK/DE_RED_FC 4–0 (A)] || 6 December 2026
+|-
+| {{flagicon|BRA}} [[Patrick Cruz]] || [[Kendal Tornado F.C.|Kendal Tornado]] || [[RANS Nusantara F.C.|RANS Nusantara]] || [https://www.ileague.id/result/detail/PEGADAIAN_CHAMPIONSHIP_2026-27/2026-12-12/KENDAL_TORNADO_FC/RANS_Nusantara_FC 4–2 (H)] || 12 December 2026
+|-
+|}
+
+'''Note:'''<br>
+<sup>4</sup> Player scored 4 goals
+
+==See also==
+* [[2026–27 Super League (Indonesia)|2026–27 Super League]]
+* [[2026–27 Liga Nusantara]]
+* [[2026–27 Liga 4]]
+* [[2026–27 I-League Cup|2026–27 I-League Cup]]
+
+== References ==
+
+{{reflist}}
+
+{{Championship (Indonesia)}}
+{{Liga Indonesia seasons}}
+
+[[Category:Second-tier Indonesian football league seasons|2026-27]]
+[[Category:2026–27 in men's second-tier association football leagues|Championship Indonesia]]

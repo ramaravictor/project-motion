@@ -1,0 +1,207 @@
+{{Infobox football club
+|name=Kendal Tornado
+|nickname=''Laskar Badai Pantura'' (The North Java Coast Storm Warriors)
+| full_name = Kendal Tornado Football Club 
+| image = Kendal Tornado FC.png
+| image_size = 200px
+| short_name = KTFC {{br}} TRD
+| founded = {{start date and age|2018}}, as ''Tornado FC Pekanbaru''
+| ground = Kebondalem Stadium
+| capacity= 15,000
+| owner = Wahyu Agung Group
+| manager_title = Head coach
+| manager = Stefan Keltjes
+| league = [[Championship (Indonesia)|Championship]]
+| season = [[2025–26 Championship (Indonesia)|2025–26]]
+| position = [[Championship (Indonesia)|Championship]] Group 2, 4th of 10
+| current =
+| pattern_la1 = 
+| pattern_b1 = _black_sleeve_seams
+| pattern_ra1 = 
+| pattern_sh1 = 
+| pattern_so1 = _Uhlsport blacklogo
+| leftarm1 = FF6600
+| body1 = FF6600
+| rightarm1 = FF6600
+| shorts1 = FF6600
+| socks1 = FF6600
+| pattern_la2 = _blackcuffpiping
+| pattern_b2 = _hoops black
+| pattern_ra2 = _blackcuffpiping
+| pattern_sh2 = _blacksides
+| pattern_so2 = _Uhlsport blacklogo
+| leftarm2 = FFFFFF
+| body2 = FFFFFF
+| rightarm2 = FFFFFF
+| shorts2 = FFFFFF
+| socks2 = FFFFFF
+| website =
+}}
+
+'''Kendal Tornado Football Club''' (formerly known as '''Tornado FC Pekanbaru''') is an Indonesian professional [[association football|football]] club based in [[Kendal Regency|Kendal]], [[Central Java]]. They compete in the [[Championship (Indonesia)|Championship]], the second tier of the [[Indonesian football league system]],<ref>{{cite web |title=Pembagian Grup Liga Nusantara 2024-2025 dan Stadionnya |url=https://skor.id/post/pembagian-grup-liga-nusantara-2024-2025-dan-stadion-yang-digunakan |website=www.skor.id |language=id}}</ref> and their homebase is Kebondalem Stadium.<ref>{{cite web |last1=Auglandy |first1=Niko |title=Profil Tornado FC: Kesabaran dan Konsistensi, Klub Liga 3 Riau Ini Akhirnya Buka Peluang Promosi Ke Liga 2 |url=https://radarsolo.jawapos.com/sepak-bola/844694188/profil-tornado-fc-kesabaran-dan-konsistensi-klub-liga-3-riau-ini-akhirnya-buka-peluang-promosi-ke-liga-2 |website=Radar Solo |language=id}}</ref>
+
+==History==
+The club was founded in 2018 as '''Tornado Football Club Pekanbaru''' and played its inaugural season that same year. The club was crowned champions of the [[2019 Liga 3 Riau]] and finished as runners-up in both 2021 and 2023. Tornado joined the [[Liga Nusantara]] for the [[2024–25 Liga Nusantara|2024–25]] season. On 17 February 2025, the club secured promotion to the second league for the first time in its history, following a 3–0 victory over [[PSGC Ciamis|PSGC]] in Matchweek 5 of the Championship Round, Group X.<ref>{{cite news|url=https://radarsolo.jawapos.com/sepak-bola/845678409/tornado-fc-pekanbaru-cetak-sejarah-resmi-promosi-ke-liga-2-indonesia|title=Tornado FC Pekanbaru Cetak Sejarah! Resmi Promosi ke Liga 2 Indonesia|last=Bram|first=Damianus|date=22 February 2025|work=Radar Solo|language=id}}</ref> Ahead of the 2025–26 season, the club relocated its home base to [[Kendal Regency|Kendal]], [[Central Java]], and officially changed its name to '''Kendal Tornado Football Club'''.<ref>{{cite news|url=https://banyumas.tribunnews.com/2025/04/10/pindah-markas-tim-liga-2-berganti-nama-jadi-kendal-tornado-fc|title=Pindah Markas, Tim Liga 2 Berganti Nama Jadi Kendal Tornado FC|last=priyanto|first=mamdukh ari|date=10 April 2025|work=Tribun Banyumas|language=id}}</ref>
+
+==Players==
+===Current squad===
+{{Updated|September 2026}}<ref>[https://ileague.id/clubs/single/PEGADAIAN_CHAMPIONSHIP_2025-26/KENDAL_TORNADO_FC#squad Daftar pemain tim Tornado FC]. ileague.id.</ref>
+{{Fs start}}
+{{Fs player|no=4|pos=DF|nat=IDN|name=Fikron Afriyanto}}
+{{Fs player|no=6|nat=IDN|pos=MF|name=Ryan Aprianto}}
+{{Fs player|no=7|pos=FW|nat=JPN|name=[[Yushi Yamaya]]}}
+{{Fs player|no=8|pos=MF|nat=IDN|name=[[Andre Oktaviansyah]]}}
+{{Fs player|no=9|pos=FW|nat=BRA|name=[[Patrick Cruz]]}}
+{{Fs player|no=10|pos=MF|nat=BRA|name=Diego Dall'Oca}}
+{{Fs player|no=11|pos=MF|nat=IDN|name=[[Yudha Alkanza]]}}
+{{Fs player|no=12|pos=FW|nat=IDN|name=[[Rizky Dwi Pangestu]]}}
+{{Fs player|no=13|pos=DF|nat=IDN|name=[[Agung Prasetyo (footballer, born 1992)|Agung Prasetyo]]}}
+{{Fs player|no=14|pos=FW|nat=IDN|name=Alfath Diaz}}
+{{Fs player|no=15 |nat=IDN|pos=DF|name=[[Syaeful Anwar]]}}
+{{Fs player|no=16|pos=MF|nat=IDN|name=Irpan Siregar}}
+{{Fs player|no=17|pos=MF|nat=IDN|name=Rangga Lesmana}}
+{{Fs player|no=19|pos=MF|nat=IDN|name=Dwi Geno Nofiansyah}}
+{{Fs player|no=20|pos=MF|nat=IDN|name=Jovan Al Ghony}}
+{{Fs player|no=21|pos=DF|nat=IDN|name=Aziz Luayyan}}
+{{Fs player|no=22|pos=MF|nat=IDN|name=Ibnu Hajar}}
+{{Fs player|no=24|pos=DF|nat=IDN|name=[[Muhammad Fatchurohman]]}}
+{{Fs player|no=25|pos=DF|nat=IDN|name=Zico Salmon|other={{small|on loan from [[Borneo F.C. Samarinda|Borneo Samarinda]]}}}}
+{{Fs mid}}
+{{Fs player|no=26|pos=GK|nat=IDN|name=Alim Hidayatullah}}
+{{Fs player|no=27|pos=DF|nat=IDN|name=Dimas Sukarno|other=[[Captain (association football)|captain]]}}
+{{Fs player|no=29|pos=MF|nat=IDN|name=Jonier Kareth}}
+{{Fs player|no=30|pos=DF|nat=IDN|name=Afnan Hafidz}}
+{{Fs player|no=31|pos=DF|nat=IDN|name=[[Ahmad Birrul Walidain]]}}
+{{Fs player|no=33|pos=DF|nat=IDN|name=Jody Kurniady|other={{small|on loan from [[Borneo F.C. Samarinda|Borneo Samarinda]]}}}}
+{{Fs player|no=34|pos=GK|nat=IDN|name=[[Try Hamdani]]}}
+{{Fs player|no=37|pos=GK|nat=IDN|name=Er Deva Aulia}}
+{{Fs player|no=46|pos=DF|nat=IDN|name=[[Fredyan Wahyu]]}}
+{{Fs player|no=57|pos=MF|nat=IDN|name=[[Akbar Firmansyah]]}}
+{{Fs player|no=67|pos=DF|nat=IDN|name=Ferian Rizki}}
+{{Fs player|no=69|pos=GK|nat=IDN|name=Rafi Pamungkas}}
+{{Fs player|no=86|pos=MF|nat=IDN|name=[[Rifal Lastori]]}}
+{{Fs player|no=99|pos=FW|nat=IDN|name=[[Ousmane Maiket]]|other={{small|on loan from [[Borneo F.C. Samarinda|Borneo Samarinda]]}}}}
+{{Fs end}}
+
+==Coaching staff==
+{{Updated|September 2026}}
+{| class="wikitable"
+|-
+!Position
+!Name
+|-
+|Technical director
+|{{flagicon|BRA}} [[Danilo Fernando]]
+|-
+|Head coach
+|{{flagicon|IDN}} Stefan Keeltjes
+|-
+|Assistant coach ||{{Flagicon|IDN}} Ridwan Oesman
+|-
+|Physical coach
+|{{flagicon|IDN}} Abil Mahdi Almukhdlor
+|-
+|Goalkeeper coach
+|{{flagicon|IDN}} Ruben Christof
+|-
+|}
+
+==Season-by-season records==
+{|class="wikitable" style="text-align:center"
+|- style="background:#efefef;"
+!Season(s)
+!League/Division
+!Tms.
+!Pos.
+![[Piala Indonesia]]
+![[I-League Cup]]
+|-
+|2018
+|[[2018 Liga 3 (Indonesia)|Liga 3]]
+|32
+|'''Eliminated in Provincial round'''
+|–
+|–
+|-
+|2019
+|[[2020 Liga 3 (Indonesia)|Liga 3]]
+|32
+|'''4th, First round'''
+|–
+|–
+|-
+|2020
+|[[2020 Liga 3 (Indonesia)|Liga 3]]
+|colspan="2"|''season abandoned''
+|–
+|–
+|-
+|2021–22
+|[[2021–22 Liga 3 (Indonesia)|Liga 3]]
+|64
+|'''4th, First round'''
+|–
+|–
+|-
+|2022–23
+|[[2022–23 Liga 3 (Indonesia)|Liga 3]]
+|colspan="2"|''season abandoned''
+|–
+|–
+|-
+|2023–24
+|[[2023–24 Liga 3 (Indonesia)|Liga 3]]
+|80
+|'''4th, Fourth round'''
+|–
+|–
+|-
+|2024–25
+|[[2024–25 Liga Nusantara (Indonesia)|Liga Nusantara]]
+|16
+|style="background: silver;"|'''2'''
+|–
+|–
+|-
+|2025–26
+|[[2025–26 Championship (Indonesia)|Championship]]
+|20
+|'''4th, Group 2'''
+|–
+|–
+|-
+|2026–27
+|[[2026–27 Championship (Indonesia)|Championship]]
+|20
+|''TBD''
+|–
+|''TBD''
+|-
+|}
+
+==Honours==
+* '''[[Liga 3 (Indonesia)|Liga 3]] Riau'''
+** '''Champion (1)''': [[2019 Liga 3 Riau|2019]]
+** Runner-up (2): 2021, 2023
+* '''[[Liga Nusantara]]'''
+** Runner-up (1): [[2024–25 Liga Nusantara|2024–25]]
+
+==Name and logo changes==
+<gallery>
+Tornado Pekanbaru.png|{{center|Tornado FC Pekanbaru (2024–2025)}}
+Kendal Tornado FC.png|{{center|Kendal Tornado FC (2025–present)}}
+</gallery>
+
+==References==
+{{reflist}}
+
+{{Championship (Indonesia)}}
+{{Liga Nusantara}}
+{{Football in Central Java}}
+
+{{DEFAULTSORT:Kendal Tornado}}
+[[Category:Kendal Tornado FC| ]]
+[[Category:Football clubs in Central Java]]
+[[Category:Association football clubs established in 2018]]
+[[Category:2018 establishments in Indonesia]]
+[[Category:Kendal Regency]]

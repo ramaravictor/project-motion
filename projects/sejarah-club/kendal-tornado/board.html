@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Kendal Tornado</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0c1114; --card:#141c21; --line:#26343c; --ink:#eef3f5; --dim:#9fb0b8; --or:#FF7A1A; --sea:#2b8fb3; --gold:#ffc46b; --cy:#3DDCFF; --warn:#ffcf5a; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 'Space Grotesk', system-ui, sans-serif; }
+header { padding:28px 32px 18px; border-bottom:1px solid var(--line); }
+h1 { margin:0 0 6px; font-size:30px; }
+.meta { font:13px 'IBM Plex Mono', monospace; color:var(--dim); display:flex; gap:22px; flex-wrap:wrap; }
+.meta b { color:var(--gold); font-weight:500; }
+button { margin-top:14px; background:transparent; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font:500 13px 'IBM Plex Mono', monospace; cursor:pointer; }
+button.on { border-color:var(--cy); color:var(--cy); }
+.wrap { padding:22px 32px 40px; display:grid; gap:18px; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 22px; }
+.panel h2 { margin:0 0 10px; font-size:17px; }
+.panel ul { margin:0; padding-left:18px; color:var(--dim); }
+.panel li { margin:3px 0; } .panel li b { color:var(--ink); font-weight:600; }
+.babak { font:600 13px 'IBM Plex Mono', monospace; color:var(--or); letter-spacing:.08em; margin:10px 0 -6px; }
+.scene { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; display:grid; grid-template-columns:270px 1fr; gap:22px; }
+.sk { width:270px; height:480px; border-radius:8px; display:block; }
+.sk .safe { display:none; } body.showsafe .sk .safe { display:inline; }
+.act { font:500 12px 'IBM Plex Mono', monospace; color:var(--or); letter-spacing:.04em; }
+h3 { margin:2px 0 0; font-size:19px; }
+.vo { margin:8px 0 10px; font-size:16px; line-height:1.55; }
+.vo .t { font:500 12px 'IBM Plex Mono', monospace; color:var(--gold); margin-left:8px; white-space:nowrap; }
+dl { display:grid; grid-template-columns:120px 1fr; gap:4px 12px; font-size:14px; margin:0; }
+dt { color:var(--dim); font:500 12px 'IBM Plex Mono', monospace; padding-top:2px; }
+dd { margin:0; } dd em { color:var(--cy); font-style:normal; } dd.mv { color:#ffe1a0; } dd.ev { color:#bfe6f5; }
+.note { color:var(--warn); }
+@media (max-width:760px) { .scene { grid-template-columns:1fr; } header, .wrap { padding-left:16px; padding-right:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kendal Tornado: 14 laga tak terkalahkan, padahal belum punya kandang</h1>
+  <div class="meta"><span>Kisah Klub <b>#19</b></span><span id="m-sc"></span><span id="m-w"></span><span id="m-d"></span><span id="m-avg"></span><span>latar <b>animasi 3D Blender, siang → senja</b></span></div>
+  <button id="bs">garis safe zone</button>
+</header>
+<div class="wrap">
+
+<div class="panel">
+  <h2>Aturan gerak</h2>
+  <ul>
+    <li><b>Setiap shot adalah sekuens animasi Blender</b> 12 fps yang diputar di canvas. Kamera selalu bergerak dan ada objek yang beraksi.</li>
+    <li><b>Satu paragraf VO = satu shot</b>, 2–5 detik, ganti shot di ketukan kalimat.</li>
+    <li><b>Kartu bukti foto asli</b> di argumen yang bisa didukung foto (baris "bukti"), kredit fotografer tampil di layar.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>Pola narasi dan benang merah</h2>
+  <ul>
+    <li><b>Hook 0–8 dtk</b>: kontradiksi. Tak terkalahkan 14 laga dan memimpin grup, di atas Persis yang baru turun dari Super League. Lalu "Kisah Klub #19".</li>
+    <li><b>Benang merah 1, angin badai</b>: pusaran angin oranye kecil (bukan bencana, hanya efek "tornado" dari nama klub) yang membawa bola dari Pekanbaru, menyeberang laut ke Kendal, lalu ke Solo. Muncul lagi di akhir.</li>
+    <li><b>Benang merah 2, kotak pindahan</b>: kardus bertulisan "TORNADO FC" yang ikut pindah dari Pekanbaru ke Kendal, lalu ke Semarang dan Solo. Klub yang terus mengontrak kandang.</li>
+    <li><b>Rajungan</b>: maskot klub, muncul sebagai karakter kecil di tepi pantai Kendal dan di bangku cadangan.</li>
+  </ul>
+</div>
+
+<div id="scenes" style="display:grid;gap:18px"></div>
+
+<div class="panel">
+  <h2>Dunia 3D yang dibangun (builder baru <code>blender/kendal.py</code>, bukan salinan Kelapa Dua/Manahan)</h2>
+  <ul>
+    <li><b>Lapangan kampung Pekanbaru</b>: lapangan tanah merah, rumah panggung Melayu beratap lengkung, pohon sawit di kejauhan, siang terik.</li>
+    <li><b>Peta laut</b>: Sumatra dan Jawa sebagai daratan 3D di atas laut biru; pusaran angin oranye menyeberang membawa kardus dan bola.</li>
+    <li><b>Pantai Kendal</b>: pantai utara (Pantura), perahu nelayan, jaring rajungan, maskot rajungan.</li>
+    <li><b>Stadion Kebondalem direnovasi</b>: tribun berperancah, terpal, alat berat, pita "renovasi"; gerbang terkunci.</li>
+    <li><b>Stadion Sriwedari, Solo</b>: stadion oval berlintasan merah, tribun tertutup satu sisi, menara masjid di latar (mengikuti foto asli).</li>
+    <li><b>Layar klasemen Grup Timur</b>: papan raksasa di Sriwedari, baris Kendal naik ke nomor 1; deret 14 kotak hasil (9 M, 5 S, 0 K) menyala satu per satu.</li>
+  </ul>
+</div>
+
+<div class="panel">
+  <h2>Catatan jujur</h2>
+  <ul>
+    <li><b>Fakta bersumber</b> (Wikipedia EN/ID, tabel Championship 2026–27 diperbarui 19 Des 2026 mengutip ileague.id): berdiri 2018 sebagai Tornado FC Pekanbaru; juara Liga 3 Riau 2019; runner-up Liga Nusantara 2024–25; promosi 17 Feb 2025 usai 3–0 atas PSGC; pindah ke Kendal dan ganti nama sebelum 2025–26; kandang 2025–26 Jatidiri Semarang lalu Sriwedari Solo, peringkat 4 Grup 2; 2026–27 kandang Sriwedari, 14 laga 9-5-0, gol 38–10, 31 poin setelah potong 1 poin (lisensi), RANS Nusantara kedua 25 poin, Persis peringkat 8; kemenangan tandang terbesar PSBS 0–6 Kendal Tornado (20 Nov 2026); juara grup langsung promosi.</li>
+    <li class="note">Klasemen bisa berubah sebelum render; dicek ulang sebelum VO dan sebelum upload.</li>
+    <li class="note">Jarak Pekanbaru–Kendal dan Kendal–Solo tidak disebut angka (belum dicek); VO cukup "menyeberang pulau" dan "pinjam stadion di Solo".</li>
+    <li class="note">Julukan Laskar Badai Pantura dan maskot rajungan hanya dari Wikipedia ID (tanpa rujukan yang terbaca). Dipakai, tapi bisa dibuang kalau ragu.</li>
+    <li><b>Hak cipta</b>: logo Kendal Tornado, Persis, liga, dan sponsor tidak ditiru; nama ditulis sebagai teks. Maskot rajungan dibuat sendiri.</li>
+    <li><b>Foto bukti sudah ada</b> (Commons): laga Persiba 1–3 Kendal Tornado 28 Des 2025 (Fandy Aprianto Rohman, CC BY-SA 4.0); Stadion Sriwedari 2026 (Candramawa99, CC BY 4.0); Sriwedari drone 2022 (Celitama Vlog, CC BY 3.0). Foto Kebondalem dan Pekanbaru tidak ketemu, diganti kartu teks sumber.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+// sketsa 270x480: r rect, c lingkaran, t teks, p bidang, a panah gerak, R kotak Rama
+const SKY = '#9cc9e4', SEA = '#2b6f96', GRASS = '#2f6a34', OR = '#FF7A1A', DARK = '#12191d', SAND = '#d9c08a', SORE = '#e99a55', TANAH = '#a4552f';
+const S = [
+ { b:'HOOK', title:'Empat belas laga', vo:'Empat belas laga, belum pernah kalah.',
+   cam:'Drone menukik ke Stadion Sriwedari siang hari, lalu push-in ke layar.', mv:'Deret 14 kotak hasil menyala satu per satu (9 oranye M, 5 abu S), kotak "K" tetap kosong.', ov:'<em>14 laga</em> · <em>0 kalah</em>', ev:'foto asli laga Persiba 1–3 Kendal Tornado, Des 2025 (papan skor terlihat)', rama:'kanan, 400 px, shocked', sfx:'pop beruntun',
+   sh:[['r',0,0,270,480,SKY],['r',30,110,210,70,'#111'],...[0,1,2,3,4,5,6].map(i=>['r',38+i*28,125,22,22,i<5?OR:'#888']),['p','M0 330 Q135 290 270 330 L270 480 L0 480Z',GRASS],['R',170,340,90,110]] },
+ { b:'', title:'Di atas Persis', vo:'Pemuncak Grup Timur, di atas Persis yang baru turun dari Super League.',
+   cam:'Crane naik di depan layar klasemen.', mv:'Baris Kendal Tornado naik ke nomor 1 (31 poin); baris Persis turun ke nomor 8 dan meredup.', ov:'<em>1. Kendal Tornado 31</em> · <em>8. Persis 13</em>', ev:'-', rama:'kanan, 400 px, point', sfx:'glitch kecil',
+   sh:[['r',0,0,270,480,SKY],['r',30,90,210,200,'#111'],['r',40,105,190,24,OR],['t',135,122,'1  KENDAL TORNADO  31','#fff',11],['r',40,250,190,22,'#333'],['t',135,266,'8  PERSIS  13','#aaa',11],['a','M250 250 L250 130'],['R',170,340,90,110]] },
+ { b:'', title:'Kisah Klub #19', vo:'Kisah Klub nomor sembilan belas, Kendal Tornado.',
+   cam:'Kamera mundur cepat dari layar, pusaran angin oranye melintas di lapangan.', mv:'Pusaran angin kecil berputar mengangkat daun dan bola, lalu terbang keluar stadion ke arah barat.', ov:'<em>Kendal Tornado</em>', ev:'foto asli Stadion Sriwedari, 2026', rama:'kanan, 420 px, arms-crossed', sfx:'whoosh',
+   sh:[['r',0,0,270,480,SKY],['p','M120 380 Q100 300 140 260 Q110 220 150 180 Q130 150 160 120','none'],['c',140,370,8,'#fff'],['p','M0 330 Q135 300 270 330 L270 480 L0 480Z',GRASS],['a','M150 170 L40 80'],['R',170,340,90,110]] },
+
+ { b:'2018 · LAHIR', title:'Lahir 2018', vo:'Klub ini baru lahir tahun dua ribu delapan belas.',
+   cam:'Pusaran mendarat; kamera rendah di lapangan tanah merah.', mv:'Debu merah beterbangan, gawang bambu, anak-anak menendang bola.', ov:'<em>2018</em>', ev:'-', rama:'sembunyi', sfx:'duk bola',
+   sh:[['r',0,0,270,480,SKY],['p','M0 300 L270 300 L270 480 L0 480Z',TANAH],['r',30,230,50,60,'none'],['c',150,330,9,'#fff'],['a','M150 330 Q190 290 230 310']] },
+ { b:'', title:'Pekanbaru', vo:'Bukan di Kendal, tapi di Pekanbaru, Riau, dengan nama Tornado FC.',
+   cam:'Dolly menyamping melewati rumah panggung beratap lengkung khas Melayu.', mv:'Papan kayu "TORNADO FC · PEKANBARU" dipasang di pagar; kardus pindahan pertama muncul di pojok.', ov:'<em>Tornado FC Pekanbaru</em>', ev:'kartu teks sumber (Wikipedia)', rama:'kiri, 380 px, present', sfx:'tap',
+   sh:[['r',0,0,270,480,SKY],['r',20,200,90,70,'#7a4a2a'],['p','M15 200 Q65 160 115 200Z','#5a2e1a'],['r',140,240,110,30,'#d9b27a'],['t',195,260,'TORNADO FC','#222',11],['p','M0 300 L270 300 L270 480 L0 480Z',TANAH],['R',10,340,90,110]] },
+ { b:'', title:'Juara Liga 3 Riau', vo:'Juara Liga tiga Riau tahun dua ribu sembilan belas.',
+   cam:'Orbit pelan mengelilingi piala kecil di atas meja kayu.', mv:'Piala naik dari meja, konfeti oranye jatuh; papan "2019" menyala.', ov:'<em>Liga 3 Riau</em> · <em>2019</em>', ev:'-', rama:'kiri, 380 px, cheer', sfx:'success',
+   sh:[['r',0,0,270,480,'#2a1d14'],['r',90,280,90,20,'#8a5a32'],['p','M120 280 L150 280 L160 210 L110 210Z','#ffc46b'],['t',135,180,'2019','#FF7A1A',20],['R',10,340,90,110]] },
+ { b:'2025 · NAIK', title:'3–0 PSGC', vo:'Tujuh belas Februari dua ribu dua puluh lima, menang tiga kosong atas PSGC.',
+   cam:'Kamera di belakang gawang, bola masuk tiga kali dengan potongan cepat.', mv:'Papan skor kayu berganti 1–0, 2–0, 3–0; jaring menggembung.', ov:'<em>17 Feb 2025</em> · <em>3–0</em>', ev:'kartu teks sumber (SKOR Indonesia via Wikipedia)', rama:'kanan, 380 px, cheer', sfx:'crowd',
+   sh:[['r',0,0,270,480,SKY],['r',40,150,190,110,'none'],['r',60,80,150,50,'#111'],['t',135,113,'3 – 0','#FF7A1A',22],['p','M0 320 L270 320 L270 480 L0 480Z',GRASS],['R',170,340,90,110]] },
+ { b:'', title:'Kasta kedua', vo:'Untuk pertama kalinya, mereka naik ke kasta kedua.',
+   cam:'Kamera naik mengikuti bola yang melompat ke anak tangga berlabel "KASTA KEDUA".', mv:'Bola oranye memantul naik satu anak tangga, lampu anak tangga menyala.', ov:'<em>kasta kedua</em>, pertama kali', ev:'-', rama:'kanan, 380 px, thumbs', sfx:'powerup',
+   sh:[['r',0,0,270,480,DARK],['r',30,330,210,50,'#334'],['r',60,280,150,50,'#445'],['r',90,230,90,50,'#556'],['c',135,215,12,OR],['a','M135 340 Q120 280 135 225']] },
+
+ { b:'PINDAH', title:'Menyeberang pulau', vo:'Lalu klub ini menyeberang pulau, pindah ke Kendal, Jawa Tengah.',
+   cam:'Drone sangat tinggi di atas peta Sumatra–Jawa, mengikuti pusaran angin.', mv:'Pusaran membawa kardus "TORNADO FC" dan bola melintasi laut dari Riau ke pantai utara Jawa Tengah; garis jejak oranye tertinggal.', ov:'<em>Pekanbaru → Kendal</em>', ev:'kartu teks sumber (Tribunnews, 10 Apr 2025)', rama:'sembunyi', sfx:'whoosh panjang',
+   sh:[['r',0,0,270,480,SEA],['p','M10 60 L120 40 L140 200 L40 230Z','#4f7a3e'],['p','M90 330 L260 300 L270 360 L100 380Z','#4f7a3e'],['a','M90 140 Q170 220 190 320']] },
+ { b:'', title:'Laskar Badai Pantura', vo:'Namanya jadi Kendal Tornado, julukannya Laskar Badai Pantura.',
+   cam:'Kamera rendah di pantai Kendal, ombak masuk ke frame.', mv:'Pusaran mendarat di pasir, kardus terbuka, bendera oranye berkibar di tiang perahu nelayan.', ov:'<em>Laskar Badai Pantura</em>', ev:'-', rama:'kiri, 380 px, present-2', sfx:'ombak + whoosh',
+   sh:[['r',0,0,270,480,SKY],['p','M0 240 L270 240 L270 320 L0 320Z',SEA],['p','M0 320 L270 300 L270 480 L0 480Z',SAND],['r',170,180,4,80,'#333'],['p','M174 180 L220 195 L174 210Z',OR],['R',10,340,90,110]] },
+ { b:'', title:'Rajungan', vo:'Maskotnya rajungan, hasil laut andalan Kendal.',
+   cam:'Close-up rendah mengikuti rajungan berjalan menyamping di pasir.', mv:'Rajungan biru melambaikan capit, jaring nelayan terangkat di latar.', ov:'<em>maskot: rajungan</em>', ev:'-', rama:'kiri, 380 px, thumbs', sfx:'squeak',
+   sh:[['r',0,0,270,480,SKY],['p','M0 280 L270 280 L270 480 L0 480Z',SAND],['c',150,330,30,'#3a6fb0'],['c',110,310,10,'#3a6fb0'],['c',190,310,10,'#3a6fb0'],['a','M110 380 L200 380'],['R',10,340,90,110]] },
+
+ { b:'MASALAHNYA', title:'Kebondalem direnovasi', vo:'Masalahnya, Stadion Kebondalem masih direnovasi.',
+   cam:'Kamera menembus gerbang terkunci, dolly maju ke tribun berperancah.', mv:'Perancah, terpal berkibar, ekskavator mengangkat beton; pita "RENOVASI" melintang.', ov:'<em>Stadion Kebondalem</em> · renovasi', ev:'kartu teks sumber (Wikipedia: ±15.000 kursi, renovasi)', rama:'kanan, 380 px, facepalm', sfx:'crack',
+   sh:[['r',0,0,270,480,SKY],['r',30,140,210,150,'#8a8a86'],['p','M30 140 L240 290 M240 140 L30 290','none'],['r',0,250,270,16,'#ffcf2a'],['p','M0 300 L270 300 L270 480 L0 480Z',TANAH],['R',170,340,90,110]] },
+ { b:'', title:'Semarang, lalu Solo', vo:'Musim lalu main di Semarang, lalu di Solo. Finis keempat di grup.',
+   cam:'Peta Jawa Tengah dari atas; kardus berpindah dua kali.', mv:'Kardus melompat dari Kendal ke Semarang lalu ke Solo; papan "4" muncul.', ov:'<em>Jatidiri</em> → <em>Sriwedari</em> · <em>peringkat 4</em>', ev:'-', rama:'kanan, 380 px, shrug', sfx:'bonk ×2',
+   sh:[['r',0,0,270,480,'#4f7a3e'],['c',60,150,10,OR],['c',140,160,10,'#fff'],['c',190,330,10,'#fff'],['a','M60 150 Q100 120 140 160'],['a','M140 170 Q190 240 190 320'],['t',220,300,'4','#ffc46b',26],['R',10,340,90,110]] },
+ { b:'', title:'Sriwedari', vo:'Musim ini kandangnya tetap pinjaman: Stadion Sriwedari, Solo.',
+   cam:'Drone siang di atas Sriwedari, menara masjid di latar, mengikuti foto asli.', mv:'Kardus "TORNADO FC" diletakkan di pinggir lintasan merah; spanduk oranye dipasang di tribun.', ov:'<em>Stadion Sriwedari</em>, pinjaman', ev:'foto asli Sriwedari drone 2022 dan dari Museum Keris 2026', rama:'kiri, 380 px, present', sfx:'tap',
+   sh:[['r',0,0,270,480,SKY],['c',135,280,110,'#b0503a'],['c',135,280,80,GRASS],['r',200,90,8,90,'#fff'],['p','M190 90 L218 90 L204 60Z','#fff'],['R',10,340,90,110]] },
+
+ { b:'TAPI', title:'9-5-0', vo:'Tapi hasilnya: sembilan menang, lima seri, nol kalah.',
+   cam:'Tracking menyamping di depan deret 14 kotak hasil raksasa di lapangan.', mv:'Kotak menyala bergantian, angka 9 · 5 · 0 menghitung; kotak kalah tetap gelap.', ov:'<em>9 M</em> · <em>5 S</em> · <em>0 K</em>', ev:'kartu data: 14 laga, gol 38–10 (ileague.id via Wikipedia)', rama:'kanan, 400 px, point', sfx:'pop beruntun',
+   sh:[['r',0,0,270,480,SKY],...[0,1,2,3,4,5,6].map(i=>['r',20+i*34,200,28,40,i<4?OR:'#888']),['t',135,300,'9 · 5 · 0','#fff',24],['p','M0 340 L270 340 L270 480 L0 480Z',GRASS],['R',170,340,90,110]] },
+ { b:'', title:'6–0 di Biak', vo:'Bahkan menang enam kosong di kandang PSBS.',
+   cam:'Kamera di belakang gawang lawan, bola masuk berulang dengan potongan cepat.', mv:'Papan skor menghitung 0–1 sampai 0–6; pusaran angin oranye melintas di kotak penalti.', ov:'<em>PSBS 0–6 Kendal Tornado</em> · 20 Nov 2026', ev:'foto asli laga tandang Kendal Tornado (Balikpapan 2025), diberi label "laga lain"', rama:'kiri, 380 px, shocked', sfx:'crowd',
+   sh:[['r',0,0,270,480,SKY],['r',40,80,190,50,'#111'],['t',135,113,'0 – 6','#FF7A1A',22],['r',60,170,150,90,'none'],['p','M0 320 L270 320 L270 480 L0 480Z',GRASS],['R',10,340,90,110]] },
+ { b:'', title:'Dipotong satu poin', vo:'Poinnya sempat dipotong satu, tapi tetap unggul enam poin.',
+   cam:'Push-in ke layar klasemen; angka 32 terpotong jadi 31.', mv:'Angka 32 retak jadi 31; jarak ke RANS Nusantara (25) digambar sebagai pita oranye "+6".', ov:'<em>−1 poin</em> · <em>unggul 6</em>', ev:'kartu data: potongan 1 poin karena lisensi (Wikipedia)', rama:'kiri, 380 px, arms-crossed', sfx:'crack',
+   sh:[['r',0,0,270,480,DARK],['r',30,120,210,140,'#111'],['r',40,135,190,26,OR],['t',135,153,'1 KENDAL TORNADO 31','#fff',11],['r',40,175,190,22,'#333'],['t',135,191,'2 RANS 25','#aaa',11],['t',250,170,'+6','#ffc46b',16],['R',10,340,90,110]] },
+ { b:'', title:'Langsung promosi', vo:'Juara grup langsung naik ke Super League.',
+   cam:'Kamera naik dari bola oranye ke anak tangga teratas "SUPER LEAGUE".', mv:'Bola berhenti di depan anak tangga teratas yang menyala redup, menunggu.', ov:'<em>juara grup = promosi</em>', ev:'-', rama:'kanan, 400 px, present', sfx:'powerup',
+   sh:[['r',0,0,270,480,DARK],['r',30,350,210,50,'#334'],['r',60,300,150,50,'#445'],['r',90,250,90,50,'#556'],['r',115,200,40,50,'#ffc46b55'],['c',135,240,12,OR],['R',170,340,90,110]] },
+
+ { b:'CTA', title:'Promosi?', vo:'Menurutmu, klub tanpa kandang ini bakal promosi?',
+   cam:'Kamera naik dari kardus pindahan di tepi lintasan ke langit senja Sriwedari.', mv:'Pusaran angin oranye berputar pelan di tengah lapangan; lampu stadion mulai menyala.', ov:'<em>bakal promosi?</em>', ev:'-', rama:'tengah, 480 px, think', sfx:'tik',
+   sh:[['r',0,0,270,480,SORE],['r',110,300,50,40,'#c99a5a'],['p','M135 290 Q120 230 145 200 Q125 170 150 140','none'],['a','M135 320 L135 220'],['R',85,330,100,130]] },
+ { b:'', title:'Follow', vo:'Tulis di komentar, dan follow buat kisah klub berikutnya.',
+   cam:'Drone mundur jauh sampai Sriwedari jadi titik cahaya, garis jejak oranye ke pantai Kendal terlihat.', mv:'Jejak pusaran dari Pekanbaru → Kendal → Solo menyala di peta senja.', ov:'ajakan <em>komentar</em> + <em>follow</em>', ev:'-', rama:'tengah, 540 px, point-down', sfx:'success',
+   sh:[['r',0,0,270,480,'#c9784a'],['p','M20 260 L250 230 L260 300 L30 320Z','#4f7a3e'],['c',190,280,8,OR],['c',110,250,6,'#fff'],['a','M110 250 Q150 230 190 280'],['R',85,320,100,140]] },
+];
+const words = s => s.trim().split(/\s+/).length;
+const draw = ([k, ...v]) => k === 'r' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" fill="${v[4]}" ${v[4] === 'none' ? 'stroke="#fff" stroke-width="2"' : ''}/>`
+  : k === 'R' ? `<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" rx="10" fill="none" stroke="#9aa" stroke-dasharray="5 4"/><text x="${v[0] + v[2] / 2}" y="${v[1] + v[3] / 2}" fill="#9aa" font-size="11" text-anchor="middle" font-family="IBM Plex Mono">Rama</text>`
+  : k === 'c' ? `<circle cx="${v[0]}" cy="${v[1]}" r="${v[2]}" fill="${v[3]}"/>`
+  : k === 'p' ? `<path d="${v[0]}" fill="${v[1]}" stroke="${v[1] === 'none' ? '#FF7A1A' : 'none'}" stroke-width="4"/>`
+  : k === 'a' ? `<path d="${v[0]}" stroke="#3DDCFF" stroke-width="3" fill="none" stroke-dasharray="7 4" marker-end="url(#ah)"/>`
+  : `<text x="${v[0]}" y="${v[1]}" fill="${v[3]}" font-size="${v[4]}" text-anchor="middle" font-weight="700" font-family="Space Grotesk">${v[2]}</text>`;
+// waktu: kata / 2,5 per shot; satu shot = satu paragraf VO, jeda 0,4 dtk antar-paragraf
+let t = 0, tot = 0; const box = document.getElementById('scenes');
+S.forEach((s, i) => {
+  if (s.b) box.insertAdjacentHTML('beforeend', `<div class="babak">${s.b}</div>`);
+  const w = words(s.vo), d = w / 2.5; tot += w;
+  const a = t, b = t + d; t = b + 0.4;
+  const safe = `<rect class="safe" x="20" y="45" width="217.5" height="322.5" fill="none" stroke="#3DDCFF" stroke-dasharray="4 3"/>`;
+  const hdr = `<rect x="20" y="30" width="22" height="22" fill="#E2231A"/><rect x="190" y="30" width="60" height="22" rx="5" fill="#ffffff22"/>`;
+  const cap = `<rect x="30" y="300" width="200" height="28" rx="6" fill="#000a"/><text x="130" y="319" fill="#fff" font-size="11" text-anchor="middle" font-family="Space Grotesk">subtitle ID + EN</text>`;
+  const defs = `<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3DDCFF"/></marker></defs>`;
+  box.insertAdjacentHTML('beforeend', `<div class="scene"><svg class="sk" viewBox="0 0 270 480">${defs}${s.sh.map(draw).join('')}${hdr}${cap}${safe}</svg>
+  <div><div class="act">shot ${String(i + 1).padStart(2, '0')} · ${a.toFixed(1).replace('.', ',')}–${b.toFixed(1).replace('.', ',')} dtk</div><h3>${s.title}</h3>
+  <p class="vo">${s.vo}<span class="t">${w} kata · ${d.toFixed(1).replace('.', ',')} dtk</span></p>
+  <dl><dt>kamera</dt><dd>${s.cam}</dd><dt>gerak di Blender</dt><dd class="mv">${s.mv}</dd><dt>teks di dunia</dt><dd>${s.ov}</dd><dt>bukti</dt><dd class="ev">${s.ev}</dd><dt>Rama</dt><dd>${s.rama}</dd><dt>SFX</dt><dd>${s.sfx}</dd></dl></div></div>`);
+});
+const dur = t - 0.4;
+document.getElementById('m-sc').innerHTML = `<b>${S.length}</b> shot animasi`;
+document.getElementById('m-w').innerHTML = `<b>${tot}</b> kata`;
+document.getElementById('m-d').innerHTML = `estimasi <b>± ${Math.round(dur)} dtk</b>`;
+document.getElementById('m-avg').innerHTML = `rata-rata <b>${(dur / S.length).toFixed(1).replace('.', ',')} dtk</b>/shot`;
+document.getElementById('bs').onclick = e => { document.body.classList.toggle('showsafe'); e.target.classList.toggle('on'); };
+</script>
+</body>
+</html>
