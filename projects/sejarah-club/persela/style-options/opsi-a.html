@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Instrument+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.plate{position:absolute;inset:-60px;background-size:cover;background-position:50% 50%;transform:scale(1.06)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:5}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+#rama{position:absolute;z-index:6;filter:drop-shadow(0 22px 24px rgba(0,0,0,.45))}
+
+#stage{background:#06142E}
+#p{background-image:url(full/07-ruang-ganti-siang.png);filter:saturate(.75) brightness(.62) contrast(1.1)}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,46,.94) 0,rgba(6,20,46,.55) 34%,rgba(6,20,46,.08) 55%,rgba(6,20,46,.7) 100%),radial-gradient(40% 30% at 50% 64%,rgba(217,180,90,.22),transparent 70%);mix-blend-mode:normal}
+.grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='4'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.one{position:absolute;left:0;top:0;width:1080px;height:1920px;z-index:2}
+.handle{color:#F3EEE3;background:rgba(6,20,46,.45);border:1.5px solid rgba(217,180,90,.45)}
+.kick{position:absolute;top:168px;left:0;font:600 24px 'Instrument Sans',sans-serif;letter-spacing:.22em;color:#D9B45A}
+h1{position:absolute;top:212px;left:0;width:820px;font:500 84px/1.04 'Bodoni Moda',serif;color:#F3EEE3;letter-spacing:-.01em}
+h1 em{font-style:italic;color:#D9B45A}
+.sub{position:absolute;top:1170px;left:0;width:600px;font:500 30px/1.35 'Instrument Sans',sans-serif;color:#F3EEE3;padding:18px 22px;background:rgba(6,20,46,.72);border-left:4px solid #D9B45A}
+.sub span{display:block;font-size:22px;color:#B9C3D6;margin-top:6px}
+#rama{right:40px;top:1210px;height:340px;transform:rotate(-3deg)}
+</style></head><body><div id="stage">
+<div class="plate" id="p"></div><div class="tint"></div><div class="grain"></div>
+<svg class="one" viewBox="0 0 1080 1920"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D995"/><stop offset="1" stop-color="#B88E35"/></linearGradient></defs>
+<path d="M470 820 L590 760 L590 1330 M520 1330 L660 1330" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="square" opacity=".95" stroke-dasharray="1200" stroke-dashoffset="180"/>
+<circle cx="660" cy="1330" r="9" fill="#F2D995"/></svg>
+<div id="safe">    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+
+<div class="kick">KISAH KLUB #20 · PERSELA</div>
+<h1>Di Lamongan, loker nomor 1 <em>tak pernah diisi lagi.</em></h1>
+<div class="sub">Gantungan ini kosong sejak 2017.<span>This hook has been empty since 2017.</span></div>
+</div><img id="rama" src="../../../_shared/rama/stiker/rama-think.png" alt=""></div></body></html>

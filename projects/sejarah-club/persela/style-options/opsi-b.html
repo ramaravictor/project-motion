@@ -1,0 +1,37 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&family=Newsreader:ital,opsz,wght@1,6..72,600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.plate{position:absolute;inset:-60px;background-size:cover;background-position:50% 50%;transform:scale(1.06)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:5}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+#rama{position:absolute;z-index:6;filter:drop-shadow(0 22px 24px rgba(0,0,0,.45))}
+
+#stage{background:#EFE6D2}
+#p{background-image:url(full/04-ke-tribun-utama-siang.png);filter:sepia(.75) saturate(.8) contrast(1.05) brightness(.98)}
+.paper{position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4' seed='9'/><feColorMatrix values='0 0 0 0 .86 0 0 0 0 .8 0 0 0 0 .68 0 0 0 .9 0'/></filter><rect width='400' height='400' filter='url(%23n)'/></svg>")}
+.veil{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,#EFE6D2 0,rgba(239,230,210,.94) 70%,rgba(239,230,210,0))}
+.handle{color:#2A2118;background:rgba(239,230,210,.7);border:1.5px solid rgba(42,33,24,.3)}
+.kick{position:absolute;top:168px;left:0;font:500 24px 'IBM Plex Mono',monospace;color:#B5302A;letter-spacing:.06em}
+h1{position:absolute;top:212px;left:0;width:830px;font:600 italic 88px/1.02 'Newsreader',serif;color:#163E8C;letter-spacing:-.02em}
+.clip{position:absolute;left:30px;top:640px;width:520px;padding:16px 16px 22px;background:#F7F1E2;box-shadow:0 18px 30px rgba(42,33,24,.35);transform:rotate(-4deg)}
+.clip img{width:100%;display:block;filter:sepia(.35)}
+.clip p{font:500 16px 'IBM Plex Mono',monospace;color:#2A2118;margin-top:10px}
+.tape{position:absolute;top:-18px;left:170px;width:130px;height:36px;background:rgba(230,214,170,.85);transform:rotate(3deg)}
+.stamp{position:absolute;left:430px;top:960px;padding:16px 26px;border:7px solid #B5302A;border-radius:10px;font:500 52px 'IBM Plex Mono',monospace;color:#B5302A;transform:rotate(-9deg);opacity:.88;letter-spacing:.04em}
+.stamp small{display:block;font-size:22px;letter-spacing:.2em}
+#rama{right:30px;top:1230px;height:330px;transform:rotate(3deg)}
+</style></head><body><div id="stage">
+<div class="plate" id="p"></div><div class="paper"></div><div class="veil"></div>
+<div id="safe">    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+
+<div class="kick">ARSIP · LAMONGAN, JAWA TIMUR</div>
+<h1>Lahir 1967, dijuluki Laskar Joko Tingkir.</h1>
+<div class="clip"><span class="tape"></span><img src="../assets/foto/surajaya-gerbang.jpg" alt=""><p>Gerbang Stadion Surajaya (2009)<br>Foto: nugroho khoironi · CC BY-SA 2.0</p></div>
+<div class="stamp"><small>BERDIRI</small>18·04·1967</div>
+</div><img id="rama" src="../../../_shared/rama/stiker/rama-present.png" alt=""></div></body></html>

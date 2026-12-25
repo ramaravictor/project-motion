@@ -1,0 +1,31 @@
+# Kisah Klub #20 · Persela Lamongan (revisi: lebih banyak sejarah klub)
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav)
+# Nada: bercerita pelan, hormat; scene 7–9 (Choirul Huda) lebih pelan dan tenang, tanpa dramatisasi
+# 13 scene (tambah lokasi + logo, 25 Des 2026; dua paragraf baru digenerate terpisah lalu disisipkan ke vo.mp3). Jeda antar-paragraf 0,6 dtk (--gap 0.6)
+# Cara baca: "El A Mania" = LA Mania · "Cempionsip" = Championship · "Fifa" = FIFA · "pley of" = play-off
+
+Nomor punggung satu di klub ini nggak akan dipakai siapa pun lagi. Selamanya. Kisah Klub nomor dua puluh, Persela Lamongan.
+
+Persela lahir di Lamongan, delapan belas April seribu sembilan ratus enam puluh tujuh. Tapi puluhan tahun, mereka cuma berkutat di kasta bawah, Divisi Dua dan Divisi Satu.
+
+Lamongan sendiri ada di pesisir utara Jawa Timur, sekitar empat puluh sembilan kilometer di barat Surabaya. Utaranya Laut Jawa, timurnya Gresik.
+
+Julukannya Laskar Joko Tingkir, tokoh legenda yang konon menaklukkan buaya. Ada juga Lele Glagah. Konon, lele pernah menyelamatkan Surajaya, adipati pertama Lamongan. Namanya kini dipakai stadion mereka.
+
+Logonya juga punya cerita. Sejak seribu sembilan ratus enam puluh tujuh, logo Persela sudah beberapa kali berganti. Logo sekarang, dipakai sejak sekitar dua ribu sembilan, memuat bintang, keris, ikan lele, dan ikan bandeng. Lele dipilih karena bisa hidup di mana pun, meski airnya kurang bagus.
+
+Kebangkitannya dimulai dua ribu satu: juara Divisi Dua. Lalu di penghujung dua ribu tiga, lewat pley of di Stadion Manahan, Solo, Persela akhirnya naik ke kasta tertinggi. Pertama kali dalam sejarah klub.
+
+Dua ribu delapan, mereka ikut musim perdana Liga Super Indonesia. Puncaknya peringkat empat di musim dua ribu sebelas dua belas. Ditambah lima gelar Piala Gubernur Jawa Timur.
+
+Semua itu dibangun di Surajaya, stadion belasan ribu kursi, dengan suara El A Mania di tribunnya.
+
+Di bawah mistarnya berdiri satu nama: Choirul Huda. Sejak seribu sembilan ratus sembilan puluh sembilan, dia cuma membela satu klub.
+
+Lima belas Oktober dua ribu tujuh belas, lawan Semen Padang. Menjelang turun minum, Huda berbenturan dengan rekan setimnya sendiri. Dia pergi di usia tiga puluh delapan.
+
+Kabarnya sampai ke Fifa dan media dunia. Persela lalu memensiunkan nomor satu.
+
+Musim dua ribu dua puluh satu dua puluh dua, Persela finis ke-tujuh belas dan turun kasta. Sekarang mereka berjuang di Cempionsip, dilatih Bima Sakti.
+
+Menurut kamu, pemain mana lagi yang pantas nomornya dipensiunkan? Tulis di komentar, dan follow buat kisah klub berikutnya.

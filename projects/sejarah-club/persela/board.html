@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Board · Kisah Klub #20 Persela</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;background:#0E1626;color:#E8EDF6;font:15px/1.45 -apple-system,Helvetica,sans-serif;padding:28px}
+h1{font-size:30px;margin-bottom:4px}
+.meta{color:#9AA6BC;margin-bottom:18px}
+.note{background:#1A2438;border-left:4px solid #F2C14E;padding:12px 14px;margin-bottom:18px;border-radius:6px}
+.note b{color:#F2C14E}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#162036;border-radius:12px;padding:14px;display:grid;grid-template-columns:135px 1fr;gap:14px}
+.card svg{width:135px;height:240px;border-radius:6px;background:#0A1020}
+.act{font:700 12px monospace;color:#7FB2FF;letter-spacing:.06em}
+.ttl{font-weight:700;font-size:17px;margin:2px 0 6px}
+.vo{font-style:italic;color:#fff;margin-bottom:6px}
+.k{color:#F2C14E;font-weight:700}
+.row{font-size:13px;color:#B8C2D6;margin-top:3px}
+.row b{color:#E8EDF6}
+.sad{border:1px solid #445}
+</style></head><body>
+<h1>Kisah Klub #20 · Persela Lamongan</h1>
+<div class="meta">Video board (belum Blender) · 10 scene · ±172 kata · estimasi ±73 dtk (2,5 kata/dtk + jeda) · VO suara Bagas, nada bercerita pelan</div>
+<div class="note"><b>Catatan jujur.</b> Stadion 3D mengikuti foto udara Surajaya setelah renovasi dari user (riset/referensi/surajaya-dari-user.png): tribun utama beratap lengkung putih di satu sisi, tiga sisi lain tribun terbuka satu tingkat yang menyambung melengkung di sudut, kursi biru muda/biru tua/navy dengan aksen kuning, lintasan biru muda mengelilingi lapangan, fasad kisi vertikal biru-putih, tiang lampu di sudut luar, sawah di sekeliling. Tetap ilustrasi, bukan replika ukur. Tulisan dari kursi kuning belum terbaca jelas → tidak ditiru dulu. Satu-satunya foto CC: gerbang Surajaya (nugroho khoironi, CC BY-SA 2.0, 2009, 640×480). Foto Choirul Huda di Wikipedia berstatus <i>fair use</i> → tidak dipakai; penghormatan lewat jersey nomor 1 di 3D. Tidak ada adegan benturan yang dirender; Rama disembunyikan di s06–s08. Angka "503 penampilan" tidak dipakai (hanya Wikipedia). Logo klub asli tidak ditampilkan. Nomor seri: Madura &amp; Kendal sama-sama tertulis #19 → Persela #20.</div>
+<div class="grid" id="g"></div>
+<script>
+const S=[
+['Hook','Nomor yang tak boleh dipakai','Nomor punggung satu di klub ini nggak akan dipakai siapa pun lagi. Selamanya. Kisah Klub nomor dua puluh, Persela Lamongan.','[NOMOR 1] · "selamanya"','Ruang ganti malam, kamera push pelan ke satu gantungan kosong bernomor 1, lampu sorot sempit','sembunyi (teaser) → kanan, shh','sfx_whoosh pelan','push'],
+['Asal 1','Lahir 1967','Persela lahir di Lamongan, delapan belas April seribu sembilan ratus enam puluh tujuh. Julukannya Laskar Joko Tingkir.','[18 APRIL 1967] · Laskar [Joko Tingkir]','Drone menurun ke kota Lamongan senja, stadion kecil di tengah sawah','kiri, present','sfx_whoosh','drone'],
+['Asal 2','Joko Tingkir & buaya','Konon, Joko Tingkir tokoh legenda Jawa yang menaklukkan buaya. Cocok buat klub kecil yang suka menjatuhkan lawan besar.','"konon" · klub kecil vs [lawan besar]','Siluet buaya di sungai (bayangan, low-key), berubah jadi lingkar tengah lapangan','kanan, point','sfx_whoosh','tilt'],
+['Rumah','Surajaya 12.097 kursi','Rumahnya Stadion Surajaya, cuma dua belas ribu kursi. Tapi suaranya dibikin LA Mania.','[12.097] kursi · [LA Mania]','Tribun biru setinggi mata dari lapangan; kartu foto gerbang Surajaya (kredit)','kiri, arms-crossed','sfx_pop (kartu foto)','pan'],
+['Naik','Bertahan di kasta tertinggi','Klub kota kecil ini lama bertahan di kasta tertinggi, dan lima kali juara Piala Gubernur Jawa Timur.','[5×] Piala Gubernur Jatim','Lima trofi menyala satu per satu di rak, kamera sepanjang rak (tele)','kanan, cheer','sfx_success','sepanjang'],
+['Huda','Satu klub, satu nama','Di bawah mistarnya berdiri satu nama: Choirul Huda. Sejak seribu sembilan ratus sembilan puluh sembilan, dia cuma membela satu klub.','[CHOIRUL HUDA] · sejak [1999] · satu klub','Gawang dari belakang jaring, kiper siluet bernomor 1 (tanpa wajah)','sembunyi','—','balik gawang'],
+['Duka','15 Oktober 2017','Lima belas Oktober dua ribu tujuh belas, lawan Semen Padang. Menjelang turun minum, Huda berbenturan dengan rekan setimnya sendiri. Dia pergi di usia tiga puluh delapan.','[15.10.2017] · usia [38]','Lapangan sepi, lampu meredup satu per satu, hanya gawang yang tersorot; TANPA adegan benturan','sembunyi','tanpa SFX, hening 0,8 dtk','pull lambat'],
+['Dunia','Nomor 1 dipensiunkan','Kabarnya sampai ke FIFA dan media dunia. Persela lalu memensiunkan nomor satu.','FIFA · BBC · Guardian · nomor [1] pensiun','Kembali ke ruang ganti s01: jersey nomor 1 dibingkai di dinding (callback)','sembunyi','sfx_click pelan','push'],
+['Kini','Turun kasta, berjuang lagi','Musim dua ribu dua puluh dua, Persela turun kasta. Sekarang mereka berjuang di Championship, dilatih Bima Sakti.','turun [2021-22] · Championship · [Bima Sakti]','Surajaya siang, tribun biru penuh LA Mania, kamera sudut atas','tengah, point','sfx_whoosh','sudut atas'],
+['CTA','Siapa yang pantas?','Menurut kamu, pemain mana lagi yang pantas nomornya dipensiunkan? Tulis di komentar, dan follow buat kisah klub berikutnya.','[pantas dipensiunkan?] · komentar · follow','Drone mundur dari Surajaya ke kota, gantungan nomor 1 kecil di pojok','tengah 500px, point-down','sfx_pop','pull'],
+];
+const g=document.getElementById('g');let tot=0;
+S.forEach((s,i)=>{const w=s[2].split(/\s+/).length,d=w/2.5+.4;tot+=d;
+const sad=i>=5&&i<=7;
+g.innerHTML+=`<div class="card ${sad?'sad':''}"><svg viewBox="0 0 270 480">
+<rect width="270" height="480" fill="${sad?'#05070C':'#0C1528'}"/>
+<rect x="20" y="45" width="220" height="325" fill="none" stroke="#33CCFF" stroke-dasharray="6 5" stroke-width="2"/>
+<rect x="20" y="20" width="230" height="20" fill="#26324A"/>
+${i===0||i===7?'<rect x="105" y="200" width="60" height="80" fill="#2B6FD6"/><text x="135" y="252" fill="#fff" font-size="36" font-weight="700" text-anchor="middle">1</text>':''}
+${i===3||i===8?'<path d="M0 330 L270 300 L270 380 L0 400 Z" fill="#2B6FD6" opacity=".8"/><rect x="0" y="380" width="270" height="100" fill="#2E6B2C"/>':''}
+${i===5?'<rect x="60" y="220" width="150" height="90" fill="none" stroke="#fff" stroke-width="4"/><circle cx="135" cy="250" r="14" fill="#2B6FD6"/>':''}
+${i===6?'<rect x="60" y="230" width="150" height="80" fill="none" stroke="#555" stroke-width="4"/><circle cx="135" cy="200" r="80" fill="#F2C14E" opacity=".08"/>':''}
+${i===1||i===9?'<rect x="0" y="300" width="270" height="180" fill="#3D5E2A"/><ellipse cx="135" cy="330" rx="60" ry="22" fill="#2B6FD6"/>':''}
+${i===2?'<path d="M20 320 Q135 290 250 330" stroke="#2A3A55" stroke-width="40" fill="none"/>':''}
+${i===4?[0,1,2,3,4].map(k=>`<rect x="${30+k*44}" y="250" width="26" height="50" fill="#F2C14E" opacity="${.4+k*.12}"/>`).join(''):''}
+<text x="30" y="80" fill="#fff" font-size="17" font-weight="700">${s[3].replace(/[\[\]]/g,'').slice(0,26)}</text>
+${s[5].startsWith('sembunyi')&&i!==0?'':`<rect x="${s[5].startsWith('kiri')?20:s[5].startsWith('tengah')?95:170}" y="385" width="80" height="95" rx="10" fill="#4FA35A" opacity=".85"/>`}
+</svg><div>
+<div class="act">S${String(i+1).padStart(2,'0')} · ${s[0].toUpperCase()} · ±${d.toFixed(1)} dtk</div>
+<div class="ttl">${s[1]}</div>
+<div class="vo">“${s[2]}”</div>
+<div class="row"><b>Caption:</b> ${s[3].replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>')}</div>
+<div class="row"><b>Kamera/3D:</b> ${s[4]} · <i>${s[7]}</i></div>
+<div class="row"><b>Rama:</b> ${s[5]} · <b>SFX:</b> ${s[6]}</div>
+</div></div>`;});
+document.querySelector('.meta').textContent+=` · total hitung ${tot.toFixed(1)} dtk`;
+</script></body></html>

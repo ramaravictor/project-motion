@@ -1,0 +1,36 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Sora:wght@500&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.plate{position:absolute;inset:-60px;background-size:cover;background-position:50% 50%;transform:scale(1.06)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:5}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+#rama{position:absolute;z-index:6;filter:drop-shadow(0 22px 24px rgba(0,0,0,.45))}
+
+#stage{background:#0A1F4D}
+#p{background-image:url(full/03-sudut-atas-malam.png)}
+.win{position:absolute;left:-40px;top:1060px;width:1160px;height:760px;overflow:hidden;transform:rotate(-5deg);border-top:14px solid #F5C518}
+.win .plate{inset:-80px}
+.blk{position:absolute;left:-60px;top:-80px;width:1300px;height:1180px;background:#1C5BD6;transform:rotate(-5deg);transform-origin:0 100%}
+.blk2{position:absolute;right:-120px;top:1500px;width:700px;height:600px;background:#F5C518;transform:rotate(-5deg)}
+.grain{position:absolute;inset:0;opacity:.12;mix-blend-mode:overlay;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' seed='2'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.handle{color:#F7F8FA;background:rgba(10,31,77,.35);border:1.5px solid rgba(247,248,250,.4)}
+.big{position:absolute;left:-110px;top:90px;font:800 460px/1 'Bricolage Grotesque',sans-serif;color:#F5C518;letter-spacing:-.06em;z-index:1}
+.kick{position:absolute;z-index:3;top:168px;left:0;font:500 26px 'Sora',sans-serif;color:#F7F8FA;background:#0A1F4D;padding:8px 14px}
+h1{position:absolute;top:560px;left:0;width:860px;font:800 84px/.98 'Bricolage Grotesque',sans-serif;color:#F7F8FA;letter-spacing:-.03em}
+.pill{position:absolute;left:0;top:760px;font:500 26px 'Sora',sans-serif;color:#0A1F4D;background:#F5C518;padding:10px 18px;border-radius:40px}
+#rama{left:30px;top:1170px;height:380px;transform:rotate(3deg)}
+</style></head><body><div id="stage">
+<div class="blk"></div><div class="win"><div class="plate" id="p"></div></div><div class="blk2"></div><div class="grain"></div>
+<div id="safe">    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+
+<div class="big">5×</div>
+<div class="kick">LASKAR JOKO TINGKIR</div>
+<h1>Raja Piala Gubernur Jatim</h1>
+<div class="pill">lima kali juara</div>
+</div><img id="rama" src="../../../_shared/rama/stiker/rama-cheer.png" alt=""></div></body></html>
