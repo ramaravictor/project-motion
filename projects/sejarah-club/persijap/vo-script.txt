@@ -1,0 +1,40 @@
+# Persijap Jepara · Kisah Klub #20 · VO OmniVoice, clone suara Bagas (ref-suara-bagas.wav)
+# Nada: bercerita, pelan, hangat (bola kisah). Saran: --gap 0.6 --speed 1.15 (sama seperti PSIS/Madura).
+# 17 paragraf = 17 scene (paragraf lokasi disisipkan setelah paragraf 3, digenerate terpisah lalu disambung). Estimasi ± 128 dtk di tempo biasa (2,5 kata/dtk).
+# Cara baca: Yapara Futbal Bon = Yapara Voetbal Bond · Alsides = Alcides · Ratu Sima = Ratu Shima · Suratin = Soeratin · Persijap = per-si-jap · Kalinyamat = ka-li-nya-mat · PSSI ditulis pe, es, es, i, (pakai koma; tanpa koma terdengar PSSC)
+# Sahlan Ridwan, Yapara Voetbal Bond/Alcides: id.wikipedia + jurnal Historiografi Undip. Piala Soeratin 1982: hanya id.wikipedia.
+# Angka klasemen (#18, 0-2-14, 2 poin dari 16 laga) per 24 Des 2026 (ileague.id + Wikipedia), dicek ulang sebelum generate.
+
+Butuh sebelas tahun buat Persijap balik ke kasta tertinggi, sampai sempat terlempar ke Liga tiga. Tapi musim ini, enam belas laga belum pernah menang, cuma dua poin. Kok bisa?
+
+Kisah Klub nomor dua puluh. Jauh sebelum Persijap, tahun sembilan belas tiga puluhan Jepara sudah punya dua klub zaman Belanda, Yapara Futbal Bon dan Alsides. Keduanya bubar saat Jepang datang.
+
+Sebelas April sembilan belas lima puluh empat, Bupati Sahlan Ridwan membentuk Persijap, klub milik Kabupaten Jepara, kota ukir.
+
+Jepara ada di pesisir utara Jawa Tengah, diapit Laut Jawa, Demak, Kudus, dan Pati, sampai ke Kepulauan Karimunjawa. Di gerbang kotanya berdiri tiga wanita pejuang: Ratu Sima, Kartini, dan Ratu Kalinyamat.
+
+Julukannya Laskar Kalinyamat, dari pasukan Ratu Kalinyamat yang dua kali menyerang Portugis di Malaka.
+
+Logonya pun berubah tiga kali, dari lambang bergambar pe, es, es, i, sampai mahkota ukiran Jepara yang dipakai sekarang.
+
+Di era Perserikatan, nama Persijap justru harum lewat tim mudanya, juara Piala Suratin sembilan belas delapan puluh dua.
+
+Dua ribu, akhirnya naik ke Divisi Utama. Tapi semusim kemudian langsung turun lagi.
+
+Dua ribu empat naik lagi, kali ini bertahan. Dua ribu tujuh finis kesembilan, hasil terbaik mereka di Divisi Utama.
+
+Dua ribu delapan, Persijap pindah ke Gelora Bumi Kartini, stadion beratap kapal, lambang armada Kalinyamat. Musim itu mereka ikut jadi klub pendiri Liga Super Indonesia, dan tembus semifinal Piala Indonesia.
+
+Lalu sepak bola Indonesia terbelah dua liga. Persijap memilih Liga Prima Indonesia.
+
+Kembali ke Liga Super dua ribu empat belas, mereka cuma menang dua kali dari dua puluh laga. Degradasi.
+
+Tiga tahun kemudian turun lagi, sampai ke Liga tiga.
+
+Dua ribu sembilan belas, juara Liga tiga, dua belas kali menang dari empat belas laga. Lalu bertahun-tahun mentok di Liga dua.
+
+Dua puluh lima Februari dua ribu dua puluh lima, akhirnya promosi. Kembali ke kasta tertinggi setelah sebelas tahun. Musim pertama finis peringkat tiga belas, selamat.
+
+Musim kedua, mereka di dasar klasemen. Nol menang dari enam belas laga, lebih buruk dari musim degradasi dua ribu empat belas.
+
+Menurutmu, Laskar Kalinyamat masih bisa lolos dari degradasi? Tulis di kolom komentar.

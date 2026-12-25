@@ -1,0 +1,95 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Persijap opsi A</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,600;0,800;1,600&family=Inter+Tight:wght@500;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{background:#000;overflow:hidden}
+:root{--ink:#061A33;--acc:#D9A441;--hot:#C8102E;--cream:#F4ECDD;--sea:#1C6DD0}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+#cv{position:absolute;inset:0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 88%,transparent) 0,color-mix(in srgb,var(--ink) 35%,transparent) 42%,transparent 60%,color-mix(in srgb,var(--ink) 80%,transparent) 88%)}
+.f{position:absolute;inset:0;display:none}.bgd{position:absolute;inset:0}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+#era .nm{font:600 32px/1.1 'Space Grotesk',sans-serif;color:#F2EEE6}
+#era .yr{font:700 22px 'JetBrains Mono',monospace;color:#FF7A2E;white-space:nowrap}
+#copy .sil{position:absolute;left:0;width:870px;display:flex;justify-content:space-between;padding:14px 12px;background:rgba(8,19,31,.76);border-radius:14px}
+#copy .sil>div{display:flex;flex-direction:column;align-items:center;gap:8px}
+#copy .sil .lg{width:90px;height:90px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center}
+#copy .sil .lg img{width:80px;height:80px;object-fit:contain;display:block}
+#copy .sil b{font:700 20px 'JetBrains Mono',monospace;color:#F2EEE6}
+.handle{color:var(--cream);background:color-mix(in srgb,var(--ink) 55%,transparent);border:1.5px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.tx{position:absolute;left:80px;top:180px;width:870px;height:1290px;z-index:3}
+.k{position:absolute;left:0;font:700 26px 'Inter Tight',sans-serif;letter-spacing:.16em;color:var(--acc);white-space:nowrap}
+.h{position:absolute;left:0;width:870px;font:600 104px/1.0 'Bodoni Moda',serif;color:var(--cream);text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.n{position:absolute;left:0;font:800 150px/0.9 'Bodoni Moda',serif;color:var(--cream)}.n i{color:var(--hot);font-style:normal}
+.b{position:absolute;left:0;width:870px;font:500 32px 'Inter Tight',sans-serif;color:var(--cream);line-height:1.3}
+.tag{position:absolute;left:0;font:700 26px 'Inter Tight',sans-serif;font-size:34px;letter-spacing:.04em;padding:14px 24px;white-space:nowrap}
+.logos{position:absolute;left:0;width:870px;display:flex;justify-content:space-between}
+.lc{width:270px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.lc span{width:260px;height:260px;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 22px 40px rgba(0,0,0,.5)}
+.lc img{width:230px;height:230px;object-fit:contain}.lc b{font:700 26px 'Inter Tight',sans-serif;color:var(--cream);letter-spacing:.1em}
+.lc:last-child span{outline:6px solid var(--acc)}
+.stair{position:absolute;left:0;width:870px;height:620px}
+.st{position:absolute;height:150px;font:600 104px/1.0 'Bodoni Moda',serif;font-size:64px;color:var(--cream);padding:40px 30px;background:color-mix(in srgb,var(--sea) 80%,#000)}
+.st em{font:700 26px 'Inter Tight',sans-serif;font-style:normal;color:var(--hot);margin-left:24px;vertical-align:middle;background:var(--cream);padding:6px 12px}
+.s1{left:480px;top:0;width:390px}.s2{left:240px;top:200px;width:630px}.s3{left:0;top:400px;width:870px;background:var(--hot)}
+.s3 img{position:absolute;right:40px;top:-60px;height:180px;filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))}
+.tab{position:absolute;left:0;width:870px}
+.tab div{display:flex;gap:30px;font:500 32px 'Inter Tight',sans-serif;font-size:40px;color:var(--cream);padding:18px 26px;background:color-mix(in srgb,var(--ink) 78%,transparent);border-bottom:1px solid rgba(255,255,255,.15)}
+.tab div span:nth-child(2){flex:1}.tab .gap{padding:4px 26px;font-size:28px}
+.tab .me{background:var(--hot);color:#fff;font-weight:700}
+.deco{position:absolute;inset:40px;border:2px solid color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none}
+.deco:before,.deco:after{content:'';position:absolute;width:120px;height:120px;border:6px double var(--acc)}
+.deco:before{left:-10px;top:-10px;border-right:0;border-bottom:0}.deco:after{right:-10px;bottom:-10px;border-left:0;border-top:0}
+.sweep{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(217,164,65,.16) 44%,transparent 56%)}
+.h i{color:var(--acc);font-style:italic}.tag{background:var(--hot);color:var(--cream)}
+#rama{position:absolute;z-index:4;transform:translateX(-50%);filter:drop-shadow(0 26px 28px rgba(0,0,0,.5))}
+</style></head><body><div id="stage"><canvas id="cv" width="1080" height="1920"></canvas><div id="shade"></div><div class="f" data-i="0"><div class="bgd"><div class="sweep"></div><div class="deco"></div></div><div class="tx"><div class="k" style="top:150px">SUPER LEAGUE 2026/27 · PEKAN 16</div>
+<div class="h" style="top:200px">11 tahun<br>balik ke <i>kasta tertinggi</i></div>
+<div class="n" style="top:470px"><i>0</i> menang</div>
+<div class="tag" style="top:700px">Kok bisa?</div></div></div><div class="f" data-i="1"><div class="bgd"><div class="sweep"></div><div class="deco"></div></div><div class="tx"><div class="k" style="top:150px">JULUKAN · 1550 &amp; 1573</div>
+<div class="h" style="top:200px">Laskar <i>Kalinyamat</i></div>
+<div class="b" style="top:340px;width:600px">Pasukan Ratu Kalinyamat, dua kali menyerang Portugis di Malaka</div></div></div><div class="f" data-i="2"><div class="bgd"><div class="sweep"></div><div class="deco"></div></div><div class="tx"><div class="k" style="top:150px">LOGO · 3 KALI BERUBAH</div>
+<div class="h" style="top:200px">Dari PSSI ke <i>ukiran</i></div>
+<div class="logos" style="top:420px"><div class="lc"><span><img src="../assets/logo/era/l1-logo-awal.png"></span><b>Logo awal</b></div><div class="lc"><span><img src="../assets/logo/era/l2-logo-kedua.png"></span><b>Logo kedua</b></div><div class="lc"><span><img src="../assets/logo/persijap-sekarang.png"></span><b>Sekarang</b></div></div></div></div><div class="f" data-i="3"><div class="bgd"><div class="sweep"></div><div class="deco"></div></div><div class="tx"><div class="k" style="top:150px">2014 ↓ · 2017 ↓</div>
+<div class="h" style="top:200px">Jatuh sampai <i>Liga 3</i></div>
+<div class="stair" style="top:470px"><div class="st s1">Liga 1<em>2014 ↓</em></div><div class="st s2">Liga 2<em>2017 ↓</em></div><div class="st s3">Liga 3<img src="../assets/logo/persijap-sekarang.png"></div></div></div></div><div class="f" data-i="4"><div class="bgd"><div class="sweep"></div><div class="deco"></div></div><div class="tx"><div class="k" style="top:150px">KLASEMEN · PER 24 DES 2026</div>
+<div class="h" style="top:200px">Dasar <i>klasemen</i></div>
+<div class="tab" style="top:420px"><div class=""><span>1</span><span>Persija Jakarta</span><span>35</span></div><div class="gap"><span>…</span><span></span><span></span></div><div class=""><span>16</span><span>Persebaya</span><span>14</span></div><div class=""><span>17</span><span>PSS Sleman</span><span>12</span></div><div class="me"><span>18</span><span>Persijap</span><span>2</span></div></div>
+<div class="b" style="top:850px">16 laga · 0 menang · 2 seri · 14 kalah</div></div></div><div class="f" data-i="5"><div class="bgd"><div class="sweep"></div><div class="deco"></div></div><div class="tx"><div class="k" style="top:150px">MENURUTMU?</div>
+<div class="h" style="top:200px">Masih bisa <i>lolos?</i></div>
+<div class="tag" style="top:430px">Tulis di kolom komentar</div></div></div>
+<div id="safe">#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}</div><img id="rama" alt=""></div>
+<script>
+const CFG=[{"bg": "bg/c01-drone-malam.jpg", "pose": "shocked", "pos": "kanan", "size": 420}, {"bg": "MAP", "pose": "point", "pos": "kiri", "size": 400}, {"bg": "bg/c09-balik-kursi-malam.jpg", "pose": "present-2", "pos": "kanan", "size": 400}, {"bg": "bg/c06-lapangan-malam.jpg", "pose": "sad", "pos": "kiri", "size": 400}, {"bg": "bg/c04-layar-malam.jpg", "pose": "facepalm", "pos": "kanan", "size": 400}, {"bg": "bg/c10-top-down-malam.jpg", "pose": "point-down", "pos": "tengah", "size": 520}], ROUTE='#D9A441', $=q=>document.querySelector(q), cv=$('#cv'), cx=cv.getContext('2d');
+const IM={}; const im=s=>{if(!IM[s]){const i=new Image();i.src=s;IM[s]=i}return IM[s]};
+const srcs=[...CFG.map(c=>c.bg).filter(b=>b!=='MAP'),'../assets/nasa/relief.jpg','../assets/nasa/malam.jpg',...CFG.map(c=>'../../../_shared/rama/stiker/rama-'+c.pose+'.png')];
+srcs.forEach(im);
+const P=(lon,lat)=>[-106+(lon-100)*100,420+(4-lat)*100];
+function map(){
+  const g=cx.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#030a16');g.addColorStop(1,'#07172c');cx.fillStyle=g;cx.fillRect(0,0,1080,1920);
+  cx.globalAlpha=.6;cx.drawImage(IM['../assets/nasa/relief.jpg'],-106,420,1300,1200);cx.globalAlpha=1;
+  cx.fillStyle='rgba(4,12,26,.35)';cx.fillRect(0,0,1080,1920);
+  cx.save();cx.globalCompositeOperation='lighter';cx.drawImage(IM['../assets/nasa/malam.jpg'],-106,420,1300,1200);cx.restore();
+  const W=[[110.67,-6.59],[108.8,-5.2],[106.8,-3.9],[105.9,-2.6],[104.9,-.6],[103.7,1.2],[102.25,2.19]].map(q=>P(...q));
+  cx.save();cx.strokeStyle=ROUTE;cx.lineWidth=6;cx.setLineDash([18,12]);cx.lineCap='round';cx.beginPath();
+  W.forEach((p,i)=>i?cx.lineTo(...p):cx.moveTo(...p));cx.stroke();cx.restore();
+  [1,3,5].forEach(i=>{const [x,y]=W[i];cx.save();cx.translate(x,y);cx.fillStyle=ROUTE;cx.beginPath();cx.moveTo(-22,6);cx.lineTo(22,6);cx.lineTo(14,18);cx.lineTo(-14,18);cx.fill();
+    cx.beginPath();cx.moveTo(0,4);cx.lineTo(0,-30);cx.lineTo(18,-2);cx.fill();cx.restore()});
+  for(const [lon,lat,t,dx] of [[110.67,-6.59,'Jepara',-1],[102.25,2.19,'Malaka · Portugis',1]]){const [x,y]=P(lon,lat);
+    cx.fillStyle='#fff';cx.beginPath();cx.arc(x,y,10,0,7);cx.fill();cx.strokeStyle=ROUTE;cx.lineWidth=4;cx.beginPath();cx.arc(x,y,24,0,7);cx.stroke();
+    cx.font="700 34px 'Inter Tight','Rubik','IBM Plex Sans Condensed',sans-serif";const w=cx.measureText(t).width;
+    const lx=dx<0?Math.min(x-w-40,900-w):x+36, ly=y-18;cx.fillStyle='rgba(5,10,20,.8)';cx.fillRect(lx-14,ly-34,w+28,50);cx.fillStyle='#fff';cx.fillText(t,lx,ly)}
+  const [jx,jy]=P(106.6,-4.2);cx.font="600 30px 'Inter Tight','Rubik','IBM Plex Sans Condensed',sans-serif";cx.fillStyle=ROUTE;cx.fillText('1550: 40 kapal',jx-60,jy+80);cx.fillText('1573: 300 kapal',jx-60,jy+122);
+}
+const RX={kiri:250,tengah:540,kanan:830};
+function seekTo(t){
+  const i=Math.max(0,Math.min(5,Math.round(+t||0))),c=CFG[i];
+  document.querySelectorAll('.f').forEach(f=>f.style.display=+f.dataset.i===i?'block':'none');
+  if(c.bg==='MAP')map();else{cx.fillStyle='#000';cx.fillRect(0,0,1080,1920);const b=IM[c.bg],z=1.06;cx.drawImage(b,(1080-1080*z)/2,(1920-1920*z)/2,1080*z,1920*z)}
+  const r=$('#rama');r.src='../../../_shared/rama/stiker/rama-'+c.pose+'.png';r.style.height=c.size+'px';r.style.left=RX[c.pos]+'px';r.style.top=(1815-c.size)+'px';
+}
+window.seekTo=seekTo;window.OPENER={ready:false};
+Promise.all(Object.values(IM).map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.fonts.ready).then(()=>{seekTo(0);window.OPENER.ready=true});
+</script></body></html>
