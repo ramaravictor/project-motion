@@ -56,5 +56,8 @@ projects/_upload/shot/
 # Frame Blender hasil render (berat; buat ulang dengan blender/anim.py + build-pins.mjs)
 projects/**/seq/
 
+# PNG sumber pelat Blender (halaman memakai versi JPG; buat ulang dari blender/*.py)
+projects/**/plates/**/*.png
+
 # Aset Poly Haven (CC0, bisa diunduh ulang)
 **/assets/polyhaven/
