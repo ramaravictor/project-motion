@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600&family=IBM+Plex+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A0F1C}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0A0F1C}
+.plate{position:absolute;inset:-80px;background:url(full-malam/02-sudut-atas-malam.png) 50% 50%/cover;transform:scale(1.18);transform-origin:60% 62%}
+.top{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(10,15,28,.97) 0,rgba(10,15,28,.86) 60%,rgba(10,15,28,0) 100%)}
+.flare{position:absolute;left:560px;top:520px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,227,160,.35),rgba(255,227,160,0) 65%);mix-blend-mode:screen}
+.vign{position:absolute;inset:0;background:radial-gradient(85% 65% at 50% 58%,transparent 55%,rgba(0,0,0,.6))}
+/* bingkai siaran: tanda tangan gerak */
+.bc{position:absolute;left:96px;top:820px;width:820px;height:600px;border:3px solid rgba(255,255,255,.75)}
+.bc:before,.bc:after{content:'';position:absolute;left:50%;top:50%;background:rgba(255,255,255,.8)}
+.bc:before{width:44px;height:3px;margin:-1.5px 0 0 -22px}.bc:after{width:3px;height:44px;margin:-22px 0 0 -1.5px}
+.rec{position:absolute;left:18px;top:16px;font:600 26px 'IBM Plex Mono',monospace;color:#fff;display:flex;align-items:center;gap:12px}
+.rec i{width:20px;height:20px;border-radius:50%;background:#FF3B30;display:block}
+.zoom{position:absolute;right:18px;top:16px;font:600 26px 'IBM Plex Mono',monospace;color:#FFE3A0}
+.lower{position:absolute;right:18px;bottom:18px;font:500 22px 'IBM Plex Mono',monospace;color:#fff;background:rgba(10,15,28,.7);padding:6px 12px}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.kick{position:absolute;top:170px;left:0;font:600 24px 'IBM Plex Mono',monospace;color:#FFE3A0;letter-spacing:.06em}
+h1{position:absolute;top:214px;left:0;width:840px;font:600 80px/1.06 'Sora',sans-serif;color:#fff;letter-spacing:-.03em}
+h1 em{font-style:normal;color:#FFE3A0}
+#rama{position:absolute;left:20px;top:1170px;height:400px;z-index:4;filter:drop-shadow(0 22px 26px rgba(0,0,0,.7));transform:rotate(3deg)}
+</style></head><body>
+<div id="stage">
+  <div class="plate"></div><div class="flare"></div><div class="vign"></div><div class="top"></div>
+  <div class="bc"><div class="rec"><i></i>LIVE · CAM 4</div><div class="zoom">×8</div><div class="lower">tribun timur · 0 penonton</div></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="kick">EDUKASI STADION #4</div>
+    <h1>Nol penonton, tapi di TV kelihatan <em>ramai</em></h1>
+  </div>
+  <img id="rama" src="../../_shared/rama/stiker/rama-shocked.png" alt="">
+</div></body></html>

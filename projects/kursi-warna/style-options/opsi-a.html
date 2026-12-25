@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Mono:wght@500&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#EEF2EE}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(180deg,#EEF2EE,#D9E4DC)}
+.plate{position:absolute;inset:-60px;background-size:cover;background-position:50% 50%;transform:scale(1.06)}
+#pSatu{background-image:url(full-satu/02-sudut-atas.png)}
+#pMos{background-image:url(full-mosaik/02-sudut-atas.png);clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%)}
+.veil{position:absolute;left:0;right:0;top:0;height:640px;background:linear-gradient(180deg,rgba(238,242,238,.96) 0,rgba(238,242,238,.9) 62%,rgba(238,242,238,0) 100%)}
+.vign{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 55%,transparent 60%,rgba(22,32,26,.28))}
+/* garis wipe: tepi bertangga seperti piksel diganti per kolom */
+.wipe{position:absolute;top:640px;bottom:0;left:calc(52% - 14px);width:28px;background:repeating-linear-gradient(180deg,#16201A 0 28px,transparent 28px 56px);opacity:.85}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px;width:auto;display:block}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#16201A;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.55);border:1.5px solid rgba(22,32,26,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.kick{position:absolute;top:170px;left:0;font:500 24px 'DM Mono',monospace;color:#4E7A2A;letter-spacing:.06em}
+h1{position:absolute;top:210px;left:0;width:860px;font:600 86px/1.02 'Fraunces',serif;color:#16201A;letter-spacing:-.025em}
+h1 em{font-style:normal;color:#D9450D}
+.tag{position:absolute;font:500 24px 'DM Mono',monospace;color:#fff;background:#16201A;padding:8px 14px;border-radius:6px}
+/* viewfinder: tanda tangan gerak */
+.vf{position:absolute;width:300px;height:220px}
+.vf i{position:absolute;width:46px;height:46px;border:5px solid #fff;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.vf i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vf i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vf i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vf i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.vf b{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border-radius:50%;border:4px solid #fff}
+.vf span{position:absolute;left:0;top:-44px;font:500 22px 'DM Mono',monospace;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+#rama{position:absolute;right:20px;top:1180px;height:400px;z-index:4;filter:drop-shadow(0 22px 24px rgba(0,0,0,.4));transform:rotate(-3deg)}
+</style></head><body>
+<div id="stage">
+  <div class="plate" id="pSatu"></div><div class="plate" id="pMos"></div>
+  <div class="vign"></div><div class="veil"></div><div class="wipe"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="kick">EDUKASI STADION #4</div>
+    <h1>Sama-sama kosong. Kok yang kanan kelihatan <em>penuh?</em></h1>
+    <div class="tag" style="top:560px;left:0">SATU WARNA</div>
+    <div class="tag" style="top:560px;left:520px">MOSAIK 5 WARNA</div>
+    <div class="vf" style="left:500px;top:700px"><span>REC · blok C</span><i></i><i></i><i></i><i></i><b></b></div>
+  </div>
+  <img id="rama" src="../../_shared/rama/stiker/rama-shh.png" alt="">
+</div></body></html>
