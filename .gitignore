@@ -61,3 +61,5 @@ projects/**/plates/**/*.png
 
 # Aset Poly Haven (CC0, bisa diunduh ulang)
 **/assets/polyhaven/
+# sekuens animasi Blender (bisa dibuat ulang dengan blender/anim-semua.sh)
+projects/**/plates/anim/

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Board · Kisah Klub #21 Barito Putera</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;background:#101A2A;color:#E8EDF6;font:15px/1.45 -apple-system,Helvetica,sans-serif;padding:28px}
+h1{font-size:30px;margin-bottom:4px}
+.meta{color:#9AA6BC;margin-bottom:18px}
+.note{background:#1A2438;border-left:4px solid #F5C518;padding:12px 14px;margin-bottom:18px;border-radius:6px}
+.note b{color:#F5C518}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#16223A;border-radius:12px;padding:14px;display:grid;grid-template-columns:135px 1fr;gap:14px}
+.card svg{width:135px;height:240px;border-radius:6px;background:#0A1020}
+.act{font:700 12px monospace;color:#7FB2FF;letter-spacing:.06em}
+.ttl{font-weight:700;font-size:17px;margin:2px 0 6px}
+.vo{font-style:italic;color:#fff;margin-bottom:6px}
+.k{color:#F5C518;font-weight:700}
+.row{font-size:13px;color:#B8C2D6;margin-top:3px}
+.row b{color:#E8EDF6}
+.ph{display:flex;gap:6px;margin-top:8px}.ph img{height:110px;border-radius:6px;border:2px solid #F5C518}
+</style></head><body>
+<h1>Kisah Klub #21 · Barito Putera</h1>
+<div class="meta">Video board (belum Blender) · 15 scene · VO suara Bagas, nada bercerita · benang merah: tangga kasta yang dinaiki-turuni</div>
+<div class="note"><b>Catatan jujur.</b> Foto juara (ANTARA FOTO), skuad 2026 (PS Barito Putera), dan Bagus Kahfi bukan lisensi CC; dipakai atas permintaan Anda dengan kredit di layar, risiko klaim hak cipta tetap ada. Sumber foto Bagus Kahfi belum diketahui. Badge bulat lama bertulis "Barito Pacific Timber Group · Penyandang Dana": tahunnya belum diketahui, dan hubungan Barito Pacific dengan klub belum dicek (Wikipedia hanya menyebut Hasnur Group) → VO hanya menyebut "badge bulat bertulis P S Barito Putera". Bagus Kahfi gabung Barito 2023 (Wikipedia ID+EN), bukan pemain lama; "pemain Indonesia pertama dikontrak profesional klub Belanda" baru dari Wikipedia EN. Wafat pendiri 2015 masih satu sumber. Stadion 3D mengikuti 2 foto udara Anda. Peta yang Anda kirim adalah Kalimantan Timur (Samarinda), bukan Kalsel → tidak dipakai; peta tetap 2D NASA buatan sendiri. Lokasi foto pasar terapung (Muara Kuin atau Lok Baintan) belum diketahui → VO hanya "pasar terapung". Sumber foto Menara Pandang dan pasar terapung belum diketahui.</div>
+<div class="grid" id="g"></div>
+<script>
+const S=[
+['Hook','Dari Divisi Dua ke puncak','Tahun dua ribu delapan, klub ini main di Divisi Dua. Empat tahun kemudian, mereka juara dan naik ke kasta tertinggi. Kisah Klub nomor dua puluh satu, Barito Putera.','[DIVISI DUA] → [KASTA TERTINGGI] · 4 tahun','Stadion 17 Mei 3D (drone, sudut 08-udara-ref), pemain di lapangan, tangga kasta muncul di atas stadion','kanan, shocked','sfx_whoosh','drone','stadion',''],
+['Lahir','21 April 1988','Barito Putera lahir di Banjarmasin, dua puluh satu April seribu sembilan ratus delapan puluh delapan. Pendirinya pengusaha Kalimantan Selatan, Haji Abdussamad Sulaiman, akrab disapa Haji Leman.','[21 APRIL 1988] · Haji Leman','Kantor tua malam, meja dengan map "1988" di bawah lampu meja','kiri, present','sfx_pop','push','meja',''],
+['Lokasi','Di mana Banjarmasin?','Banjarmasin ada di Kalimantan Selatan, di pertemuan dua sungai besar, Barito dan Martapura. Dari sungai terbesarnya, Barito, klub ini dapat nama.','Kalimantan Selatan · Sungai [Barito] + [Martapura]','PETA 2D NASA: zoom dari Kalimantan ke Banjarmasin, garis Sungai Barito lalu Martapura digambar, label kota','sembunyi','sfx_whoosh','peta 2D','peta',''],
+['Kota','Kota seribu sungai','Julukannya kota seribu sungai, berdiri sejak seribu lima ratus dua puluh enam. Hidup warganya dekat dengan air, dari pasar terapung sampai klotok yang bersandar di depan Menara Pandang.','[KOTA SERIBU SUNGAI] · sejak [1526]','Kliping foto berlapis: pasar terapung lalu Menara Pandang, kamera geser pelan di atas tekstur air','kanan, present','sfx_pop','pan','peta','assets/foto/pasar-terapung.png|assets/foto/menara-pandang.png'],
+['Logo','Dari badge ke 88','Julukannya Laskar Antasari. Di jersey lamanya ada badge bulat bertulis P S Barito Putera. Logo sekarang memuat angka delapan delapan, tahun kelahirannya, dan sebuah bola.','Laskar [Antasari] · [88] · bola','Kartu 1: badge bulat lama (foto Anda) → kartu 2: logo sekarang dengan penunjuk ke 88 dan bola','kanan, point','sfx_click','logo','logo','assets/logo/e1-patch-barito-pacific.png|assets/logo/logo-sekarang.png'],
+['Galatama','Dari urutan 18','Musim pertama di Galatama, mereka di urutan delapan belas. Empat tahun kemudian, peringkat tiga.','[18] → [3]','Papan klasemen kayu 3D, tag Barito melompat dari bawah ke atas','kiri, point','sfx_pop','sepanjang','klasemen',''],
+['Ligina','Semifinal di Senayan','Di Liga Indonesia pertama, Barito tembus semifinal. Lawannya Persib, di Senayan. Kalah nol satu.','semifinal · [0–1] Persib','Stadion besar malam dari tribun atas, papan skor 0–1 menyala','kanan, sad','sfx_whoosh','sudut atas','senayan',''],
+['Jatuh','Turun dua kali','Lalu mereka jatuh. Dua ribu tiga turun ke Divisi Satu. Setahun kemudian turun lagi, ke Divisi Dua.','[2003] Divisi Satu · [2004] Divisi Dua','Tangga kasta: kamera turun, dua anak tangga runtuh','kiri, facepalm','sfx_glitch','tilt turun','tangga',''],
+['Salahudin','Orang dalam sendiri','Yang membangkitkan mereka orang dalam sendiri. Salahudin, dulu pemain Barito, lalu jadi pelatihnya.','[SALAHUDIN] · pemain → pelatih','Bangku cadangan Stadion 17 Mei 3D, siluet pelatih (tanpa wajah)','kanan, arms-crossed','sfx_click','balik bangku','bangku',''],
+['Juara','Malam di Manahan','Dua ribu sembilan juara Divisi Dua. Lalu delapan Juli dua ribu dua belas, di Manahan Solo, Barito menang dua satu atas Persita. Juara Divisi Utama.','[8 JULI 2012] · [2–1] Persita · JUARA','Tangga menyala ke puncak → kliping foto juara (ANTARA FOTO) masuk seperti dipin ke papan','tengah, cheer','sfx_success','tilt naik','tangga','assets/foto/juara-divisi-utama-2012.png'],
+['Rumah','Stadion 17 Mei','Mulai dua ribu tiga belas mereka di kasta tertinggi. Rumahnya Stadion tujuh belas Mei, dibangun seribu sembilan ratus tujuh puluh empat, dua belas ribu kursi.','[17 MEI] · [1974] · 12.000','Stadion 17 Mei 3D siang, atap merah-kuning, drone push-in ke tribun utama','kiri, present','sfx_whoosh','drone','stadion',''],
+['Pendiri','2015','Dua ribu lima belas, Haji Leman wafat. Klub tetap dipegang keluarganya.','[2015] · Haji Leman','Meja s02 dengan lampu redup, kursi kosong (callback)','sembunyi','tanpa SFX','push lambat','meja',''],
+['Turun','Kalah empat kali, tetap gagal','Musim dua ribu dua puluh empat dua puluh lima, Barito finis ketujuh belas dan turun kasta. Musim lalu cuma kalah empat kali dari dua puluh tujuh laga, tetap gagal naik. Kurang tiga poin.','[17] turun · kalah [4] dari 27 · kurang [3] poin','Tangga: Barito di anak tangga ketiga, dua tangga di atas tertutup','kanan, facepalm','sfx_glitch','tele','tangga',''],
+['Bagus Kahfi','Wonderkid yang pulang','Di skuad sekarang ada Bagus Kahfi. Top skor Piala AFF U-16 dua ribu delapan belas, lalu jadi pemain Indonesia pertama yang dikontrak profesional klub Belanda, FC Utrecht. Sejak dua ribu dua puluh tiga, dia main untuk Barito.','[BAGUS KAHFI] · Utrecht → Barito · [2023]','Kartu foto Bagus Kahfi berjersey Utrecht, lalu pemain 3D bernomor di lapangan 17 Mei menggiring bola','kiri, point','sfx_pop','aksi dekat bola','stadion','assets/foto/bagus-kahfi-utrecht.png'],
+['CTA','Mampukah promosi?','Per dua puluh Desember, Barito peringkat dua Grup Timur, empat poin di bawah Kendal Tornado. Menurut kamu, skuad ini mampu bawa Laskar Antasari balik ke kasta tertinggi? Tulis di komentar, dan follow buat kisah klub berikutnya.','peringkat [2] · −4 dari Kendal · [mampu promosi?]','Foto skuad 2026 (PS Barito Putera) + papan klasemen mini, lalu drone mundur dari Stadion 17 Mei','tengah 500px, point-down','sfx_pop','pull','stadion','assets/foto/skuad-2026.png'],
+];
+const g=document.getElementById('g');let tot=0,wk=0;
+const draw={
+tangga:'<g fill="#F5C518">'+[0,1,2,3,4].map(k=>`<rect x="${30+k*42}" y="${380-k*55}" width="42" height="${18}" opacity="${.35+k*.15}"/>`).join('')+'</g><rect x="0" y="400" width="270" height="80" fill="#1E3A5F"/>',
+meja:'<rect x="40" y="300" width="190" height="20" fill="#5A3D25"/><circle cx="200" cy="250" r="40" fill="#F5C518" opacity=".15"/><rect x="90" y="280" width="70" height="20" fill="#C8B27A"/>',
+peta:'<path d="M60 120 Q130 90 210 150 L220 330 Q130 380 60 320 Z" fill="#2E5A2C"/><path d="M140 130 Q120 220 150 300" stroke="#7FB2FF" stroke-width="5" fill="none"/><circle cx="150" cy="300" r="7" fill="#F5C518"/>',
+logo:'<circle cx="135" cy="230" r="60" fill="none" stroke="#F5C518" stroke-width="6"/><text x="135" y="245" fill="#F5C518" font-size="38" font-weight="800" text-anchor="middle">BP</text>',
+klasemen:'<rect x="50" y="120" width="170" height="260" fill="#3B2A1A"/>'+[0,1,2,3,4,5].map(k=>`<rect x="62" y="${135+k*40}" width="146" height="26" fill="${k==1?'#F5C518':'#6B5233'}"/>`).join(''),
+senayan:'<path d="M0 300 Q135 220 270 300 L270 380 L0 380Z" fill="#26324A"/><rect x="95" y="140" width="80" height="45" fill="#000"/><text x="135" y="172" fill="#F2614E" font-size="26" text-anchor="middle">0–1</text>',
+bangku:'<rect x="30" y="290" width="210" height="40" fill="#1E3A5F"/><rect x="90" y="160" width="90" height="70" fill="#2E6B2C" stroke="#fff"/>',
+stadion:'<ellipse cx="135" cy="300" rx="120" ry="55" fill="#1E3A5F"/><ellipse cx="135" cy="300" rx="80" ry="30" fill="#2E6B2C"/>'};
+S.forEach((s,i)=>{const w=s[2].split(/\s+/).length,d=w/2.5+.4;tot+=d;wk+=w;
+g.innerHTML+=`<div class="card"><svg viewBox="0 0 270 480">
+<rect width="270" height="480" fill="#0C1528"/>${draw[s[8]]||''}
+<rect x="20" y="45" width="220" height="325" fill="none" stroke="#33CCFF" stroke-dasharray="6 5" stroke-width="2"/>
+<rect x="20" y="20" width="230" height="20" fill="#26324A"/>
+<text x="30" y="80" fill="#fff" font-size="16" font-weight="700">${s[3].replace(/[\[\]]/g,'').slice(0,28)}</text>
+${s[5].startsWith('sembunyi')?'':`<rect x="${s[5].startsWith('kiri')?20:s[5].startsWith('tengah')?95:170}" y="385" width="80" height="95" rx="10" fill="#4FA35A" opacity=".85"/>`}
+</svg><div>
+<div class="act">S${String(i+1).padStart(2,'0')} · ${s[0].toUpperCase()} · ±${d.toFixed(1)} dtk</div>
+<div class="ttl">${s[1]}</div>
+<div class="vo">“${s[2]}”</div>
+<div class="row"><b>Caption:</b> ${s[3].replace(/\[([^\]]+)\]/g,'<span class="k">$1</span>')}</div>
+<div class="row"><b>Kamera/3D:</b> ${s[4]} · <i>${s[7]}</i></div>
+<div class="row"><b>Rama:</b> ${s[5]} · <b>SFX:</b> ${s[6]}</div>${s[9]?'<div class="ph">'+s[9].split('|').map(f=>`<img src="${f}">`).join('')+'</div>':''}
+</div></div>`;});
+document.querySelector('.meta').textContent+=` · ${wk} kata · estimasi ${tot.toFixed(0)} dtk`;
+</script></body></html>
