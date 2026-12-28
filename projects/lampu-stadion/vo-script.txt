@@ -1,0 +1,27 @@
+# Edukasi Stadion #5 · Kenapa lampu stadion dipasang di tiang setinggi itu?
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: santai, penasaran, menjelaskan seperti ngobrol di tribun. Perkiraan ± 125 detik, 11 scene (1 paragraf = 1 scene).
+# Cara baca: "Uefa" dibaca u-e-fa (satu kata). Angka ditulis seperti diucapkan.
+# Fakta: riset/fakta.md (UEFA Stadium Lighting Guide 2023, UEFA Guide to Quality Stadiums). "Hampir lima puluh meter" = hitungan kasar dari model.
+
+Pernah perhatiin tiang lampu stadion? Menjulang puluhan meter, jauh di atas atap tribun. Kenapa nggak dipasang rendah aja, biar dekat ke lapangan? Edukasi Stadion nomor lima.
+
+Jawaban pertama orang biasanya: biar terang. Padahal terang aja nggak cukup. Lampu yang dipasang rendah justru bikin masalah.
+
+Masalah pertama, silau. Lampu yang rendah posisinya hampir sejajar mata. Pemain yang mau sundul bola lambung malah menatap lampu.
+
+Makanya pedoman lampu stadion dari Uefa minta lampu dipasang di sudut minimal dua puluh lima derajat, diukur dari titik tengah lapangan.
+
+Coba kita hitung kasar di model ini. Tiangnya sekitar seratus tujuh meter dari titik tengah. Biar sudutnya dua puluh lima derajat, kepala lampunya butuh hampir lima puluh meter.
+
+Tapi jangan juga kelewat tinggi. Batas atasnya empat puluh lima derajat. Jadi lampu dipasang di antara dua puluh lima sampai empat puluh lima derajat.
+
+Ada juga zona yang dihindari. Lima belas derajat di kiri dan kanan garis gawang sebaiknya bebas lampu, biar area depan gawang nggak silau.
+
+Lampu dari empat pojok bikin cahaya menyilang. Bayangan pemain jadi tipis, dan kamera TV dapat terang yang rata. Buat level elite, Uefa minta rata-rata lebih dari dua ribu lux.
+
+Terus, kenapa ada lampu di atap juga? Stadion yang atapnya menutup penuh biasanya pasang lampu di cincin sepanjang atap. Yang terbuka pakai tiang. Maguwoharjo pakai dua-duanya.
+
+Bedanya, tiang cuma empat titik di pojok, menjulang jauh di atas atap, dan cahayanya menyilang ke seluruh lapangan. Lampu atap berderet di sepanjang tribun yang beratap, lebih rendah dan lebih dekat ke pinggir lapangan.
+
+Stadion di kotamu pakai tiang, lampu atap, atau dua-duanya? Tulis di komentar, share ke teman nobarmu, dan follow buat rahasia stadion berikutnya.

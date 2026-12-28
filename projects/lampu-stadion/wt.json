@@ -1,0 +1,1429 @@
+[
+{
+"text": "Pernah perhatiin tiang lampu stadion? Menjulang puluhan meter, jauh di atas atap tribun. Kenapa nggak dipasang rendah aja, biar dekat ke lapangan? Edukasi Stadion nomor lima.",
+"st": 0.07,
+"end": 11.88,
+"words": [
+{
+"w": "Pernah",
+"st": 0.07,
+"end": 0.42
+},
+{
+"w": "perhatiin",
+"st": 0.48,
+"end": 1.03
+},
+{
+"w": "tiang",
+"st": 1.13,
+"end": 1.4
+},
+{
+"w": "lampu",
+"st": 1.4,
+"end": 1.72
+},
+{
+"w": "stadion?",
+"st": 1.76,
+"end": 2.35
+},
+{
+"w": "Menjulang",
+"st": 2.35,
+"end": 3.13
+},
+{
+"w": "puluhan",
+"st": 3.13,
+"end": 3.65
+},
+{
+"w": "meter,",
+"st": 3.65,
+"end": 4.1
+},
+{
+"w": "jauh",
+"st": 4.1,
+"end": 4.44
+},
+{
+"w": "di",
+"st": 4.48,
+"end": 4.62
+},
+{
+"w": "atas",
+"st": 4.62,
+"end": 4.87
+},
+{
+"w": "atap",
+"st": 4.91,
+"end": 5.22
+},
+{
+"w": "tribun.",
+"st": 5.22,
+"end": 5.74
+},
+{
+"w": "Kenapa",
+"st": 6.46,
+"end": 6.46
+},
+{
+"w": "nggak",
+"st": 6.52,
+"end": 6.52
+},
+{
+"w": "dipasang",
+"st": 6.6,
+"end": 7.08
+},
+{
+"w": "rendah",
+"st": 7.08,
+"end": 7.49
+},
+{
+"w": "aja,",
+"st": 7.59,
+"end": 7.72
+},
+{
+"w": "biar",
+"st": 7.72,
+"end": 8.0
+},
+{
+"w": "dekat",
+"st": 8.0,
+"end": 8.3
+},
+{
+"w": "ke",
+"st": 8.4,
+"end": 8.49
+},
+{
+"w": "lapangan?",
+"st": 8.49,
+"end": 9.4
+},
+{
+"w": "Edukasi",
+"st": 10.04,
+"end": 10.05
+},
+{
+"w": "Stadion",
+"st": 10.43,
+"end": 10.71
+},
+{
+"w": "nomor",
+"st": 10.71,
+"end": 11.18
+},
+{
+"w": "lima.",
+"st": 11.18,
+"end": 11.88
+}
+]
+},
+{
+"text": "Jawaban pertama orang biasanya: biar terang. Padahal terang aja nggak cukup. Lampu yang dipasang rendah justru bikin masalah.",
+"st": 12.9,
+"end": 20.48,
+"words": [
+{
+"w": "Jawaban",
+"st": 12.9,
+"end": 12.9
+},
+{
+"w": "pertama",
+"st": 13.04,
+"end": 13.06
+},
+{
+"w": "orang",
+"st": 13.38,
+"end": 13.47
+},
+{
+"w": "biasanya:",
+"st": 13.47,
+"end": 14.29
+},
+{
+"w": "biar",
+"st": 14.29,
+"end": 14.61
+},
+{
+"w": "terang.",
+"st": 14.61,
+"end": 15.24
+},
+{
+"w": "Padahal",
+"st": 16.38,
+"end": 16.38
+},
+{
+"w": "terang",
+"st": 16.38,
+"end": 16.38
+},
+{
+"w": "aja",
+"st": 16.52,
+"end": 16.57
+},
+{
+"w": "nggak",
+"st": 16.86,
+"end": 16.93
+},
+{
+"w": "cukup.",
+"st": 16.93,
+"end": 17.41
+},
+{
+"w": "Lampu",
+"st": 17.51,
+"end": 17.79
+},
+{
+"w": "yang",
+"st": 17.79,
+"end": 18.08
+},
+{
+"w": "dipasang",
+"st": 18.08,
+"end": 18.64
+},
+{
+"w": "rendah",
+"st": 18.64,
+"end": 19.08
+},
+{
+"w": "justru",
+"st": 19.37,
+"end": 19.51
+},
+{
+"w": "bikin",
+"st": 19.51,
+"end": 19.81
+},
+{
+"w": "masalah.",
+"st": 19.88,
+"end": 20.48
+}
+]
+},
+{
+"text": "Masalah pertama, silau. Lampu yang rendah posisinya hampir sejajar mata. Pemain yang mau sundul bola lambung malah menatap lampu.",
+"st": 21.78,
+"end": 30.46,
+"words": [
+{
+"w": "Masalah",
+"st": 21.78,
+"end": 21.78
+},
+{
+"w": "pertama,",
+"st": 22.25,
+"end": 22.47
+},
+{
+"w": "silau.",
+"st": 22.47,
+"end": 23.38
+},
+{
+"w": "Lampu",
+"st": 23.9,
+"end": 23.9
+},
+{
+"w": "yang",
+"st": 24.04,
+"end": 24.06
+},
+{
+"w": "rendah",
+"st": 24.37,
+"end": 24.52
+},
+{
+"w": "posisinya",
+"st": 24.52,
+"end": 25.21
+},
+{
+"w": "hampir",
+"st": 25.21,
+"end": 25.62
+},
+{
+"w": "sejajar",
+"st": 25.66,
+"end": 26.16
+},
+{
+"w": "mata.",
+"st": 26.16,
+"end": 26.82
+},
+{
+"w": "Pemain",
+"st": 27.08,
+"end": 27.41
+},
+{
+"w": "yang",
+"st": 27.5,
+"end": 27.68
+},
+{
+"w": "mau",
+"st": 27.68,
+"end": 27.88
+},
+{
+"w": "sundul",
+"st": 27.88,
+"end": 28.28
+},
+{
+"w": "bola",
+"st": 28.28,
+"end": 28.55
+},
+{
+"w": "lambung",
+"st": 28.55,
+"end": 29.02
+},
+{
+"w": "malah",
+"st": 29.02,
+"end": 29.34
+},
+{
+"w": "menatap",
+"st": 29.34,
+"end": 29.8
+},
+{
+"w": "lampu.",
+"st": 30.05,
+"end": 30.46
+}
+]
+},
+{
+"text": "Makanya pedoman lampu stadion dari Uefa minta lampu dipasang di sudut minimal dua puluh lima derajat, diukur dari titik tengah lapangan.",
+"st": 31.42,
+"end": 39.97,
+"words": [
+{
+"w": "Makanya",
+"st": 31.42,
+"end": 31.42
+},
+{
+"w": "pedoman",
+"st": 31.45,
+"end": 31.84
+},
+{
+"w": "lampu",
+"st": 31.9,
+"end": 32.32
+},
+{
+"w": "stadion",
+"st": 32.32,
+"end": 33.0
+},
+{
+"w": "dari",
+"st": 33.0,
+"end": 33.39
+},
+{
+"w": "Uefa",
+"st": 33.39,
+"end": 33.76
+},
+{
+"w": "minta",
+"st": 33.86,
+"end": 34.27
+},
+{
+"w": "lampu",
+"st": 34.45,
+"end": 34.68
+},
+{
+"w": "dipasang",
+"st": 34.68,
+"end": 35.29
+},
+{
+"w": "di",
+"st": 35.37,
+"end": 35.48
+},
+{
+"w": "sudut",
+"st": 35.5,
+"end": 35.91
+},
+{
+"w": "minimal",
+"st": 35.91,
+"end": 36.49
+},
+{
+"w": "dua",
+"st": 36.49,
+"end": 37.0
+},
+{
+"w": "puluh",
+"st": 37.0,
+"end": 37.0
+},
+{
+"w": "lima",
+"st": 37.0,
+"end": 37.0
+},
+{
+"w": "derajat,",
+"st": 37.0,
+"end": 37.84
+},
+{
+"w": "diukur",
+"st": 37.91,
+"end": 38.23
+},
+{
+"w": "dari",
+"st": 38.23,
+"end": 38.46
+},
+{
+"w": "titik",
+"st": 38.55,
+"end": 38.82
+},
+{
+"w": "tengah",
+"st": 38.82,
+"end": 39.18
+},
+{
+"w": "lapangan.",
+"st": 39.2,
+"end": 39.97
+}
+]
+},
+{
+"text": "Coba kita hitung kasar di model ini. Tiangnya sekitar seratus tujuh meter dari titik tengah. Biar sudutnya dua puluh lima derajat, kepala lampunya butuh hampir lima puluh meter.",
+"st": 41.18,
+"end": 52.94,
+"words": [
+{
+"w": "Coba",
+"st": 41.18,
+"end": 41.18
+},
+{
+"w": "kita",
+"st": 41.18,
+"end": 41.18
+},
+{
+"w": "hitung",
+"st": 41.22,
+"end": 41.44
+},
+{
+"w": "kasar",
+"st": 41.66,
+"end": 42.12
+},
+{
+"w": "di",
+"st": 42.12,
+"end": 42.34
+},
+{
+"w": "model",
+"st": 42.34,
+"end": 42.9
+},
+{
+"w": "ini.",
+"st": 42.9,
+"end": 43.52
+},
+{
+"w": "Tiangnya",
+"st": 43.98,
+"end": 44.28
+},
+{
+"w": "sekitar",
+"st": 44.46,
+"end": 44.86
+},
+{
+"w": "seratus",
+"st": 44.86,
+"end": 45.61
+},
+{
+"w": "tujuh",
+"st": 45.61,
+"end": 45.61
+},
+{
+"w": "meter",
+"st": 45.61,
+"end": 46.01
+},
+{
+"w": "dari",
+"st": 46.01,
+"end": 46.3
+},
+{
+"w": "titik",
+"st": 46.6,
+"end": 46.75
+},
+{
+"w": "tengah.",
+"st": 47.01,
+"end": 47.56
+},
+{
+"w": "Biar",
+"st": 48.12,
+"end": 48.12
+},
+{
+"w": "sudutnya",
+"st": 48.12,
+"end": 48.52
+},
+{
+"w": "dua",
+"st": 48.52,
+"end": 49.0
+},
+{
+"w": "puluh",
+"st": 49.0,
+"end": 49.0
+},
+{
+"w": "lima",
+"st": 49.0,
+"end": 49.0
+},
+{
+"w": "derajat,",
+"st": 49.0,
+"end": 49.72
+},
+{
+"w": "kepala",
+"st": 49.72,
+"end": 50.2
+},
+{
+"w": "lampunya",
+"st": 50.2,
+"end": 50.55
+},
+{
+"w": "butuh",
+"st": 51.08,
+"end": 51.24
+},
+{
+"w": "hampir",
+"st": 51.24,
+"end": 51.72
+},
+{
+"w": "lima",
+"st": 51.72,
+"end": 52.21
+},
+{
+"w": "puluh",
+"st": 52.21,
+"end": 52.21
+},
+{
+"w": "meter.",
+"st": 52.21,
+"end": 52.94
+}
+]
+},
+{
+"text": "Tapi jangan juga kelewat tinggi. Batas atasnya empat puluh lima derajat. Jadi lampu dipasang di antara dua puluh lima sampai empat puluh lima derajat.",
+"st": 53.36,
+"end": 63.96,
+"words": [
+{
+"w": "Tapi",
+"st": 53.36,
+"end": 53.36
+},
+{
+"w": "jangan",
+"st": 53.84,
+"end": 53.87
+},
+{
+"w": "juga",
+"st": 53.87,
+"end": 54.24
+},
+{
+"w": "kelewat",
+"st": 54.24,
+"end": 54.88
+},
+{
+"w": "tinggi.",
+"st": 54.88,
+"end": 55.68
+},
+{
+"w": "Batas",
+"st": 56.5,
+"end": 56.81
+},
+{
+"w": "atasnya",
+"st": 56.84,
+"end": 57.39
+},
+{
+"w": "empat",
+"st": 57.39,
+"end": 57.98
+},
+{
+"w": "puluh",
+"st": 57.98,
+"end": 57.98
+},
+{
+"w": "lima",
+"st": 57.98,
+"end": 57.98
+},
+{
+"w": "derajat.",
+"st": 57.98,
+"end": 58.71
+},
+{
+"w": "Jadi",
+"st": 59.52,
+"end": 59.52
+},
+{
+"w": "lampu",
+"st": 59.66,
+"end": 59.77
+},
+{
+"w": "dipasang",
+"st": 60.0,
+"end": 60.51
+},
+{
+"w": "di",
+"st": 60.51,
+"end": 60.7
+},
+{
+"w": "antara",
+"st": 60.7,
+"end": 61.24
+},
+{
+"w": "dua",
+"st": 61.24,
+"end": 61.78
+},
+{
+"w": "puluh",
+"st": 61.78,
+"end": 61.78
+},
+{
+"w": "lima",
+"st": 61.78,
+"end": 61.78
+},
+{
+"w": "sampai",
+"st": 61.78,
+"end": 61.88
+},
+{
+"w": "empat",
+"st": 61.88,
+"end": 63.02
+},
+{
+"w": "puluh",
+"st": 63.02,
+"end": 63.02
+},
+{
+"w": "lima",
+"st": 63.02,
+"end": 63.02
+},
+{
+"w": "derajat.",
+"st": 63.02,
+"end": 63.96
+}
+]
+},
+{
+"text": "Ada juga zona yang dihindari. Lima belas derajat di kiri dan kanan garis gawang sebaiknya bebas lampu, biar area depan gawang nggak silau.",
+"st": 64.86,
+"end": 73.82,
+"words": [
+{
+"w": "Ada",
+"st": 64.86,
+"end": 64.86
+},
+{
+"w": "juga",
+"st": 64.86,
+"end": 64.86
+},
+{
+"w": "zona",
+"st": 65.0,
+"end": 65.11
+},
+{
+"w": "yang",
+"st": 65.34,
+"end": 65.53
+},
+{
+"w": "dihindari.",
+"st": 65.53,
+"end": 66.7
+},
+{
+"w": "Lima",
+"st": 66.7,
+"end": 67.35
+},
+{
+"w": "belas",
+"st": 67.35,
+"end": 67.35
+},
+{
+"w": "derajat",
+"st": 67.35,
+"end": 67.87
+},
+{
+"w": "di",
+"st": 67.87,
+"end": 67.97
+},
+{
+"w": "kiri",
+"st": 68.05,
+"end": 68.36
+},
+{
+"w": "dan",
+"st": 68.36,
+"end": 68.61
+},
+{
+"w": "kanan",
+"st": 68.61,
+"end": 69.02
+},
+{
+"w": "garis",
+"st": 69.02,
+"end": 69.43
+},
+{
+"w": "gawang",
+"st": 69.43,
+"end": 69.68
+},
+{
+"w": "sebaiknya",
+"st": 69.91,
+"end": 70.65
+},
+{
+"w": "bebas",
+"st": 70.65,
+"end": 71.06
+},
+{
+"w": "lampu,",
+"st": 71.06,
+"end": 71.82
+},
+{
+"w": "biar",
+"st": 71.88,
+"end": 72.06
+},
+{
+"w": "area",
+"st": 72.3,
+"end": 72.31
+},
+{
+"w": "depan",
+"st": 72.31,
+"end": 72.57
+},
+{
+"w": "gawang",
+"st": 72.65,
+"end": 72.97
+},
+{
+"w": "nggak",
+"st": 72.97,
+"end": 73.28
+},
+{
+"w": "silau.",
+"st": 73.28,
+"end": 73.82
+}
+]
+},
+{
+"text": "Lampu dari empat pojok bikin cahaya menyilang. Bayangan pemain jadi tipis, dan kamera TV dapat terang yang rata. Buat level elite, Uefa minta rata-rata lebih dari dua ribu lux.",
+"st": 74.76,
+"end": 86.28,
+"words": [
+{
+"w": "Lampu",
+"st": 74.76,
+"end": 74.76
+},
+{
+"w": "dari",
+"st": 74.76,
+"end": 74.76
+},
+{
+"w": "empat",
+"st": 74.76,
+"end": 74.94
+},
+{
+"w": "pojok",
+"st": 74.94,
+"end": 75.41
+},
+{
+"w": "bikin",
+"st": 75.41,
+"end": 75.79
+},
+{
+"w": "cahaya",
+"st": 75.89,
+"end": 76.44
+},
+{
+"w": "menyilang.",
+"st": 76.44,
+"end": 77.64
+},
+{
+"w": "Bayangan",
+"st": 78.0,
+"end": 78.28
+},
+{
+"w": "pemain",
+"st": 78.48,
+"end": 78.75
+},
+{
+"w": "jadi",
+"st": 78.83,
+"end": 79.03
+},
+{
+"w": "tipis,",
+"st": 79.03,
+"end": 79.82
+},
+{
+"w": "dan",
+"st": 79.82,
+"end": 80.02
+},
+{
+"w": "kamera",
+"st": 80.02,
+"end": 80.34
+},
+{
+"w": "TV",
+"st": 80.39,
+"end": 80.43
+},
+{
+"w": "dapat",
+"st": 80.88,
+"end": 80.88
+},
+{
+"w": "terang",
+"st": 81.03,
+"end": 81.28
+},
+{
+"w": "yang",
+"st": 81.28,
+"end": 81.55
+},
+{
+"w": "rata.",
+"st": 81.55,
+"end": 82.06
+},
+{
+"w": "Buat",
+"st": 82.81,
+"end": 82.92
+},
+{
+"w": "level",
+"st": 83.18,
+"end": 83.2
+},
+{
+"w": "elite,",
+"st": 83.2,
+"end": 83.53
+},
+{
+"w": "Uefa",
+"st": 83.53,
+"end": 83.73
+},
+{
+"w": "minta",
+"st": 83.8,
+"end": 84.01
+},
+{
+"w": "rata-rata",
+"st": 84.07,
+"end": 84.51
+},
+{
+"w": "lebih",
+"st": 84.51,
+"end": 84.79
+},
+{
+"w": "dari",
+"st": 84.79,
+"end": 84.96
+},
+{
+"w": "dua",
+"st": 84.96,
+"end": 85.87
+},
+{
+"w": "ribu",
+"st": 85.87,
+"end": 85.87
+},
+{
+"w": "lux.",
+"st": 85.87,
+"end": 86.28
+}
+]
+},
+{
+"text": "Terus, kenapa ada lampu di atap juga? Stadion yang atapnya menutup penuh biasanya pasang lampu di cincin sepanjang atap. Yang terbuka pakai tiang. Maguwoharjo pakai dua-duanya.",
+"st": 87.36,
+"end": 99.1,
+"words": [
+{
+"w": "Terus,",
+"st": 87.36,
+"end": 87.36
+},
+{
+"w": "kenapa",
+"st": 87.36,
+"end": 87.6
+},
+{
+"w": "ada",
+"st": 87.84,
+"end": 87.91
+},
+{
+"w": "lampu",
+"st": 87.91,
+"end": 88.39
+},
+{
+"w": "di",
+"st": 88.49,
+"end": 88.62
+},
+{
+"w": "atap",
+"st": 88.62,
+"end": 89.02
+},
+{
+"w": "juga?",
+"st": 89.02,
+"end": 89.68
+},
+{
+"w": "Stadion",
+"st": 90.43,
+"end": 90.75
+},
+{
+"w": "yang",
+"st": 90.78,
+"end": 91.01
+},
+{
+"w": "atapnya",
+"st": 91.01,
+"end": 91.46
+},
+{
+"w": "menutup",
+"st": 91.46,
+"end": 91.91
+},
+{
+"w": "penuh",
+"st": 91.91,
+"end": 92.46
+},
+{
+"w": "biasanya",
+"st": 92.92,
+"end": 93.34
+},
+{
+"w": "pasang",
+"st": 93.34,
+"end": 93.7
+},
+{
+"w": "lampu",
+"st": 93.7,
+"end": 94.0
+},
+{
+"w": "di",
+"st": 94.0,
+"end": 94.12
+},
+{
+"w": "cincin",
+"st": 94.12,
+"end": 94.48
+},
+{
+"w": "sepanjang",
+"st": 94.48,
+"end": 95.02
+},
+{
+"w": "atap.",
+"st": 95.02,
+"end": 95.29
+},
+{
+"w": "Yang",
+"st": 95.71,
+"end": 95.71
+},
+{
+"w": "terbuka",
+"st": 95.89,
+"end": 96.2
+},
+{
+"w": "pakai",
+"st": 96.2,
+"end": 96.56
+},
+{
+"w": "tiang.",
+"st": 96.56,
+"end": 96.96
+},
+{
+"w": "Maguwoharjo",
+"st": 96.96,
+"end": 98.07
+},
+{
+"w": "pakai",
+"st": 98.07,
+"end": 98.31
+},
+{
+"w": "dua-duanya.",
+"st": 98.39,
+"end": 99.1
+}
+]
+},
+{
+"text": "Bedanya, tiang cuma empat titik di pojok, menjulang jauh di atas atap, dan cahayanya menyilang ke seluruh lapangan. Lampu atap berderet di sepanjang tribun yang beratap, lebih rendah dan lebih dekat ke pinggir lapangan.",
+"st": 100.22,
+"end": 114.16,
+"words": [
+{
+"w": "Bedanya,",
+"st": 100.22,
+"end": 100.22
+},
+{
+"w": "tiang",
+"st": 100.31,
+"end": 100.64
+},
+{
+"w": "cuma",
+"st": 100.7,
+"end": 101.08
+},
+{
+"w": "empat",
+"st": 101.08,
+"end": 101.41
+},
+{
+"w": "titik",
+"st": 101.41,
+"end": 101.94
+},
+{
+"w": "di",
+"st": 101.98,
+"end": 102.18
+},
+{
+"w": "pojok,",
+"st": 102.18,
+"end": 103.08
+},
+{
+"w": "menjulang",
+"st": 103.58,
+"end": 103.8
+},
+{
+"w": "jauh",
+"st": 103.8,
+"end": 104.12
+},
+{
+"w": "di",
+"st": 104.12,
+"end": 104.28
+},
+{
+"w": "atas",
+"st": 104.28,
+"end": 104.6
+},
+{
+"w": "atap,",
+"st": 104.6,
+"end": 105.16
+},
+{
+"w": "dan",
+"st": 105.16,
+"end": 105.3
+},
+{
+"w": "cahayanya",
+"st": 105.34,
+"end": 105.84
+},
+{
+"w": "menyilang",
+"st": 105.84,
+"end": 106.42
+},
+{
+"w": "ke",
+"st": 106.54,
+"end": 106.54
+},
+{
+"w": "seluruh",
+"st": 106.61,
+"end": 106.96
+},
+{
+"w": "lapangan.",
+"st": 106.96,
+"end": 107.64
+},
+{
+"w": "Lampu",
+"st": 108.7,
+"end": 108.7
+},
+{
+"w": "atap",
+"st": 108.7,
+"end": 108.7
+},
+{
+"w": "berderet",
+"st": 108.7,
+"end": 109.0
+},
+{
+"w": "di",
+"st": 109.16,
+"end": 109.16
+},
+{
+"w": "sepanjang",
+"st": 109.18,
+"end": 109.88
+},
+{
+"w": "tribun",
+"st": 109.88,
+"end": 110.36
+},
+{
+"w": "yang",
+"st": 110.36,
+"end": 110.68
+},
+{
+"w": "beratap,",
+"st": 110.68,
+"end": 111.46
+},
+{
+"w": "lebih",
+"st": 111.8,
+"end": 111.8
+},
+{
+"w": "rendah",
+"st": 111.94,
+"end": 112.18
+},
+{
+"w": "dan",
+"st": 112.28,
+"end": 112.38
+},
+{
+"w": "lebih",
+"st": 112.38,
+"end": 112.71
+},
+{
+"w": "dekat",
+"st": 112.71,
+"end": 113.04
+},
+{
+"w": "ke",
+"st": 113.04,
+"end": 113.11
+},
+{
+"w": "pinggir",
+"st": 113.18,
+"end": 113.62
+},
+{
+"w": "lapangan.",
+"st": 113.62,
+"end": 114.16
+}
+]
+},
+{
+"text": "Stadion di kotamu pakai tiang, lampu atap, atau dua-duanya? Tulis di komentar, share ke teman nobarmu, dan follow buat rahasia stadion berikutnya.",
+"st": 115.6,
+"end": 125.06,
+"words": [
+{
+"w": "Stadion",
+"st": 115.6,
+"end": 115.95
+},
+{
+"w": "di",
+"st": 115.95,
+"end": 116.09
+},
+{
+"w": "kotamu",
+"st": 116.09,
+"end": 116.49
+},
+{
+"w": "pakai",
+"st": 116.59,
+"end": 116.86
+},
+{
+"w": "tiang,",
+"st": 116.86,
+"end": 117.32
+},
+{
+"w": "lampu",
+"st": 117.4,
+"end": 117.7
+},
+{
+"w": "atap,",
+"st": 117.7,
+"end": 118.18
+},
+{
+"w": "atau",
+"st": 118.41,
+"end": 118.41
+},
+{
+"w": "dua-duanya?",
+"st": 118.49,
+"end": 119.18
+},
+{
+"w": "Tulis",
+"st": 119.56,
+"end": 119.56
+},
+{
+"w": "di",
+"st": 119.68,
+"end": 119.68
+},
+{
+"w": "komentar,",
+"st": 119.69,
+"end": 120.5
+},
+{
+"w": "share",
+"st": 121.0,
+"end": 121.0
+},
+{
+"w": "ke",
+"st": 121.13,
+"end": 121.13
+},
+{
+"w": "teman",
+"st": 121.4,
+"end": 121.58
+},
+{
+"w": "nobarmu,",
+"st": 121.58,
+"end": 122.42
+},
+{
+"w": "dan",
+"st": 122.42,
+"end": 122.61
+},
+{
+"w": "follow",
+"st": 122.61,
+"end": 123.0
+},
+{
+"w": "buat",
+"st": 123.0,
+"end": 123.26
+},
+{
+"w": "rahasia",
+"st": 123.26,
+"end": 123.46
+},
+{
+"w": "stadion",
+"st": 123.97,
+"end": 124.15
+},
+{
+"w": "berikutnya.",
+"st": 124.17,
+"end": 125.06
+}
+]
+}
+]

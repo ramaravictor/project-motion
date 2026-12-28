@@ -1,0 +1,30 @@
+JUDUL
+Kenapa lampu stadion dipasang setinggi itu? Ada aturan sudutnya 💡 Edukasi Stadion #5 #shorts
+
+CAPTION
+Tiang lampu stadion menjulang puluhan meter, jauh di atas atap tribun. Kenapa nggak dipasang rendah aja?
+
+Lampu yang rendah posisinya hampir sejajar mata. Pemain yang mau sundul bola lambung malah menatap lampu. Makanya pedoman lampu stadion UEFA minta lampu dipasang di sudut 25° sampai 45°, diukur dari titik tengah lapangan, dan zona 15° di kiri-kanan garis gawang sebaiknya bebas lampu.
+
+Hitung kasar di model 3D kami: tiang sekitar 107 m dari titik tengah butuh kepala lampu hampir 50 m supaya sudutnya 25°. Ini hitungan dari model, bukan tinggi resmi tiang Maguwoharjo.
+
+Lampu dari empat pojok bikin cahaya menyilang, bayangan pemain tipis, dan kamera TV dapat terang yang rata. Untuk level elite, UEFA minta rata-rata lebih dari 2.000 lux.
+
+Stadion beratap penuh biasanya pakai lampu di cincin atap, yang terbuka pakai tiang. Maguwoharjo pakai dua-duanya.
+
+Stadion di kotamu pakai tiang, lampu atap, atau dua-duanya? Tulis di komentar, share ke teman nobarmu, dan follow buat rahasia stadion berikutnya.
+
+Stadion Maguwoharjo 3D adalah ilustrasi. Adegan satu jenis lampu dimatikan hanya untuk perbandingan. Sumber: UEFA Stadium Lighting Guide 2023, UEFA Guide to Quality Stadiums.
+
+#EdukasiStadion #lampustadion #Maguwoharjo #stadion #UEFA #faktabola #sepakbola #shorts
+
+TAGS
+edukasi stadion, lampu stadion, kenapa lampu stadion tinggi, tiang lampu stadion, floodlight stadion, lampu atap stadion, Stadion Maguwoharjo, Sleman, aturan lampu UEFA, UEFA Stadium Lighting Guide, fakta sepak bola, stadion sepak bola
+
+CATATAN FAKTA (27 Des 2026)
+- Sudut 25°–45° dari titik tengah, zona 15° garis gawang: UEFA Stadium Lighting Guide 2023, "Pitch illuminance system design guide diagrams".
+- Elite A > 2.000 lux horizontal: UEFA Stadium Lighting Guide 2023, "Elite level A floodlight illuminance".
+- Cincin atap vs tiang, bisa gabungan; lampu ditinggikan untuk hindari silau horizontal: UEFA Guide to Quality Stadiums, bab F:1.
+- ± 50 m = hitungan kasar tan 25° × 107 m dari model 3D, bukan data resmi.
+- Maguwoharjo pakai lampu atap + tiang: dari foto referensi user (tidak ditampilkan di video). Jumlah lampu atap di model = ilustrasi.
+- Musik latar: projects/_shared/sfx/bgm_tech_90bpm_lembut.mp3 (dipilih user).
