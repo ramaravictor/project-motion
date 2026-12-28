@@ -7,7 +7,7 @@ const [inp = '/tmp/yt-statistik.json', out = '/tmp/yt-analitik.json'] = process.
 const vids = JSON.parse(readFileSync(inp, 'utf-8')).filter(v => v.tab === 'short' && /Publik/.test(v.visibilitas));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const num = s => s == null ? null : parseFloat(s.replace(/\./g, '').replace(',', '.')) * (/rb/.test(s) ? 1000 : 1);
-const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 90000 });
+const b = await puppeteer.connect({ browserURL: process.env.YT_BROWSER_URL || 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 90000 });
 const res = [];
 try {
   const p = (await b.pages()).find(x => x.url().includes('studio.youtube.com')) || (await b.pages())[0];

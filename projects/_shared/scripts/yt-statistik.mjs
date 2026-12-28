@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 const out = process.argv[2] || '/tmp/yt-statistik.json';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const CH = 'UCj_TPq2_A3dzXlIZVkSt8KA';
-const b = await puppeteer.connect({ browserURL: 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 90000 });
+const b = await puppeteer.connect({ browserURL: process.env.YT_BROWSER_URL || 'http://127.0.0.1:9222', defaultViewport: null, protocolTimeout: 90000 });
 try {
   const p = (await b.pages()).find(x => x.url().includes('studio.youtube.com')) || (await b.pages())[0];
   const all = new Map();
