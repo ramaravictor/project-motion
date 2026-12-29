@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribun miring · Edukasi Stadion #6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Karla:wght@600;700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* Edukasi Stadion #6 · maket di kertas blueprint (s2–s5) + Stadion GBLA malam (s1, s6–s9). Font semua scene: Kalam 700 + Karla 600. Brief: style-options/style-brief.md */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0B1426}
+
+/* ===== dunia ===== */
+#world{position:absolute;inset:0;overflow:hidden}
+#world .lay{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#bgA{background:radial-gradient(70% 34% at 28% 22%,#FBF4E6 0%,rgba(251,244,230,0) 72%),linear-gradient(180deg,#F4EBDB 0%,#E6D5B8 46%,#C9A57A 100%)}
+#bgC{background:radial-gradient(80% 40% at 50% 46%,#16264A 0%,rgba(22,38,74,0) 70%),linear-gradient(180deg,#070D1B 0%,#0B1426 60%,#0A1222 100%)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#world .tilt{position:absolute;left:0;width:1080px;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tiltT{top:0;height:600px;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent)}
+#tiltB{top:1380px;height:540px;-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent);mask-image:linear-gradient(0deg,#000 40%,transparent)}
+#warm{background:radial-gradient(55% 32% at 22% 40%,rgba(255,214,150,.30),rgba(255,214,150,0) 70%),radial-gradient(120% 70% at 50% 50%,rgba(0,0,0,0) 58%,rgba(60,35,10,.30) 100%)}
+#pocketA{background:linear-gradient(180deg,rgba(5,15,32,.8) 0%,rgba(5,15,32,.45) 480px,rgba(5,15,32,0) 820px)}
+#pocketC{background:linear-gradient(180deg,rgba(7,13,27,.82) 0%,rgba(7,13,27,.5) 480px,rgba(7,13,27,0) 820px)}
+#world #grain{left:-60px;top:-60px;width:1200px;height:2040px;filter:url(#grainF);opacity:.12;mix-blend-mode:overlay}
+#ann{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+
+/* ===== teks scene ===== */
+#copy .blk{position:absolute;left:0;top:0;width:870px}
+#copy .big,#copy .lab{position:absolute;left:0;width:870px}
+.ta .big,.tc .big{font-family:'Kalam',cursive;font-weight:700;line-height:1.02;letter-spacing:0;color:#fff;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+.ta .big em,.tc .big em{font-style:normal;color:#FFB43A}
+.ta .lab,.tc .lab{font:600 40px/1.3 'Karla',sans-serif;color:#CFE0F5;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.num{font-variant-numeric:tabular-nums;display:inline-block;text-align:right}
+
+/* safe zone: top 180, left 80, right 130, bottom 450 */
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+#stage.wA .handle{color:#EEF3FF;background:rgba(6,18,40,.5);border-color:rgba(238,243,255,.25)}
+#stage.wC .handle{color:#EEF3FF;background:rgba(8,14,30,.5);border-color:rgba(238,243,255,.25)}
+
+/* Rama stiker */
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama-body img{position:absolute;bottom:0;left:50%;height:100%;width:auto;display:block;opacity:0;transform:translateX(-50%);transform-origin:50% 100%}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="grainF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage" class="wC">
+  <div id="world">
+    <div class="lay" id="bgA"></div><div class="lay" id="bgC"></div>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div class="tilt" id="tiltT"></div><div class="tilt" id="tiltB"></div>
+    <div class="lay" id="warm"></div>
+    <div class="lay" id="pocketA"></div><div class="lay" id="pocketC"></div>
+    <div class="lay" id="grain"></div>
+    <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy"></div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q);
+
+  /* ===================== SCENES (t0/t1 estimasi: 2,5 kata/dtk + jeda 0,4 dtk) ===================== */
+  const DURATION = 83.2;
+  // w: 'a' = maket di kertas blueprint · 'c' = Stadion GBLA malam (teks sama: Archivo Expanded + IBM Plex Mono)
+  const SCENES = [
+    { id: 's01', t0: 0.0,  t1: 10.8, w: 'c', big: 'Lapangan <em>ketutup</em> kepala?', bs: 92, top: 150, lab: 'Stadion Gelora Bandung Lautan Api · Edukasi Stadion #6', lt: 470, al: 'left',
+      rama: { pos: 'kanan', size: 400, pose: 'think' } },
+    { id: 's02', t0: 10.8, t1: 16.8, w: 'a', big: 'Kalau tribunnya <em>datar</em>', bs: 96, top: 150, lab: 'Baris 10 cuma lihat kepala', lt: 470, al: 'left',
+      rama: { pos: 'kiri', size: 380, pose: 'facepalm' } },
+    { id: 's03', t0: 16.8, t1: 25.6, w: 'a', big: 'Tiap baris <em>dinaikkan</em>', bs: 92, top: 210, lab: 'Garis pandang lewat di atas kepala', lt: 530, al: 'right',
+      rama: { pos: 'sembunyi' } },
+    { id: 's04', t0: 25.6, t1: 35.6, w: 'a', big: '<span class="num" style="min-width:1.3em">90</span> <em>mm</em>', bs: 190, top: 150, lab: 'Nilai C · idealnya 120 mm', lt: 380, al: 'left',
+      num: { to: 90, a: .3, d: 1.2 }, rama: { pos: 'kanan', size: 400, pose: 'present-2' } },
+    { id: 's05', t0: 35.6, t1: 45.2, w: 'a', big: 'Makin ke atas, <em>makin curam</em>', bs: 84, top: 170, lab: 'Tribun sebenarnya sedikit melengkung', lt: 560, al: 'center',
+      rama: { pos: 'kiri', size: 380, pose: 'present' } },
+    { id: 's06', t0: 45.2, t1: 53.2, w: 'c', big: '<span class="num" style="min-width:1.4em">34</span>°', bs: 250, top: 150, lab: 'Batas tribun duduk · pedoman Inggris', lt: 430, al: 'left', ent: 2.2,
+      num: { to: 34, a: 2.6, d: 1.2 }, rama: { pos: 'kanan', size: 400, pose: 'arms-crossed' } },
+    { id: 's07', t0: 53.2, t1: 60.8, w: 'c', big: '<span class="num" style="min-width:1.4em">25</span>°', bs: 250, top: 150, lab: 'Batas tribun berdiri', lt: 430, al: 'right',
+      num: { from: 34, to: 25, a: .8, d: 1.6 }, rama: { pos: 'kiri', size: 400, pose: 'shocked' } },
+    { id: 's08', t0: 60.8, t1: 70.4, w: 'c', big: '<span class="num" style="min-width:2.1em">190</span> <em>m</em>', bs: 170, top: 160, lab: 'Lebih jauh dari lapangan, tidak dihitung kapasitas', lt: 380, al: 'left', ent: 1.4,
+      num: { to: 190, a: 1.6, d: 2.0 }, rama: { pos: 'kanan', size: 380, pose: 'present' } },
+    { id: 's09', t0: 70.4, t1: 83.2, w: 'c', big: 'Tim tribun <em>bawah</em> atau <em>atas</em>?', bs: 80, top: 170, lab: 'Besok: Arema di Liga Champions Asia', lt: 450, al: 'center',
+      rama: { pos: 'tengah', size: 540, pose: 'point-down' } },
+  ];
+  const T = i => SCENES[i].t0;
+  const SFX = [
+    ...[1, 3, 4, 5, 6, 7, 8].map(i => ({ t: T(i), file: 'sfx_whoosh.wav', vol: 0.15 })),
+    { t: T(1) + 3.0, file: 'sfx_pop.wav', vol: 0.15 },
+    ...Array.from({ length: 9 }, (_, k) => ({ t: T(2) + 0.5 + (k + 1) * 0.28, file: 'sfx_click.wav', vol: 0.14 })),
+    { t: T(2) + 6.0, file: 'sfx_success.wav', vol: 0.15 },
+    { t: T(3) + 1.6, file: 'sfx_click.wav', vol: 0.15 },
+    { t: T(5) + 2.6, file: 'sfx_click.wav', vol: 0.15 },
+    { t: T(7) + 1.6, file: 'sfx_click.wav', vol: 0.15 },
+    { t: T(8) + 0.6, file: 'sfx_pop.wav', vol: 0.15 },
+  ];
+  /* =================== akhir bagian SCENES =================== */
+
+  const AUDIO_ENV = /*ENV*/[]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- timeline GSAP: header + teks ----------
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  const copy = $('#copy'), NUMS = [];
+  SCENES.forEach((s, i) => {
+    const blk = document.createElement('div'); blk.className = 'blk t' + s.w;
+    blk.innerHTML = `<div class="big" style="top:${s.top}px;font-size:${s.bs}px;text-align:${s.al}">${s.big}</div><div class="lab" style="top:${s.lt}px;text-align:${s.al}">${s.lab}</div>`;
+    copy.appendChild(blk); NUMS.push(blk.querySelector('.num'));
+    // masuk dari arah dalam frame (teks rata kiri dari kanan, rata kanan dari kiri) supaya tidak keluar safe zone
+    const big = blk.querySelector('.big'), lab = blk.querySelector('.lab'), ent = s.ent ?? 0.15;
+    const dir = s.al === 'left' ? 1 : s.al === 'right' ? -1 : (i % 2 ? -1 : 1);
+    tl.fromTo(big, { x: 110 * dir, y: 0, opacity: 0, filter: 'blur(14px)' }, { x: 0, y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.75, ease: 'power4.out' }, s.t0 + ent);
+    tl.fromTo(lab, { x: 80 * dir, y: 0, opacity: 0, filter: 'blur(10px)' }, { x: 0, y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power4.out' }, s.t0 + ent + 0.35);
+    if (i < SCENES.length - 1) tl.fromTo([big, lab], { x: 0, y: 0, opacity: 1, filter: 'blur(0px)' },
+      { x: 0, y: -70, opacity: 0, filter: 'blur(8px)', duration: 0.32, stagger: 0.04, ease: 'power2.in', immediateRender: false }, s.t1 - 0.4);
+  });
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- Rama stiker ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const STIKER = '../_shared/rama/stiker/';
+  const POSES = ['present', 'present-2', 'point', 'point-down', 'thumbs', 'shocked', 'think', 'sad', 'angry', 'facepalm',
+    'cheer', 'shrug', 'phone', 'arms-crossed', 'shh', 'wave', 'heart'];
+  const PIMG = Object.fromEntries(POSES.map(p => { const im = new Image(); im.alt = ''; im.src = STIKER + 'rama-' + p + '.png';
+    $('#rama-body').appendChild(im); return [p, im]; }));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 9)) * (3 + vol * 5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) rotate(${(R.look * 3 + Math.sin(t * 1.3) * 1.2).toFixed(2)}deg)`;
+    const same = R.fromPose === R.pose;
+    POSES.forEach(p => { const im = PIMG[p];
+      const a = p === R.pose ? (same ? 1 : R.k) : (p === R.fromPose ? 1 - R.k : 0);
+      const pop = p === R.pose && !same ? 1 + 0.06 * Math.sin(Math.PI * R.k) : 1;
+      im.style.opacity = a.toFixed(3); im.style.transform = `translateX(-50%) scale(${pop.toFixed(4)})`; });
+    return R;
+  }
+
+  // =================== dunia 3D (three.js r128) · resep render ala Blender ===================
+  // A (s02–s05): maket tribun putih di atas kertas blueprint, cahaya sinematik biru.
+  // C (s01, s06–s09): Stadion Gelora Bandung Lautan Api (GBLA). ILUSTRASI
+  // PERKIRAAN SENDIRI (bukan dari data/foto): mangkuk oval superelips, lintasan 8 jalur, satu tingkat menerus, kursi biru + blok putih,
+  // atap baja melingkar dengan lampu di cincin dalam. Ukuran = perkiraan, bukan data resmi.
+  ['bgA', 'bgC', 'tiltT', 'tiltB', 'warm', 'grain'].forEach(id => { document.getElementById(id).style.display = 'none'; });
+  const V3 = THREE.Vector3, W3 = 1080, H3 = 1920, stg = $('#stage');
+  const R3 = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: false, alpha: false, preserveDrawingBuffer: true });
+  R3.setPixelRatio(1); R3.setSize(W3, H3, false);
+  R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap; R3.shadowMap.autoUpdate = false;
+  const GL2 = R3.capabilities.isWebGL2;
+  const rtC = GL2 ? new THREE.WebGLMultisampleRenderTarget(W3, H3, { type: THREE.HalfFloatType }) : new THREE.WebGLRenderTarget(W3, H3, { type: THREE.HalfFloatType });
+  if (GL2) rtC.samples = 4;
+  const rtD = new THREE.WebGLRenderTarget(W3 / 2, H3 / 2);
+  const depthMat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
+  const POST = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false,
+    uniforms: { tC: { value: null }, tD: { value: null }, res: { value: new THREE.Vector2(W3, H3) }, near: { value: .1 }, far: { value: 100 },
+      focus: { value: 10 }, apert: { value: 0 }, maxR: { value: 22 }, bloomS: { value: .4 }, bloomT: { value: 1 }, expo: { value: 1 },
+      vig: { value: .3 }, seed: { value: 0 }, grainA: { value: .03 }, sat: { value: 1 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `
+#include <packing>
+uniform sampler2D tC, tD; uniform vec2 res; uniform float near, far, focus, apert, maxR, bloomS, bloomT, expo, vig, seed, grainA, sat;
+varying vec2 vUv;
+float vz(vec2 uv){ return -perspectiveDepthToViewZ(unpackRGBAToDepth(texture2D(tD, uv)), near, far); }
+float coc(float z){ return min(abs(1.0 / focus - 1.0 / z) * apert, maxR); }
+float h12(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
+void main(){
+  float z0 = vz(vUv), c0 = coc(z0);
+  vec3 sum = texture2D(tC, vUv).rgb; float ws = 1.0;
+  vec3 bl = vec3(0.0); float bw = 0.0;
+  float rot = h12(floor(gl_FragCoord.xy)) * 6.2832;
+  for (int i = 0; i < 36; i++) {
+    float fi = float(i) + 0.5, r = sqrt(fi / 36.0), a = fi * 2.39996 + rot;
+    vec2 o = vec2(cos(a), sin(a)) * r;
+    float d = r * maxR; vec2 uv = vUv + o * d / res;
+    float zs = vz(uv), cs = coc(zs), ce = zs > z0 ? min(cs, c0) : cs;
+    float w = clamp(ce - d + 1.0, 0.0, 1.0);
+    sum += texture2D(tC, uv).rgb * w; ws += w;
+    float wb = exp(-r * r * 2.5);
+    bl += max(texture2D(tC, vUv + o * 90.0 / res).rgb - bloomT, 0.0) * wb; bw += wb;
+  }
+  vec3 col = (sum / ws + bl / bw * bloomS) * expo;
+  col = aces(col);
+  float l = dot(col, vec3(.2126, .7152, .0722)); col = mix(vec3(l), col, sat);
+  vec2 q = vUv - 0.5; q.x *= res.x / res.y;
+  col *= 1.0 - vig * smoothstep(0.2, 0.9, length(q) * 1.3);
+  col = pow(col, vec3(1.0 / 2.2));
+  col += (h12(floor(gl_FragCoord.xy) + seed * 17.0) - 0.5) * grainA;
+  gl_FragColor = vec4(col, 1.0);
+}` });
+  const postScene = new THREE.Scene(), postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const postQuad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), POST); postQuad.frustumCulled = false; postScene.add(postQuad);
+  function draw(scene, cam) {
+    R3.shadowMap.needsUpdate = true;
+    R3.setRenderTarget(rtC); R3.render(scene, cam);
+    const bg = scene.background; scene.background = null; scene.overrideMaterial = depthMat;
+    R3.setClearColor(0xffffff, 1); R3.setRenderTarget(rtD); R3.render(scene, cam);
+    scene.overrideMaterial = null; scene.background = bg;
+    const U = POST.uniforms; U.tC.value = rtC.texture; U.tD.value = rtD.texture; U.near.value = cam.near; U.far.value = cam.far;
+    R3.setRenderTarget(null); R3.render(postScene, postCam);
+  }
+
+  // ---------- alat bantu: acak deterministik, tekstur canvas, geometri ----------
+  const hsh = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+  const rng = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const lin = h => new THREE.Color(h).convertSRGBToLinear();
+  const ANISO = R3.capabilities.getMaxAnisotropy();
+  function ctex(w, h, draw, rx = 1, ry = 1) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.encoding = THREE.sRGBEncoding; t.anisotropy = ANISO; return t;
+  }
+  const tc = (t, rx, ry) => { const c = t.clone(); c.needsUpdate = true; c.repeat.set(rx, ry); return c; };
+  function speck(g, w, h, n, seed, cols, s0, s1, a0, a1) {
+    const r = rng(seed);
+    for (let i = 0; i < n; i++) { g.globalAlpha = a0 + (a1 - a0) * r(); g.fillStyle = cols[Math.floor(r() * cols.length)]; const s = s0 + (s1 - s0) * r(); g.fillRect(r() * w, r() * h, s, s * (.5 + r())); }
+    g.globalAlpha = 1;
+  }
+  function mergeG(list) {
+    const gs = list.map(g => g.index ? g.toNonIndexed() : g); let n = 0; gs.forEach(g => { n += g.attributes.position.count; });
+    const P = new Float32Array(n * 3), N = new Float32Array(n * 3), UV = new Float32Array(n * 2); let o = 0;
+    gs.forEach(g => { P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); UV.set(g.attributes.uv.array, o * 2); o += g.attributes.position.count; });
+    const m = new THREE.BufferGeometry(); m.setAttribute('position', new THREE.BufferAttribute(P, 3)); m.setAttribute('normal', new THREE.BufferAttribute(N, 3)); m.setAttribute('uv', new THREE.BufferAttribute(UV, 2)); return m;
+  }
+  const dmy = new THREE.Object3D();
+  function put(m, n, x, y, z, s, sy = 1) { dmy.position.set(x, y, z); dmy.rotation.set(0, 0, 0); dmy.scale.set(s, s * sy, s); dmy.updateMatrix(); m.setMatrixAt(n, dmy.matrix); }
+  function putR(m, n, x, y, z, ry, s, sy = 1) { dmy.position.set(x, y, z); dmy.rotation.set(0, ry, 0); dmy.scale.set(s, s * sy, s); dmy.updateMatrix(); m.setMatrixAt(n, dmy.matrix); }
+  const _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _UP = new V3(0, 1, 0);
+  function barAt(m, n, a, b, th) { const d = new V3().subVectors(b, a), L = d.length(); _q.setFromUnitVectors(_UP, d.divideScalar(L)); _m.compose(a.clone().add(b).multiplyScalar(.5), _q, new V3(th, L, th)); m.setMatrixAt(n, _m); }
+  const std = o => new THREE.MeshStandardMaterial(o);
+  // r128: semua InstancedMesh wajib punya instanceColor (program dipakai ulang antar-objek, termasuk pass kedalaman)
+  const WHITE = new THREE.Color(1, 1, 1), whiteI = m => { for (let n = 0; n < m.count; n++) m.setColorAt(n, WHITE); m.instanceColor.needsUpdate = true; return m; };
+  function envFrom(build) { const s = new THREE.Scene(); build(s); const pm = new THREE.PMREMGenerator(R3); const rt = pm.fromScene(s, .04); pm.dispose(); return rt.texture; }
+  const panel = (s, c, x, y, z, w, h, rx = 0, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide })); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); s.add(m); };
+
+  // ---------- tekstur prosedural ----------
+  const tPrint = ctex(1024, 1024, (g, w, h) => {
+    const gr = g.createRadialGradient(w * .45, h * .4, 40, w * .5, h * .5, w * .8); gr.addColorStop(0, '#1B4C82'); gr.addColorStop(1, '#0D2A50');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); speck(g, w, h, 12000, 51, ['#2B62A0', '#0A2244', '#3A74B4'], 1, 2, .06, .18);
+    for (let i = 0; i <= 64; i++) { const p = i * 16, maj = i % 8 === 0; g.fillStyle = maj ? 'rgba(190,225,255,.30)' : 'rgba(170,210,255,.10)'; g.fillRect(p, 0, maj ? 2 : 1, h); g.fillRect(0, p, w, maj ? 2 : 1); } });
+  const tSheet = (() => { const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const g = c.getContext('2d');
+    g.strokeStyle = 'rgba(225,240,255,.55)'; g.fillStyle = 'rgba(225,240,255,.6)'; g.lineWidth = 3; g.strokeRect(34, 34, 1980, 956); g.lineWidth = 1.5; g.strokeRect(48, 48, 1952, 928);
+    g.setLineDash([18, 12]); g.beginPath(); g.moveTo(120, 760); g.lineTo(1500, 220); g.moveTo(120, 560); g.lineTo(1900, 560); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.arc(260, 300, 90, 0, 6.283); g.moveTo(140, 300); g.lineTo(380, 300); g.moveTo(260, 180); g.lineTo(260, 420); g.stroke();
+    const arrow = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); [[x0, y0, 1], [x1, y1, -1]].forEach(([x, y, s]) => { const a = Math.atan2(y1 - y0, x1 - x0); g.beginPath(); g.moveTo(x, y); g.lineTo(x + s * 22 * Math.cos(a - .35), y + s * 22 * Math.sin(a - .35)); g.moveTo(x, y); g.lineTo(x + s * 22 * Math.cos(a + .35), y + s * 22 * Math.sin(a + .35)); g.stroke(); }); };
+    arrow(600, 900, 1500, 900); arrow(1560, 860, 1560, 300);
+    g.strokeRect(1420, 760, 560, 200); g.beginPath(); g.moveTo(1420, 840); g.lineTo(1980, 840); g.moveTo(1700, 840); g.lineTo(1700, 960); g.stroke();
+    g.font = '600 40px "IBM Plex Mono", monospace'; g.fillText('POTONGAN TRIBUN A-A', 1446, 815); g.font = '500 30px "IBM Plex Mono", monospace';
+    g.fillText('SKALA 1:50', 1446, 910); g.fillText('GARIS PANDANG', 1722, 910);
+    const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = ANISO; return t; })();
+  const tFoam = ctex(256, 64, (g, w, h) => { g.fillStyle = '#E9EEF3'; g.fillRect(0, 0, w, h); g.fillStyle = '#F9FBFD'; g.fillRect(0, 0, w, 8); g.fillRect(0, h - 8, w, 8);
+    g.fillStyle = 'rgba(120,140,165,.5)'; g.fillRect(0, 8, w, 1.5); g.fillRect(0, h - 9.5, w, 1.5); speck(g, w, h, 600, 7, ['#D3DBE4'], 1, 2, .2, .4); });
+  const tTurf = ctex(512, 512, (g, w, h) => { g.fillStyle = '#5E8E4A'; g.fillRect(0, 0, w, h); speck(g, w, h, 20000, 13, ['#4E7C3C', '#76A65E', '#3F6A30'], 1, 2, .3, .6); }, 3, 1);
+  const tRuler = ctex(2048, 160, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#D3D7DC'); gr.addColorStop(.5, '#A6ACB3'); gr.addColorStop(1, '#C9CED3');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); const r = rng(41); for (let i = 0; i < 900; i++) { g.globalAlpha = .1 * r(); g.fillStyle = r() < .5 ? '#fff' : '#555'; g.fillRect(r() * w, r() * h, 40 + 200 * r(), 1); }
+    g.globalAlpha = 1; g.fillStyle = '#1E2226'; const mm = (w - 40) / 236;
+    for (let i = 0; i <= 236; i++) { const L = i % 10 ? (i % 5 ? 22 : 34) : 50; g.fillRect(20 + i * mm, 0, 1.8, L); if (i % 10 === 0 && i) { g.font = '600 24px Arial'; g.fillText(String(i / 10), 20 + i * mm - 7, 80); } } });
+  const tConc = ctex(512, 512, (g, w, h) => { g.fillStyle = '#6E737A'; g.fillRect(0, 0, w, h); speck(g, w, h, 14000, 17, ['#5A5F66', '#858A90', '#4C5056'], 1, 3, .15, .4);
+    const r = rng(19); for (let i = 0; i < 40; i++) { g.globalAlpha = .05 + .08 * r(); g.fillStyle = '#3E4248'; g.beginPath(); g.ellipse(r() * w, r() * h, 10 + 60 * r(), 6 + 30 * r(), r() * 3, 0, 6.3); g.fill(); } g.globalAlpha = 1; });
+  const tGrass = ctex(512, 512, (g, w, h) => { g.fillStyle = '#3E8A40'; g.fillRect(0, 0, w, h); speck(g, w, h, 30000, 23, ['#2F7334', '#4F9E4C', '#357A37', '#5BAA55'], 1, 2, .35, .7); }, 1.2, 14);
+  const tTrack = ctex(256, 256, (g, w, h) => { g.fillStyle = '#A9432F'; g.fillRect(0, 0, w, h); speck(g, w, h, 9000, 61, ['#8E3424', '#C0563F', '#7A2C1F'], 1, 2, .3, .6); }, .3, .3);
+  const tLed = ctex(2048, 128, (g, w, h) => { g.fillStyle = '#05070C'; g.fillRect(0, 0, w, h); g.font = '800 78px Arial'; g.textBaseline = 'middle'; let x = 30;
+    for (let k = 0; k < 3; k++) { g.fillStyle = '#FF6A1A'; g.fillText('ChillDev', x, 66); x += g.measureText('ChillDev').width + 40; g.fillStyle = '#F2F4F8'; g.fillText('@ramarvctr_', x, 66); x += g.measureText('@ramarvctr_').width + 80; }
+    g.fillStyle = 'rgba(0,0,0,.4)'; for (let y = 0; y < h; y += 4) g.fillRect(0, y, w, 1.5); for (let xx = 0; xx < w; xx += 4) g.fillRect(xx, 0, 1.5, h); }, 3, 1);
+
+  // ---------- geometri orang (meter; duduk, menghadap -z) ----------
+  const gTorso = new THREE.LatheGeometry([[0, 0], [.15, 0], [.18, .08], [.17, .3], [.2, .46], [.19, .54], [.12, .59], [.06, .61], [.05, .66], [0, .67]].map(p => new THREE.Vector2(p[0], p[1])), 20);
+  gTorso.scale(1.25, 1, .78);
+  const gHead = new THREE.SphereGeometry(.115, 24, 16); gHead.scale(1, 1.12, 1);
+  const gHair = new THREE.SphereGeometry(.123, 24, 12, 0, Math.PI * 2, 0, Math.PI * .56); gHair.rotateX(.35); gHair.scale(1, 1.1, 1);
+  const gThigh = new THREE.BoxGeometry(.34, .14, .44), gShin = new THREE.BoxGeometry(.32, .46, .13);
+  // penonton GBLA: mayoritas jersey biru Persib
+  const SHIRT = [0x1D4ED8, 0x1D4ED8, 0x1E40AF, 0x2563EB, 0x1D4ED8, 0x1E3A8A, 0xF1F5F9, 0x111318, 0x60A5FA, 0x1D4ED8, 0xE8E2D6, 0x334155].map(lin);
+  const SKIN = [0x8D5A3B, 0xB07A52, 0x6B4430, 0xC99772, 0x9C6644].map(lin);
+  const HAIRC = [0x15110E, 0x1F1712, 0x0E0C0B, 0x2B2119].map(lin), PANTS = [0x1E2A44, 0x23262D, 0x3B4A63, 0x6B5E4A, 0x15171B].map(lin);
+  const SEAT_B = lin(0x1E3F9E), SEAT_W = lin(0xE9EDF2), SEAT_SKY = lin(0x5E9BD8);
+
+  // ================= dunia A: maket di atas kertas blueprint =================
+  const SA = new THREE.Scene(); SA.background = lin(0x06142A); SA.fog = new THREE.FogExp2(lin(0x07172F), .016);
+  const MA = {
+    print: std({ map: tc(tPrint, 5, 4), roughness: .88 }), sheet: std({ map: tSheet, transparent: true, roughness: .9, depthWrite: false }),
+    foam: std({ color: lin(0xF2F5F8), roughness: .82 }), foamE: std({ map: tFoam, roughness: .85 }), riser: std({ color: lin(0xDCE3EA), roughness: .85 }),
+    paper: std({ color: lin(0xF4F6F9), roughness: .8 }), hi: std({ color: lin(0xFFB43A), roughness: .55, emissive: lin(0xFF8A00), emissiveIntensity: .35 }),
+    seat: std({ color: lin(0xC4CEDA), roughness: .7 }),
+    turf: std({ map: tTurf, bumpMap: tTurf, bumpScale: .01, roughness: 1, color: lin(0x9FC2B0) }), apron: std({ color: lin(0xAEB9C4), roughness: .95 }),
+    white: std({ color: lin(0xF3F6FA), roughness: .7 }), steel: std({ color: lin(0xB8BDC3), metalness: .9, roughness: .3 }),
+    ruler: std({ map: tRuler, metalness: .85, roughness: .3 }), pencil: std({ color: lin(0x2C3644), roughness: .4, metalness: .2 }), wood: std({ color: lin(0xD9C3A0), roughness: .8 }),
+    lead: std({ color: lin(0x2A2A2C), roughness: .35, metalness: .4 }),
+  };
+  const mA = (g, m, x, y, z, cast = true) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = cast; o.receiveShadow = true; SA.add(o); return o; };
+  const AR = 10, ATR = .8, AX0 = 2.6, AH0 = .6, ADEP = 3.2, AZF = 2.85, AHI = 9, AEH = .86, AHR = .1, AXF = -.12, AYF = .12, ACM = .07;
+  mA(new THREE.BoxGeometry(90, 1, 70), MA.print, 4, -.6, 6, false);
+  const sheet = mA(new THREE.PlaneGeometry(26, 13), MA.sheet, 3, -.095, 1.2, false); sheet.rotation.x = -Math.PI / 2;
+  mA(new THREE.BoxGeometry(20.4, .08, ADEP + 1.4), MA.foam, .8, -.04, ADEP / 2, false);
+  mA(new THREE.BoxGeometry(9, .12, ADEP + .2), MA.turf, AXF - 4.5, .06, ADEP / 2);
+  mA(new THREE.BoxGeometry(AX0 - AXF, .05, ADEP + .2), MA.apron, (AX0 + AXF) / 2, .025, ADEP / 2);
+  mA(new THREE.BoxGeometry(.06, .01, ADEP + .2), MA.white, AXF, .125, ADEP / 2);
+  mA(new THREE.BoxGeometry(.05, .01, ADEP + .2), MA.white, AXF - 4.5, .125, ADEP / 2);
+  // tinggi baris dari nilai C: garis mata -> tepi lapangan lolos ACM di atas kepala baris depan (hasilnya melengkung)
+  const aRaked = [AH0];
+  for (let k = 1; k < AR; k++) {
+    const xe = AX0 + k * ATR + ATR * .5, xp = xe - ATR, topP = aRaked[k - 1] + AEH + AHR;
+    aRaked.push(AYF + (topP + ACM - AYF) * (xe - AXF) / (xp - AXF) - AEH);
+  }
+  const fA = g => { const c = g.clone(); c.rotateY(Math.PI / 2); c.scale(.76, .76, .76); return c; };
+  const gTorsoA = fA(gTorso), gHeadA = fA(gHead), gThighA = fA(gThigh), gShinA = fA(gShin), gSeatA = new THREE.BoxGeometry(.3, .31, .4);
+  const gTread = new THREE.BoxGeometry(ATR, .1, ADEP), gRiser = new THREE.BoxGeometry(ATR * .97, 1, ADEP * .97);
+  const treadMats = [MA.foamE, MA.foamE, MA.foam, MA.foam, MA.foamE, MA.foamE];
+  const aRows = [];
+  for (let k = 0; k < AR; k++) {
+    const x0 = AX0 + k * ATR, xe = x0 + ATR * .5;
+    const tread = mA(gTread, treadMats, x0 + ATR / 2, 0, ADEP / 2), riser = mA(gRiser, MA.riser, x0 + ATR / 2, 0, ADEP / 2), parts = [];
+    [.6, 1.7, AZF].forEach(z => { const m = k === AHI && z === AZF ? MA.hi : MA.paper;
+      parts.push([mA(gSeatA, MA.seat, xe + .03, 0, z), .155], [mA(gTorsoA, m, xe + .03, 0, z), .32], [mA(gHeadA, m, xe + .023, 0, z), AEH],
+        [mA(gThighA, m, xe - .106, 0, z), .357], [mA(gShinA, m, xe - .274, 0, z), .175]); });
+    aRows.push({ x0, xe, tread, riser, parts, y: AH0 });
+  }
+  const easeBack = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  function setA(t) {
+    aRows.forEach((r, k) => {
+      const y = k ? AH0 + (aRaked[k] - AH0) * easeBack(clamp01((t - T(2) - .5 - k * .28) / .7)) : AH0;
+      r.y = y; r.tread.position.y = y - .05; const h = Math.max(.01, y - .1); r.riser.scale.y = h; r.riser.position.y = h / 2;
+      r.parts.forEach(([m, o]) => { m.position.y = y + o; });
+    });
+  }
+  // penggaris baja + pensil teknik
+  mA(new THREE.BoxGeometry(9, .05, .75), [MA.steel, MA.steel, MA.ruler, MA.steel, MA.steel, MA.steel], 6.4, -.055, 5.3).rotation.y = .05;
+  const pen = new THREE.Group(); SA.add(pen);
+  const pp = (g, m, y) => { const o = new THREE.Mesh(g, m); o.position.y = y; o.castShadow = true; pen.add(o); return o; };
+  pp(new THREE.CylinderGeometry(.13, .13, 5, 6), MA.pencil, 0); pp(new THREE.ConeGeometry(.13, .5, 6), MA.wood, 2.75); pp(new THREE.ConeGeometry(.04, .16, 12), MA.lead, 3.07);
+  pp(new THREE.CylinderGeometry(.14, .14, .6, 16), MA.steel, -2.8);
+  pen.rotation.set(0, 0, -Math.PI / 2); pen.rotateX(.5); pen.position.set(11.6, .04, 7.0);
+  // cahaya sinematik: lampu kunci dingin berbayangan lembut + rim biru dari belakang + aksen jingga di figur penonton
+  SA.add(new THREE.HemisphereLight(lin(0x9CB9E6), lin(0x061020), .32));
+  const lamp = new THREE.SpotLight(lin(0xEAF2FF), 2.6, 0, .55, .85, 1); lamp.position.set(-10, 20, 14); lamp.target.position.set(4.5, 0, 1.5); SA.add(lamp, lamp.target);
+  lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -.0003; lamp.shadow.normalBias = .02; lamp.shadow.camera.near = 5; lamp.shadow.camera.far = 70;
+  const rimA = new THREE.DirectionalLight(lin(0x6FB7FF), 1.1); rimA.position.set(14, 10, -16); SA.add(rimA);
+  SA.environment = envFrom(s => { s.add(new THREE.Mesh(new THREE.BoxGeometry(40, 20, 40), new THREE.MeshBasicMaterial({ color: lin(0x0A1830), side: THREE.BackSide })));
+    panel(s, lin(0xDDE8FF).multiplyScalar(4), -6, 9.5, 6, 12, 12, Math.PI / 2); panel(s, lin(0x6FB7FF).multiplyScalar(2), 19.5, 6, 0, 10, 8, 0, Math.PI / 2); });
+  const camA = new THREE.PerspectiveCamera(28, W3 / H3, .05, 300);
+  const aEye = k => new V3(AX0 + k * ATR + ATR * .5, aRaked[k] + AEH, AZF);
+  const glowA = new THREE.PointLight(lin(0xFFB43A), .8, 5, 2); glowA.position.copy(aEye(AHI)).add(new V3(.2, .9, .9)); SA.add(glowA);
+  const aMid = AX0 + AR * ATR / 2 - 1.6, aTop = aRaked[AR - 1] + 1;
+  const tA = new V3(aMid, aTop * .36, 1.6);
+  const wideA = tA.clone().add(new V3(-7, 13.5, 36)), s3A = tA.clone().add(new V3(-2.5, 13, 36));
+  const cl8 = new V3(AX0 + 8 * ATR + ATR * .5 - .35, aRaked[8] + AEH + AHR + .1, AZF), clP = cl8.clone().add(new V3(-1.8, 1.8, 7.6));
+  const sdT = new V3(aMid + .4, aTop * .45, 1.6), sdP = sdT.clone().add(new V3(0, .8, 32));
+  const hdA = aEye(AHI), pushP = hdA.clone().add(new V3(-.04, .02, .26));
+  const K = (t, pos, tgt, fov, foc, ap) => ({ t, pos, tgt, fov, foc: foc ?? pos.distanceTo(tgt), ap });
+  const Ka = (t, pos, tgt, fov, foc) => K(t, pos, tgt, fov, foc, 900);
+  const KA = [Ka(T(1), tA.clone().add(new V3(-2, 4.5, 12)), tA, 32), Ka(T(1) + 1.4, wideA, tA, 28), Ka(T(2), wideA, tA, 28), Ka(T(2) + 1.4, s3A, tA, 28),
+    Ka(T(3), s3A, tA, 28), Ka(T(3) + 1.3, clP, cl8, 24), Ka(T(4), clP, cl8, 24), Ka(T(4) + 1.4, sdP, sdT, 36), Ka(T(5) - 1.5, sdP, sdT, 36), Ka(T(5) - .04, pushP, hdA, 36, .3)];
+
+  // ---------- kamera & anotasi bersama ----------
+  const projV = (cam, v) => { const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W3, y: (1 - p.y) / 2 * H3 }; };
+  function camAt(keys, t) {
+    let k = 0; while (k < keys.length - 1 && t >= keys[k + 1].t) k++;
+    const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)];
+    const e = b === a ? 0 : ease3(clamp01((t - a.t) / (b.t - a.t)));
+    return { pos: a.pos.clone().lerp(b.pos, e), tgt: a.tgt.clone().lerp(b.tgt, e), fov: lerp(a.fov, b.fov, e), foc: lerp(a.foc, b.foc, e), ap: lerp(a.ap, b.ap, e) };
+  }
+  function applyCam(cam, k, t, br) {
+    cam.fov = k.fov; cam.updateProjectionMatrix();
+    const d = k.pos.distanceTo(k.tgt) * br;
+    cam.position.copy(k.pos).add(new V3(Math.sin(t * .6) * d, Math.sin(t * .43) * d * .6, 0));
+    cam.lookAt(k.tgt); cam.updateMatrixWorld();
+  }
+  function setLine(m, a, b, p) {
+    m.visible = p > 0.001; if (!m.visible) return;
+    const d = new V3().subVectors(b, a), n = d.clone().normalize(), L = d.length() * p;
+    m.scale.set(1, L, 1); m.position.copy(a).addScaledVector(n, L / 2); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), n);
+  }
+  const NS = 'http://www.w3.org/2000/svg', ann = $('#ann');
+  function sv(tag, attrs, txt) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; ann.appendChild(e); return e; }
+  const f1 = n => n.toFixed(1);
+  function seg(a, b, p, col, w, op = 1, dash) {
+    if (p <= 0) return;
+    const x = a.x + (b.x - a.x) * p, y = a.y + (b.y - a.y) * p;
+    const at = { d: `M${f1(a.x)} ${f1(a.y)}L${f1(x)} ${f1(y)}`, stroke: col, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round', opacity: op };
+    if (dash) at['stroke-dasharray'] = dash;
+    sv('path', at);
+  }
+  // garis teknik blueprint: putih kebiruan dengan pendar
+  const pencil = (a, b, p) => { seg(a, b, p, '#8FC8FF', 12, .18); seg(a, b, p, '#EAF4FF', 3.5, .95); };
+  const AMB = '#FFB43A';
+
+  function annA(t, i) {
+    const P = (x, y, z) => projV(camA, new V3(x, y, z));
+    const rH = aRows[AHI], rF = aRows[AHI - 1], u = t - T(i), dur = SCENES[i].t1 - SCENES[i].t0;
+    const eye = P(rH.xe, rH.y + AEH, AZF), foc = P(AXF, AYF, AZF);
+    if (i === 1) {
+      pencil(eye, foc, clamp01((u - 1.4) / 1.4));
+      if (u > 3.0) { const h = P(rF.xe, rF.y + AEH, AZF), s = 26 * easeOut(clamp01((u - 3.0) / .3));
+        sv('path', { d: `M${f1(h.x - s)} ${f1(h.y - s)}L${f1(h.x + s)} ${f1(h.y + s)}M${f1(h.x + s)} ${f1(h.y - s)}L${f1(h.x - s)} ${f1(h.y + s)}`, stroke: '#FF5A4E', 'stroke-width': 8, 'stroke-linecap': 'round', fill: 'none' }); }
+    } else if (i === 2) {
+      pencil(eye, foc, clamp01((u - 4.4) / 1.4));
+      if (u > 6.0) { const k = clamp01((u - 6.0) / .5), c = { x: eye.x + 44, y: eye.y - 70 };
+        sv('path', { d: `M${f1(c.x - 22)} ${f1(c.y)}L${f1(c.x - 6)} ${f1(c.y + 18)}L${f1(c.x + 26)} ${f1(c.y - 22)}`, stroke: '#7CF3C0', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none', 'stroke-dasharray': 80, 'stroke-dashoffset': f1(80 * (1 - k)) }); }
+    } else if (i === 3) {
+      pencil(eye, foc, 1);
+      const xl = rF.xe, yl = AYF + (rH.y + AEH - AYF) * (xl - AXF) / (rH.xe - AXF), top = rF.y + AEH + AHR;
+      const a = P(xl, top, AZF), b = P(xl, yl, AZF), k = easeOut(clamp01((u - 1.6) / .6));
+      if (k > 0) { const bx = Math.min(a.x, b.x) - 34;
+        seg({ x: bx, y: a.y }, { x: a.x - 6, y: a.y }, k, AMB, 4); seg({ x: bx, y: b.y }, { x: b.x - 6, y: b.y }, k, AMB, 4);
+        seg({ x: bx, y: a.y }, { x: bx, y: b.y }, k, AMB, 4);
+        sv('text', { x: f1(bx - 58), y: f1((a.y + b.y) / 2 + 18), style: `font:700 54px 'Kalam',cursive;fill:${AMB};opacity:${k.toFixed(2)}` }, 'C'); }
+    } else if (i === 4 && u < dur - 1.6) {
+      const z = ADEP + .01, n = aRows.map(r => P(r.x0, r.y, z));
+      let L = 0; for (let k = 1; k < n.length; k++) L += Math.hypot(n[k].x - n[k - 1].x, n[k].y - n[k - 1].y);
+      const p = clamp01((u - .6) / 2.2);
+      sv('path', { d: n.map((q, k) => `${k ? 'L' : 'M'}${f1(q.x)} ${f1(q.y - 6)}`).join(''), stroke: '#EAF4FF', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        opacity: .9, 'stroke-dasharray': f1(L + 2), 'stroke-dashoffset': f1((L + 2) * (1 - p)) });
+      for (let k = 1; k < AR; k++) seg(P(aRows[k].x0, aRows[k - 1].y, z), P(aRows[k].x0, aRows[k].y, z), clamp01((u - 1.2 - k * .18) / .3), AMB, 7);
+    }
+  }
+
+  // ================= dunia C: Stadion Gelora Bandung Lautan Api (malam) =================
+  const FOG = lin(0x0A1426), SC = new THREE.Scene(); SC.background = lin(0x04070F); SC.fog = new THREE.FogExp2(FOG, .006);
+  const PZ = -60, HL = 52.5, HW = 34; // pusat lapangan; lapangan 105 × 68, panjang arah x
+  const MC = {
+    conc: std({ map: tc(tConc, 2, 2), bumpMap: tConc, bumpScale: .02, roughness: .9, color: lin(0xB8BCC2) }), concT: std({ map: tc(tConc, 8, 1), roughness: .85, color: lin(0xC9CCD0) }),
+    concE: std({ map: tConc, roughness: .9, color: lin(0x9EA2A8) }), sect: std({ map: tc(tConc, .2, .2), roughness: .9, color: lin(0xA6ABB2), side: THREE.DoubleSide }),
+    wall: std({ map: tc(tConc, .25, .25), roughness: .9, color: lin(0x8D9299), side: THREE.DoubleSide }),
+    seat: std({ color: lin(0xFFFFFF), roughness: .38 }), cloth: std({ roughness: .85 }), skin: std({ roughness: .6 }), hair: std({ roughness: .7 }), pants: std({ roughness: .9 }),
+    grassA: std({ map: tGrass, roughness: .95 }), grassB: std({ map: tGrass, roughness: .95, color: lin(0xC4D8BE) }), infield: std({ map: tc(tGrass, 30, 30), color: lin(0x7E9C78), roughness: 1 }),
+    track: std({ map: tTrack, roughness: .85 }), line: std({ color: lin(0xEDEDE6), roughness: .7 }), steel: std({ color: lin(0x3A4048), metalness: .8, roughness: .4 }),
+    ground: std({ color: lin(0x15181E), roughness: 1 }), apron: std({ map: tc(tConc, 40, 40), color: lin(0x4A4F57), roughness: 1 }),
+    roof: std({ color: lin(0xD5DBE2), roughness: .55, metalness: .1, side: THREE.DoubleSide }), truss: std({ color: lin(0xEEF1F4), roughness: .45, metalness: .3 }),
+    led: std({ color: 0x000000, emissiveMap: tc(tLed, 4.7, 1), emissive: new THREE.Color(1.8, 1.8, 1.8), roughness: .4 }),
+  };
+  const mC = (g, m, x, y, z, rcv = true) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.receiveShadow = rcv; SC.add(o); return o; };
+  const gnd = mC(new THREE.PlaneGeometry(1600, 1600), MC.ground, 0, -.08, 0); gnd.rotation.x = -Math.PI / 2;
+  mC(new THREE.BoxGeometry(260, .02, 190), MC.apron, 0, -.05, PZ);
+  // lintasan atletik 8 jalur (lurus 84,39 m, jari-jari dalam 36,5 m)
+  function stadPath(r, P) { const C = 42.195; P.absarc(C, 0, r, -Math.PI / 2, Math.PI / 2, false); P.absarc(-C, 0, r, Math.PI / 2, Math.PI * 1.5, false); return P; }
+  const ringShape = (r0, r1) => { const s = stadPath(r1, new THREE.Shape()); s.holes.push(stadPath(r0, new THREE.Path())); return s; };
+  const flat = (g, m, y) => { g.rotateX(-Math.PI / 2); return mC(g, m, 0, y, PZ); };
+  flat(new THREE.ShapeGeometry(ringShape(36.5, 46.5), 48), MC.track, -.03);
+  flat(new THREE.ShapeGeometry(stadPath(36.5, new THREE.Shape()), 48), MC.infield, -.035);
+  for (let j = 0; j <= 8; j++) { const r = 36.5 + 1.22 * j + (j === 8 ? .02 : 0); flat(new THREE.ShapeGeometry(ringShape(r - .03, r + .03), 48), MC.line, -.025); }
+  // lapangan bergaris + marka
+  for (let s = 0; s < 18; s++) mC(new THREE.BoxGeometry(105 / 18, .02, 68), s % 2 ? MC.grassB : MC.grassA, -HL + (s + .5) * 105 / 18, -.01, PZ);
+  const ln = (x, z, w, d) => mC(new THREE.BoxGeometry(w, .03, d), MC.line, x, .01, z);
+  ln(0, PZ - HW, 105, .12); ln(0, PZ + HW, 105, .12); [-HL, 0, HL].forEach(x => ln(x, PZ, .12, 68));
+  [-1, 1].forEach(s => { const x0 = s * HL; ln(x0 - s * 16.5, PZ, .12, 40.3); ln(x0 - s * 8.25, PZ - 20.15, 16.5, .12); ln(x0 - s * 8.25, PZ + 20.15, 16.5, .12);
+    ln(x0 - s * 5.5, PZ, .12, 18.3); ln(x0 - s * 2.75, PZ - 9.15, 5.5, .12); ln(x0 - s * 2.75, PZ + 9.15, 5.5, .12); ln(x0 - s * 11, PZ, .3, .3);
+    [-3.66, 3.66].forEach(dz => mC(new THREE.CylinderGeometry(.06, .06, 2.44, 10), MC.line, x0, 1.22, PZ + dz)); mC(new THREE.BoxGeometry(.12, .12, 7.44), MC.line, x0, 2.44, PZ); });
+  const ring = mC(new THREE.RingGeometry(9.09, 9.21, 96), MC.line, 0, .02, PZ); ring.rotation.x = -Math.PI / 2;
+  const flagM = std({ color: lin(0xFFC83A), roughness: .6, side: THREE.DoubleSide });
+  [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([a, b]) => { mC(new THREE.CylinderGeometry(.025, .025, 1.5, 8), MC.line, a * HL, .75, PZ + b * HW); mC(new THREE.PlaneGeometry(.4, .3), flagM, a * HL + .2, 1.35, PZ + b * HW); });
+  // papan LED (hanya brand channel)
+  const ledMats = [MC.steel, MC.steel, MC.steel, MC.steel, MC.led, MC.led];
+  [[0, PZ + HW + 4, 0, 100], [0, PZ - HW - 4, 0, 100], [-HL - 5, PZ, Math.PI / 2, 60], [HL + 5, PZ, Math.PI / 2, 60]].forEach(([x, z, r, L]) => { const b = mC(new THREE.BoxGeometry(L, .9, .12), ledMats, x, .45, z); b.rotation.y = r; });
+
+  // tribun utama (detail, bisa melandai 34° → 25°, penonton bisa berdiri) = bagian tengah tribun GBLA sisi dekat
+  const CR = 12, CTR = .8, CZ0 = 4, CH0 = .9, CSEAT = .56, CN = 33, CME = 8, NC = CR * CN;
+  const RR = 28, RT = .8;   // mangkuk GBLA: 28 baris menerus
+  const cumAll = [0]; for (let k = 1; k < RR; k++) cumAll.push(cumAll[k - 1] + .38 + .028 * Math.min(k, 11));
+  const cum = cumAll.slice(0, CR);
+  const rakeS = deg => Math.tan(deg * Math.PI / 180) * ((CR - 1) * CTR) / cum[CR - 1];
+  const gSeat = mergeG([new THREE.BoxGeometry(.44, .07, .4).translate(0, .4, 0), new THREE.BoxGeometry(.44, .36, .05).translate(0, .62, .2)]);
+  mC(new THREE.BoxGeometry(24, CH0, .3), MC.conc, 0, CH0 / 2, CZ0 - .15);
+  mC(new THREE.BoxGeometry(24, .05, .05), MC.steel, 0, CH0 + 1.0, CZ0 - .08);
+  const gStepC = new THREE.BoxGeometry(24, 1, CTR), stepMatsC = [MC.concE, MC.concE, MC.concT, MC.conc, MC.conc, MC.conc];
+  const cRows = [];
+  for (let k = 0; k < CR; k++) { const z = CZ0 + k * CTR, step = mC(gStepC, stepMatsC, 0, 0, z + CTR / 2); step.castShadow = true; cRows.push({ z, zEye: z + CTR * .55, step, y: CH0, eye: 0, top: 0 }); }
+  const inst = (g, m, cast = true) => { const o = new THREE.InstancedMesh(g, m, NC); o.castShadow = cast; o.receiveShadow = true; SC.add(o); return o; };
+  const seatI = inst(gSeat, MC.seat), torsoI = inst(gTorso, MC.cloth), headI = inst(gHead, MC.skin), hairI = inst(gHair, MC.hair), thighI = inst(gThigh, MC.pants), shinI = inst(gShin, MC.pants);
+  const PRES = [], HAIRON = [], SHIRTI = [];
+  for (let k = 0, n = 0; k < CR; k++) for (let i = 0; i < CN; i++, n++) {
+    PRES[n] = !((i * 5 + k * 3) % 9 === 0 && i !== 16) && !(k === CME && i === 16);
+    HAIRON[n] = hsh(n * 7.7) > .07;
+    const cap = hsh(n * 4.1) > .86;
+    SHIRTI[n] = SHIRT[Math.floor(hsh(n * 3.1) * SHIRT.length)];
+    torsoI.setColorAt(n, SHIRTI[n]); headI.setColorAt(n, SKIN[Math.floor(hsh(n * 5.3) * SKIN.length)]);
+    hairI.setColorAt(n, cap ? SHIRT[Math.floor(hsh(n * 6.7) * SHIRT.length)] : HAIRC[Math.floor(hsh(n * 2.9) * HAIRC.length)]);
+    const pc = PANTS[Math.floor(hsh(n * 8.3) * PANTS.length)]; thighI.setColorAt(n, pc); shinI.setColorAt(n, pc);
+    seatI.setColorAt(n, i < 2 || i > CN - 3 ? SEAT_SKY : SEAT_B);
+  }
+  // pagar penahan (crush barrier) untuk tribun berdiri
+  const BAR_ROWS = [3, 6, 9], barI = new THREE.InstancedMesh(new THREE.BoxGeometry(.06, 1, .06), MC.steel, BAR_ROWS.length * 13), rails = BAR_ROWS.map(() => mC(new THREE.BoxGeometry(24, .06, .06), MC.steel, 0, 0, 0));
+  whiteI(barI); SC.add(barI);
+  let lastKey = '';
+  function setRowsC(s, sf, hideBack) {
+    const key = s.toFixed(5) + '|' + sf.toFixed(4) + '|' + hideBack; if (key === lastKey) return; lastKey = key;
+    cRows.forEach((r, k) => { const y = CH0 + s * cum[k]; r.y = y; r.eye = y + 1.13 + .43 * sf; r.top = y + 1.27 + .43 * sf; r.step.scale.y = y; r.step.position.y = y / 2; });
+    for (let k = 0, n = 0; k < CR; k++) {
+      const r = cRows[k], y = r.y, zs = r.zEye, hid = hideBack && k > CME;
+      for (let i = 0; i < CN; i++, n++) {
+        const x = (i - (CN - 1) / 2) * CSEAT, sc = PRES[n] && !hid ? 1 : 0, j = (hsh(n * 2.3) - .5) * .06, up = .43 * sf;
+        put(seatI, n, x, y, zs, hid ? 0 : 1);
+        put(torsoI, n, x + j, y + .42 + up, zs + .04, sc);
+        put(headI, n, x + j, y + 1.13 + up, zs + .03, sc);
+        put(hairI, n, x + j, y + 1.13 + up, zs + .03, HAIRON[n] ? sc : 0);
+        put(thighI, n, x + j, y + .47, zs - .14, sc * (1 - sf));
+        put(shinI, n, x + j, lerp(y + .23, y + .44, sf), lerp(zs - .36, zs + .02, sf), sc, lerp(1, 1.9, sf));
+      }
+    }
+    BAR_ROWS.forEach((k, b) => { const r = cRows[k], y = r.y + 1.05, z = r.z + .08, v = sf > .02;
+      rails[b].visible = v; rails[b].position.set(0, y, z);
+      for (let p = 0; p < 13; p++) { dmy.position.set(-11.5 + p * (23 / 12), r.y + .525, z); dmy.rotation.set(0, 0, 0); dmy.scale.set(v ? 1 : 0, 1.05, v ? 1 : 0); dmy.updateMatrix(); barI.setMatrixAt(b * 13 + p, dmy.matrix); } });
+    [seatI, torsoI, headI, hairI, thighI, shinI, barI].forEach(m => { m.instanceMatrix.needsUpdate = true; });
+  }
+  let lastTint = -1;
+  const TLOW = lin(0xFF8A3D), TTOP = lin(0x5AA9FF);
+  function tintC(hk) {
+    const key = Math.round(hk * 200); if (key === lastTint) return; lastTint = key;
+    const c = new THREE.Color();
+    for (let k = 0, n = 0; k < CR; k++) for (let i = 0; i < CN; i++, n++) { c.copy(SHIRTI[n]); if (k <= 3) c.lerp(TLOW, hk * .8); else if (k >= 8) c.lerp(TTOP, hk * .8); torsoI.setColorAt(n, c); }
+    torsoI.instanceColor.needsUpdate = true;
+  }
+
+  // ---------- mangkuk GBLA: superelips (eksponen 2,6), tepi depan 99 × 64 m dari pusat, satu tingkat menerus ----------
+  const GA = 99, GB = 64, GE = 2 / 2.6;
+  const seP = (t, d) => { const c = Math.cos(t), s = Math.sin(t); return [(GA + d) * Math.sign(c) * Math.pow(Math.abs(c), GE), PZ + (GB + d) * Math.sign(s) * Math.pow(Math.abs(s), GE)]; };
+  const inHero = (x, z, k) => k < CR && z > PZ && Math.abs(x) < 12;    // diganti tribun detail
+  const inCut = (x, z) => z > PZ && x < -12;                            // dipotong saat kamera samping (s06–s07)
+  function ringPts(d, step) {
+    const N = 3600, P = []; for (let i = 0; i <= N; i++) P.push(seP(i / N * 2 * Math.PI, d));
+    const out = []; let acc = 0, next = step / 2;
+    for (let i = 1; i <= N; i++) { const [x0, z0] = P[i - 1], [x1, z1] = P[i], L = Math.hypot(x1 - x0, z1 - z0);
+      while (next <= acc + L) { const f = (next - acc) / L, tx = (x1 - x0) / L, tz = (z1 - z0) / L; out.push({ x: x0 + (x1 - x0) * f, z: z0 + (z1 - z0) * f, nx: tz, nz: -tx }); next += step; }
+      acc += L; }
+    return out;
+  }
+  // pita mangkuk: atas (y = 1, diskalakan) + dinding depan/belakang; dipisah 'main' dan 'cut'
+  function band(d0, d1, o) {
+    const B = { main: [[], []], cut: [[], []] }, N = 900, y0 = o.y0 ?? 0;
+    for (let i = 0; i < N; i++) {
+      const t0 = i / N * 2 * Math.PI, t1 = (i + 1) / N * 2 * Math.PI, a0 = seP(t0, d0), a1 = seP(t1, d0), b0 = seP(t0, d1), b1 = seP(t1, d1);
+      const mx = (a0[0] + a1[0]) / 2, mz = (a0[1] + a1[1]) / 2;
+      if (o.skip && o.skip(mx, mz)) continue;
+      const [P, Nn] = B[inCut(mx, mz) ? 'cut' : 'main'], tx = a1[0] - a0[0], tz = a1[1] - a0[1], L = Math.hypot(tx, tz);
+      const quad = (q, n) => [0, 1, 2, 0, 2, 3].forEach(j => { P.push(...q[j]); Nn.push(...n); });
+      if (o.top) quad([[a0[0], 1, a0[1]], [a1[0], 1, a1[1]], [b1[0], 1, b1[1]], [b0[0], 1, b0[1]]], [0, 1, 0]);
+      if (o.front) quad([[a0[0], y0, a0[1]], [a1[0], y0, a1[1]], [a1[0], 1, a1[1]], [a0[0], 1, a0[1]]], [-tz / L, 0, tx / L]);
+      if (o.back) quad([[b0[0], y0, b0[1]], [b0[0], 1, b0[1]], [b1[0], 1, b1[1]], [b1[0], y0, b1[1]]], [tz / L, 0, -tx / L]);
+    }
+    const mk = ([P, Nn], m) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3));
+      const U = []; for (let j = 0; j < P.length; j += 3) U.push((P[j] + P[j + 2]) * .25, P[j + 1] * 2 + P[j + 2] * .25); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2));
+      const me = new THREE.Mesh(g, m); me.receiveShadow = true; me.castShadow = !!o.cast; SC.add(me); return me; };
+    return { main: mk(B.main, o.mat), cut: mk(B.cut, o.mat) };
+  }
+  const rowsR = []; for (let k = 0; k < RR; k++) rowsR.push(band(k * RT, (k + 1) * RT, { top: true, front: true, skip: (x, z) => inHero(x, z, k), mat: MC.conc, cast: true }));
+  const parapet = band(-.2, 0, { top: true, front: true, skip: (x, z) => inHero(x, z, 0), mat: MC.wall });
+  parapet.main.scale.y = parapet.cut.scale.y = CH0 + 1.0;
+  const backW = band(RR * RT, RR * RT + .5, { top: true, front: true, back: true, mat: MC.wall });
+  // potongan tribun di x = -12 (terlihat saat bagian dekat-barat dipotong)
+  const sectM = new THREE.Mesh(new THREE.BufferGeometry(), MC.sect); SC.add(sectM);
+  function setSection(s) {
+    const z0 = seP(Math.PI / 2 + .121, 0)[1], sh = new THREE.Shape(); sh.moveTo(z0 + CR * RT, 0);
+    for (let k = CR; k < RR; k++) { const h = CH0 + s * cumAll[k]; sh.lineTo(z0 + k * RT, h); sh.lineTo(z0 + (k + 1) * RT, h); }
+    sh.lineTo(z0 + RR * RT + .5, CH0 + s * cumAll[RR - 1] + 2.5); sh.lineTo(z0 + RR * RT + .5, 0);
+    const g = new THREE.ShapeGeometry(sh); g.rotateY(-Math.PI / 2); g.translate(-12.02, 0, 0); sectM.geometry.dispose(); sectM.geometry = g;
+  }
+  // kursi + penonton mangkuk (instanced)
+  const gSeatLo = mergeG([new THREE.BoxGeometry(.44, .07, .4).translate(0, .4, 0), new THREE.BoxGeometry(.44, .36, .05).translate(0, .62, .2)]);
+  const gBodyLo = new THREE.BoxGeometry(.42, .56, .28).translate(0, .28, 0), gHeadLo = new THREE.SphereGeometry(.12, 8, 6);
+  const RS = [];
+  for (let k = 0; k < RR; k++) ringPts(k * RT + .44, .52).forEach((p, i) => {
+    const ia = i % 30; if (inHero(p.x, p.z, k) || ia >= 28) return;
+    const n = RS.length, sec = Math.floor((Math.atan2(p.z - PZ, p.x) + Math.PI) / (2 * Math.PI) * 12);
+    const col = k >= RR - 6 && sec % 2 === 0 ? SEAT_W : (ia < 2 || ia >= 26) ? SEAT_SKY : SEAT_B;
+    RS.push({ x: p.x, z: p.z, nx: p.nx, nz: p.nz, ry: Math.atan2(p.nx, p.nz), k, cut: inCut(p.x, p.z), on: hsh(n * 1.37 + 9) > .1, col });
+  });
+  const instR = (g, m) => { const o = new THREE.InstancedMesh(g, m, RS.length); o.receiveShadow = true; SC.add(o); return o; };
+  const seatR = instR(gSeatLo, MC.seat), bodyR = instR(gBodyLo, MC.cloth), headR = instR(gHeadLo, MC.skin);
+  RS.forEach((r, n) => { seatR.setColorAt(n, r.col); bodyR.setColorAt(n, SHIRT[Math.floor(hsh(n * 3.1 + 7) * SHIRT.length)]); headR.setColorAt(n, SKIN[Math.floor(hsh(n * 5.3 + 7) * SKIN.length)]); });
+  let ringKey = '';
+  function setRing(s, sf, cut) {
+    const key = s.toFixed(5) + '|' + sf.toFixed(4) + '|' + cut; if (key === ringKey) return; ringKey = key;
+    for (let n = 0; n < RS.length; n++) { const r = RS[n], y = CH0 + s * cumAll[r.k], hide = cut && r.cut, p = r.on && !hide ? 1 : 0, up = .43 * sf;
+      putR(seatR, n, r.x, y, r.z, r.ry, hide ? 0 : 1);
+      putR(bodyR, n, r.x + r.nx * .04, y + .42 + up, r.z + r.nz * .04, r.ry, p);
+      putR(headR, n, r.x + r.nx * .03, y + 1.12 + up, r.z + r.nz * .03, r.ry, p); }
+    [seatR, bodyR, headR].forEach(m => { m.instanceMatrix.needsUpdate = true; });
+    rowsR.forEach((m, k) => { m.main.scale.y = m.cut.scale.y = CH0 + s * cumAll[k]; m.cut.visible = !cut; });
+    backW.main.scale.y = backW.cut.scale.y = CH0 + s * cumAll[RR - 1] + 2.5; backW.cut.visible = parapet.cut.visible = !cut;
+    sectM.visible = cut; if (cut) setSection(s);
+  }
+  // atap baja melingkar GBLA (geometri tetap, dihitung untuk tribun 34°)
+  const S34 = rakeS(34), TOP34 = CH0 + S34 * cumAll[RR - 1], DIN = 1.5, DOUT = RR * RT + 1.5, HIN = TOP34 + 8, HOUT = TOP34 + 4.2;
+  { const P = [], NR = 360;
+    for (let i = 0; i < NR; i++) { const t0 = i / NR * 2 * Math.PI, t1 = (i + 1) / NR * 2 * Math.PI, a0 = seP(t0, DIN), a1 = seP(t1, DIN), b0 = seP(t0, DOUT), b1 = seP(t1, DOUT);
+      [[a0, HIN], [a1, HIN], [b1, HOUT], [a0, HIN], [b1, HOUT], [b0, HOUT]].forEach(([p, h]) => P.push(p[0], h, p[1])); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.computeVertexNormals(); mC(g, MC.roof, 0, 0, 0); }
+  const NT = 96, trussI = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), MC.truss, NT * 6), lampI = new THREE.InstancedMesh(new THREE.BoxGeometry(1.4, .7, .5), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .97, .9).multiplyScalar(10) }), NT * 2);
+  const P3 = (t, d, h) => { const p = seP(t, d); return new V3(p[0], h, p[1]); };
+  for (let i = 0, n = 0; i < NT; i++) { const t = i / NT * 2 * Math.PI, t2 = (i + 1) / NT * 2 * Math.PI;
+    barAt(trussI, n++, P3(t, DIN, HIN), P3(t, DOUT, HOUT), .35); barAt(trussI, n++, P3(t, DIN, HIN - 2.4), P3(t, DOUT, HOUT - .3), .3);
+    barAt(trussI, n++, P3(t, DIN, HIN - 2.4), P3(t, DIN, HIN), .3); barAt(trussI, n++, P3(t, DOUT, HOUT), P3(t, RR * RT + .5, TOP34 + 2.5), .4);
+    barAt(trussI, n++, P3(t, DIN, HIN), P3(t2, DIN, HIN), .4); barAt(trussI, n++, P3(t, DIN, HIN - 2.4), P3(t2, DIN, HIN - 2.4), .3);
+    for (let j = 0; j < 2; j++) { const tt = (i + .25 + j * .5) / NT * 2 * Math.PI, p = seP(tt, DIN + .4), q = seP(tt + .001, DIN + .4); putR(lampI, i * 2 + j, p[0], HIN - 2.9, p[1], Math.atan2(q[1] - p[1], -(q[0] - p[0])) + Math.PI / 2, 1); } }
+  whiteI(trussI); whiteI(lampI); SC.add(trussI, lampI);
+  // kolom fasad miring di keliling luar
+  const NF = 120, facI = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), MC.wall, NF);
+  for (let i = 0; i < NF; i++) { const t = (i + .5) / NF * 2 * Math.PI; barAt(facI, i, P3(t, RR * RT + 5, 0), P3(t, RR * RT + 1, TOP34 + 2.5), .9); }
+  whiteI(facI); SC.add(facI);
+  // lampu kota jauh
+  const cityI = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .8, .5).multiplyScalar(1.6), fog: false }), 900);
+  for (let n = 0; n < 900; n++) { const a = hsh(n * 1.3) * 6.283, r = 200 + 480 * hsh(n * 2.1); dmy.position.set(Math.cos(a) * r, 1 + 22 * hsh(n * 3.7) * hsh(n * 4.9), PZ + Math.sin(a) * r); dmy.rotation.set(0, 0, 0); dmy.scale.set(1.2, .8, 1.2); dmy.updateMatrix(); cityI.setMatrixAt(n, dmy.matrix); }
+  whiteI(cityI); SC.add(cityI);
+  // cahaya malam: lampu dari cincin atap ke lapangan + cahaya kunci berbayangan di tribun utama
+  SC.add(new THREE.HemisphereLight(lin(0x3C4E78), lin(0x0B0F18), .5));
+  const keyC = new THREE.DirectionalLight(lin(0xF2F5FF), 1.5); keyC.position.set(-30, 46, -40); keyC.target.position.set(0, 3, 9); SC.add(keyC, keyC.target);
+  keyC.castShadow = true; keyC.shadow.mapSize.set(2048, 2048); Object.assign(keyC.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20, near: 1, far: 160 });
+  keyC.shadow.bias = -.0004; keyC.shadow.normalBias = .03;
+  const backC = new THREE.DirectionalLight(lin(0xFFE2B8), .55); backC.position.set(30, 38, 60); SC.add(backC);
+  [[-60, PZ - 50], [60, PZ - 50], [-60, PZ + 45], [60, PZ + 45]].forEach(([x, z]) => { const sp = new THREE.SpotLight(lin(0xF4F7FF), 1.2, 0, .6, .6); sp.position.set(x, HIN - 3, z); sp.target.position.set(0, 0, PZ); SC.add(sp, sp.target); });
+  const spotLo = new THREE.SpotLight(lin(0xFF8A3D), 0, 0, .42, .7), spotHi = new THREE.SpotLight(lin(0x5AA9FF), 0, 0, .5, .7);
+  spotLo.position.set(0, 9, -20); spotLo.target.position.set(0, 2, 7); spotHi.position.set(0, 24, -26); spotHi.target.position.set(0, 13, 18); SC.add(spotLo, spotLo.target, spotHi, spotHi.target);
+  SC.environment = envFrom(s => { s.add(new THREE.Mesh(new THREE.BoxGeometry(40, 20, 40), new THREE.MeshBasicMaterial({ color: lin(0x0D1424), side: THREE.BackSide })));
+    [[-15, -15], [15, -15], [-15, 15], [15, 15]].forEach(([x, z]) => panel(s, new THREE.Color(4, 3.8, 3.4), x, 9.5, z, 5, 3, Math.PI / 2)); });
+  // garis bantu jingga (HDR, ikut bloom); garis ukur 190 m tembus tribun (tanpa depth test)
+  const yel = new THREE.MeshBasicMaterial({ color: lin(0xFFB43A).multiplyScalar(2.4), fog: false });
+  const yelX = new THREE.MeshBasicMaterial({ color: lin(0xFFB43A).multiplyScalar(2.4), fog: false, depthTest: false, transparent: true });
+  const beamC = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 10), yel); SC.add(beamC);
+  const rakeM = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 1, 10), yel); SC.add(rakeM);
+  const CF = new V3(HL, .6, PZ + HW);   // bendera sudut
+  const meas = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 1, 10), yelX); meas.renderOrder = 10; SC.add(meas);
+  const ticks = Array.from({ length: 19 }, (_, j) => { const m = mC(new THREE.BoxGeometry(1.2, 1.2, 5), yelX, CF.x - (j + 1) * 10, .6, CF.z, false); m.renderOrder = 10; return m; });
+  const post = mC(new THREE.CylinderGeometry(1.4, 1.4, 30, 12), yelX, CF.x - 190, 15, CF.z, false); post.renderOrder = 10;
+  const arc190 = mC(new THREE.TorusGeometry(190, .8, 6, 360), yelX, CF.x, .6, CF.z, false); arc190.rotation.x = Math.PI / 2; arc190.renderOrder = 10;
+  setRowsC(rakeS(34), 0, true); setRing(rakeS(34), 0, false);
+  const camC = new THREE.PerspectiveCamera(50, W3 / H3, .05, 1600);
+  const r7 = cRows[CME - 1], r8 = cRows[CME];
+  const lowP = new V3(0, r7.top - .12, r7.zEye + .45), lowT = new V3(0, r7.top - 1.0, -22);
+  const fpP = new V3(.8, r8.eye + .6, r8.zEye + 2.0), fpT = new V3(0, 0, -40);
+  const sideP = new V3(-44, 10, 8.8), sideT = new V3(-12, 3.6, 8.8), side2P = new V3(-40, 9, 8.8), side2T = new V3(-12, 3.3, 8.8);
+  const highP = new V3(175, 135, -10), highT = new V3(-70, 0, -26), frontP = new V3(0, 9, -24), frontT = new V3(0, 10, 10);
+  const KC = [K(0, lowP, lowT, 50, .5, 12), K(4.4, lowP, lowT, 50, .5, 12), K(6.4, fpP, fpT, 50, 40, 14), K(T(5), fpP, fpT, 50, 40, 14), K(T(5) + .35, fpP, fpT, 50, 40, 14),
+    K(T(5) + 2.0, sideP, sideT, 34, null, 260), K(T(6), sideP, sideT, 34, null, 260), K(T(6) + 1, side2P, side2T, 34, null, 260), K(T(7), side2P, side2T, 34, null, 260),
+    K(T(7) + 2, highP, highT, 40, null, 300), K(T(8), highP, highT, 40, null, 300), K(T(8) + 1.8, frontP, frontT, 42, null, 200)];
+
+  function setC(t, i) {
+    const u = t - T(i);
+    let deg = 34, sf = 0;
+    if (i === 6) { const k = ease3(clamp01((u - .8) / 1.6)); deg = lerp(34, 25, k); sf = k; }
+    if (i === 7) { const k = ease3(clamp01(u / 1.2)); deg = lerp(25, 34, k); sf = 1 - k; }
+    const s = rakeS(deg);
+    setRowsC(s, sf, t < T(5)); setRing(s, sf, i === 5 || i === 6);
+    const me = cRows[CME], eye = new V3(0, me.eye, me.zEye), foc = new V3(0, .02, PZ + HW);
+    setLine(beamC, eye, foc, i === 0 ? clamp01((t - 6.4) / 1.2) : 0);
+    const r0 = cRows[0], rl = cRows[CR - 1], xA = -12.2;
+    setLine(rakeM, new V3(xA, r0.y, CZ0), new V3(xA, rl.y, CZ0 + (CR - 1) * CTR), i === 5 ? ease3(clamp01((u - 2.0) / 1.0)) : i === 6 ? 1 : 0);
+    const pm = i === 7 ? ease3(clamp01((u - 1.6) / 2.0)) : 0;
+    setLine(meas, CF, new V3(CF.x - 190, CF.y, CF.z), pm);
+    ticks.forEach((m, j) => { m.visible = pm > 0 && (j + 1) * 10 <= 190 * pm + .01; });
+    post.visible = pm > .98; arc190.visible = i === 7 && u > 3.8; yelX.opacity = i === 7 ? 1 : 0;
+    SC.fog.density = i === 7 ? lerp(.006, .0012, ease3(clamp01(u / 1.8))) : i === 8 ? lerp(.0012, .005, ease3(clamp01(u / 1.8))) : .006;
+    const hk = i === 8 ? ease3(clamp01((u - 1.0) / 1.0)) : 0;
+    spotLo.intensity = 3.2 * hk; spotHi.intensity = 3.6 * hk; tintC(hk);
+  }
+  function annC(t, i) {
+    const u = t - T(i);
+    if (!((i === 5 && u > 2.6) || i === 6)) return;
+    const P = v => projV(camC, v), r0 = cRows[0], rl = cRows[CR - 1], xA = -12.2, zL = CZ0 + (CR - 1) * CTR;
+    const a = P(new V3(xA, r0.y, CZ0)), b = P(new V3(xA, rl.y, zL)), h = P(new V3(xA, r0.y, zL));
+    seg(a, h, 1, '#EEF3FF', 3, .55, '10 10');
+    const angH = Math.atan2(h.y - a.y, h.x - a.x), angR = Math.atan2(b.y - a.y, b.x - a.x);
+    const p = i === 5 ? ease3(clamp01((u - 2.6) / 1.0)) : 1, rr = 170, ae = angH + (angR - angH) * p;
+    sv('path', { d: `M${f1(a.x + rr * Math.cos(angH))} ${f1(a.y + rr * Math.sin(angH))}A${rr} ${rr} 0 0 ${angR < angH ? 0 : 1} ${f1(a.x + rr * Math.cos(ae))} ${f1(a.y + rr * Math.sin(ae))}`,
+      stroke: AMB, 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
+  }
+
+  const LAY_A = [$('#pocketA')], LAY_C = [$('#pocketC')];
+  const PA = { bloomS: .3, bloomT: 1.0, expo: 1.2, vig: .45, grainA: .03, sat: 1.05 }, PC = { bloomS: .7, bloomT: .9, expo: 1.15, vig: .38, grainA: .032, sat: 1.05 };
+  function renderWorld(t) {
+    const i = sceneIdx(t), isA = t >= T(1) && t < T(5);
+    stg.classList.toggle('wA', isA); stg.classList.toggle('wC', !isA);
+    LAY_A.forEach(e => { e.style.display = isA ? 'block' : 'none'; });
+    LAY_C.forEach(e => { e.style.display = isA ? 'none' : 'block'; });
+    ann.innerHTML = '';
+    let k, cam, scn;
+    if (isA) { setA(t); k = camAt(KA, t); applyCam(camA, k, t, .004); cam = camA; scn = SA; }
+    else { setC(t, i); k = camAt(KC, t); applyCam(camC, k, t, .003); cam = camC; scn = SC; }
+    const U = POST.uniforms, P = isA ? PA : PC; for (const n in P) U[n].value = P[n];
+    U.focus.value = k.foc; U.apert.value = k.ap; U.seed.value = Math.floor(t * 24) % 97;
+    draw(scn, cam);
+    isA ? annA(t, i) : annC(t, i);
+    SCENES.forEach((s, j) => { if (!s.num || !NUMS[j]) return; const n = s.num, q = clamp01((t - s.t0 - n.a) / n.d);
+      NUMS[j].textContent = String(Math.round(lerp(n.from ?? 0, n.to, n.from != null ? ease3(q) : easeOut(q)))); });
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    renderWorld(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada (#world / #copy)` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene: pastikan adegan berganti karena dunia/kamera, bukan fade section` : 'tidak ada section yang di-toggle');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, POSES.map(p => PIMG[p].style.opacity + PIMG[p].style.transform).join(),
+      ann.innerHTML, ...[...stage.querySelectorAll('#world *, #copy *, .hdr')].map(e => e.style.transform + e.style.opacity + e.textContent.length)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const miss = POSES.filter(p => !PIMG[p].complete || !PIMG[p].naturalWidth);
+    add(miss.length ? 'fail' : 'pass', 'Stiker Rama termuat (17 pose)', miss.length ? 'tidak termuat: ' + miss.join(', ') : POSES.join(', '));
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

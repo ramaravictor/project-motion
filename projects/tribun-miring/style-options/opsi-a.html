@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi A · Maket arsitek</title>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Karla:wght@600&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kerangka.css">
+<style>
+/* S7 Maket arsitek: potongan tribun dari kertas & kardus di meja kerja, lampu meja hangat, fokus miniatur */
+#stage{background:#E9DCC6}
+.bg{position:absolute;inset:0;background:radial-gradient(70% 34% at 28% 22%,#FBF4E6 0%,rgba(251,244,230,0) 72%),linear-gradient(180deg,#F4EBDB 0%,#E6D5B8 46%,#C9A57A 100%)}
+.tilt{position:absolute;left:0;right:0;z-index:2;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tilt.top{top:0;height:620px;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent)}
+.tilt.bot{bottom:0;height:560px;-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent);mask-image:linear-gradient(0deg,#000 40%,transparent)}
+.warm{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(55% 32% at 22% 40%,rgba(255,214,150,.30),rgba(255,214,150,0) 70%),radial-gradient(120% 70% at 50% 50%,rgba(0,0,0,0) 58%,rgba(60,35,10,.32) 100%)}
+.handle{color:#2B2622;background:rgba(255,250,240,.6);border-color:rgba(43,38,34,.22)}
+.big{position:absolute;left:0;top:150px;width:820px;font:700 100px/1.0 'Kalam',cursive;color:#2B2622}
+.big em{font-style:normal;color:#C8402A}
+.lab{position:absolute;left:6px;top:380px;font:600 38px 'Karla',sans-serif;color:#5A4A3A}
+</style></head><body>
+<div id="stage">
+  <div class="bg"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="tilt top"></div><div class="tilt bot"></div><div class="warm"></div>
+  <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Garis ini harus lewat <em>di atas kepala</em></div>
+    <div class="lab">nilai C: 90 sampai 120 mm</div>
+  </div>
+  <img class="rama" src="../../_shared/rama/stiker/rama-present.png" alt="" style="left:660px;top:1130px">
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const W = 1080, H = 1920;
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H, false); R.outputEncoding = THREE.sRGBEncoding;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.setClearColor(0, 0);
+const S = new THREE.Scene();
+const std = (c, r = .9) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0 });
+const M = { kraft: std(0xC79F68), paper: std(0xF7F2E8), table: std(0xB8875A, .7), felt: std(0x86AE6B, 1), fig: std(0xFBF8F2, .8),
+  hi: std(0xD9452B, .7), ruler: std(0xEAC64C, .55), pencil: std(0xF0B42A, .45), wood: std(0xEBCB9F), lead: std(0x2E2B28, .4) };
+function mesh(g, m, x, y, z) { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; S.add(o); return o; }
+
+// meja, lapangan kain flanel, garis tepi lapangan dari kertas
+mesh(new THREE.BoxGeometry(80, 1, 60), M.table, 0, -.5, 0);
+mesh(new THREE.BoxGeometry(9, .12, 3.4), M.felt, -4.5, .06, 1.6);
+mesh(new THREE.BoxGeometry(.09, .01, 3.4), M.paper, -.12, .125, 1.6);
+
+// potongan tribun: profil anak tangga di bidang XY (X = jarak dari lapangan), diekstrusi 3,2 ke arah Z
+const ROWS = 9, TR = .8, X0 = 1.0, H0 = .7, DEPTH = 3.2;
+const pts = [[X0, 0], [X0, H0]], rows = [];
+let y = H0;
+for (let k = 0; k < ROWS; k++) {
+  if (k > 0) { y += .34 + .032 * k; pts.push([X0 + k * TR, y]); }   // anak tangga makin tinggi ke atas
+  const x0 = X0 + k * TR; pts.push([x0 + TR, y]);
+  rows.push({ x0, y, xe: x0 + TR * .5, eye: y + .86, top: y + .99 });
+}
+pts.push([X0 + ROWS * TR, 0]);
+const shape = new THREE.Shape(pts.map(([a, b]) => new THREE.Vector2(a, b)));
+const sec = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: false }), [M.paper, M.kraft]);
+sec.castShadow = sec.receiveShadow = true; S.add(sec);
+
+// figur kertas: badan silinder + kepala bola, satu yang dipilih berwarna merah pensil
+const gBody = new THREE.CylinderGeometry(.14, .19, .6, 18), gHead = new THREE.SphereGeometry(.13, 20, 14), gSeat = new THREE.BoxGeometry(.34, .26, .5);
+const ZF = 2.85, HI = 6;
+rows.forEach((r, k) => [.6, 1.7, ZF].forEach(z => {
+  const m = k === HI && z === ZF ? M.hi : M.fig;
+  mesh(gSeat, M.kraft, r.x0 + TR * .66, r.y + .13, z);
+  mesh(gBody, m, r.xe, r.y + .42, z);
+  mesh(gHead, m, r.xe, r.eye, z);
+}));
+
+// penggaris dan pensil di meja
+const rul = mesh(new THREE.BoxGeometry(9, .05, .75), M.ruler, 3.2, .025, 5.3); rul.rotation.y = .06;
+for (let i = 0; i <= 36; i++) { const t = mesh(new THREE.BoxGeometry(.02, .012, i % 4 ? .16 : .3), M.lead, 0, 0, 0); t.position.set(-1.2 + i * .245, .056, 5.0 + (i % 4 ? .08 : .15)); t.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), 0); }
+const pen = new THREE.Group(); S.add(pen);
+const pb = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, 5, 6), M.pencil); pb.castShadow = true; pen.add(pb);
+const tip = new THREE.Mesh(new THREE.ConeGeometry(.14, .5, 6), M.wood); tip.position.y = 2.75; tip.castShadow = true; pen.add(tip);
+const ld = new THREE.Mesh(new THREE.ConeGeometry(.045, .16, 6), M.lead); ld.position.y = 3.07; pen.add(ld);
+pen.rotation.set(0, 0, -Math.PI / 2); pen.rotateX(.5); pen.position.set(6.6, .15, 7.0);
+
+S.add(new THREE.HemisphereLight(0xFFF4E0, 0x8A6A4A, .55));
+const sun = new THREE.DirectionalLight(0xFFE2B8, 1.05); sun.position.set(-9, 15, 11); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 60 }); S.add(sun);
+
+const cam = new THREE.PerspectiveCamera(28, W / H, .1, 300);
+const tgt = new THREE.Vector3(3.6, 2.2, 2.2), off = new THREE.Vector3(-6, 12, 31);
+const proj = v => { const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
+const NS = 'http://www.w3.org/2000/svg';
+function path(svg, d, c, w, op) { const p = document.createElementNS(NS, 'path'); Object.entries({ d, stroke: c, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round', opacity: op }).forEach(([k, v]) => p.setAttribute(k, v)); svg.appendChild(p); }
+
+function draw(t) {
+  cam.position.copy(tgt).add(off.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), Math.sin(t * .6) * .03));
+  cam.lookAt(tgt); cam.updateMatrixWorld(); R.render(S, cam);
+  // garis pandang pensil dari mata figur merah ke tepi lapangan, ditambah kurung "C" di atas kepala depan
+  const r = rows[HI], f = rows[HI - 1], zc = DEPTH + .02;
+  const e = proj(new THREE.Vector3(r.xe, r.eye, zc)), fo = proj(new THREE.Vector3(-.12, .12, zc));
+  const xl = f.xe, yl = r.eye * (xl - (-.12)) / (r.xe + .12) + .12 * (1 - (xl + .12) / (r.xe + .12));
+  const ht = proj(new THREE.Vector3(xl, f.top, zc)), lp = proj(new THREE.Vector3(xl, yl, zc));
+  const svg = document.getElementById('ann'); svg.innerHTML = '';
+  path(svg, `M${e.x} ${e.y}L${fo.x} ${fo.y}`, '#2E2B28', 4.5, .85);
+  path(svg, `M${e.x + 1.5} ${e.y + 2}L${fo.x + 1} ${fo.y + 1.5}`, '#2E2B28', 2.5, .35);
+  path(svg, `M${ht.x - 26} ${ht.y}h-14M${lp.x - 26} ${lp.y}h-14M${ht.x - 33} ${ht.y}V${lp.y}`, '#C8402A', 4, .95);
+  const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', ht.x - 78); tx.setAttribute('y', (ht.y + lp.y) / 2 + 14);
+  tx.setAttribute('style', "font:700 40px 'Kalam',cursive;fill:#C8402A"); tx.textContent = 'C'; svg.appendChild(tx);
+}
+draw(0);
+window.seekTo = t => draw(t);
+</script>
+</body></html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board tribun miring</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Video board Edukasi Stadion #6 (versi Blender realistis). Sketsa 270×480 = 1/4 skala kanvas 1080×1920. */
+:root{--bg:#0c111c;--card:#141b2a;--line:#263048;--ink:#eef2fa;--dim:#9aa6bf;--yel:#FFD34E;--red:#E0533A;--or:#FF5500;--warn:#ffcf5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Space Grotesk',system-ui,sans-serif}
+header{padding:28px 32px 18px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:30px}
+.meta{font:500 13px 'IBM Plex Mono',monospace;color:var(--dim);display:flex;gap:22px;flex-wrap:wrap}
+.meta b{color:var(--yel);font-weight:500}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:500 13px 'IBM Plex Mono',monospace;cursor:pointer;margin-top:14px}
+button.on{border-color:var(--yel);color:var(--yel)}
+.wrap{padding:22px 32px 40px;display:grid;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.panel h2{margin:0 0 10px;font-size:17px}
+.panel ul{margin:0;padding-left:18px;color:var(--dim)}
+.panel li{margin:3px 0}.panel li b{color:var(--ink)}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:20px}
+.fr{position:relative;width:270px;height:480px;border-radius:8px;overflow:hidden}
+.fr svg{display:block}
+.fr .safe{position:absolute;left:20px;top:45px;width:217.5px;height:322.5px;border:1px dashed #3DDCFF;display:none}
+body.showsafe .fr .safe{display:block}
+.act{font:500 12px 'IBM Plex Mono',monospace;color:var(--or);letter-spacing:.04em}
+h3{margin:0;font-size:19px}
+.vo{margin:8px 0 10px;font-size:16px}
+.vo .t{font:500 12px 'IBM Plex Mono',monospace;color:var(--yel);margin-left:8px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:14px;margin:0}
+dt{color:var(--dim);font:500 12px 'IBM Plex Mono',monospace;padding-top:2px}
+dd{margin:0}
+.note{color:var(--warn)}
+@media (max-width:760px){.scene{grid-template-columns:1fr}header,.wrap{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kenapa tribun stadion dibuat miring?</h1>
+  <div class="meta" id="meta"></div>
+  <button id="bs">garis safe zone</button>
+</header>
+<div class="wrap">
+<div class="panel">
+  <h2>Arah visual: 3D realistis Blender, dua dunia</h2>
+  <ul>
+    <li><b>Stadion malam (s01, s06–s09)</b>: stadion mangkuk fiktif dirender EEVEE realistis. Beton kasar, kursi plastik merah, penonton berbaju beragam, lampu sorot dari cincin atap, dan kabut tipis. Builder dasar dari <code>stadion.py</code> skill, sama seperti kualitas Maguwoharjo di Edukasi #5.</li>
+    <li><b>Maket arsitek (s02–s05)</b>: maket potongan tribun di meja studio. Bahannya kardus bergelombang (tepi potongan kelihatan), balsa, figur kertas putih skala 1:50, penggaris baja, pensil, dan lampu meja hangat. Lensa makro dengan DOF dangkal supaya terasa miniatur sungguhan.</li>
+    <li><b>Benang merah</b>: garis pandang kuning/pensil dari mata ke tepi lapangan selalu sama di dua dunia. Pindah dunia bermotivasi: kamera naik dari kursi lalu di-<i>match cut</i> ke maket (s01→s02), dan di akhir s05 kamera menyelam ke kepala figur merah lalu muncul dari mata penonton di stadion.</li>
+    <li><b>Gerak</b>: tiap scene punya satu pelat kunci 1296×2304. Momen istimewa dirender sebagai sekuens 15 fps: baris maket naik satu per satu (s03), kamera menyelam (akhir s05), tribun melandai 34°→25° dengan penonton berdiri (s07).</li>
+    <li><b>Retensi</b>: hook 0–3 dtk dari pengalaman yang semua orang pernah alami; open loop "kenapa nggak curam banget aja?" di s06; CTA pilihan dua kubu.</li>
+  </ul>
+</div>
+<div id="scenes"></div>
+<div class="panel">
+  <h2>Catatan jujur</h2>
+  <ul>
+    <li><b>Fakta bersumber</b> (riset/fakta.md): nilai C 90 mm diterima / 120 mm ideal, tribun "sedikit melengkung", batas 190 m: <i>UEFA Guide to Quality Stadiums</i> hlm. 51–53. Batas 34° duduk / 25° berdiri: Green Guide (pedoman keselamatan stadion Inggris), dikutip CCFC Trust 2012.</li>
+    <li class="note">"Makin curam, makin bahaya kalau penonton saling dorong" adalah penjelasan umum; sumber tidak menyebut alasannya. Usul aman: "makin berisiko buat keselamatan penonton".</li>
+    <li class="note">Batas 190 m di sumber diukur dari titik lapangan yang ditentukan UEFA; VO menyederhanakan jadi "dari lapangan".</li>
+    <li>Stadion fiktif, tanpa logo klub atau sponsor. Papan iklan berisi brand channel saja. Sudut tribun GBLA/GBK/Maguwoharjo tidak disebut karena belum terverifikasi.</li>
+    <li>Penonton dari jarak dekat (s01) memakai model orang sederhana tapi bermaterial kain dan rambut; tidak ada wajah yang terlihat (dilihat dari belakang).</li>
+    <li>Sketsa di board ini hanya komposisi. Setelah board disetujui, saya render studi sudut kamera Blender 40 % untuk dicek dulu sebelum pelat 100 %.</li>
+  </ul>
+</div>
+</div>
+<script>
+// [babak, judul, VO, sketsa, teks layar, kamera, di dunia 3D, Rama, SFX]
+const S = [
+ ['HOOK','Lapangan ketutup kepala','Pernah nonton bola di stadion, terus lapangannya ketutup kepala orang di depan? Itu yang mau dicegah sama tribun miring. Edukasi Stadion nomor enam.','pov','Lapangan <y>ketutup</y> kepala?',
+  'Stadion malam. Balik kursi setinggi mata duduk, 35 mm, fokus ke kepala depan (lapangan blur). Kamera naik pelan setinggi baris di belakang, lapangan terbuka.',
+  'Kepala dan bahu penonton depan memenuhi bawah frame. Garis pandang kuning menyala dari mata ke tepi lapangan saat kamera naik.','kanan, <code>think</code>','whoosh masuk, riuh penonton tipis'],
+ ['MASALAH','Kalau tribunnya datar','Bayangin tribunnya datar. Penonton baris kesepuluh cuma lihat punggung dan kepala orang di depannya.','flat','Kalau tribunnya <r>datar</r>',
+  '<i>Match cut</i> ke maket di meja studio. Tampak samping 45°, 60 mm, DOF dangkal (tilt-shift alami).',
+  'Maket kardus 10 baris rata di lantai. Garis pensil dari mata figur baris 10 menabrak kepala depan, ✕ merah tergambar.','kiri, <code>facepalm</code>','pop saat ✕'],
+ ['SOLUSI','Tiap baris dinaikkan','Makanya tiap baris dinaikkan. Tarik garis dari matamu ke pinggir lapangan. Garis itu harus lewat di atas kepala orang di depanmu.','rake','Tiap baris <r>dinaikkan</r>',
+  'Sekuens Blender 15 fps: kamera diam, balok balsa terangkat satu per satu dari meja (bayangan lampu meja bergeser).',
+  'Garis pensil ditarik ulang dan lolos di atas semua kepala, centang hijau.','sembunyi (mata ke maket)','click per baris, success'],
+ ['ISTILAH','Nilai C','Jarak garis itu ke ubun-ubun orang di depan disebut nilai ce. Menurut pedoman Uefa, sembilan puluh milimeter masih bisa diterima, idealnya seratus dua puluh.','cval','<b>90</b> <r>mm</r>',
+  'Makro 100 mm sejajar baris 8–9, figur kertas besar di frame, serat kertas dan tepi kardus terlihat.',
+  'Kurung merah "C" antara garis pensil dan ubun-ubun; angka 90 menghitung naik, label kecil "idealnya 120 mm". Penggaris baja dengan skala mm di depan.','kanan, <code>present-2</code>','click saat kurung'],
+ ['DETAIL','Tribun sedikit melengkung','Tapi baris atas makin jauh dari lapangan. Jadi anak tangganya makin tinggi ke atas. Kata Uefa, tribun yang kelihatan lurus sebenarnya sedikit melengkung.','curve','Makin ke atas, <r>makin curam</r>',
+  'Tampak samping lurus (elevasi), 85 mm, lalu di akhir scene kamera menyelam ke kepala figur merah (sekuens).',
+  'Tinggi anak tangga ditandai garis merah satu per satu (dihitung dari rumus nilai C, jadi lengkungnya asli); garis pensil melengkung mengikuti ujung baris.','kiri, <code>present</code>','click, whoosh saat menyelam'],
+ ['OPEN LOOP','Batas 34°','Terus, kenapa nggak dibuat curam banget aja? Pedoman keselamatan stadion Inggris membatasi tribun duduk sampai tiga puluh empat derajat.','side','<b>34</b>°',
+  'Muncul dari mata penonton, lalu cut ke tampak samping tribun dari pojok lapangan, 50 mm, setinggi baris tengah.',
+  'Busur sudut kuning dari bibir tribun dan garis kemiringan; tribun malam penuh, kursi merah.','kanan, <code>arms-crossed</code>','whoosh, click'],
+ ['ATURAN','Batas 25° berdiri','Buat tribun berdiri, batasnya lebih rendah lagi, dua puluh lima derajat. Makin curam, makin bahaya kalau penonton saling dorong.','stand','<b>25</b>°',
+  'Sudut sama dengan s06 (supaya perbandingan jelas).',
+  'Sekuens: tribun melandai 34°→25°, penonton berdiri, pagar pegangan (crush barrier) muncul. Busur ikut mengecil.','kiri, <code>shocked</code>','whoosh'],
+ ['KAPASITAS','190 m','Dan di turnamen besar Uefa, kursi yang lebih dari seratus sembilan puluh meter dari lapangan nggak dihitung sebagai kapasitas.','drone','<b>190</b> <y>m</y>',
+  'Drone tinggi diagonal menyeberang mangkuk, push-in pelan.',
+  'Garis ukur kuning bertanda tiap 10 m ditarik dari lapangan ke tingkat atas; kursi di luar 190 m meredup abu-abu (warna per face di Blender).','kanan, <code>present</code>','click, pop di 190'],
+ ['CTA','Tim bawah atau atas?','Kamu tim tribun bawah dekat lapangan, atau tribun atas yang lihat semua? Tulis di komentar. Besok, kisah Persib di Liga Champions Asia. Share ke teman nobarmu, dan follow buat rahasia stadion berikutnya.','cta','Tim tribun <y>bawah</y> atau <y>atas</y>?',
+  'Dari tengah lapangan setinggi mata, tilt naik pelan ke tribun.',
+  'Tribun bawah disorot oranye, tribun atas biru (dua lampu sorot di Blender). Label "BAWAH" / "ATAS" berdiri di tribun.','tengah, <code>point-down</code> 540 px','pop, success'],
+];
+const words = v => v.trim().split(/\s+/).length;
+let t = 0, total = 0;
+const rows = S.map(s => { const n = words(s[2]), d = n / 2.5, r = { t0: t, t1: t + d }; t += d + .4; total += n; return r; });
+document.getElementById('meta').innerHTML = `<span>Edukasi Stadion <b>#6</b></span><span>${S.length} scene</span><span><b>${total}</b> kata</span><span>estimasi <b>± ${Math.round(t - .4)} dtk</b> (2,5 kata/dtk + jeda 0,4)</span><span>Blender realistis · maket + stadion malam</span>`;
+const f = n => n.toFixed(1).replace('.', ',');
+const cap = s => s.replace(/<y>(.*?)<\/y>/g, '<tspan fill="#FFD34E">$1</tspan>').replace(/<r>(.*?)<\/r>/g, '<tspan fill="#C8402A">$1</tspan>').replace(/<\/?b>/g, '');
+// sketsa 270×480 (1/4 skala); teks di safe zone x20–237, y45–367
+function sketch(k, txt) {
+  const night = !['flat', 'rake', 'cval', 'curve'].includes(k);
+  const bg = night ? '<rect width="270" height="480" fill="#0B1426"/><rect y="0" width="270" height="140" fill="#070D1B"/>' : '<rect width="270" height="480" fill="#E9DcC4"/><rect y="360" width="270" height="120" fill="#B8875A"/>';
+  const ink = night ? '#fff' : '#2B2622', fs = /^<b>/.test(txt) ? 54 : 19;
+  let g = '';
+  const steps = (x0, y0, n, w, hf, col) => { let s = '', y = y0; for (let i = 0; i < n; i++) { const h = hf(i); s += `<rect x="${x0 + i * w}" y="${y - h}" width="${w + .5}" height="${h + (y0 - y) + 4}" fill="${col}"/>`; s += `<circle cx="${x0 + i * w + w / 2}" cy="${y - h - 9}" r="4" fill="${night ? '#1c2538' : (i === 8 ? '#D9452B' : '#FBF8F2')}" stroke="#0003"/>`; y -= h; } return s; };
+  if (k === 'pov') g = '<rect y="240" width="270" height="90" fill="#247B41"/><ellipse cx="120" cy="420" rx="95" ry="80" fill="#121a2c"/><ellipse cx="250" cy="430" rx="60" ry="70" fill="#121a2c"/><line x1="40" y1="300" x2="260" y2="250" stroke="#FFD34E" stroke-width="2" stroke-dasharray="5 4"/>';
+  if (k === 'flat') g = steps(40, 360, 10, 20, () => 0, '#C79F68') + '<line x1="230" y1="342" x2="20" y2="358" stroke="#2E2B28" stroke-width="1.5"/><text x="205" y="338" fill="#D9452B" font-size="16" font-weight="700">✕</text>';
+  if (k === 'rake') g = steps(30, 360, 10, 20, i => i ? 8 + i : 0, '#C79F68') + '<line x1="223" y1="244" x2="15" y2="356" stroke="#2E2B28" stroke-width="1.5"/><text x="226" y="232" fill="#3D8B40" font-size="16" font-weight="700">✓</text>';
+  if (k === 'cval') g = '<rect x="0" y="330" width="150" height="40" fill="#C79F68"/><rect x="150" y="270" width="120" height="100" fill="#C79F68"/><circle cx="90" cy="290" r="26" fill="#FBF8F2"/><circle cx="215" cy="225" r="26" fill="#D9452B"/><line x1="215" y1="225" x2="0" y2="252" stroke="#2E2B28" stroke-width="2"/><path d="M60 258 h-10 v8 h10" stroke="#C8402A" fill="none" stroke-width="2"/><text x="36" y="268" fill="#C8402A" font-size="14" font-weight="700">C</text>';
+  if (k === 'curve') g = steps(30, 360, 10, 20, i => i ? 6 + i * 1.6 : 0, '#C79F68') + '<path d="M40 360 Q140 330 230 236" stroke="#D9452B" stroke-width="2" fill="none"/>';
+  if (k === 'side' || k === 'stand') { const a = k === 'side' ? 34 : 25, L = 210, x = 30, y = 400, ex = x + L * Math.cos(a * Math.PI / 180), ey = y - L * Math.sin(a * Math.PI / 180);
+    g = `<rect y="400" width="270" height="80" fill="#1E6A37"/><polygon points="${x},${y} ${ex},${ey} ${ex},${y}" fill="#6E1820"/><line x1="${x}" y1="${y}" x2="${ex}" y2="${ey}" stroke="#FFD34E" stroke-width="2"/><path d="M${x + 60} ${y} A60 60 0 0 0 ${x + 60 * Math.cos(a * Math.PI / 180)} ${y - 60 * Math.sin(a * Math.PI / 180)}" stroke="#FFD34E" fill="none" stroke-width="2"/>`; }
+  if (k === 'drone') g = '<ellipse cx="135" cy="340" rx="125" ry="80" fill="#6E1820"/><ellipse cx="135" cy="340" rx="80" ry="45" fill="#1E6A37"/><line x1="135" y1="340" x2="250" y2="270" stroke="#FFD34E" stroke-width="2" stroke-dasharray="4 3"/><circle cx="250" cy="270" r="4" fill="#FFD34E"/>';
+  if (k === 'cta') g = '<rect y="300" width="270" height="60" fill="#FF8A3D" opacity=".75"/><rect y="230" width="270" height="70" fill="#5AA9FF" opacity=".6"/><rect y="360" width="270" height="120" fill="#1E6A37"/>';
+  const ty = 82, lines = cap(txt).split(/(?<=,) |(?<=tribun) /);
+  const tt = lines.map((l, i) => `<tspan x="22" dy="${i ? fs * 1.05 : 0}">${l}</tspan>`).join('');
+  const rama = '';
+  return `<svg width="270" height="480" viewBox="0 0 270 480" font-family="Space Grotesk">${bg}${g}<text x="22" y="${ty}" fill="${ink}" font-size="${fs}" font-weight="700">${tt}</text><rect x="20" y="30" width="22" height="22" rx="4" fill="#E2231A"/><rect x="182" y="30" width="68" height="22" rx="5" fill="#fff3"/>${rama}</svg>`;
+}
+document.getElementById('scenes').innerHTML = S.map((s, i) => {
+  const r = rows[i], pos = s[7].split(',')[0], rx = { kiri: 60, kanan: 205, tengah: 135 }[pos];
+  const ramaTag = rx ? `<div style="position:absolute;left:${rx - 35}px;top:370px;width:70px;height:100px;border-radius:30px 30px 6px 6px;background:#2f8f4e;opacity:.85;display:grid;place-items:center;font:600 10px 'IBM Plex Mono';color:#fff">Rama</div>` : '';
+  return `<div class="scene"><div class="fr">${sketch(s[3], s[4])}${ramaTag}<div class="safe"></div></div>
+  <div><div class="act">${s[0]} · ${f(r.t0)}–${f(r.t1)}</div><h3>s0${i + 1} · ${s[1]}</h3>
+  <p class="vo">${s[2]}<span class="t">${words(s[2])} kata · ${f(r.t1 - r.t0)} dtk</span></p>
+  <dl><dt>kamera</dt><dd>${s[5]}</dd><dt>di dunia 3D</dt><dd>${s[6]}</dd><dt>Rama</dt><dd>${s[7]}</dd><dt>SFX</dt><dd>${s[8]}</dd></dl></div></div>`;
+}).join('');
+const b = document.getElementById('bs');
+b.onclick = () => { document.body.classList.toggle('showsafe'); b.classList.toggle('on'); };
+</script>
+</body>
+</html>

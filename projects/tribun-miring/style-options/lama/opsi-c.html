@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi C · Poster tribun</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kerangka.css">
+<style>
+#stage{background:#F3ECDF}
+.bg{position:absolute;inset:0;background:linear-gradient(170deg,#C81E33 0%,#D7263D 44%,#F3ECDF 44.2%,#EFE6D6 100%)}
+.grain{position:absolute;inset:0;filter:url(#grain);opacity:.14;mix-blend-mode:multiply;z-index:2;pointer-events:none}
+.handle{color:#F3ECDF;background:rgba(20,20,20,.22);border-color:rgba(243,236,223,.4)}
+.big{position:absolute;left:-6px;top:120px;font:400 400px/.9 'Anton',sans-serif;color:#F3ECDF;letter-spacing:-.01em}
+.lab{position:absolute;left:0;top:520px;padding:10px 22px 12px;background:#141414;color:#FFD23F;font:700 52px/1.05 'Barlow Condensed',sans-serif}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="bg"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="grain"></div>
+  <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">34°</div>
+    <div class="lab">batas tribun duduk</div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-arms-crossed.png" alt="" style="left:660px;top:1110px">
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="tribun3d.js"></script>
+<script>
+const T = buildTribun(document.getElementById('gl'), {
+  mat: 'flat', fov: 40, rows: 12, width: 9, rake: true, rakeTh: .16,
+  target: [0, 4.2, 9.5], off: [-16, 3.5, -19],
+  c: { step: 0x1B1B1F, seat: 0xD7263D, person: 0xF3ECDF, person2: 0xFFD23F, head: 0xF3ECDF, pitch: 0x2E7D4F, rake: 0xFFD23F, lineW: 0xF3ECDF }
+});
+function draw(t) { T.render(t); }
+draw(0);
+window.seekTo = t => draw(t);
+</script>
+</body></html>

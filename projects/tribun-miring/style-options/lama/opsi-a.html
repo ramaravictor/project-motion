@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi A · Gambar teknik</title>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Martian+Mono:wght@500&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kerangka.css">
+<style>
+#stage{background:#0B2547}
+.bg{position:absolute;inset:0;background:radial-gradient(60% 34% at 46% 60%,#1D4F86 0%,rgba(29,79,134,0) 72%),linear-gradient(170deg,#0A1F3D 0%,#0E2B52 55%,#09192F 100%)}
+.grid{position:absolute;inset:-40px;background-image:linear-gradient(rgba(170,205,255,.11) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(170,205,255,.11) 1.5px,transparent 1.5px),linear-gradient(rgba(170,205,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(170,205,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.grain{position:absolute;inset:0;filter:url(#grain);opacity:.10;mix-blend-mode:overlay;z-index:2;pointer-events:none}
+.handle{color:#EAF2FF;background:rgba(10,31,61,.55);border-color:rgba(170,205,255,.35)}
+.big{position:absolute;left:0;top:150px;font:800 290px/.86 'Big Shoulders Display',sans-serif;color:#EAF2FF}
+.big span{font-size:118px;margin-left:14px;color:#FF6A2B}
+.lab{position:absolute;left:6px;top:420px;width:640px;font:500 34px/1.35 'Martian Mono',monospace;color:#A9C8F2}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <div class="bg"></div><div class="grid"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="grain"></div>
+  <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">90<span>mm</span></div>
+    <div class="lab">jarak garis pandangmu ke kepala orang di depan</div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-present.png" alt="" style="left:650px;top:1120px">
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="tribun3d.js"></script>
+<script>
+const T = buildTribun(document.getElementById('gl'), {
+  mat: 'line', ortho: true, orthoH: 9.5, rows: 12, width: 9, hiRow: 8, hiSeat: 8, extraBeams: [4, 11], beamTh: .07, edgeOp: .6,
+  target: [0, 4.6, 7.5], off: [-30, 9, -18],
+  c: { step: 0x10335F, seat: 0x0E2D55, person: 0x133A6B, person2: 0x184A80, head: 0x1C5290, hi: 0xFF6A2B, pitch: 0x0D3340, line: 0xCFE2FF, beam: 0xFF6A2B, beam2: 0x6FA3E6, lineW: 0xEAF2FF }
+});
+function draw(t) {
+  T.render(t);
+  const a = T.project(T.info.headTop), b = T.project(T.info.linePt);
+  const ns = 'http://www.w3.org/2000/svg', svg = document.getElementById('ann'); svg.innerHTML = '';
+  const mx = Math.max(a.x, b.x) + 34;
+  [[`M${a.x + 8} ${a.y}H${mx}M${b.x + 8} ${b.y}H${mx}M${mx - 8} ${a.y}V${b.y}`, '#FF6A2B', 4], [`M${mx} ${(a.y + b.y) / 2}L${mx + 90} ${(a.y + b.y) / 2 - 70}`, '#FF6A2B', 3]]
+    .forEach(([d, c, w]) => { const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('stroke', c); p.setAttribute('stroke-width', w); p.setAttribute('fill', 'none'); svg.appendChild(p); });
+}
+draw(0);
+window.seekTo = t => draw(t);
+</script>
+</body></html>
