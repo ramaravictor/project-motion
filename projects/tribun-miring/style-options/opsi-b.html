@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi B · Papan taktik</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Work+Sans:wght@600&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kerangka.css">
+<style>
+/* S8 Papan taktik pelatih: dua potongan tribun digambar kapur, kepala penonton = magnet pion 3D */
+#stage{background:#1C3A2D}
+.handle{color:#F4F1E8;background:rgba(10,25,18,.45);border-color:rgba(244,241,232,.3)}
+.big{position:absolute;left:0;top:150px;width:840px;font:400 112px/1.0 'Permanent Marker',cursive;color:#F4F1E8;transform:rotate(-2deg);transform-origin:0 0}
+.lab{position:absolute;left:6px;top:300px;font:600 38px 'Work Sans',sans-serif;color:#CFE3D6}
+</style></head><body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Datar vs miring</div>
+    <div class="lab">garis kapur = garis pandang</div>
+  </div>
+  <img class="rama" src="../../_shared/rama/stiker/rama-think.png" alt="" style="left:690px;top:1150px;height:380px">
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+window.OPENER = { ready: false };
+const W = 1080, H = 1920, CW = 1024, CH = 1600, BW = 9, BH = 14;
+const hash = n => { const s = Math.sin(n * 12.9898) * 43758.5453; return s - Math.floor(s); };
+const toB = (px, py) => [(px / CW - .5) * BW, (.5 - py / CH) * BH];
+
+// ---- gambar kapur di canvas (deterministik, tanpa Math.random) ----
+const F1 = { x: 110, y: 760 }, F2 = { x: 110, y: 1430 }, T = 110, EYE = 58, HR = 22;
+const flat = [], mir = [];
+for (let k = 0; k < 6; k++) flat.push({ x: 255 + k * T, floor: F1.y });
+// tribun miring: tiap baris dinaikkan secukupnya supaya garis pandang lewat 12 px di atas kepala depan
+let floors = [1380];
+for (let k = 1; k < 6; k++) {
+  const xe = 255 + k * T, px = xe - T, py = floors[k - 1] - EYE - HR - 12;
+  const eye = F2.y + (py - F2.y) * (xe - F2.x) / (px - F2.x); floors.push(eye + EYE);
+}
+floors.forEach((f, k) => mir.push({ x: 255 + k * T, floor: f }));
+
+function chalk(ctx, pts, w, col, seed, a = .9) {
+  for (let p = 0; p < 3; p++) {
+    ctx.beginPath();
+    pts.forEach((q, i) => { const jx = (hash(seed + i * 13 + p * 17) - .5) * 3.2, jy = (hash(seed + i * 7 + p * 31) - .5) * 3.2; i ? ctx.lineTo(q[0] + jx, q[1] + jy) : ctx.moveTo(q[0] + jx, q[1] + jy); });
+    ctx.strokeStyle = col; ctx.globalAlpha = p ? a * .35 : a; ctx.lineWidth = w * (p ? 1.7 : 1); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+function buildTexture() {
+  const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH; const g = cv.getContext('2d');
+  g.fillStyle = '#2C5A44'; g.fillRect(0, 0, CW, CH);
+  for (let i = 0; i < 16; i++) { const x = hash(i + 3) * CW, y = hash(i + 41) * CH, r = 120 + hash(i + 77) * 260, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(255,255,255,.05)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, CW, CH); }
+  const ly = document.createElement('canvas'); ly.width = CW; ly.height = CH; const c = ly.getContext('2d');
+  const W8 = '#F4F1E8';
+  // potongan 1: datar
+  chalk(c, [[50, F1.y], [960, F1.y]], 6, W8, 1);
+  flat.forEach((p, k) => chalk(c, [[p.x, p.floor], [p.x, p.floor - EYE + HR]], 5, W8, 10 + k));
+  const v1 = flat[5]; chalk(c, [[v1.x, v1.floor - EYE], [F1.x, F1.y]], 5, '#FFE36B', 30);
+  chalk(c, [[F1.x, F1.y - 26], [F1.x, F1.y + 26]], 5, W8, 31);
+  const xb = flat[4].x; chalk(c, [[xb - 34, 640], [xb + 34, 708]], 8, '#FF6B5E', 40); chalk(c, [[xb + 34, 640], [xb - 34, 708]], 8, '#FF6B5E', 41);
+  // potongan 2: miring (anak tangga makin tinggi ke atas)
+  const st = [[50, F2.y], [200, F2.y], [200, floors[0]]];
+  floors.forEach((f, k) => { st.push([200 + (k + 1) * T, f]); if (k < 5) st.push([200 + (k + 1) * T, floors[k + 1]]); });
+  st.push([200 + 6 * T, F2.y]);
+  chalk(c, st, 6, W8, 50);
+  mir.forEach((p, k) => chalk(c, [[p.x, p.floor], [p.x, p.floor - EYE + HR]], 5, W8, 60 + k));
+  const v2 = mir[5]; chalk(c, [[v2.x, v2.floor - EYE], [F2.x, F2.y]], 5, '#FFE36B', 70);
+  chalk(c, [[F2.x, F2.y - 26], [F2.x, F2.y + 26]], 5, W8, 71);
+  chalk(c, [[v2.x + 40, v2.floor - 150], [v2.x + 62, v2.floor - 124], [v2.x + 104, v2.floor - 190]], 8, '#9BE37A', 80);
+  c.font = "64px 'Permanent Marker'"; c.fillStyle = W8; c.globalAlpha = .9;
+  c.fillText('datar', 420, 880); c.fillText('miring', 400, 1540); c.globalAlpha = 1;
+  // butiran kapur: lubangi garis secara deterministik
+  c.globalCompositeOperation = 'destination-out';
+  for (let i = 0; i < 9000; i++) { c.globalAlpha = .5 + hash(i * 3.1) * .5; c.fillRect(hash(i * 1.7) * CW, hash(i * 2.3) * CH, 2, 2); }
+  c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+  g.drawImage(ly, 0, 0);
+  const tex = new THREE.CanvasTexture(cv); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8; return tex;
+}
+
+let R, S, cam, draw;
+(async () => {
+  await document.fonts.load("64px 'Permanent Marker'");
+  R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+  R.setPixelRatio(1); R.setSize(W, H, false); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(0x15291F);
+  R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  S = new THREE.Scene();
+  const board = new THREE.Group(); S.add(board);
+  const bm = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, .2), [0, 0, 0, 0, 0, 0].map((_, i) => i === 4 ? new THREE.MeshStandardMaterial({ map: buildTexture(), roughness: .95 }) : new THREE.MeshStandardMaterial({ color: 0x24493A })));
+  bm.receiveShadow = true; board.add(bm);
+  const wood = new THREE.MeshStandardMaterial({ color: 0x8B5A2E, roughness: .6 });
+  [[0, BH / 2 + .2, BW + .8, .4], [0, -BH / 2 - .2, BW + .8, .4], [BW / 2 + .2, 0, .4, BH], [-BW / 2 - .2, 0, .4, BH]].forEach(([x, y, w, h]) => { const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, .5), wood); f.position.set(x, y, .15); f.castShadow = true; board.add(f); });
+  // magnet pion di posisi kepala tiap penonton
+  const gm = new THREE.CylinderGeometry(.2, .2, .16, 40);
+  const mat = c => new THREE.MeshStandardMaterial({ color: c, roughness: .32, metalness: .15 });
+  const mk = (p, c) => { const [x, y] = toB(p.x, p.floor - EYE); const m = new THREE.Mesh(gm, mat(c)); m.rotation.x = Math.PI / 2; m.position.set(x, y, .18); m.castShadow = true; board.add(m); };
+  flat.forEach((p, k) => mk(p, k === 5 ? 0xE23B2E : 0x2D6CDF));
+  mir.forEach((p, k) => mk(p, k === 5 ? 0xE23B2E : 0xF2C230));
+  S.add(new THREE.HemisphereLight(0xEFF6EE, 0x1A2A20, .7));
+  const d = new THREE.DirectionalLight(0xFFF6E8, .9); d.position.set(-6, 8, 12); d.castShadow = true; d.shadow.mapSize.set(2048, 2048);
+  Object.assign(d.shadow.camera, { left: -10, right: 10, top: 10, bottom: -10, near: 1, far: 50 }); S.add(d);
+  board.rotation.set(-.36, .05, .02);
+  cam = new THREE.PerspectiveCamera(38, W / H, .1, 100);
+  draw = t => { cam.position.set(Math.sin(t * .6) * .25, -1.6, 15.2); cam.lookAt(0, .35, 0); R.render(S, cam); };
+  draw(0);
+  window.seekTo = t => draw(t);
+  window.OPENER.ready = true;
+})();
+</script>
+</body></html>

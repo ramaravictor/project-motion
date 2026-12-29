@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi B · Tribun tanah liat</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Space+Mono&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../kerangka.css">
+<style>
+#stage{background:#FFF1E2}
+.bg{position:absolute;inset:0;background:linear-gradient(176deg,#FFE3CB 0%,#FFF3E6 48%,#F5E1EF 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(60px)}
+.b1{left:-220px;top:140px;width:760px;height:760px;background:radial-gradient(circle,rgba(255,176,138,.75),rgba(255,176,138,0) 68%)}
+.b2{left:560px;top:520px;width:720px;height:720px;background:radial-gradient(circle,rgba(150,215,190,.6),rgba(150,215,190,0) 68%)}
+.b3{left:120px;top:1380px;width:820px;height:820px;background:radial-gradient(circle,rgba(205,170,235,.55),rgba(205,170,235,0) 68%)}
+.handle{color:#2A2340;background:rgba(255,255,255,.55);border-color:rgba(42,35,64,.18)}
+.big{position:absolute;left:0;top:150px;width:820px;font:700 112px/1.0 'Baloo 2',sans-serif;letter-spacing:-.02em;color:#2A2340}
+.lab{position:absolute;left:4px;top:390px;width:700px;font:400 32px/1.4 'Space Mono',monospace;color:#6B5A7A}
+</style></head><body>
+<div id="stage">
+  <div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Makin ke atas, makin curam</div>
+    <div class="lab">tiap baris dinaikkan sedikit lebih tinggi</div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-point.png" alt="" style="left:20px;top:1110px">
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="tribun3d.js"></script>
+<script>
+const T = buildTribun(document.getElementById('gl'), {
+  mat: 'clay', shadow: true, fov: 30, rows: 12, width: 9, hiRow: 9, hiSeat: 8, beamTh: .06, empty: true,
+  target: [0, 4.4, 9], off: [-21, 8, -16],
+  c: { step: 0xF2C9A5, seat: 0x7FCFB6, person: 0xF59E8B, person2: 0xB9A3E3, head: 0xE3A97F, hi: 0x3D6BFF, pitch: 0x9ED3A1, beam: 0x3D6BFF, lineW: 0xFFFFFF, ground: 0xC99A7A }
+});
+function draw(t) {
+  T.render(t);
+  const r = T.rows, ns = 'http://www.w3.org/2000/svg', svg = document.getElementById('ann'); svg.innerHTML = '';
+  const p0 = T.project(new THREE.Vector3(4.6, r[3].y, r[3].zFront)), p1 = T.project(new THREE.Vector3(4.6, r[11].y + .3, r[11].zBack));
+  const d = `M${p0.x + 40} ${p0.y}Q${Math.max(p0.x, p1.x) + 150} ${(p0.y + p1.y) / 2} ${p1.x + 50} ${p1.y}`;
+  const p = document.createElementNS(ns, 'path'); p.setAttribute('d', d); p.setAttribute('stroke', '#2A2340'); p.setAttribute('stroke-width', 7); p.setAttribute('stroke-linecap', 'round'); p.setAttribute('fill', 'none'); svg.appendChild(p);
+  const h = document.createElementNS(ns, 'path'); h.setAttribute('d', `M${p1.x + 22} ${p1.y + 34}L${p1.x + 50} ${p1.y}L${p1.x + 88} ${p1.y + 22}`); h.setAttribute('stroke', '#2A2340'); h.setAttribute('stroke-width', 7); h.setAttribute('stroke-linecap', 'round'); h.setAttribute('stroke-linejoin', 'round'); h.setAttribute('fill', 'none'); svg.appendChild(h);
+}
+draw(0);
+window.seekTo = t => draw(t);
+</script>
+</body></html>

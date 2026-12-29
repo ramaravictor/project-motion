@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi C · Stadion malam</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Manrope:wght@600&family=Plus+Jakarta+Sans:wght@800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kerangka.css">
+<style>
+/* S9 Stadion malam 3D: kamera di balik bahu penonton, garis pandangnya menyala melewati kepala baris depan */
+#stage{background:#0B1426}
+.grain{position:absolute;inset:0;filter:url(#grain);opacity:.12;mix-blend-mode:overlay;z-index:2;pointer-events:none}
+.handle{color:#EEF3FF;background:rgba(8,14,30,.5);border-color:rgba(238,243,255,.25)}
+.big{position:absolute;left:0;top:150px;font:700 230px/.95 'Unbounded',sans-serif;color:#FFFFFF;letter-spacing:-.04em;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.big span{font-size:96px;letter-spacing:0;color:#FFD34E;margin-left:12px}
+.lab{position:absolute;left:6px;top:400px;width:640px;font:600 38px/1.3 'Manrope',sans-serif;color:#C9D6F0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="grain"></div>
+  <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">90<span>mm</span></div>
+    <div class="lab">garis pandangmu di atas kepala orang depan</div>
+  </div>
+  <img class="rama" src="../../_shared/rama/stiker/rama-point.png" alt="" style="left:690px;top:1150px;height:380px">
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const W = 1080, H = 1920, FOG = 0x0B1426;
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(W, H, false); R.outputEncoding = THREE.sRGBEncoding; R.setClearColor(FOG);
+const S = new THREE.Scene(); S.fog = new THREE.FogExp2(FOG, .011);
+const std = (c, r = .85, e) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, emissive: e || 0 });
+const add = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); S.add(o); return o; };
+
+// tribun sisi kamera: anak tangga makin tinggi, kursi merah, penonton gelap
+const ROWS = 12, TR = .8, Z0 = 4, H0 = .9, SEAT = .56, N = 33, rows = [];
+let y = H0;
+const mStep = std(0x1A2233, .95), mSeat = std(0x6E1820), mBody = std(0x121A2C), mHead = std(0x1C2538, .6), mMe = std(0x34405C, .55);
+add(new THREE.BoxGeometry(24, H0, .3), mStep, 0, H0 / 2, Z0 - .15);
+const gSeat = new THREE.BoxGeometry(.46, .38, .42), gBody = new THREE.BoxGeometry(.4, .55, .28), gHead = new THREE.SphereGeometry(.14, 18, 12);
+for (let k = 0; k < ROWS; k++) {
+  if (k) y += .38 + .028 * k;
+  const z = Z0 + k * TR; add(new THREE.BoxGeometry(24, y, TR), mStep, 0, y / 2, z + TR / 2);
+  rows.push({ y, eye: y + 1.02, top: y + 1.16, zEye: z + TR * .55 });
+  for (let i = 0; i < N; i++) {
+    const x = (i - (N - 1) / 2) * SEAT;
+    if (k > 8) continue;                         // baris di belakang kamera dikosongkan (kursi juga)
+    add(gSeat, mSeat, x, y + .19, z + TR * .62);
+    if ((i * 5 + k * 3) % 9 === 0 && !(i === 16)) continue;
+    const me = k === 8 && i === 16;
+    add(gBody, me ? mMe : mBody, x, y + .66, z + TR * .55);
+    add(gHead, me ? mMe : mHead, x, y + 1.02, z + TR * .55);
+  }
+}
+
+// lapangan bergaris, garis putih, lingkaran tengah
+for (let s = 0; s < 11; s++) add(new THREE.BoxGeometry(90, .02, 10), std(s % 2 ? 0x1E6A37 : 0x247B41, 1, s % 2 ? 0x06200F : 0x082812), 0, -.01, -5 - s * 10);
+const mLine = new THREE.MeshBasicMaterial({ color: 0xE6EFE6 });
+add(new THREE.BoxGeometry(90, .03, .14), mLine, 0, .01, 0);
+add(new THREE.BoxGeometry(90, .03, .14), mLine, 0, .01, -55);
+const ring = add(new THREE.RingGeometry(9, 9.16, 80), mLine, 0, .02, -55); ring.rotation.x = -Math.PI / 2;
+// tribun seberang dengan titik-titik penonton
+add(new THREE.BoxGeometry(120, 30, 10), std(0x111827, .95), 0, 9, -116);
+const pp = [], pc = [];
+for (let i = 0; i < 1600; i++) {
+  const u = (i % 80) / 79, v = Math.floor(i / 80) / 19;
+  pp.push(-58 + u * 116, 1 + v * 20, -110.9);
+  const red = (i * 7 + Math.floor(i / 80) * 3) % 4 !== 0; pc.push(red ? .75 : .9, red ? .16 : .9, red ? .2 : .92);
+}
+const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3));
+S.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: .5, vertexColors: true })));
+
+// tiang lampu + cahaya
+const gc = document.createElement('canvas'); gc.width = gc.height = 128; const gx = gc.getContext('2d');
+const rg = gx.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,248,225,1)'); rg.addColorStop(.25, 'rgba(255,230,170,.55)'); rg.addColorStop(1, 'rgba(255,220,150,0)');
+gx.fillStyle = rg; gx.fillRect(0, 0, 128, 128);
+const glowTex = new THREE.CanvasTexture(gc);
+[[-52, -8], [52, -8], [-52, -104], [52, -104]].forEach(([x, z]) => {
+  add(new THREE.CylinderGeometry(.5, .7, 42, 8), std(0x1B2230), x, 21, z);
+  add(new THREE.BoxGeometry(6, 3, .6), new THREE.MeshBasicMaterial({ color: 0xFFF6DC }), x, 43, z);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true, opacity: .9 }));
+  sp.position.set(x, 43, z); sp.scale.set(26, 26, 1); S.add(sp);
+});
+
+S.add(new THREE.HemisphereLight(0x4A5F8A, 0x0A0E18, .55));
+const rim = new THREE.DirectionalLight(0xDCE8FF, 1.5); rim.position.set(0, 22, -40); S.add(rim);
+const keyL = new THREE.DirectionalLight(0xFFF1D6, .7); keyL.position.set(-30, 40, 10); S.add(keyL);
+
+// garis pandang menyala: mata penonton terpilih -> tepi lapangan
+const me = rows[8], eye = new THREE.Vector3(0, me.eye, me.zEye), focus = new THREE.Vector3(0, .02, 0);
+const beam = (th, mat) => { const d = new THREE.Vector3().subVectors(focus, eye), m = new THREE.Mesh(new THREE.CylinderGeometry(th, th, d.length(), 10), mat); m.position.copy(eye).addScaledVector(d, .5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); S.add(m); };
+beam(.022, new THREE.MeshBasicMaterial({ color: 0xFFD34E, fog: false }));
+beam(.07, new THREE.MeshBasicMaterial({ color: 0xFFC23A, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+
+const cam = new THREE.PerspectiveCamera(50, W / H, .1, 400);
+const proj = v => { const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H }; };
+function draw(t) {
+  cam.position.set(.8 + Math.sin(t * .6) * .05, me.eye + .6, me.zEye + 2.0); cam.lookAt(0, .2, -12); cam.updateMatrixWorld(); R.render(S, cam);
+  // kurung C di atas kepala baris depan
+  const f = rows[7], zf = f.zEye, yl = eye.y * zf / eye.z;
+  const a = proj(new THREE.Vector3(0, f.top, zf)), b = proj(new THREE.Vector3(0, yl, zf));
+  const svg = document.getElementById('ann'), NS = 'http://www.w3.org/2000/svg'; svg.innerHTML = '';
+  const p = document.createElementNS(NS, 'path'), mx = a.x + 70;
+  p.setAttribute('d', `M${a.x + 30} ${a.y}H${mx}M${b.x + 30} ${b.y}H${mx}M${mx - 6} ${a.y}V${b.y}`);
+  Object.entries({ stroke: '#FFD34E', 'stroke-width': 4, fill: 'none' }).forEach(([k, v]) => p.setAttribute(k, v)); svg.appendChild(p);
+  const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', mx + 14); tx.setAttribute('y', (a.y + b.y) / 2 + 14);
+  tx.setAttribute('style', "font:700 40px 'Unbounded',sans-serif;fill:#FFD34E"); tx.textContent = 'C'; svg.appendChild(tx);
+}
+draw(0);
+window.seekTo = t => draw(t);
+</script>
+</body></html>

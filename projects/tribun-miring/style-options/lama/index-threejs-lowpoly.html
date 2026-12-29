@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribun miring · Edukasi Stadion #6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Karla:wght@600&family=Unbounded:wght@700&family=Manrope:wght@600&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+/* Edukasi Stadion #6 · gabungan S7 Maket arsitek (s2–s5) + S9 Stadion malam 3D (s1, s6–s9). Brief: style-options/style-brief.md */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased}
+html,body{width:100%;height:100%;background:#05070D;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0;background:#0B1426}
+
+/* ===== dunia ===== */
+#world{position:absolute;inset:0;overflow:hidden}
+#world .lay{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+#bgA{background:radial-gradient(70% 34% at 28% 22%,#FBF4E6 0%,rgba(251,244,230,0) 72%),linear-gradient(180deg,#F4EBDB 0%,#E6D5B8 46%,#C9A57A 100%)}
+#bgC{background:radial-gradient(80% 40% at 50% 46%,#16264A 0%,rgba(22,38,74,0) 70%),linear-gradient(180deg,#070D1B 0%,#0B1426 60%,#0A1222 100%)}
+#gl{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#world .tilt{position:absolute;left:0;width:1080px;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tiltT{top:0;height:600px;-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent)}
+#tiltB{top:1380px;height:540px;-webkit-mask-image:linear-gradient(0deg,#000 40%,transparent);mask-image:linear-gradient(0deg,#000 40%,transparent)}
+#warm{background:radial-gradient(55% 32% at 22% 40%,rgba(255,214,150,.30),rgba(255,214,150,0) 70%),radial-gradient(120% 70% at 50% 50%,rgba(0,0,0,0) 58%,rgba(60,35,10,.30) 100%)}
+#pocketA{background:linear-gradient(180deg,rgba(247,242,232,.86) 0%,rgba(247,242,232,.62) 420px,rgba(247,242,232,0) 760px)}
+#pocketC{background:linear-gradient(180deg,rgba(7,13,27,.82) 0%,rgba(7,13,27,.5) 480px,rgba(7,13,27,0) 820px)}
+#world #grain{left:-60px;top:-60px;width:1200px;height:2040px;filter:url(#grainF);opacity:.12;mix-blend-mode:overlay}
+#ann{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+
+/* ===== teks scene ===== */
+#copy .blk{position:absolute;left:0;top:0;width:870px}
+#copy .big,#copy .lab{position:absolute;left:0;width:870px}
+.ta .big{font-family:'Kalam',cursive;font-weight:700;line-height:1.02;color:#2B2622}
+.ta .big em{font-style:normal;color:#C8402A}
+.ta .lab{font:600 40px/1.3 'Karla',sans-serif;color:#4A3B2E}
+.tc .big{font-family:'Unbounded',sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.03em;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.45)}
+.tc .big em{font-style:normal;color:#FFD34E}
+.tc .lab{font:600 40px/1.3 'Manrope',sans-serif;color:#C9D6F0}
+.num{font-variant-numeric:tabular-nums;display:inline-block;text-align:right}
+
+/* safe zone: top 180, left 80, right 130, bottom 450 */
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px;z-index:3}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px;width:auto;display:block;flex:none}
+.handle{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.18)}
+.handle .row{display:flex;align-items:center;gap:10px}
+.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+#stage.wA .handle{color:#2B2622;background:rgba(255,250,240,.6);border-color:rgba(43,38,34,.22)}
+#stage.wC .handle{color:#EEF3FF;background:rgba(8,14,30,.5);border-color:rgba(238,243,255,.25)}
+
+/* Rama stiker */
+#rama{position:absolute;left:0;top:0;width:580px;height:580px;transform-origin:0 0;z-index:4;pointer-events:none}
+#rama-body{position:absolute;inset:0;transform-origin:50% 100%;filter:drop-shadow(0 26px 28px rgba(0,0,0,.5));
+  -webkit-mask-image:linear-gradient(to bottom,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 84%,transparent 100%)}
+#rama-body img{position:absolute;bottom:0;left:50%;height:100%;width:auto;display:block;opacity:0;transform:translateX(-50%);transform-origin:50% 100%}
+
+#guides{position:absolute;inset:0;pointer-events:none;display:none;z-index:20}
+#stage.show-guides #guides{display:block}
+#guides .safe{position:absolute;left:80px;top:180px;width:870px;height:1290px;outline:3px dashed #33CCFF}
+#guides .bottom{position:absolute;left:0;right:0;top:1470px;bottom:0;background:rgba(255,60,60,.12)}
+#guides .right{position:absolute;left:950px;right:0;top:0;bottom:0;background:rgba(255,60,60,.12)}
+
+#ctrl{position:absolute;left:0;bottom:0;height:48px;display:flex;gap:12px;align-items:center;padding:0 14px;background:#0F1218;color:#DDE3EE;font:600 13px 'JetBrains Mono',monospace;z-index:30}
+#ctrl button{font:inherit;background:#FF5500;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+#ctrl input{width:360px}
+#panel{position:absolute;right:0;top:0;bottom:0;width:440px;background:#0F1218;color:#DDE3EE;font:500 13px/1.4 'JetBrains Mono',monospace;overflow:auto;padding:16px;border-left:1px solid #222;z-index:30}
+#panel h3{font-size:15px;margin-bottom:4px}
+#summary{font-weight:700;margin-bottom:10px}
+.chk{display:grid;grid-template-columns:20px 1fr;gap:2px 8px;padding:8px 0;border-bottom:1px solid #1D2230}
+.chk .dt{grid-column:2;color:#8A93A6;font-size:11px}
+.chk.pass .ic{color:#34D399}.chk.fail .ic{color:#F87171}.chk.warn .ic{color:#FBBF24}
+body.render #ctrl,body.render #panel{display:none}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="grainF" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></svg>
+<div id="stage" class="wC">
+  <div id="world">
+    <div class="lay" id="bgA"></div><div class="lay" id="bgC"></div>
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div class="tilt" id="tiltT"></div><div class="tilt" id="tiltB"></div>
+    <div class="lay" id="warm"></div>
+    <div class="lay" id="pocketA"></div><div class="lay" id="pocketC"></div>
+    <div class="lay" id="grain"></div>
+    <svg id="ann" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div id="copy"></div>
+  </div>
+
+  <div id="rama"><div id="rama-body"></div></div>
+  <div id="guides"><div class="bottom"></div><div class="right"></div><div class="safe"></div></div>
+</div>
+<div id="ctrl"><button id="play">▶ Putar</button><input id="scrub" type="range" min="0" max="1000" value="0"><span id="clock">0.00 s</span><span>G = garis bantu</span></div>
+<div id="panel"><h3>Cek Aturan Video v2</h3><div id="summary">menjalankan…</div><div id="checks"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  if (Q.has('render')) document.body.classList.add('render');
+  const $ = q => document.querySelector(q);
+
+  /* ===================== SCENES (t0/t1 estimasi: 2,5 kata/dtk + jeda 0,4 dtk) ===================== */
+  const DURATION = 82.4;
+  // w: 'a' = maket (Kalam/Karla, terang) · 'c' = stadion malam (Unbounded/Manrope, gelap)
+  const SCENES = [
+    { id: 's01', t0: 0.0,  t1: 9.6,  w: 'c', big: 'Lapangan <em>ketutup</em> kepala?', bs: 76, top: 150, lab: 'Edukasi Stadion #6', lt: 460, al: 'left',
+      rama: { pos: 'kanan', size: 400, pose: 'think' } },
+    { id: 's02', t0: 9.6,  t1: 15.6, w: 'a', big: 'Kalau tribunnya <em>datar</em>', bs: 104, top: 150, lab: 'baris 10 cuma lihat kepala', lt: 390, al: 'left',
+      rama: { pos: 'kiri', size: 380, pose: 'facepalm' } },
+    { id: 's03', t0: 15.6, t1: 24.8, w: 'a', big: 'Tiap baris <em>dinaikkan</em>', bs: 96, top: 230, lab: 'garis pandang lewat di atas kepala', lt: 450, al: 'right',
+      rama: { pos: 'sembunyi' } },
+    { id: 's04', t0: 24.8, t1: 35.2, w: 'a', big: '<span class="num" style="min-width:1.1em">90</span> <em>mm</em>', bs: 230, top: 150, lab: 'nilai C · idealnya 120 mm', lt: 420, al: 'left',
+      num: { to: 90, a: .3, d: 1.2 }, rama: { pos: 'kanan', size: 400, pose: 'present-2' } },
+    { id: 's05', t0: 35.2, t1: 45.2, w: 'a', big: 'Makin ke atas, <em>makin curam</em>', bs: 92, top: 170, lab: 'tribun sebenarnya sedikit melengkung', lt: 400, al: 'center',
+      rama: { pos: 'kiri', size: 380, pose: 'present' } },
+    { id: 's06', t0: 45.2, t1: 53.2, w: 'c', big: '<span class="num" style="min-width:1.3em">34</span>°', bs: 270, top: 150, lab: 'batas tribun duduk', lt: 470, al: 'left', ent: 2.2,
+      num: { to: 34, a: 2.6, d: 1.2 }, rama: { pos: 'kanan', size: 400, pose: 'arms-crossed' } },
+    { id: 's07', t0: 53.2, t1: 61.2, w: 'c', big: '<span class="num" style="min-width:1.3em">25</span>°', bs: 270, top: 150, lab: 'batas tribun berdiri', lt: 470, al: 'right',
+      num: { from: 34, to: 25, a: .8, d: 1.6 }, rama: { pos: 'kiri', size: 400, pose: 'shocked' } },
+    { id: 's08', t0: 61.2, t1: 69.2, w: 'c', big: '<span class="num" style="min-width:1.9em">190</span> <em>m</em>', bs: 220, top: 160, lab: 'lebih jauh dari ini, tidak dihitung kapasitas', lt: 440, al: 'left', ent: 1.4,
+      num: { to: 190, a: 1.6, d: 2.0 }, rama: { pos: 'kanan', size: 380, pose: 'present' } },
+    { id: 's09', t0: 69.2, t1: 82.4, w: 'c', big: 'Tim tribun <em>bawah</em> atau <em>atas</em>?', bs: 84, top: 170, lab: 'Besok: Arema di Liga Champions Asia', lt: 460, al: 'center',
+      rama: { pos: 'tengah', size: 540, pose: 'point-down' } },
+  ];
+  const T = i => SCENES[i].t0;
+  const SFX = [
+    ...[1, 3, 4, 5, 6, 7, 8].map(i => ({ t: T(i), file: 'sfx_whoosh.wav', vol: 0.15 })),
+    { t: T(1) + 3.0, file: 'sfx_pop.wav', vol: 0.15 },
+    ...Array.from({ length: 9 }, (_, k) => ({ t: T(2) + 0.5 + (k + 1) * 0.28, file: 'sfx_click.wav', vol: 0.14 })),
+    { t: T(2) + 6.0, file: 'sfx_success.wav', vol: 0.15 },
+    { t: T(3) + 1.6, file: 'sfx_click.wav', vol: 0.15 },
+    { t: T(5) + 2.6, file: 'sfx_click.wav', vol: 0.15 },
+    { t: T(7) + 1.6, file: 'sfx_click.wav', vol: 0.15 },
+    { t: T(8) + 0.6, file: 'sfx_pop.wav', vol: 0.15 },
+  ];
+  /* =================== akhir bagian SCENES =================== */
+
+  const AUDIO_ENV = /*ENV*/[]/*ENV*/;
+  const FPS = 30;
+
+  // ---------- timeline GSAP: header + teks ----------
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('.hdr', { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.05);
+  const copy = $('#copy'), NUMS = [];
+  SCENES.forEach((s, i) => {
+    const blk = document.createElement('div'); blk.className = 'blk t' + s.w;
+    blk.innerHTML = `<div class="big" style="top:${s.top}px;font-size:${s.bs}px;text-align:${s.al}">${s.big}</div><div class="lab" style="top:${s.lt}px;text-align:${s.al}">${s.lab}</div>`;
+    copy.appendChild(blk); NUMS.push(blk.querySelector('.num'));
+    // masuk dari arah dalam frame (teks rata kiri dari kanan, rata kanan dari kiri) supaya tidak keluar safe zone
+    const big = blk.querySelector('.big'), lab = blk.querySelector('.lab'), ent = s.ent ?? 0.15;
+    const dir = s.al === 'left' ? 1 : s.al === 'right' ? -1 : (i % 2 ? -1 : 1);
+    tl.fromTo(big, { x: 110 * dir, y: 0, opacity: 0, filter: 'blur(14px)' }, { x: 0, y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.75, ease: 'power4.out' }, s.t0 + ent);
+    tl.fromTo(lab, { x: 80 * dir, y: 0, opacity: 0, filter: 'blur(10px)' }, { x: 0, y: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power4.out' }, s.t0 + ent + 0.35);
+    if (i < SCENES.length - 1) tl.fromTo([big, lab], { x: 0, y: 0, opacity: 1, filter: 'blur(0px)' },
+      { x: 0, y: -70, opacity: 0, filter: 'blur(8px)', duration: 0.32, stagger: 0.04, ease: 'power2.in', immediateRender: false }, s.t1 - 0.4);
+  });
+  tl.to({}, { duration: 0.01 }, DURATION);
+
+  // ---------- Rama stiker ----------
+  const RAMA_X = { kiri: 250, tengah: 540, kanan: 830 };
+  const LOOK_DEF = { kiri: 1, tengah: 0, kanan: -1 };
+  const FOOT = 1815, MOVE = 0.55, POSE_T = 0.3, ENTER = 0.6;
+  const RAMA = (() => { let cx = 540, size = 400, pose = 'present';
+    return SCENES.map(s => { const r = s.rama || {}, pos = r.pos || 'tengah', hidden = pos === 'sembunyi';
+      if (!hidden) { cx = RAMA_X[pos] ?? 540; size = r.size || 400; }
+      pose = r.pose || pose;
+      return { cx, size, hidden, pose, look: r.look ?? (LOOK_DEF[pos] ?? 0) }; }); })();
+  const STIKER = '../_shared/rama/stiker/';
+  const POSES = ['present', 'present-2', 'point', 'point-down', 'thumbs', 'shocked', 'think', 'sad', 'angry', 'facepalm',
+    'cheer', 'shrug', 'phone', 'arms-crossed', 'shh', 'wave', 'heart'];
+  const PIMG = Object.fromEntries(POSES.map(p => { const im = new Image(); im.alt = ''; im.src = STIKER + 'rama-' + p + '.png';
+    $('#rama-body').appendChild(im); return [p, im]; }));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const clamp01 = x => Math.max(0, Math.min(1, x));
+  const ease3 = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const easeOut = x => 1 - Math.pow(1 - x, 3);
+  const sceneIdx = t => { let i = 0; SCENES.forEach((s, j) => { if (t >= s.t0) i = j; }); return i; };
+  const hideOff = r => r.hidden ? r.size + 160 : 0;
+  function ramaAt(t) {
+    const i = sceneIdx(t), cur = RAMA[i], prev = RAMA[Math.max(0, i - 1)];
+    const e = i ? ease3(clamp01((t - SCENES[i].t0) / MOVE)) : 1;
+    const enter = i ? 0 : (1 - easeOut(clamp01(t / ENTER))) * (cur.size + 160);
+    const moved = Math.abs(cur.cx - prev.cx) > 1 && !cur.hidden && !prev.hidden;
+    const size = lerp(prev.size, cur.size, e);
+    return { i, cx: lerp(prev.cx, cur.cx, e), size, y: FOOT - size + lerp(hideOff(prev), hideOff(cur), e) + enter + (moved ? -80 * Math.sin(Math.PI * e) : 0),
+      look: lerp(prev.look, cur.look, e), pose: cur.pose, fromPose: prev.pose, k: i ? easeOut(clamp01((t - SCENES[i].t0) / POSE_T)) : 1 };
+  }
+  const ramaEl = $('#rama'), ramaBody = $('#rama-body');
+  function updateRama(t) {
+    const R = ramaAt(t);
+    ramaEl.style.transform = `translate(${(R.cx - R.size / 2).toFixed(2)}px,${R.y.toFixed(2)}px) scale(${(R.size / 580).toFixed(4)})`;
+    const fi = Math.min(AUDIO_ENV.length - 1, Math.max(0, Math.floor(t * FPS)));
+    const vol = AUDIO_ENV[fi] || 0;
+    const bob = vol > 0.15 ? -Math.abs(Math.sin(t * 9)) * (3 + vol * 5) : 0;
+    ramaBody.style.transform = `translate(${(Math.sin(t * 1.6) * 2.5).toFixed(2)}px,${(Math.sin(t * 2.8) * 2.5 + bob).toFixed(2)}px) rotate(${(R.look * 3 + Math.sin(t * 1.3) * 1.2).toFixed(2)}deg)`;
+    const same = R.fromPose === R.pose;
+    POSES.forEach(p => { const im = PIMG[p];
+      const a = p === R.pose ? (same ? 1 : R.k) : (p === R.fromPose ? 1 - R.k : 0);
+      const pop = p === R.pose && !same ? 1 + 0.06 * Math.sin(Math.PI * R.k) : 1;
+      im.style.opacity = a.toFixed(3); im.style.transform = `translateX(-50%) scale(${pop.toFixed(4)})`; });
+    return R;
+  }
+
+  // =================== dunia 3D (three.js r128), fungsi murni dari t ===================
+  const V3 = THREE.Vector3, W3 = 1080, H3 = 1920, stg = $('#stage');
+  const R3 = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, preserveDrawingBuffer: true });
+  R3.setPixelRatio(1); R3.setSize(W3, H3, false); R3.outputEncoding = THREE.sRGBEncoding; R3.setClearColor(0x000000, 0);
+  R3.shadowMap.enabled = true; R3.shadowMap.type = THREE.PCFSoftShadowMap;
+  const std = (c, r = .9, e = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0, emissive: e });
+  const projV = (cam, v) => { const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W3, y: (1 - p.y) / 2 * H3 }; };
+  const easeBack = x => { const c = 1.6; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const K = (t, pos, tgt, fov) => ({ t, pos, tgt, fov });
+  function camAt(keys, t) {
+    let k = 0; while (k < keys.length - 1 && t >= keys[k + 1].t) k++;
+    const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)];
+    const e = b === a ? 0 : ease3(clamp01((t - a.t) / (b.t - a.t)));
+    return { pos: a.pos.clone().lerp(b.pos, e), tgt: a.tgt.clone().lerp(b.tgt, e), fov: lerp(a.fov, b.fov, e) };
+  }
+  function applyCam(cam, k, t, br) {
+    cam.fov = k.fov; cam.updateProjectionMatrix();
+    const d = k.pos.distanceTo(k.tgt) * br;
+    cam.position.copy(k.pos).add(new V3(Math.sin(t * .6) * d, Math.sin(t * .43) * d * .6, 0));
+    cam.lookAt(k.tgt); cam.updateMatrixWorld();
+  }
+  function setLine(m, a, b, p) {
+    m.visible = p > 0.001; if (!m.visible) return;
+    const d = new V3().subVectors(b, a), n = d.clone().normalize(), L = d.length() * p;
+    m.scale.set(1, L, 1); m.position.copy(a).addScaledVector(n, L / 2); m.quaternion.setFromUnitVectors(new V3(0, 1, 0), n);
+  }
+  const NS = 'http://www.w3.org/2000/svg', ann = $('#ann');
+  function sv(tag, attrs, txt) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt) e.textContent = txt; ann.appendChild(e); return e; }
+  const f1 = n => n.toFixed(1);
+  function seg(a, b, p, col, w, op = 1, dash) {
+    if (p <= 0) return;
+    const x = a.x + (b.x - a.x) * p, y = a.y + (b.y - a.y) * p;
+    const at = { d: `M${f1(a.x)} ${f1(a.y)}L${f1(x)} ${f1(y)}`, stroke: col, 'stroke-width': w, fill: 'none', 'stroke-linecap': 'round', opacity: op };
+    if (dash) at['stroke-dasharray'] = dash;
+    sv('path', at);
+  }
+  const pencil = (a, b, p) => { seg(a, b, p, '#2E2B28', 4.5, .88); seg({ x: a.x + 1.5, y: a.y + 2 }, { x: b.x + 1, y: b.y + 1.5 }, p, '#2E2B28', 2.5, .3); };
+
+  // ---------- dunia A: maket arsitek ----------
+  const SA = new THREE.Scene();
+  const MA = { kraft: std(0xC79F68), paper: std(0xF7F2E8), table: std(0xB8875A, .7), felt: std(0x86AE6B, 1), track: std(0xDCC29A), fig: std(0xFBF8F2, .8),
+    hi: std(0xD9452B, .7), ruler: std(0xEAC64C, .55), pencil: std(0xF0B42A, .45), wood: std(0xEBCB9F), lead: std(0x2E2B28, .4) };
+  const mA = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; SA.add(o); return o; };
+  const AR = 10, ATR = .8, AX0 = 2.6, AH0 = .6, ADEP = 3.2, AZF = 2.85, AHI = 9, AEH = .86, AHR = .13, AXF = -.12, AYF = .12, ACM = .07;
+  mA(new THREE.BoxGeometry(80, 1, 60), MA.table, 0, -.5, 0);
+  mA(new THREE.BoxGeometry(9, .12, ADEP + .2), MA.felt, AXF - 4.5, .06, ADEP / 2);
+  mA(new THREE.BoxGeometry(AX0 - AXF, .05, ADEP + .2), MA.track, (AX0 + AXF) / 2, .025, ADEP / 2);
+  mA(new THREE.BoxGeometry(.09, .01, ADEP + .2), MA.paper, AXF, .125, ADEP / 2);
+  // tinggi tiap baris dihitung dari nilai C: garis mata -> tepi lapangan lolos ACM di atas kepala baris depan (hasilnya melengkung)
+  const aRaked = [AH0];
+  for (let k = 1; k < AR; k++) {
+    const xe = AX0 + k * ATR + ATR * .5, xp = xe - ATR, topP = aRaked[k - 1] + AEH + AHR;
+    aRaked.push(AYF + (topP + ACM - AYF) * (xe - AXF) / (xp - AXF) - AEH);
+  }
+  const gStepA = new THREE.BoxGeometry(ATR, 1, ADEP), stepMatsA = [MA.kraft, MA.kraft, MA.kraft, MA.kraft, MA.paper, MA.paper];
+  const gBodyA = new THREE.CylinderGeometry(.14, .19, .6, 18), gHeadA = new THREE.SphereGeometry(AHR, 20, 14), gSeatA = new THREE.BoxGeometry(.34, .26, .5);
+  const aRows = [];
+  for (let k = 0; k < AR; k++) {
+    const x0 = AX0 + k * ATR, step = mA(gStepA, stepMatsA, x0 + ATR / 2, 0, ADEP / 2);
+    const figs = [.6, 1.7, AZF].map(z => { const m = k === AHI && z === AZF ? MA.hi : MA.fig;
+      return { seat: mA(gSeatA, MA.kraft, x0 + ATR * .66, 0, z), body: mA(gBodyA, m, x0 + ATR * .5, 0, z), head: mA(gHeadA, m, x0 + ATR * .5, 0, z) }; });
+    aRows.push({ x0, xe: x0 + ATR * .5, step, figs, y: AH0 });
+  }
+  function setA(t) {
+    aRows.forEach((r, k) => {
+      const y = k ? AH0 + (aRaked[k] - AH0) * easeBack(clamp01((t - T(2) - .5 - k * .28) / .7)) : AH0;
+      r.y = y; r.step.scale.y = y; r.step.position.y = y / 2;
+      r.figs.forEach(f => { f.seat.position.y = y + .13; f.body.position.y = y + .42; f.head.position.y = y + AEH; });
+    });
+  }
+  const rul = mA(new THREE.BoxGeometry(9, .05, .75), MA.ruler, 6.4, .025, 5.3); rul.rotation.y = .05;
+  for (let i = 0; i <= 36; i++) mA(new THREE.BoxGeometry(.02, .012, i % 4 ? .16 : .3), MA.lead, 2.0 + i * .245, .056, 5.0 + (i % 4 ? .08 : .15));
+  const pen = new THREE.Group(); SA.add(pen);
+  const pb = new THREE.Mesh(new THREE.CylinderGeometry(.14, .14, 5, 6), MA.pencil); pb.castShadow = true; pen.add(pb);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(.14, .5, 6), MA.wood); tip.position.y = 2.75; tip.castShadow = true; pen.add(tip);
+  const ld = new THREE.Mesh(new THREE.ConeGeometry(.045, .16, 6), MA.lead); ld.position.y = 3.07; pen.add(ld);
+  pen.rotation.set(0, 0, -Math.PI / 2); pen.rotateX(.5); pen.position.set(11.4, .15, 7.0);
+  SA.add(new THREE.HemisphereLight(0xFFF4E0, 0x8A6A4A, .55));
+  const sun = new THREE.DirectionalLight(0xFFE2B8, 1.05); sun.position.set(-9, 15, 11); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 70 }); SA.add(sun);
+  const camA = new THREE.PerspectiveCamera(28, W3 / H3, .05, 300);
+  const aEye = k => new V3(AX0 + k * ATR + ATR * .5, aRaked[k] + AEH, AZF);
+  const aMid = AX0 + AR * ATR / 2 - 1.6, aTop = aRaked[AR - 1] + 1;
+  const tA = new V3(aMid, aTop * .36, 1.6);
+  const wideA = tA.clone().add(new V3(-7, 13.5, 36)), s3A = tA.clone().add(new V3(-2.5, 13, 36));
+  const cl8 = new V3(AX0 + 8 * ATR + ATR * .5 - .35, aRaked[8] + AEH + AHR + .1, AZF), clP = cl8.clone().add(new V3(-1.8, 1.8, 7.6));
+  const sdT = new V3(aMid + .4, aTop * .45, 1.6), sdP = sdT.clone().add(new V3(0, .8, 32));
+  const hdA = aEye(AHI), pushP = hdA.clone().add(new V3(-.04, .02, .26));
+  const KA = [K(T(1), tA.clone().add(new V3(-2, 4.5, 12)), tA, 32), K(T(1) + 1.4, wideA, tA, 28), K(T(2), wideA, tA, 28), K(T(2) + 1.4, s3A, tA, 28),
+    K(T(3), s3A, tA, 28), K(T(3) + 1.3, clP, cl8, 24), K(T(4), clP, cl8, 24), K(T(4) + 1.4, sdP, sdT, 36), K(T(5) - 1.5, sdP, sdT, 36), K(T(5) - .04, pushP, hdA, 36)];
+
+  function annA(t, i) {
+    const P = (x, y, z) => projV(camA, new V3(x, y, z));
+    const rH = aRows[AHI], rF = aRows[AHI - 1], u = t - T(i), dur = SCENES[i].t1 - SCENES[i].t0;
+    const eye = P(rH.xe, rH.y + AEH, AZF), foc = P(AXF, AYF, AZF);
+    if (i === 1) {
+      pencil(eye, foc, clamp01((u - 1.4) / 1.4));
+      if (u > 3.0) { const h = P(rF.xe, rF.y + AEH, AZF), s = 26 * easeOut(clamp01((u - 3.0) / .3));
+        sv('path', { d: `M${f1(h.x - s)} ${f1(h.y - s)}L${f1(h.x + s)} ${f1(h.y + s)}M${f1(h.x + s)} ${f1(h.y - s)}L${f1(h.x - s)} ${f1(h.y + s)}`, stroke: '#D9452B', 'stroke-width': 8, 'stroke-linecap': 'round', fill: 'none' }); }
+    } else if (i === 2) {
+      pencil(eye, foc, clamp01((u - 4.4) / 1.4));
+      if (u > 6.0) { const k = clamp01((u - 6.0) / .5), c = { x: eye.x + 44, y: eye.y - 70 };
+        sv('path', { d: `M${f1(c.x - 22)} ${f1(c.y)}L${f1(c.x - 6)} ${f1(c.y + 18)}L${f1(c.x + 26)} ${f1(c.y - 22)}`, stroke: '#3D8B40', 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none', 'stroke-dasharray': 80, 'stroke-dashoffset': f1(80 * (1 - k)) }); }
+    } else if (i === 3) {
+      pencil(eye, foc, 1);
+      const xl = rF.xe, yl = AYF + (rH.y + AEH - AYF) * (xl - AXF) / (rH.xe - AXF), top = rF.y + AEH + AHR;
+      const a = P(xl, top, AZF), b = P(xl, yl, AZF), k = easeOut(clamp01((u - 1.6) / .6));
+      if (k > 0) { const bx = Math.min(a.x, b.x) - 34;
+        seg({ x: bx, y: a.y }, { x: a.x - 6, y: a.y }, k, '#C8402A', 4); seg({ x: bx, y: b.y }, { x: b.x - 6, y: b.y }, k, '#C8402A', 4);
+        seg({ x: bx, y: a.y }, { x: bx, y: b.y }, k, '#C8402A', 4);
+        sv('text', { x: f1(bx - 50), y: f1((a.y + b.y) / 2 + 16), style: `font:700 46px 'Kalam',cursive;fill:#C8402A;opacity:${k.toFixed(2)}` }, 'C'); }
+    } else if (i === 4 && u < dur - 1.6) {
+      const z = ADEP + .01, n = aRows.map(r => P(r.x0, r.y, z));
+      let L = 0; for (let k = 1; k < n.length; k++) L += Math.hypot(n[k].x - n[k - 1].x, n[k].y - n[k - 1].y);
+      const p = clamp01((u - .6) / 2.2);
+      sv('path', { d: n.map((q, k) => `${k ? 'L' : 'M'}${f1(q.x)} ${f1(q.y - 6)}`).join(''), stroke: '#2E2B28', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        opacity: .85, 'stroke-dasharray': f1(L + 2), 'stroke-dashoffset': f1((L + 2) * (1 - p)) });
+      for (let k = 1; k < AR; k++) seg(P(aRows[k].x0, aRows[k - 1].y, z), P(aRows[k].x0, aRows[k].y, z), clamp01((u - 1.2 - k * .18) / .3), '#D9452B', 7);
+    }
+  }
+
+  // ---------- dunia C: stadion malam ----------
+  const FOG = 0x0B1426, SC = new THREE.Scene(); SC.fog = new THREE.FogExp2(FOG, .011);
+  const addC = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); SC.add(o); return o; };
+  const CR = 12, CTR = .8, CZ0 = 4, CH0 = .9, CSEAT = .56, CN = 33, CME = 8;
+  const cum = [0]; for (let k = 1; k < CR; k++) cum.push(cum[k - 1] + .38 + .028 * k);
+  const rakeS = deg => Math.tan(deg * Math.PI / 180) * ((CR - 1) * CTR) / cum[CR - 1];
+  const mStep = std(0x1A2233, .95), mEnd = std(0x34405E, .8, 0x0C1224), mSeat = std(0x6E1820), mBody = std(0x121A2C), mMe = std(0x3A4766, .55);
+  const HEAD0 = new THREE.Color(0x1C2538), HLOW = new THREE.Color(0xFF8A3D), HTOP = new THREE.Color(0x5AA9FF);
+  const mHead = [std(0x1C2538, .6), std(0x1C2538, .6), std(0x1C2538, .6)];
+  addC(new THREE.BoxGeometry(24, CH0, .3), mStep, 0, CH0 / 2, CZ0 - .15);
+  const gStepC = new THREE.BoxGeometry(24, 1, CTR), stepMatsC = [mEnd, mEnd, mStep, mStep, mStep, mStep];
+  const gSeatC = new THREE.BoxGeometry(.46, .38, .42), gBodyC = new THREE.BoxGeometry(.4, .55, .28), gHeadC = new THREE.SphereGeometry(.14, 18, 12);
+  const cRows = [], backC = [];
+  for (let k = 0; k < CR; k++) {
+    const z = CZ0 + k * CTR, step = addC(gStepC, stepMatsC, 0, 0, z + CTR / 2), items = [];
+    for (let i = 0; i < CN; i++) {
+      const x = (i - (CN - 1) / 2) * CSEAT, seat = addC(gSeatC, mSeat, x, 0, z + CTR * .62);
+      let body = null, head = null;
+      if (!((i * 5 + k * 3) % 9 === 0 && i !== 16)) {
+        const me = k === CME && i === 16;
+        body = addC(gBodyC, me ? mMe : mBody, x, 0, z + CTR * .55);
+        head = addC(gHeadC, me ? mMe : mHead[k <= 3 ? 0 : k >= 8 ? 2 : 1], x, 0, z + CTR * .55);
+      }
+      items.push({ seat, body, head });
+      if (k > CME) [seat, body, head].forEach(o => o && backC.push(o));
+    }
+    cRows.push({ z, zEye: z + CTR * .55, step, items, y: CH0, eye: 0, top: 0 });
+  }
+  function setRowsC(s, sf) {
+    cRows.forEach((r, k) => {
+      const y = CH0 + s * cum[k]; r.y = y; r.eye = y + 1.02; r.top = y + 1.16;
+      r.step.scale.y = y; r.step.position.y = y / 2;
+      r.items.forEach(it => { it.seat.position.y = y + .19;
+        if (it.body) { it.body.position.y = y + .66 + .16 * sf; it.body.scale.y = 1 + .6 * sf; it.head.position.y = y + 1.02 + .33 * sf; } });
+    });
+  }
+  const ground = addC(new THREE.PlaneGeometry(900, 900), std(0x0D1322, 1), 0, -.04, 0); ground.rotation.x = -Math.PI / 2;
+  for (let s = 0; s < 11; s++) addC(new THREE.BoxGeometry(90, .02, 10), std(s % 2 ? 0x1E6A37 : 0x247B41, 1, s % 2 ? 0x06200F : 0x082812), 0, -.01, -5 - s * 10);
+  const mLine = new THREE.MeshBasicMaterial({ color: 0xE6EFE6 });
+  [0, -55, -110].forEach(z => addC(new THREE.BoxGeometry(90, .03, .14), mLine, 0, .01, z));
+  const ring = addC(new THREE.RingGeometry(9, 9.16, 80), mLine, 0, .02, -55); ring.rotation.x = -Math.PI / 2;
+  addC(new THREE.BoxGeometry(120, 30, 10), std(0x111827, .95), 0, 9, -116);
+  const pp = [], pc = [];
+  for (let i = 0; i < 1600; i++) {
+    const u = (i % 80) / 79, v = Math.floor(i / 80) / 19, red = (i * 7 + Math.floor(i / 80) * 3) % 4 !== 0;
+    pp.push(-58 + u * 116, 1 + v * 20, -110.9); pc.push(red ? .75 : .9, red ? .16 : .9, red ? .2 : .92);
+  }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); pg.setAttribute('color', new THREE.Float32BufferAttribute(pc, 3));
+  SC.add(new THREE.Points(pg, new THREE.PointsMaterial({ size: .5, vertexColors: true })));
+  const gc = document.createElement('canvas'); gc.width = gc.height = 128; const gx = gc.getContext('2d');
+  const rg = gx.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,248,225,1)'); rg.addColorStop(.25, 'rgba(255,230,170,.55)'); rg.addColorStop(1, 'rgba(255,220,150,0)');
+  gx.fillStyle = rg; gx.fillRect(0, 0, 128, 128);
+  const glowTex = new THREE.CanvasTexture(gc);
+  const glow = (x, y, z, s) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, transparent: true, opacity: .9 })); sp.position.set(x, y, z); sp.scale.set(s, s, 1); SC.add(sp); return sp; };
+  [[-52, -8], [52, -8], [-52, -104], [52, -104]].forEach(([x, z]) => {
+    addC(new THREE.CylinderGeometry(.5, .7, 42, 8), std(0x1B2230), x, 21, z);
+    addC(new THREE.BoxGeometry(6, 3, .6), new THREE.MeshBasicMaterial({ color: 0xFFF6DC }), x, 43, z);
+    glow(x, 43, z, 26);
+  });
+  SC.add(new THREE.HemisphereLight(0x4A5F8A, 0x0A0E18, .55));
+  const rim = new THREE.DirectionalLight(0xDCE8FF, 1.5); rim.position.set(0, 22, -40); SC.add(rim);
+  const keyL = new THREE.DirectionalLight(0xFFF1D6, .7); keyL.position.set(-30, 40, 10); SC.add(keyL);
+  const yel = new THREE.MeshBasicMaterial({ color: 0xFFD34E, fog: false });
+  const beamC = [new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 10), yel),
+    new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 1, 10), new THREE.MeshBasicMaterial({ color: 0xFFC23A, transparent: true, opacity: .28, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }))];
+  beamC.forEach(b => SC.add(b));
+  const rakeM = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, 1, 10), yel); SC.add(rakeM);
+  const meas = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 1, 10), yel); SC.add(meas);
+  const ticks = Array.from({ length: 19 }, (_, j) => addC(new THREE.BoxGeometry(2.2, .5, .5), yel, -14, .25, (j + 1) * 10));
+  const post = addC(new THREE.CylinderGeometry(.4, .4, 9, 10), yel, -14, 4.5, 190), postGlow = glow(-14, 9, 190, 22);
+  setRowsC(rakeS(34), 0);
+  const camC = new THREE.PerspectiveCamera(50, W3 / H3, .1, 600);
+  const r7 = cRows[CME - 1], r8 = cRows[CME];
+  const lowP = new V3(0, r7.top - .12, r7.zEye + .45), lowT = new V3(0, r7.top - .6, -14);
+  const fpP = new V3(.8, r8.eye + .6, r8.zEye + 2.0), fpT = new V3(0, .2, -12);
+  const sideP = new V3(-44, 10, 8.8), sideT = new V3(-12, 3.6, 8.8), side2P = new V3(-40, 9, 8.8), side2T = new V3(-12, 3.3, 8.8);
+  const highP = new V3(-80, 110, 150), highT = new V3(-10, 0, 70), frontP = new V3(0, 14, -28), frontT = new V3(0, 4, 8);
+  const KC = [K(0, lowP, lowT, 50), K(4.4, lowP, lowT, 50), K(6.4, fpP, fpT, 50), K(T(5), fpP, fpT, 50), K(T(5) + .35, fpP, fpT, 50), K(T(5) + 2.0, sideP, sideT, 34),
+    K(T(6), sideP, sideT, 34), K(T(6) + 1, side2P, side2T, 34), K(T(7), side2P, side2T, 34), K(T(7) + 2, highP, highT, 38), K(T(8), highP, highT, 38), K(T(8) + 1.8, frontP, frontT, 42)];
+
+  function setC(t, i) {
+    const u = t - T(i);
+    let deg = 34, sf = 0;
+    if (i === 6) { const k = ease3(clamp01((u - .8) / 1.6)); deg = lerp(34, 25, k); sf = k; }
+    if (i === 7) { const k = ease3(clamp01(u / 1.2)); deg = lerp(25, 34, k); sf = 1 - k; }
+    setRowsC(rakeS(deg), sf);
+    backC.forEach(o => { o.visible = t >= T(5); });
+    const me = cRows[CME], eye = new V3(0, me.eye, me.zEye), foc = new V3(0, .02, 0), pb = i === 0 ? clamp01((t - 6.4) / 1.2) : 0;
+    beamC.forEach(b => setLine(b, eye, foc, pb));
+    const r0 = cRows[0], rl = cRows[CR - 1], xA = -12.2;
+    setLine(rakeM, new V3(xA, r0.y, CZ0), new V3(xA, rl.y, CZ0 + (CR - 1) * CTR), i === 5 ? ease3(clamp01((u - 2.0) / 1.0)) : i === 6 ? 1 : 0);
+    const pm = i === 7 ? ease3(clamp01((u - 1.6) / 2.0)) : 0;
+    setLine(meas, new V3(-14, .1, 0), new V3(-14, .1, 190), pm);
+    ticks.forEach((m, j) => { m.visible = pm > 0 && (j + 1) * 10 <= 190 * pm + .01; });
+    post.visible = postGlow.visible = pm > .98;
+    SC.fog.density = i === 7 ? lerp(.011, .0022, ease3(clamp01(u / 1.8))) : i === 8 ? lerp(.0022, .009, ease3(clamp01(u / 1.8))) : .011;
+    const hk = i === 8 ? ease3(clamp01((u - 1.0) / 1.0)) : 0;
+    mHead[0].color.copy(HEAD0).lerp(HLOW, hk); mHead[0].emissive.copy(HLOW).multiplyScalar(.35 * hk);
+    mHead[2].color.copy(HEAD0).lerp(HTOP, hk); mHead[2].emissive.copy(HTOP).multiplyScalar(.35 * hk);
+  }
+  function annC(t, i) {
+    const u = t - T(i);
+    if (!((i === 5 && u > 2.6) || i === 6)) return;
+    const P = v => projV(camC, v), r0 = cRows[0], rl = cRows[CR - 1], xA = -12.2, zL = CZ0 + (CR - 1) * CTR;
+    const a = P(new V3(xA, r0.y, CZ0)), b = P(new V3(xA, rl.y, zL)), h = P(new V3(xA, r0.y, zL));
+    seg(a, h, 1, '#EEF3FF', 3, .55, '10 10');
+    const angH = Math.atan2(h.y - a.y, h.x - a.x), angR = Math.atan2(b.y - a.y, b.x - a.x);
+    const p = i === 5 ? ease3(clamp01((u - 2.6) / 1.0)) : 1, rr = 170, ae = angH + (angR - angH) * p;
+    sv('path', { d: `M${f1(a.x + rr * Math.cos(angH))} ${f1(a.y + rr * Math.sin(angH))}A${rr} ${rr} 0 0 ${angR < angH ? 0 : 1} ${f1(a.x + rr * Math.cos(ae))} ${f1(a.y + rr * Math.sin(ae))}`,
+      stroke: '#FFD34E', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
+  }
+
+  const LAY_A = ['bgA', 'tiltT', 'tiltB', 'warm', 'pocketA'].map(id => document.getElementById(id));
+  const LAY_C = ['bgC', 'grain', 'pocketC'].map(id => document.getElementById(id));
+  function renderWorld(t) {
+    const i = sceneIdx(t), isA = t >= T(1) && t < T(5);
+    stg.classList.toggle('wA', isA); stg.classList.toggle('wC', !isA);
+    LAY_A.forEach(e => { e.style.display = isA ? 'block' : 'none'; });
+    LAY_C.forEach(e => { e.style.display = isA ? 'none' : 'block'; });
+    ann.innerHTML = '';
+    LAY_A[3].style.opacity = (.85 + .15 * Math.sin(t * .8)).toFixed(3);
+    const g = Math.floor(t * 12); LAY_C[1].style.transform = `translate(${(g * 37) % 60 - 30}px,${(g * 61) % 60 - 30}px)`;
+    if (isA) {
+      setA(t); applyCam(camA, camAt(KA, t), t, .004); R3.render(SA, camA); annA(t, i);
+    } else {
+      setC(t, i); applyCam(camC, camAt(KC, t), t, .003); R3.render(SC, camC); annC(t, i);
+    }
+    SCENES.forEach((s, j) => { if (!s.num || !NUMS[j]) return; const n = s.num, k = clamp01((t - s.t0 - n.a) / n.d);
+      NUMS[j].textContent = String(Math.round(lerp(n.from ?? 0, n.to, n.from != null ? ease3(k) : easeOut(k)))); });
+  }
+
+  // ---------- kontrak seek ----------
+  let curT = 0;
+  function seekTo(sec) {
+    curT = Math.max(0, Math.min(DURATION, +sec || 0));
+    tl.seek(curT, false);
+    renderWorld(curT);
+    updateRama(curT);
+    window.__onSeek && window.__onSeek(curT);
+  }
+  window.seekTo = seekTo;
+  window.OPENER = { ready: true, DURATION, FPS, WIDTH: 1080, HEIGHT: 1920, SCENES, SFX, seek: seekTo };
+
+  // ---------- Cek Aturan Video v2 ----------
+  const stage = $('#stage');
+  function rectIn(el) {
+    const v = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), s = v.width / 1080;
+    return { x: (r.left - v.left) / s, y: (r.top - v.top) / s, w: r.width / s, h: r.height / s };
+  }
+  const SAFE = { x0: 80, y0: 180, x1: 950, y1: 1470 };
+  const insideHdr = r => r.x >= 79.5 && r.y >= 119.5 && r.x + r.w <= 1000.5 && r.y + r.h <= 1470.5;
+  const inside = r => r.x >= SAFE.x0 - 0.5 && r.y >= SAFE.y0 - 0.5 && r.x + r.w <= SAFE.x1 + 0.5 && r.y + r.h <= SAFE.y1 + 0.5;
+  const hit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  const r0 = n => Math.round(n);
+  function visibleOpacity(el) { let o = 1; for (let e = el; e && e !== stage; e = e.parentElement) o *= +getComputedStyle(e).opacity; return o; }
+  function textEls() {
+    return [...stage.querySelectorAll('*')].filter(el => !el.closest('#guides') && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+      .filter(el => { const r = rectIn(el); return r.w > 0 && r.h > 0 && visibleOpacity(el) > 0.05; });
+  }
+  function ramaBox() { const r = rectIn(ramaEl); return { x: r.x + r.w * 0.16, y: r.y + r.h * 0.1, w: r.w * 0.68, h: r.h * 0.9 }; }
+
+  window.runChecks = function runChecks() {
+    const out = [], add = (status, title, detail) => out.push({ status, title, detail });
+    const keepT = curT;
+    add(stage.offsetWidth === 1080 && stage.offsetHeight === 1920 ? 'pass' : 'fail', 'Kanvas 1080 × 1920', `terukur ${stage.offsetWidth} × ${stage.offsetHeight}`);
+    const sr = rectIn($('#safe'));
+    add(r0(sr.x) === 80 && r0(sr.y) === 180 && r0(sr.w) === 870 && r0(sr.h) === 1290 ? 'pass' : 'fail', 'Safe zone 80 / 180 / 130 / 450', `#safe = x${r0(sr.x)} y${r0(sr.y)} ${r0(sr.w)}×${r0(sr.h)}`);
+    seekTo(Math.min(2, DURATION));
+    const logo = $('#rsr-logo'), handle = $('.handle'), hr = rectIn($('.hdr'));
+    const hBad = [];
+    if (!logo || !logo.complete || !logo.naturalWidth) hBad.push('logo RSR tidak tampil');
+    if (document.querySelector('#topic-pill, .topic-pill')) hBad.push('masih ada pill topik/judul (header v2 tanpa topik)');
+    if (!/ChillDev/.test(handle.textContent) || !/@ramarvctr_/.test(handle.textContent)) hBad.push('handle harus berisi ChillDev + @ramarvctr_');
+    if (document.querySelector('.story-progress-bar, .progress-seg')) hBad.push('ada progress bar slide');
+    if (r0(hr.y) !== 120) hBad.push(`header di y${r0(hr.y)}, harus 120`);
+    add(hBad.length ? 'fail' : 'pass', 'Header: logo RSR + ChillDev @ramarvctr_ (tanpa topik)', hBad.join('<br>') || 'lengkap');
+    const clip = [handle].filter(el => getComputedStyle(el).whiteSpace !== 'nowrap' || el.scrollWidth > el.clientWidth + 1);
+    add(clip.length ? 'fail' : 'pass', 'Handle tidak terpotong (nowrap)', clip.map(e => `"${e.textContent.trim()}"`).join(', ') || 'aman');
+    const outside = [], cover = [], sizeBad = [];
+    SCENES.forEach((s, i) => {
+      for (const t of [s.t0 + Math.min(1.6, (s.t1 - s.t0) * 0.4), s.t1 - 0.5]) {
+        seekTo(t);
+        const tels = textEls(), rb = ramaBox(), R = RAMA[i];
+        tels.forEach(el => { const r = rectIn(el);
+          if (!(el.closest('.hdr') ? insideHdr(r) : inside(r))) outside.push(`${s.id} "${el.textContent.trim().slice(0, 22)}" (x${r0(r.x)}–${r0(r.x + r.w)}, y${r0(r.y)}–${r0(r.y + r.h)})`);
+          if (!R.hidden && hit(r, rb)) cover.push(`${s.id} "${el.textContent.trim().slice(0, 22)}"`); });
+      }
+      const R = RAMA[i]; if (!R.hidden && (R.size < 300 || R.size > 580)) sizeBad.push(`${s.id}: ${R.size}px`);
+    });
+    const uniq = a => [...new Set(a)];
+    add(outside.length ? 'fail' : 'pass', 'Semua teks di dalam safe zone', uniq(outside).slice(0, 6).join('<br>') || 'tidak ada teks di luar x 80–950 / y 180–1470');
+    add(sizeBad.length ? 'fail' : 'pass', 'Ukuran Rama 300–580 px', sizeBad.join(', ') || RAMA.map((r, i) => `${SCENES[i].id}:${r.hidden ? 'sembunyi' : r.size}`).join(' · '));
+    add(cover.length ? 'warn' : 'pass', 'Rama tidak menutupi teks', uniq(cover).slice(0, 6).join('<br>') || 'tidak ada tumpukan');
+    const jumps = [];
+    SCENES.forEach((s, i) => { if (!i) return; const a = RAMA[i - 1], b = RAMA[i];
+      if (Math.abs(a.cx - b.cx) < 1 && a.hidden === b.hidden && a.size === b.size) return;
+      seekTo(s.t0 + MOVE / 2); const m = ramaAt(curT);
+      const mid = Math.abs(m.cx - (a.cx + b.cx) / 2) < Math.abs(a.cx - b.cx) / 2 + 1 && (a.hidden === b.hidden || (m.y > FOOT - m.size + 1));
+      if (!mid) jumps.push(s.id); });
+    add(jumps.length ? 'fail' : 'pass', 'Perpindahan Rama bergerak (bukan teleport)', jumps.join(', ') || `transisi ${MOVE}s di tiap pergantian posisi`);
+    const ph = document.querySelectorAll('[data-placeholder]').length;
+    add(ph ? 'fail' : 'pass', 'Dunia & teks sudah didesain (placeholder dihapus)', ph ? `${ph} elemen data-placeholder masih ada (#world / #copy)` : 'tidak ada placeholder');
+    const sections = stage.querySelectorAll('section, .scene, .slide').length;
+    add(sections >= 3 ? 'warn' : 'pass', 'Bukan slide deck (larangan anti-PPT #1)', sections >= 3 ? `${sections} section/.scene: pastikan adegan berganti karena dunia/kamera, bukan fade section` : 'tidak ada section yang di-toggle');
+    const anim = [...stage.querySelectorAll('*')].filter(el => { const cs = getComputedStyle(el);
+      return cs.transitionDuration.split(',').some(d => parseFloat(d) > 0) || (cs.animationName && cs.animationName !== 'none'); });
+    add(anim.length ? 'fail' : 'pass', 'Tidak ada CSS transition / @keyframes', anim.length ? `${anim.length} elemen` : '0 elemen');
+    const BAD = ['Math.ran' + 'dom', 'Date.n' + 'ow', 'performance.n' + 'ow'];
+    const src = [...document.scripts].filter(s => !s.src && s.id !== 'preview-only').map(s => s.textContent).join('\n');
+    const found = BAD.filter(b => src.includes(b));
+    add(found.length ? 'fail' : 'pass', 'Tanpa jam sistem / acak di logika visual', found.join(', ') || 'bersih (loop preview dipisah)');
+    const snap = () => [ramaEl.style.transform, ramaBody.style.transform, POSES.map(p => PIMG[p].style.opacity + PIMG[p].style.transform).join(),
+      ann.innerHTML, ...[...stage.querySelectorAll('#world *, #copy *, .hdr')].map(e => e.style.transform + e.style.opacity + e.textContent.length)].join('|');
+    const probes = [0.5, ...SCENES.flatMap(s => [s.t0 + 0.12, s.t0 + 0.3, (s.t0 + s.t1) / 2])].filter(p => p <= DURATION);
+    let mismatch = 0;
+    probes.forEach(p => { seekTo(p); const a = snap(); seekTo(DURATION * 0.37); seekTo(0); seekTo(p); if (snap() !== a) mismatch++; });
+    add(mismatch ? 'fail' : 'pass', 'seekTo() deterministik (dunia + Rama)', `${probes.length - mismatch}/${probes.length} titik identik setelah seek acak`);
+    const poses = [...new Set(RAMA.filter(r => !r.hidden).map(r => r.pose))];
+    add(poses.length >= 2 ? 'pass' : 'warn', 'Pose Rama bervariasi', poses.join(', '));
+    const miss = POSES.filter(p => !PIMG[p].complete || !PIMG[p].naturalWidth);
+    add(miss.length ? 'fail' : 'pass', 'Stiker Rama termuat (17 pose)', miss.length ? 'tidak termuat: ' + miss.join(', ') : POSES.join(', '));
+    add(AUDIO_ENV.length > 0 ? 'pass' : 'fail', 'Envelope audio ter-inline', `${AUDIO_ENV.length} frame (${(AUDIO_ENV.length / FPS).toFixed(1)} s)`);
+    const envGap = AUDIO_ENV.length / FPS - DURATION;
+    add(!AUDIO_ENV.length || Math.abs(envGap) < 3 ? 'pass' : 'warn', 'DURATION sesuai panjang VO', AUDIO_ENV.length ? `VO ${(AUDIO_ENV.length / FPS).toFixed(2)} s · DURATION ${DURATION} s` : 'belum ada VO');
+    seekTo(keepT);
+    const nP = out.filter(o => o.status === 'pass').length, nF = out.filter(o => o.status === 'fail').length, nW = out.filter(o => o.status === 'warn').length;
+    const sum = $('#summary'); sum.textContent = `${nP} lolos · ${nF} gagal · ${nW} peringatan`; sum.style.color = nF ? '#F87171' : nW ? '#FBBF24' : '#34D399';
+    $('#checks').innerHTML = out.map(o => `<div class="chk ${o.status}"><span class="ic">${o.status === 'pass' ? '✓' : o.status === 'fail' ? '✕' : '!'}</span><span>${o.title}</span><span class="dt">${o.detail}</span></div>`).join('');
+    window.RULE_CHECKS = out;
+    return out;
+  };
+
+  seekTo(Number(Q.get('t')) || 0);
+})();
+</script>
+<script id="preview-only">
+// Hanya untuk preview di browser (dilewati saat ?render=1): skala kanvas, putar VO, scrub, garis bantu, panel cek.
+(() => {
+  if (new URLSearchParams(location.search).has('render')) return;
+  const stage = document.getElementById('stage'), D = window.OPENER.DURATION;
+  const fit = () => { const k = Math.min((innerWidth - 440) / 1080, (innerHeight - 48) / 1920);
+    stage.style.transform = `translate(${Math.max(0, (innerWidth - 440 - 1080 * k) / 2)}px,0) scale(${k})`; };
+  fit(); addEventListener('resize', fit);
+  const audio = new Audio('vo.mp3'), play = document.getElementById('play'), scrub = document.getElementById('scrub'), clock = document.getElementById('clock');
+  let playing = false, t0 = 0, base = 0;
+  window.__onSeek = t => { scrub.value = Math.round(t / D * 1000); clock.textContent = t.toFixed(2) + ' s'; };
+  play.onclick = () => { playing = !playing; play.textContent = playing ? '❚❚ Jeda' : '▶ Putar';
+    if (playing) { base = +scrub.value / 1000 * D; t0 = performance.now(); audio.currentTime = base; audio.play().catch(() => {}); } else audio.pause(); };
+  scrub.oninput = () => { const t = +scrub.value / 1000 * D; window.seekTo(t); base = t; t0 = performance.now(); if (playing) audio.currentTime = t; };
+  addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') stage.classList.toggle('show-guides'); if (e.key === ' ') { e.preventDefault(); play.click(); } });
+  (function loop() { if (playing) { const t = audio.duration && !audio.paused ? audio.currentTime : base + (performance.now() - t0) / 1000;
+      if (t >= D) { play.click(); window.seekTo(D); } else window.seekTo(t); } requestAnimationFrame(loop); })();
+  document.fonts.ready.then(() => window.runChecks());
+})();
+</script>
+</body>
+</html>

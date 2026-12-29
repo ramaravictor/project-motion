@@ -11,18 +11,20 @@ Aturan ini wajib untuk setiap video vertikal (`9:16`) baru di repo ini. Ini satu
 
 ## Alur Kerja Wajib: Bang Motion → HTML → VO → Render
 
-Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-motion/SKILL.md`) dan melewati 3 tahap. **Berhenti di akhir Tahap 1 dan Tahap 2**, lalu tunggu jawaban user. VO dibuat dengan **OmniVoice** (bagian 5.2) setelah user menyetujui script VO; jangan generate VO atau render sebelum itu.
+Setiap video baru memakai **menu style channel** (bagian 3) dan perkakas teknis skill **Bang Motion** (`.agents/skills/skill-motion/SKILL.md`: anti-PPT, determinisme, resep teknik, starter), lalu melewati 3 tahap. **Berhenti di akhir Tahap 1 dan Tahap 2**, lalu tunggu jawaban user. VO dibuat dengan **OmniVoice** (bagian 5.2) setelah user menyetujui script VO; jangan generate VO atau render sebelum itu.
 
 ### Tahap 1 — Pilih style (BERHENTI, tunggu konfirmasi)
-1. Baca `SKILL.md`, `references/anti-ppt.md`, `references/techniques.md` §7c–7e, dan referensi sesuai jenis video (`explainer.md`, `opener-konsep.md`, atau `kartun-panggung.md`).
+1. Baca bagian 3 aturan ini, lalu `SKILL.md` (larangan struktural), `references/anti-ppt.md`, dan `references/techniques.md` sebagai perkakas teknis.
 2. Pahami topik, tulis **draf narasi singkat per scene**.
-3. Tawarkan **3 pilihan style** dari menu di bagian 3. Tiap pilihan wajib berisi:
-   - nama arah gaya Bang Motion (baris tabel "Arah gaya" atau gaya explainer 1–6) dan alasan cocok dengan topik;
-   - **style brief** ringkas sesuai Hukum #3 Bang Motion: palet (hex + sumber), font display + pendamping, bahasa gerak latar (§7c), permukaan latar (§7d), gaya render objek (§7e), tanda tangan gerak, transisi antar-scene, satu momen istimewa;
+3. Tawarkan **3 pilihan style** (boleh 4) dari menu channel di bagian 3.1. Tiap pilihan wajib berisi:
+   - nama style channel dan alasan cocok dengan topik;
+   - **konsep**: sudut kamera, komposisi, dan cara dunia menjelaskan isi VO (bukan hanya kulit);
+   - **style brief** ringkas: palet (hex + sumber dari dunia style itu atau dari klub/topik), font display + pendamping, gerak latar, permukaan latar, gaya render objek, tanda tangan gerak, transisi antar-scene, satu momen istimewa;
    - rencana posisi Rama per scene (bagian 4);
-   - **contoh visual**: (a) gambar galeri Bang Motion yang paling mirip (`.agents/skills/skill-motion/docs/gallery/*.jpg`) dan/atau contoh gaya di kerangka v2 (`projects/_shared/format-baru/gaya/gaya-<n>.png`, lihat 3.1), dan (b) **style frame 1080×1920 buatan sendiri** di `projects/<nama>/style-options/opsi-<x>.html`, dipotret dengan
+   - **style frame 1080×1920 buatan sendiri** di `projects/<nama>/style-options/opsi-<x>.html`, dipotret dengan
      `node projects/_shared/scripts/still.mjs projects/<nama>/style-options/opsi-a.html 0 projects/<nama>/style-options/opsi-a.png`
-4. Tampilkan ketiganya dan minta user memilih (boleh gabungan). **Jangan lanjut sebelum user konfirmasi.**
+   - Ketiga opsi berasal dari **tiga style berbeda** di menu dan berbeda di **konsep, sudut kamera, dan komposisi**. Satu dunia/builder yang hanya diganti palet dan font dihitung satu opsi, bukan tiga.
+4. Tampilkan semuanya dan minta user memilih (boleh gabungan). **Jangan lanjut sebelum user konfirmasi.**
 
 ### Tahap 2 — Bangun HTML + script VO (BERHENTI, tunggu persetujuan script)
 1. Bangun `projects/<nama>/index.html`: dunia/panggung visual sesuai style terpilih, SCENES, Rama stiker, SFX. Mulai dari starter Bang Motion yang sesuai gayanya (`assets/starter-*.html`) untuk arsitektur, lalu terapkan kontrak bagian 6 (kanvas, `seekTo`, `window.OPENER`, Rama, lip-sync).
@@ -43,9 +45,9 @@ Setiap video baru dibuat lewat skill **Bang Motion** (`.agents/skills/skill-moti
 6. Laporkan path MP4, durasi, dan screenshot akhir tiap scene.
 
 ### Pembagian wewenang Bang Motion vs aturan ini
-- **Dari Bang Motion**: arah gaya, style brief, desain dunia/panggung, bahasa gerak, transisi, tipografi hidup, uji anti-PPT (8 larangan struktural), determinisme.
-- **Tetap dari aturan ini (menang kalau bentrok)**: kanvas 9:16 + safe zone, header ramping, Rama stiker, larangan CSS `transition`, kontrak `seekTo`/`window.OPENER`, render lewat `render.mjs`, alur 3 tahap.
-- Bagian Bang Motion yang **tidak dipakai**: autoplay + loop tanpa kontrol, `?debug=1`/`?clean=1`, `scripts/export-frames.mjs`, rasio 16:9/1:1, default "tanpa suara".
+- **Dari Bang Motion (perkakas)**: resep teknik (tipografi hidup, transisi, rig kamera, grain), uji anti-PPT (8 larangan struktural), determinisme, starter sebagai arsitektur.
+- **Tetap dari aturan ini (menang kalau bentrok)**: **menu style channel (bagian 3)**, kanvas 9:16 + safe zone, header ramping, Rama stiker, larangan CSS `transition`, kontrak `seekTo`/`window.OPENER`, render lewat `render.mjs`, alur 3 tahap.
+- Bagian Bang Motion yang **tidak dipakai**: tabel "Arah gaya", daftar gaya explainer 1–6, galeri `docs/gallery/` dan contoh `format-baru/gaya/` sebagai menu, autoplay + loop tanpa kontrol, `?debug=1`/`?clean=1`, `scripts/export-frames.mjs`, rasio 16:9/1:1, default "tanpa suara".
 
 ---
 
@@ -86,7 +88,7 @@ Aset bersama dirujuk dengan path relatif `../_shared/...` (atau `../../_shared/.
    - Boleh keluar dari safe zone: latar, dunia/panggung visual (bentuk, cahaya, objek dekoratif tanpa teks), dan **figur Rama**.
    - Dilarang ada teks, angka penting, atau lencana di bawah `y = 1470` atau di kanan `x = 950`.
 3. **Tidak ada zona tetap.** Pembagian Zona 2 (kartu) / Zona 3 (headline dock) / Zona 4 (karakter 740px) dari v1 **dihapus**. Tata letak tiap scene lahir dari style dan isi VO. Yang dijaga hanya: header di baris atas `#safe`, teks di dalam safe zone, dan Rama tidak menutupi teks atau objek yang sedang dijelaskan.
-4. **Latar tidak dikunci.** Latar krem bergrid v1 bukan default lagi. Latar mengikuti arah gaya, tidak boleh flat satu warna diam (Bang Motion Hukum #3 poin 5), dan boleh berganti warna dengan pemicu yang terlihat.
+4. **Latar tidak dikunci.** Latar krem bergrid v1 bukan default lagi. Latar mengikuti style channel (bagian 3), tidak boleh flat satu warna diam (Bang Motion Hukum #3 poin 5), dan boleh berganti warna dengan pemicu yang terlihat.
 
 ---
 
@@ -106,46 +108,46 @@ Satu baris flex di dalam `#safe` dengan `top: -60px` (mulai **y 120** di kanvas)
 
 ---
 
-## 3. Style Visual dari Bang Motion
+## 3. Style Visual Channel (sejak 29 Des 2026)
 
-### 3.1 Menu gaya
-Pilih dari dua daftar Bang Motion; boleh memadukan dua dengan sadar.
+Menu gaya Bang Motion (tabel "Arah gaya", gaya explainer 1–6, galeri, `format-baru/gaya/`) **tidak dipakai lagi** untuk memilih style. Style diambil dari menu di bawah, yang diturunkan dari dunia bola Indonesia dan data penonton channel (laki-laki 25–44 tahun, suporter, 17,6 % menonton di TV bersama orang lain, Studio Insight 28 Des 2026). Bang Motion tetap dipakai sebagai perkakas teknis dan uji anti-PPT.
 
-**Contoh gaya di kerangka v2**: `projects/_shared/format-baru/gaya/gaya-board.png` (papan), `gaya-<n>.png` + `gaya-<n>.mp4` (4 detik). Sumber `format-baru/gaya.html?v=<n>`, ekspor ulang `node projects/_shared/format-baru/export-gaya.mjs [n]`.
+### 3.1 Menu style channel
+Tiap style adalah **dunia**, bukan kulit: ia menentukan benda apa yang ada di layar, bagaimana kamera bergerak, dan bagaimana angka atau fakta muncul. Palet dan font di kolom "Bahan" adalah arah; nilai persisnya diturunkan per video dari klub, stadion, atau topik (3.3 poin 4).
 
-| n | Gaya | Latar bergerak | Teks masuk |
-|---|---|---|---|
-| 1 | Sinematik gelap | nebula + partikel menembus kamera | push-through dari besar & buram |
-| 2 | Poster color-block | bidang warna menyapu tiap ketukan | kotak teks menabrak dari tepi |
-| 3 | Editorial terang | garis & lingkaran menggambar sendiri | naik pelan, serif |
-| 4 | Kertas & cetak | kertas sobek terbang lalu mendarat, stempel | kata jatuh miring, tulisan tangan |
-| 5 | Retro / analog | matahari bergaris, grid, scanline, pita VHS | muncul patah-patah, chromatic |
-| 6 | Brutalis mono | grid keras, blok lompat antar-sel, terminal | diketik per kata, kursor |
-| 7 | Grainy gradient | bentuk bercahaya berputar, butiran hidup | naik dari buram |
-| 8 | Kartun panggung (explainer 6) | langit, awan, server berkedip, paket data | kata membesar kenyal |
+| # | Style | Dunia & latar | Render & kamera | Tanda tangan gerak | Bahan (arah palet & font) |
+|---|---|---|---|---|---|
+| S1 | **Spanduk tribun** | kain spanduk, cat semprot, bendera berkibar, pagar tribun, asap flare | kain 3D/foto kain, kamera di pagar menatap ke tribun | spanduk dibentangkan per kata, tulisan disemprot | warna klub di atas kain kusam; font kuas/stensil + grotesk kondensasi |
+| S2 | **Koreo tribun** | ribuan kartu warna di tribun, membentuk gambar atau angka | voxel/kartu 3D, kamera drone dari seberang tribun | kartu dibalik serempak membentuk angka, logo, atau wajah | warna klub jenuh + hitam; font display blok tebal |
+| S3 | **Arsip koran olahraga** | kliping tabloid bola lama, halftone, kertas menguning, gunting dan selotip | foto arsip sebagai cutout, kamera menyusuri meja arsip | kolom koran dicetak/dilipat, headline distempel | sepia, hitam tinta, merah judul; serif koran + sans kondensasi |
+| S4 | **Tiket & memorabilia** | tiket pertandingan, syal, pin, kartu anggota, buku program, dijajarkan di laci kaca | objek kertas & kain realistis, kamera makro bergeser antar-benda | tiket dirobek/dilubangi per babak, cap tanggal | warna kertas tiket + tinta biru stempel; font tiket mono + display era |
+| S5 | **Papan skor stadion** | papan skor LED dot matrix atau papan angka manual, lampu jam stadion | panel 3D bercahaya, kamera dari tribun ke papan | angka berganti flip/dot per digit, jam berjalan | hitam panel + amber/hijau LED; font dot-matrix + grotesk |
+| S6 | **Siaran TV lokal 90-an** | grafis siaran liga lama: lower third, skor pojok, bingkai CRT, garis scan | layar TV tabung di ruang nobar, kamera keluar-masuk layar | grafis siaran menyapu masuk, freeze frame + lingkaran replay | biru-merah siaran, krom; font TV 90-an + digital |
+| S7 | **Maket arsitek** | stadion dari kardus, kertas putih, kayu balsa, lampu meja, penggaris | 3D clay/kertas, depth of field miniatur, kamera mengitari maket | potongan maket diangkat/dibelah, garis ukur ditarik dengan pensil | putih kertas, kardus, satu aksen warna klub; font teknik + tulisan tangan |
+| S8 | **Papan taktik pelatih** | papan tulis/magnet, spidol, kapur garis lapangan, kerucut latihan | top-down + miring, pion magnet 3D, kamera di atas papan | spidol menggambar panah, magnet meluncur dan "klik" | hijau papan, putih kapur, spidol merah-biru; font marker + sans |
+| S9 | **Stadion malam 3D** | stadion asli diilustrasikan 3D (Blender/three.js), lampu sorot, kabut, suporter bergerak | 3D realistis/ilustrasi, kamera drone dan sudut penonton | kamera terbang antar-sudut stadion, lampu menyala per babak | malam biru + warna klub di kursi + kuning lampu; font display tebal |
+| S10 | **Warung nobar** | meja kayu, kopi, TV di dinding, kipas angin, kalender klub | 3D/foto interior hangat, kamera duduk di bangku | layar TV menampilkan fakta, benda di meja bereaksi (gelas bergetar saat gol) | kuning lampu, kayu, warna klub; font sans hangat + tulisan kapur |
+| D1 | **Layar kerja dev** (konten dev) | editor, terminal, notifikasi, jendela browser hidup | UI dirakit ulang dari produk asli, kamera mendekat ke klik | kode diketik, error meledak merah, tombol ditekan | warna UI produk; font UI produk + mono |
+| D2 | **Mesin di balik layar** (konten dev/tech awam) | server, kabel, paket data sebagai benda fisik kartun | kartun panggung flat, kamera di dalam panggung | paket data berjalan, lampu server berkedip | dari brand tool yang dibahas; font rounded tebal |
 
-Contoh ini **acuan arah, bukan kulit yang disalin**: palet, font, dan dunia tiap video tetap lahir dari topiknya (3.3 poin 4, 3.4). Teks dan angka di contoh hanya isian. Pastel ceria, Mewah gelap, dan Flat pop berfoto belum punya contoh.
+### 3.2 Style per pilar konten
+Titik awal, bukan kunci. Opsi dari luar daftar boleh bila alasannya kuat dan ditulis di style brief.
 
-**Arah gaya** (`SKILL.md` tabel "Arah gaya"): Sinematik gelap · Poster color-block · Editorial terang · Kertas & cetak · Retro/analog · Brutalis mono · Pastel ceria · Mewah gelap · Flat pop berfoto · Grainy gradient.
-
-**Gaya explainer** (`references/explainer.md`): 1 Kartun kolase · 2 Jurnalisme visual · 3 Katalog putih · 4 Sketsa vintage · 5 Aksi kontinu · 6 Kartun panggung.
-
-### 3.2 Arahan per jenis konten channel
-Ini titik awal, bukan kunci. Tiga opsi Tahap 1 boleh dari luar tabel bila alasannya kuat.
-
-| Jenis konten | Kandidat utama | Contoh |
+| Pilar | Kandidat utama | Catatan |
 |---|---|---|
-| Dev / AI tools / keamanan | Brutalis mono, Sinematik gelap, Grainy gradient, Flat pop berfoto | `format-baru/contoh-1.png` (editor 3D miring) |
-| Bola: berita, skor, drama federasi | Poster color-block, Jurnalisme visual (2), Aksi kontinu (5) | `format-baru/contoh-2.png` (siaran TV), futsal-ffi-pssi |
-| Bola: kisah / sejarah klub | Sketsa vintage (4), Mewah gelap, Retro/analog | `format-baru/contoh-3.png` (stadion malam), sriwijaya-fc-kisah |
-| Edukasi konsep (backend, jaringan, cara kerja) | Kartun panggung (6), Aksi kontinu (5), Kartun kolase (1) | — |
-| CTA / penutup | Mengikuti style video; boleh pindah ke medan warna brand oranye `#FF5500` dengan pemicu terlihat | `format-baru/contoh-4.png` |
+| Kisah klub | S9 Stadion malam 3D, S3 Arsip koran, S4 Tiket & memorabilia, S6 Siaran TV 90-an | latar stadion 3D wajib untuk kisah klub; logo tiap masa + peta 2D tetap dipakai |
+| Momen Klub Besar | S3 Arsip koran, S6 Siaran TV 90-an, S2 Koreo tribun | satu momen bertahun jelas; era lama cocok dengan penonton 25–44 tahun |
+| Edukasi stadion | S7 Maket arsitek, S8 Papan taktik, S5 Papan skor, S9 Stadion malam 3D | stadion yang disebut di judul tampil di layar |
+| Berita / laga / drama federasi | S1 Spanduk tribun, S5 Papan skor, S6 Siaran TV 90-an | cepat diproduksi, angka skor hidup |
+| Kompilasi / voting | S2 Koreo tribun, S10 Warung nobar | CTA voting di dunia (kartu koreo, papan kapur warung) |
+| Dev / AI / tech awam | D1 Layar kerja dev, D2 Mesin di balik layar | sedang diistirahatkan di rencana konten |
+| CTA / penutup | mengikuti style video; boleh pindah ke medan warna brand oranye `#FF5500` dengan pemicu terlihat | — |
 
 ### 3.3 Hukum yang wajib (dari Bang Motion)
 1. **Anti-PPT**: lolos 8 larangan struktural `SKILL.md` (tanpa section yang di-fade, ada benang merah visual, maks. 2 tingkat teks per adegan, tanpa Ken Burns sebagai satu-satunya gerak, transisi bukan cuma fade, mulai dari starter gayanya, bukan miniatur, bukan kerangka template).
 2. **Deterministik**: semua visual fungsi murni dari waktu timeline. Tanpa `Math.random()`, `Date.now()`, `performance.now()` di logika visual, dan tanpa akumulasi per frame.
 3. **Teks hidup, latar tunduk**: sentence case 500–600 sebagai default, kantong teks gelap (≤ 25 % luminance) atau terang (≥ 80 %), dua scene berturut-turut beda ukuran/arah masuk/posisi teks.
-4. **Kebaruan**: video baru berbeda dari video sebelumnya di minimal 3 dari 4 (palet, font, bahasa latar, tanda tangan gerak). **Seri** (part-1, part-2, …) boleh dan sebaiknya memakai style yang sama antar part.
+4. **Kebaruan**: video baru berbeda dari video sebelumnya di minimal 3 dari 4 (palet, font, bahasa latar, tanda tangan gerak). Dalam satu pilar, style channel yang sama tidak dipakai dua video berturut-turut kecuali seri. **Seri** (part-1, part-2, …, atau seri bernomor seperti Kisah Klub) boleh dan sebaiknya memakai style yang sama antar part.
 5. **Entitas yang disebut wajib tampil**: tool, repo, klub, pemain, atau angka yang disebut VO muncul di layar saat disebut.
 6. **Fakta**: angka (skor, star GitHub, harga, versi, tanggal, nominal) wajib sesuai sumber asli. Data contoh/isian tidak boleh masuk video final.
 

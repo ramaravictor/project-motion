@@ -1,0 +1,2 @@
+Aset Poly Haven (CC0, polyhaven.com): modern_buildings_night (HDRI), concrete_floor_painted, leafy_grass, denim_fabric. Resolusi 1K.
+orang.glb = Xbot.glb dari repo three.js r128 (examples/models/gltf/Xbot.glb, rig Mixamo). Lisensi model belum dipastikan; cek sebelum unggah publik atau ganti dengan model CC0.

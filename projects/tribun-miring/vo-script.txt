@@ -1,0 +1,23 @@
+# Edukasi Stadion #6 · Kenapa tribun stadion dibuat miring?
+# Suara: OmniVoice, clone suara Bagas (projects/_shared/voices/ref-suara-bagas.wav), --gap 0.6
+# Nada: santai, penasaran, menjelaskan seperti ngobrol di tribun. Perkiraan ± 83 detik, 9 scene (1 paragraf = 1 scene).
+# Cara baca: "Uefa" dibaca u-e-fa (satu kata). "ge be el a" = GBLA, dieja per huruf. "nilai ce" = nilai C. Angka ditulis seperti diucapkan.
+# Fakta: riset/fakta.md (UEFA Guide to Quality Stadiums hal. 51–53; Green Guide lewat CCFC Trust 2012).
+
+Pernah nonton Persib di ge be el a, terus lapangannya ketutup kepala orang di depan? Itu yang mau dicegah sama tribun miring. Edukasi Stadion nomor enam.
+
+Bayangin tribunnya datar. Penonton baris kesepuluh cuma lihat punggung dan kepala orang di depannya.
+
+Makanya tiap baris dinaikkan. Tarik garis dari matamu ke pinggir lapangan. Garis itu harus lewat di atas kepala orang di depanmu.
+
+Jarak garis itu ke ubun-ubun orang di depan disebut nilai ce. Menurut pedoman Uefa, sembilan puluh milimeter masih bisa diterima, idealnya seratus dua puluh.
+
+Tapi baris atas makin jauh dari lapangan. Jadi anak tangganya makin tinggi ke atas. Kata Uefa, tribun yang kelihatan lurus sebenarnya sedikit melengkung.
+
+Terus, kenapa nggak dibuat curam banget aja? Pedoman keselamatan stadion Inggris membatasi tribun duduk sampai tiga puluh empat derajat.
+
+Buat tribun berdiri, batasnya lebih rendah lagi, dua puluh lima derajat. Makin curam, makin berisiko buat keselamatan penonton.
+
+Dan di turnamen besar Uefa, kursi yang lebih dari seratus sembilan puluh meter dari lapangan nggak dihitung sebagai kapasitas.
+
+Kamu tim tribun bawah dekat lapangan, atau tribun atas yang lihat semua? Tulis di komentar. Besok, kisah Persib di Liga Champions Asia. Share ke teman nobarmu, dan follow buat rahasia stadion berikutnya.
