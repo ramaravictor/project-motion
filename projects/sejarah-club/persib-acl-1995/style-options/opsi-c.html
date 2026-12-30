@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi C · Koreo tribun</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0C4DA2;--navy:#06203F;--white:#F4F6FA;--gold:#F2C230}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#030914}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#020610 0%,#071a36 40%,#030914 100%)}
+.beam{position:absolute;top:-200px;width:300px;height:1500px;background:linear-gradient(rgba(255,240,200,.25),transparent 70%);filter:blur(20px);transform-origin:top}
+.b1{left:80px;transform:rotate(18deg)}.b2{right:60px;transform:rotate(-20deg)}
+/* tribun dari seberang (drone): kartu koreo membentuk 1995 */
+#trib{position:absolute;left:-140px;top:520px;width:1360px;height:900px;perspective:1400px}
+#grid{position:absolute;inset:0;transform:rotateX(38deg);transform-origin:50% 100%;display:grid;grid-template-columns:repeat(68,1fr);gap:3px}
+#grid i{display:block;aspect-ratio:1/1.2;border-radius:2px}
+.rail{position:absolute;left:0;right:0;top:1330px;height:14px;background:linear-gradient(#9aa4b3,#3a4250)}
+.pitchE{position:absolute;left:0;right:0;top:1344px;bottom:0;background:linear-gradient(#0f3a1c,#061a0c)}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between;z-index:5}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.2)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:0;top:150px;width:870px;text-align:center;font:400 112px/0.95 'Anton',sans-serif;color:var(--white);letter-spacing:1px;text-shadow:0 10px 40px rgba(0,0,0,.7)}
+.big em{font-style:normal;color:var(--gold)}
+.lab{position:absolute;left:0;width:870px;top:400px;text-align:center;font:700 34px 'Inter Tight',sans-serif;color:#BFD3F2}
+.rama{position:absolute;left:50%;bottom:420px;height:440px;transform:translateX(-50%);filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.haze{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 40%,rgba(0,0,0,.6))}
+</style></head><body>
+<div id="stage">
+  <div class="beam b1"></div><div class="beam b2"></div>
+  <div id="trib"><div id="grid"></div></div>
+  <div class="rail"></div><div class="pitchE"></div><div class="haze"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" width="28" height="28"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" width="26" height="26"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Persib <em>1995</em></div>
+    <div class="lab">Juara Indonesia, lokal semua, lawan raksasa Asia</div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-cheer.png" alt="">
+</div>
+<script>
+// koreo: 68×30 kartu; angka 1995 dari font bitmap 5×7, deterministik (tanpa acak)
+const F={1:["00100","01100","00100","00100","00100","00100","01110"],9:["01110","10001","10001","01111","00001","00010","01100"],5:["11111","10000","11110","00001","00001","10001","01110"]};
+const C=68,R=30,g=document.getElementById('grid'),digits=[1,9,9,5],sc=2,ox=6,oy=8;
+const on=(x,y)=>{for(let d=0;d<4;d++){const bx=ox+d*14,lx=Math.floor((x-bx)/sc),ly=Math.floor((y-oy)/sc);if(lx>=0&&lx<5&&ly>=0&&ly<7&&F[digits[d]][ly][lx]==='1')return true}return false};
+const h=i=>{const s=Math.sin(i*12.9898+78.233)*43758.5453;return s-Math.floor(s)};
+let html='';for(let y=0;y<R;y++)for(let x=0;x<C;x++){const n=y*C+x,k=on(x,y),j=h(n)*.18;
+  const col=k?`hsl(46 ${88-j*60}% ${58+j*20}%)`:(y<4||y>25?`hsl(214 30% ${10+j*30}%)`:`hsl(214 ${80-j*40}% ${30+j*25}%)`);
+  html+=`<i style="background:${col}"></i>`}g.innerHTML=html;
+</script>
+</body></html>
