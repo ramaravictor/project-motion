@@ -1,0 +1,3 @@
+Tekstur PBR dari Poly Haven (polyhaven.com), lisensi CC0.
+- concrete_floor_painted (1k)
+- leafy_grass (1k)

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi C · Papan skor beku</title>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Archivo+Black&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css">
+<style>
+/* Opsi C · S5 Papan skor stadion: papan LED Jakarabing membeku di 00:00, skor 3–0 tanpa peluit. */
+#stage{background:radial-gradient(ellipse 90% 50% at 50% 40%,#142030,#070b12 70%)}
+.bokeh{position:absolute;inset:0;background:
+  radial-gradient(circle at 12% 88%,rgba(255,176,0,.18) 0 40px,transparent 90px),
+  radial-gradient(circle at 80% 92%,rgba(53,240,106,.12) 0 50px,transparent 110px),
+  radial-gradient(circle at 50% 100%,rgba(255,255,255,.08) 0 120px,transparent 260px)}
+.ttl{position:absolute;left:0;top:150px;width:870px}
+.ttl h1{font:400 86px/1.02 'Archivo Black',sans-serif;color:#f4f4ef}
+.ttl h1 em{font-style:normal;color:#ffb000}
+.board{position:absolute;left:0;top:450px;width:870px;height:470px;border-radius:18px;background:#05070a;border:10px solid #1c232c;box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 0 0 2px #2b343f;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1.5px,transparent 2px);background-size:9px 9px}
+.led{font-family:'DotGothic16',monospace;position:absolute;white-space:nowrap}
+.amb{color:#ffb000;text-shadow:0 0 14px rgba(255,176,0,.75)}
+.grn{color:#35f06a;text-shadow:0 0 14px rgba(53,240,106,.7)}
+.red{color:#ff4b3a;text-shadow:0 0 14px rgba(255,75,58,.7)}
+.tbl{position:absolute;left:0;top:960px;width:870px;padding:24px 30px;border-radius:14px;background:rgba(5,7,10,.88);border:2px solid #26303b}
+.tbl .h{font:700 28px 'Archivo Narrow',sans-serif;letter-spacing:4px;color:#8a97a6;margin-bottom:8px}
+.tbl .r{display:grid;grid-template-columns:70px 1fr 110px;font:400 46px/1.45 'DotGothic16',monospace;color:#cfd8e0}
+.tbl .r span:last-child{text-align:right}
+.tbl .me{color:#ff4b3a;text-shadow:0 0 12px rgba(255,75,58,.6)}
+</style></head><body>
+<div id="stage"><div class="bokeh"></div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+    <div class="ttl"><h1>Kalah 0–3<br><em>tanpa menendang</em><br>bola</h1></div>
+    <div class="board">
+      <div class="led amb" style="left:40px;top:26px;font-size:36px;letter-spacing:4px">JAKABARING · 08.08.2010</div>
+      <div class="led grn" style="left:40px;top:110px;font-size:64px">PERSIK</div>
+      <div class="led grn" style="left:40px;top:220px;font-size:64px">PERSEBAYA</div>
+      <div class="led amb" style="right:46px;top:86px;font-size:112px">3</div>
+      <div class="led amb" style="right:46px;top:196px;font-size:112px">0</div>
+      <div class="led red" style="left:40px;top:360px;font-size:62px">00:00</div>
+      <div class="led red" style="right:46px;top:360px;font-size:62px">WO</div>
+    </div>
+    <div class="tbl">
+      <div class="h">KLASEMEN AKHIR ISL 2009/10</div>
+      <div class="r"><span>15</span><span>PELITA JAYA</span><span>39</span></div>
+      <div class="r"><span>16</span><span>PERSIK</span><span>39</span></div>
+      <div class="r me"><span>17</span><span>PERSEBAYA ▼</span><span>36</span></div>
+    </div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-shocked.png" style="right:0;bottom:30px;height:400px" alt="">
+</div>
+<script>window.OPENER = { ready: false }; document.fonts.ready.then(() => { window.OPENER.ready = true; });</script>
+</body></html>

@@ -1,0 +1,84 @@
+{
+ "durasi": 103.05,
+ "jenis": "kisah",
+ "seed": "persebaya-2010",
+ "bpm": null,
+ "kunci": null,
+ "akhir": "fade",
+ "sumber_batas": "--bnd",
+ "bagian": [
+  {
+   "t0": 0.0,
+   "t1": 6.41,
+   "mood": "pembuka",
+   "intensitas": 0.5,
+   "teks": "Dua ribu sepuluh. Persebaya turun kasta, gara-gara satu laga yang tida"
+  },
+  {
+   "t0": 6.41,
+   "t1": 19.48,
+   "mood": "puncak",
+   "intensitas": 0.9,
+   "teks": "Musim dua ribu sembilan sampai dua ribu sepuluh, Persebaya baru promos"
+  },
+  {
+   "t0": 19.48,
+   "t1": 30.6,
+   "mood": "tegang",
+   "intensitas": 0.55,
+   "teks": "Tapi ada satu laga tandang melawan Persik Kediri yang berkali-kali dij"
+  },
+  {
+   "t0": 30.6,
+   "t1": 39.81,
+   "mood": "tegang",
+   "intensitas": 0.75,
+   "teks": "Kamis, lima Agustus dua ribu sepuluh, jadwal di Stadion Brawijaya kemb"
+  },
+  {
+   "t0": 39.81,
+   "t1": 52.16,
+   "mood": "tegang",
+   "intensitas": 0.6,
+   "teks": "Liga lalu memindahkan laga ke Palembang, Minggu delapan Agustus, hari "
+  },
+  {
+   "t0": 52.16,
+   "t1": 61.81,
+   "mood": "duka",
+   "intensitas": 0.3,
+   "teks": "Keputusannya: Persik menang we o, tiga kosong. Di klasemen akhir, Pers"
+  },
+  {
+   "t0": 61.81,
+   "t1": 76.05,
+   "mood": "tumbuh",
+   "intensitas": 0.55,
+   "teks": "Kami hitung ulang. Kalau kemenangan we o itu milik Persebaya, mereka p"
+  },
+  {
+   "t0": 76.05,
+   "t1": 92.33,
+   "mood": "bangkit",
+   "intensitas": 0.85,
+   "teks": "Sesudahnya, tujuh tahun ada dua Persebaya. Bonek tetap di belakang Per"
+  },
+  {
+   "t0": 92.33,
+   "t1": 103.05,
+   "mood": "penutup",
+   "intensitas": 0.5,
+   "teks": "Menurut kamu, Persebaya benar menolak datang, atau salah langkah? Tuli"
+  }
+ ],
+ "momen": [
+  {
+   "t": 17.29,
+   "jenis": "sorak"
+  },
+  {
+   "t": 89.41,
+   "jenis": "sorak"
+  }
+ ]
+}
