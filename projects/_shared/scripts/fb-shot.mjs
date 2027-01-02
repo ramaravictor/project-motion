@@ -8,7 +8,9 @@ const goto = process.argv[3];
 const browser = await puppeteer.connect({ browserURL: 'http://[::1]:9222', protocolTimeout: 60000 });
 try {
   const pages = await browser.pages();
-  let page = pages.find(p => p.url().includes('facebook.com')) || pages[0];
+  let page = (process.env.FB_TAB && pages.find(p => p.url().includes(process.env.FB_TAB)))
+    || pages.find(p => p.url().includes('facebook.com/reels/create'))
+    || pages.find(p => p.url().includes('facebook.com')) || pages[0];
   await page.bringToFront();
   if (goto) {
     await page.goto(goto, { waitUntil: 'domcontentloaded', timeout: 60000 });

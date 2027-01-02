@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board Arema di Asia</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Video board Momen Klub Besar #2 (3D Blender). Sketsa 270×480 = 1/4 skala kanvas 1080×1920. */
+:root{--bg:#0b1020;--card:#131b30;--line:#26314e;--ink:#eef2fa;--dim:#9aa6bf;--yel:#F2B705;--blue:#3F6FE0;--red:#E2463A;--warn:#ffcf5a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Space Grotesk',system-ui,sans-serif}
+header{padding:28px 32px 18px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 6px;font-size:30px}
+.meta{font:500 13px 'IBM Plex Mono',monospace;color:var(--dim);display:flex;gap:22px;flex-wrap:wrap}
+.meta b{color:var(--yel);font-weight:500}
+button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font:500 13px 'IBM Plex Mono',monospace;cursor:pointer;margin-top:14px}
+button.on{border-color:var(--yel);color:var(--yel)}
+.wrap{padding:22px 32px 40px;display:grid;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.panel h2{margin:0 0 10px;font-size:17px}
+.panel ul{margin:0;padding-left:18px;color:var(--dim)}
+.panel li{margin:3px 0}.panel li b{color:var(--ink)}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:20px}
+.fr{position:relative;width:270px;height:480px;border-radius:8px;overflow:hidden}
+.fr svg{display:block}
+.fr .safe{position:absolute;left:20px;top:45px;width:217.5px;height:322.5px;border:1px dashed #3DDCFF;display:none}
+body.showsafe .fr .safe{display:block}
+.act{font:500 12px 'IBM Plex Mono',monospace;color:var(--yel);letter-spacing:.04em}
+h3{margin:0;font-size:19px}
+.vo{margin:8px 0 10px;font-size:16px}
+.vo .t{font:500 12px 'IBM Plex Mono',monospace;color:var(--yel);margin-left:8px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;font-size:14px;margin:0}
+dt{color:var(--dim);font:500 12px 'IBM Plex Mono',monospace;padding-top:2px}
+dd{margin:0}
+.kw{color:var(--yel)}
+.note{color:var(--warn)}
+@media (max-width:760px){.scene{grid-template-columns:1fr}header,.wrap{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Arema di Liga Champions Asia: juara liga, tapi lebih babak belur</h1>
+  <div class="meta" id="meta"></div>
+  <button id="bs">garis safe zone</button>
+</header>
+<div class="wrap">
+<div class="panel">
+  <h2>Arah visual: S9 Stadion malam 3D + S5 papan skor di dunia</h2>
+  <ul>
+    <li><b>Dua stadion, dua musim</b>: <b>Gajayana</b> (kandang 2007, stadion kota dengan lintasan atletik) dan <b>Kanjuruhan</b> (kandang 2011, mangkuk satu tingkat dengan lintasan). Keduanya dibangun di Blender dari foto, dirender EEVEE malam realistis: beton, kursi/tribun, lampu sorot di menara, kabut tipis.</li>
+    <li><b>Papan skor LED sebagai benang merah</b>: satu papan skor dot-matrix berdiri di ujung tiap stadion. Bentuk papan dimodel di Blender, angkanya digambar di HTML lewat titik proyeksi (pin), jadi skor bisa berganti per digit tanpa render ulang.</li>
+    <li><b>Pindah musim bermotivasi</b>: kamera terbang menembus papan skor (layar putih penuh) dan keluar di stadion lain; papan menampilkan "2007 → 2011".</li>
+    <li><b>Gerak</b>: satu pelat kunci 1296×2304 per scene, kamera virtual di HTML (push, pan, tilt, pull). Momen istimewa sekuens 15 fps: lampu stadion padam bertahap saat skor 0-6 (s07), dan drone mundur dari Kanjuruhan (s09).</li>
+    <li><b>Retensi</b>: hook kontradiksi (juara liga tapi lebih buruk) di 0–3 dtk; angka besar 4 vs 1 dan 9 vs 22 di s08; CTA dua kubu.</li>
+  </ul>
+</div>
+<div id="scenes"></div>
+<div class="panel">
+  <h2>Catatan jujur</h2>
+  <ul>
+    <li><b>Fakta bersumber</b> (riset/fakta.md): klasemen dan semua skor Grup F 2007 dan Grup G 2011 dari Wikipedia EN, jumlah gol cocok dengan klasemen (2-9 dan 2-22). 30.000 penonton vs Jeonbuk dari tabel laga.</li>
+    <li class="note">Tiket 2007 dari Copa Indonesia 2005 atau 2006 (sumber beda). VO cukup "juara Copa Indonesia".</li>
+    <li class="note">Skor Shandong 5-0 Arema (Jinan) baru dari ringkasan pencarian, jadi tidak disebut di VO. Gol penalti menit 90+3 ditulis "di menit akhir".</li>
+    <li class="note">Bentuk Gajayana dan Kanjuruhan perlu foto (udara + dari tribun). Tanpa foto, stadion dibuat "mirip", dan itu ditulis di caption.</li>
+    <li class="note">Kanjuruhan punya tragedi 2022. Video ini hanya membahas laga 2011, tanpa menyinggung tragedi, dan tanpa adegan penonton berdesakan atau gas. Kalau Anda ingin Kanjuruhan tidak ditampilkan sama sekali, s06–s07 dipindah ke stadion lawan (Jeonju) dan papan skor.</li>
+    <li>Logo Arema (Wikipedia, non-free) dipasang atas permintaan user di s01, s05, dan s09, dicatat di assets/KREDIT.txt. Pemain tidak digambarkan sebagai tokoh, hanya nama di papan.</li>
+    <li>CTA belum menyebut episode besok; topiknya menunggu keputusan Anda.</li>
+  </ul>
+</div>
+</div>
+<script>
+const W = 270, H = 480;
+// helpers sketsa (koordinat 1/4 skala)
+const night = `<rect width="270" height="480" fill="#070b18"/><rect y="0" width="270" height="200" fill="#0c1430"/>`;
+const bowl = (y=230, c='#1D3F94') => `<path d="M-20 ${y} Q135 ${y-60} 290 ${y} L290 ${y+120} Q135 ${y+70} -20 ${y+120}Z" fill="${c}" opacity=".85"/><ellipse cx="135" cy="${y+150}" rx="150" ry="40" fill="#1d5a2a"/>`;
+const track = y => `<ellipse cx="135" cy="${y}" rx="165" ry="52" fill="none" stroke="#a8473a" stroke-width="10"/>`;
+const tower = x => `<rect x="${x}" y="70" width="6" height="150" fill="#3a4152"/><rect x="${x-10}" y="60" width="26" height="14" fill="#fff3c4"/><path d="M${x+3} 74 L${x-40} 260 L${x+46} 260Z" fill="#fff3c4" opacity=".08"/>`;
+const board = (y, a, b) => `<rect x="45" y="${y}" width="180" height="70" fill="#0b0d10" stroke="#333" stroke-width="3"/><text x="135" y="${y+30}" fill="#FFB020" font-family="monospace" font-size="20" text-anchor="middle">${a}</text><text x="135" y="${y+56}" fill="#39E27A" font-family="monospace" font-size="15" text-anchor="middle">${b}</text>`;
+const title = (a, y=78) => `<text x="22" y="${y}" fill="#fff" font-family="Space Grotesk" font-weight="700" font-size="19">${a}</text>`;
+const rama = (x, y=360) => `<rect x="${x}" y="${y}" width="58" height="96" rx="12" fill="#e9dcc0" stroke="#fff" stroke-width="3"/><circle cx="${x+29}" cy="${y-6}" r="15" fill="#d9a66f" stroke="#fff" stroke-width="3"/>`;
+const crowd = (y, n=60) => Array.from({length:n}, (_, i) => `<circle cx="${(i*37)%270}" cy="${y + (i%5)*9}" r="3.4" fill="${i%3 ? '#2a55c9' : '#F2B705'}"/>`).join('');
+
+const SC = [
+  { act:'HOOK', t:'Juara liga, tapi lebih babak belur',
+    vo:'Arema dua kali main di Liga Champions Asia. Yang kedua datang sebagai juara liga, tapi hasilnya jauh lebih buruk.',
+    cap:'Juara liga, tapi [lebih babak belur]', call:'papan skor: 2007 · 4 POIN | 2011 · 1 POIN',
+    cam:'Drone malam di atas Kanjuruhan, push-in pelan ke papan skor di ujung stadion.', rama:'kanan, think', sfx:'dengung LED menyala',
+    svg: night + bowl(250) + track(400) + tower(30) + tower(234) + board(210, '2007·4  2011·1', 'POIN FASE GRUP') + title('Juara liga, tapi') + title('lebih babak belur', 102) + rama(200) },
+  { act:'2007 · BERANGKAT', t:'Juara Copa, Grup F',
+    vo:'Dua ribu tujuh. Arema berangkat sebagai juara Copa Indonesia. Di Grup F, lawannya Kawasaki Frontale dari Jepang, Chunnam Dragons dari Korea Selatan, dan Bangkok University dari Thailand.',
+    cap:'[Grup F] 2007', call:'tiga lower third bendera: JPN · KOR · THA',
+    cam:'Gajayana dari tribun utama, setinggi kepala duduk; pan kanan menyusuri lintasan merah.', rama:'kiri, present', sfx:'klik tiap nama lawan',
+    svg: night + bowl(240,'#24345e') + track(395) + tower(40) + `<rect x="20" y="300" width="230" height="22" fill="#0A1A4A"/><rect x="20" y="326" width="230" height="22" fill="#0A1A4A"/><rect x="20" y="352" width="230" height="22" fill="#0A1A4A"/>` + title('Grup F, 2007') + rama(10, 380) },
+  { act:'2007 · LAGA 1', t:'Kalah, tapi sempat mencetak gol',
+    vo:'Laga pertama di Stadion Gajayana, Malang. Arema kalah satu tiga dari Kawasaki, tapi Elie Aiboy sempat mencetak gol.',
+    cap:'Gol [Elie Aiboy]', call:'papan skor: AREMA 1-3 KAWASAKI · 12\'',
+    cam:'Setinggi mata dari pinggir lapangan menatap papan skor; skor berganti per digit.', rama:'kanan, point', sfx:'sorak kecil di "mencetak gol"',
+    svg: night + `<rect y="300" width="270" height="180" fill="#1d5a2a"/>` + tower(20) + board(150, 'AREMA 1-3 KAW', "07/03/07 · 12'") + title('Elie Aiboy cetak gol') + rama(200) },
+  { act:'2007 · POIN', t:'Empat poin, di atas Thailand',
+    vo:'Lalu imbang tanpa gol di Bangkok, dan menang satu nol di Malang lewat gol Bruno Casimir. Arema menutup grup dengan empat poin, di atas wakil Thailand.',
+    cap:'[Empat poin]', call:'klasemen Grup F di papan, baris AREMA (3) berkedip',
+    cam:'Top-down lapangan Gajayana, lalu tilt naik ke papan klasemen.', rama:'kiri, cheer', sfx:'klik per baris klasemen',
+    svg: night + `<rect y="0" width="270" height="480" fill="#0c1430"/>` + `<rect x="35" y="150" width="200" height="150" fill="#0b0d10" stroke="#333" stroke-width="3"/>` + ['KAWASAKI 16','CHUNNAM 10','AREMA 4','BANGKOK U 3'].map((r,i)=>`<text x="50" y="${178+i*32}" fill="${i==2?'#F2B705':'#FFB020'}" font-family="monospace" font-size="17">${r}</text>`).join('') + title('Empat poin') + rama(10) },
+  { act:'2010 · TIKET LAGI', t:'Juara Liga Super Indonesia',
+    vo:'Tiga tahun kemudian, Arema juara Liga Super Indonesia dua ribu sembilan, dua ribu sepuluh bersama pelatih Robert Alberts. Tiket ke Asia datang lagi.',
+    cap:'Juara [ISL 2009-10]', call:'trofi di bawah sorot; papan: 2007 → 2011',
+    cam:'Kamera terbang menembus papan skor (layar putih) dan keluar di atas Kanjuruhan.', rama:'tengah 440, cheer', sfx:'whoosh tembus papan',
+    svg: night + `<rect x="0" y="0" width="270" height="480" fill="url(#g)"/><defs><radialGradient id="g"><stop offset="0" stop-color="#fff8d8"/><stop offset=".5" stop-color="#2a3a70"/><stop offset="1" stop-color="#070b18"/></radialGradient></defs>` + `<path d="M115 200 h40 l-6 60 h-28z" fill="#F2B705"/><rect x="118" y="260" width="34" height="14" fill="#7a5a10"/>` + title('Juara lagi, ke Asia lagi') + rama(106, 370) },
+  { act:'2011 · GRUP G', t:'Raksasa Asia Timur',
+    vo:'Dua ribu sebelas, Grup G. Jeonbuk dari Korea Selatan, Cerezo Osaka dari Jepang, dan Shandong Luneng dari Cina. Tiga puluh ribu penonton datang ke Kanjuruhan saat Jeonbuk bertandang.',
+    cap:'[30.000] penonton', call:'penghitung penonton 0 → 30.000 di papan',
+    cam:'Dari balik kursi tribun (over the shoulder) menatap lapangan Kanjuruhan yang terang.', rama:'kanan, shocked', sfx:'sorak penonton pelan',
+    svg: night + crowd(300, 80) + `<rect y="360" width="270" height="120" fill="#1d5a2a"/>` + board(170, '30.000', 'AREMA vs JEONBUK') + title('Grup G, 2011') + rama(200, 360) },
+  { act:'2011 · HASIL', t:'0-4, 0-6, satu poin',
+    vo:'Hasilnya pahit. Kalah nol empat di kandang, kalah nol enam di Jeonju. Satu-satunya poin datang dari penalti di menit akhir, melawan Shandong.',
+    cap:'[0-6] di Jeonju', call:'papan: JEONBUK 6-0 AREMA; lampu menara padam satu per satu',
+    cam:'Worm\'s eye ke papan skor; sekuens 15 fps lampu padam bertahap.', rama:'kiri, sad', sfx:'tanpa sorak; klik digit pelan',
+    svg: `<rect width="270" height="480" fill="#04060c"/>` + tower(30).replace('#fff3c4','#444').replace('#fff3c4','#222') + tower(234) + board(170, 'JEONBUK 6-0 AREMA', 'JEONJU · 10/05/11') + title('Pulang dengan 1 poin') + rama(10) },
+  { act:'PUNCAK', t:'2007 vs 2011',
+    vo:'Dua ribu tujuh: empat poin, kebobolan sembilan. Dua ribu sebelas, sebagai juara liga: satu poin, kebobolan dua puluh dua.',
+    cap:'[9] vs [22]', call:'layar terbelah: Gajayana | Kanjuruhan, penghitung kebobolan naik 9 dan 22',
+    cam:'Split screen vertikal; dua papan skor berdampingan, penghitung 22 naik paling akhir.', rama:'sembunyi', sfx:'klik naik per gol, berhenti di 22',
+    svg: `<rect width="135" height="480" fill="#0c1a3a"/><rect x="135" width="135" height="480" fill="#140b10"/><line x1="135" y1="0" x2="135" y2="480" stroke="#F2B705" stroke-width="3"/>` + `<text x="67" y="230" fill="#FFB020" font-family="monospace" font-size="60" text-anchor="middle">9</text><text x="202" y="230" fill="#ff5a4a" font-family="monospace" font-size="60" text-anchor="middle">22</text><text x="67" y="262" fill="#ccc" font-size="13" text-anchor="middle">2007 · 4 POIN</text><text x="202" y="262" fill="#ccc" font-size="13" text-anchor="middle">2011 · 1 POIN</text>` + title('Kebobolan') },
+  { act:'CTA', t:'Mana yang lebih layak diingat?',
+    vo:'Menurutmu, Arema dua ribu tujuh atau dua ribu sebelas yang lebih layak diingat? Tulis di komentar, share ke sesama Aremania, dan follow buat momen klub besar berikutnya.',
+    cap:'[2007] atau [2011]?', call:'papan skor: 2007 ? 2011',
+    cam:'Drone mundur dari Kanjuruhan (sekuens 15 fps), kota Malang menyala di belakang.', rama:'tengah 520, point-down', sfx:'pop di "komentar"',
+    svg: night + bowl(280) + track(430) + board(180, '2007 ? 2011', 'TULIS DI KOMENTAR') + title('2007 atau 2011?') + rama(106, 360) },
+];
+const words = s => s.trim().split(/\s+/).length;
+let total = 0, nw = 0;
+const html = SC.map((s, i) => {
+  const w = words(s.vo), d = w / 2.5; nw += w; const t0 = total; total += d + 0.6;
+  const cap = s.cap.replace(/\[(.+?)\]/g, '<span class="kw">$1</span>');
+  return `<div class="scene"><div class="fr"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${s.svg}</svg><div class="safe"></div></div>
+  <div><div class="act">s${String(i+1).padStart(2,'0')} · ${s.act}</div><h3>${s.t}</h3>
+  <div class="vo">${s.vo}<span class="t">${t0.toFixed(1)}–${(t0+d).toFixed(1)} dtk · ${w} kata</span></div>
+  <dl><dt>caption</dt><dd>${cap}</dd><dt>di dunia 3D</dt><dd>${s.call}</dd><dt>kamera</dt><dd>${s.cam}</dd><dt>Rama</dt><dd>${s.rama}</dd><dt>SFX</dt><dd>${s.sfx}</dd></dl></div></div>`;
+}).join('');
+document.getElementById('scenes').innerHTML = html;
+document.getElementById('meta').innerHTML = `<span>Momen Klub Besar #2</span><span>${SC.length} scene</span><span><b>${nw}</b> kata</span><span>± <b>${total.toFixed(0)}</b> dtk</span><span>suara Bagas</span><span>9:16 · 30 fps</span>`;
+document.getElementById('bs').onclick = e => { document.body.classList.toggle('showsafe'); e.target.classList.toggle('on'); };
+</script>
+</body>
+</html>

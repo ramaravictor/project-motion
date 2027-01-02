@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi A · Siaran TV</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Archivo+Black&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1D3F94;--navy:#0A1A4A;--yel:#F2B705;--red:#E21F26;--chrome:#C9CED6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#111}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#2d3140 0%,#1b1d26 55%,#3e2f22 55.2%,#2a1f16 100%)}
+.wall{position:absolute;inset:0 0 45% 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 40px)}
+.glow{position:absolute;left:50%;top:46%;width:1400px;height:1200px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(60,110,255,.32),transparent 60%)}
+.tv{position:absolute;left:60px;top:560px;width:960px;height:780px;border-radius:46px;background:linear-gradient(160deg,#5b5f63,#2a2c2f 60%,#1b1c1e);box-shadow:0 50px 90px rgba(0,0,0,.7)}
+.scr{position:absolute;left:44px;top:44px;right:44px;bottom:120px;border-radius:60px/48px;overflow:hidden;display:flex}
+.half{flex:1;position:relative}
+.h7{background:radial-gradient(ellipse at 50% 40%,#2e5bd8,#0f2a7a 60%,#06123a)}
+.h11{background:radial-gradient(ellipse at 50% 40%,#3a3f50,#1a1d28 60%,#090a10);border-left:6px solid var(--yel)}
+.yr{position:absolute;top:30px;left:30px;font:72px 'VT323',monospace;color:#ffef9a}
+.tbl{position:absolute;left:30px;right:30px;top:140px;font:700 30px 'Archivo Narrow',sans-serif;color:#fff}
+.tbl div{display:flex;justify-content:space-between;padding:8px 14px;margin-bottom:6px;background:rgba(0,0,0,.45)}
+.tbl .me{background:var(--blue);border-left:6px solid var(--yel)}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px)}
+.l3{position:absolute;left:0;bottom:40px}
+.l3 .t{background:linear-gradient(90deg,var(--navy),var(--blue));padding:10px 34px 8px 30px;font:400 46px/1 'Archivo Black',sans-serif;color:#fff;border-top:4px solid var(--yel)}
+.l3 .s{background:var(--chrome);padding:6px 30px;font:700 26px 'Archivo Narrow',sans-serif;color:var(--navy);letter-spacing:3px;display:inline-block}
+.knobs{position:absolute;bottom:34px;right:70px;display:flex;gap:26px}.knobs i{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#aaa,#333)}
+.brand{position:absolute;bottom:42px;left:70px;font:700 26px 'Archivo Narrow',sans-serif;color:var(--chrome);letter-spacing:6px}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(0,0,0,.35);border:1.5px solid rgba(255,255,255,.2)}
+.handle .row{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:0;top:130px;width:870px;font:400 86px/1.02 'Archivo Black',sans-serif;color:#fff;text-shadow:0 6px 0 var(--blue),0 14px 30px rgba(0,0,0,.6)}
+.big em{font-style:normal;color:var(--yel)}
+.lab{position:absolute;left:0;top:330px;font:700 34px 'Archivo Narrow',sans-serif;color:var(--chrome);letter-spacing:2px}
+.rama{position:absolute;right:-10px;bottom:400px;height:420px;transform:rotate(3deg);filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 50%,rgba(0,0,0,.7))}
+</style></head><body>
+<div id="stage">
+  <div class="wall"></div><div class="glow"></div>
+  <div class="tv"><div class="scr">
+    <div class="half h7"><div class="yr">2007</div><div class="tbl"><div><span>KAWASAKI</span><span>16</span></div><div><span>CHUNNAM</span><span>10</span></div><div class="me"><span>AREMA</span><span>4</span></div><div><span>BANGKOK U</span><span>3</span></div></div></div>
+    <div class="half h11"><div class="yr">2011</div><div class="tbl"><div><span>JEONBUK</span><span>15</span></div><div><span>CEREZO</span><span>12</span></div><div><span>SHANDONG</span><span>7</span></div><div class="me"><span>AREMA</span><span>1</span></div></div></div>
+    <div class="l3"><div class="t">AREMA DI ASIA</div><div class="s">GRUP F 2007 · GRUP G 2011</div></div>
+    <div class="scan"></div></div>
+    <div class="brand">CHILLVISION</div><div class="knobs"><i></i><i></i></div></div>
+  <div class="vig"></div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" width="28" height="28"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" width="26" height="26"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Juara liga, tapi <em>lebih babak belur</em></div>
+    <div class="lab">Arema · Liga Champions Asia 2007 vs 2011</div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-think.png" alt="">
+</div></body></html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi A · Tribun kosong</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Share+Tech+Mono&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css">
+<style>
+/* Opsi A · S9 Stadion malam 3D: tribun biru yang kosong, satu menara lampu, papan klasemen LED di ujung tribun. */
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.shade{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(rgba(2,6,18,.9),rgba(2,6,18,.4) 70%,transparent)}
+.ttl{position:absolute;left:0;top:150px;width:870px}
+.ttl h1{font:400 118px/.95 'Anton',sans-serif;color:#fff;text-shadow:0 14px 34px rgba(0,0,0,.7)}
+.ttl h1 em{font-style:normal;color:#5fa8ff}
+.ttl p{margin-top:20px;font:700 40px 'Barlow Condensed',sans-serif;color:#cfe0ff;letter-spacing:1px}
+.led{position:absolute;left:0;top:560px;width:600px;padding:18px 24px;background:#050608;border:4px solid #23262b;
+  background-image:radial-gradient(circle,rgba(255,190,80,.08) 1.6px,transparent 2.2px);background-size:7px 7px;box-shadow:0 24px 50px rgba(0,0,0,.6)}
+.led .r{display:grid;grid-template-columns:60px 1fr 90px;font:400 44px/1.5 'Share Tech Mono',monospace;color:#ffb22e;text-shadow:0 0 12px rgba(255,178,46,.7)}
+.led .r.me{color:#fff;text-shadow:0 0 14px rgba(120,180,255,.9);background:rgba(30,91,198,.35)}
+.led .r span:last-child{text-align:right}
+.led .h{font:700 24px 'Barlow Condensed',sans-serif;color:#8aa0c0;letter-spacing:4px;margin-bottom:6px}
+</style></head><body>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div class="shade"></div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+
+    <div class="ttl"><h1>Persib 2006:<br><em>3 poin</em> dari dasar</h1><p>Wilayah Barat · 26 laga · 29 poin</p></div>
+    <div class="led"><div class="h">KLASEMEN AKHIR · WILAYAH BARAT 2006</div>
+      <div class="r"><span>11</span><span>SEMEN PADANG</span><span>30</span></div>
+      <div class="r me"><span>12</span><span>PERSIB</span><span>29</span></div>
+      <div class="r"><span>13</span><span>PSDS</span><span>29</span></div>
+      <div class="r"><span>14</span><span>PSIM</span><span>26</span></div></div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-think.png" style="right:30px;bottom:105px;height:400px" alt="">
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+window.OPENER = { ready: false };
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.setSize(1080, 1920, false);
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.15; R.outputEncoding = THREE.sRGBEncoding;
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const S = new THREE.Scene(); S.background = new THREE.Color(0x03060f); S.fog = new THREE.FogExp2(0x07101f, .012);
+const cam = new THREE.PerspectiveCamera(34, 1080 / 1920, .3, 600);
+cam.position.set(-7, 4.2, 8); cam.lookAt(14, 7.5, -22);
+const lin = h => new THREE.Color(h).convertSRGBToLinear();
+const hsh = i => { const x = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+// tribun bertingkat: anak tangga beton sepanjang sumbu x, naik ke -z
+const ROWS = 24, D = .85, H = .42, LEN = 90;
+const conc = new THREE.MeshStandardMaterial({ color: lin('#8b8f96'), roughness: .92 });
+for (let k = 0; k < ROWS; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(LEN, H * (k + 1), D), conc);
+  m.position.set(LEN / 2 - 20, H * (k + 1) / 2, -k * D); m.receiveShadow = m.castShadow = true; S.add(m); }
+// kursi kosong biru (dudukan + sandaran), instanced
+const seatG = new THREE.BoxGeometry(.46, .08, .42); seatG.translate(0, .42, .05);
+const backG = new THREE.BoxGeometry(.46, .5, .06); backG.translate(0, .68, -.17);
+const N = ROWS * 150, mat = new THREE.MeshStandardMaterial({ roughness: .38, metalness: .05 });
+const iS = new THREE.InstancedMesh(seatG, mat, N), iB = new THREE.InstancedMesh(backG, mat, N), m4 = new THREE.Matrix4(), c = new THREE.Color();
+let n = 0;
+for (let k = 0; k < ROWS; k++) for (let j = 0; j < 150; j++) { if (j % 25 === 12) continue;
+  m4.makeTranslation(-19 + j * .58, H * (k + 1), -k * D); iS.setMatrixAt(n, m4); iB.setMatrixAt(n, m4);
+  c.set(hsh(n) < .07 ? '#e8ecf2' : (k % 8 < 4 ? '#1e5bc6' : '#153f93')).convertSRGBToLinear(); iS.setColorAt(n, c); iB.setColorAt(n, c); n++; }
+iS.count = iB.count = n; iS.castShadow = iB.castShadow = true; iS.receiveShadow = iB.receiveShadow = true; S.add(iS, iB);
+// lapangan & lintasan di depan tribun
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(200, 60), new THREE.MeshStandardMaterial({ color: lin('#2e6a2c'), roughness: .95 }));
+grass.rotation.x = -Math.PI / 2; grass.position.set(20, 0, 34); grass.receiveShadow = true; S.add(grass);
+const trk = new THREE.Mesh(new THREE.PlaneGeometry(200, 6), new THREE.MeshStandardMaterial({ color: lin('#8a3b2b'), roughness: .9 }));
+trk.rotation.x = -Math.PI / 2; trk.position.set(20, .01, 3.5); trk.receiveShadow = true; S.add(trk);
+// atap baja + menara lampu
+const steel = new THREE.MeshStandardMaterial({ color: lin('#4c535c'), roughness: .5, metalness: .7 });
+const roof = new THREE.Mesh(new THREE.BoxGeometry(LEN, .5, 16), steel); roof.position.set(LEN / 2 - 20, H * ROWS + 8, -ROWS * D + 4); roof.rotation.x = -.06; roof.castShadow = true; S.add(roof);
+for (let x = -18; x < 70; x += 11) { const p = new THREE.Mesh(new THREE.BoxGeometry(.5, H * ROWS + 8, .5), steel); p.position.set(x, (H * ROWS + 8) / 2, -ROWS * D - 1); S.add(p); }
+const sp = new THREE.SpotLight(0xfff0d8, 3.2, 0, .5, .6, 1); sp.position.set(46, 44, 30); sp.target.position.set(8, 4, -8);
+sp.castShadow = true; sp.shadow.mapSize.set(2048, 2048); sp.shadow.bias = -.0004; S.add(sp, sp.target);
+const tw = new THREE.Mesh(new THREE.BoxGeometry(1.2, 44, 1.2), steel); tw.position.set(48, 22, 32); S.add(tw);
+const lamp = new THREE.Mesh(new THREE.PlaneGeometry(9, 5.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 5.4, 4.6) }));
+lamp.position.set(46.6, 45.6, 30.6); lamp.lookAt(8, 4, -8); S.add(lamp);
+S.add(new THREE.HemisphereLight(0x3b5bb0, 0x080a10, .45));
+const rim = new THREE.DirectionalLight(0x7fa6ff, .35); rim.position.set(-40, 30, 40); S.add(rim);
+// bintang
+const st = []; for (let i = 0; i < 700; i++) { const a = hsh(i) * 6.28, e = .12 + hsh(i + 9) * .9; st.push(Math.cos(a) * 400, 60 + e * 300, Math.sin(a) * 400 - 100); }
+const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(st, 3));
+S.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xbfd0ff, size: 1.3, fog: false })));
+document.fonts.ready.then(() => { R.render(S, cam); window.OPENER.ready = true; });
+</script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Opsi C · Papan skor</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Barlow+Condensed:wght@600;800&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--panel:#0B0D10;--amb:#FFB020;--grn:#39E27A;--blue:#1D3F94;--lamp:#FFE08A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#050608}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:linear-gradient(#050814 0%,#0c1430 50%,#081024 100%)}
+.beam{position:absolute;top:-200px;width:260px;height:1500px;background:linear-gradient(rgba(255,224,138,.22),transparent);filter:blur(10px)}
+.b1{left:40px;transform:rotate(18deg)}.b2{right:40px;transform:rotate(-18deg)}
+.stand{position:absolute;left:0;right:0;bottom:0;height:520px;background:repeating-linear-gradient(0deg,#12193a 0 22px,#0d1430 22px 44px);opacity:.9}
+.board{position:absolute;left:70px;top:600px;width:940px;height:760px;background:var(--panel);border:14px solid #22262c;border-radius:10px;box-shadow:0 0 0 6px #111,0 40px 80px rgba(0,0,0,.7);padding:34px 40px}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 2px);background-size:9px 9px}
+.row{position:relative;display:flex;justify-content:space-between;align-items:center;font:84px/1 'VT323',monospace;color:var(--amb);text-shadow:0 0 14px rgba(255,176,32,.7)}
+.row.s{font-size:58px;color:var(--grn);text-shadow:0 0 12px rgba(57,226,122,.6);margin-top:8px}
+.sep{height:4px;background:#1e232a;margin:22px 0}
+.cnt{position:relative;text-align:center;font:220px/1 'VT323',monospace;color:#ff5a4a;text-shadow:0 0 30px rgba(255,90,74,.8)}
+.cap{position:relative;text-align:center;font:800 38px 'Barlow Condensed',sans-serif;letter-spacing:6px;color:#cfd6e6}
+#safe{position:absolute;top:180px;left:80px;width:870px;height:1290px}
+.hdr{position:absolute;top:-60px;left:0;right:-50px;display:flex;align-items:center;justify-content:space-between}
+#rsr-logo{height:85px}
+.handle{display:flex;flex-direction:column;gap:6px;font:700 22px 'JetBrains Mono',monospace;color:#fff;white-space:nowrap;padding:10px 18px 10px 12px;border-radius:18px;background:rgba(0,0,0,.4);border:1.5px solid rgba(255,255,255,.2)}
+.handle .row2{display:flex;align-items:center;gap:10px}.handle b{font:800 22px 'Plus Jakarta Sans',sans-serif}
+.big{position:absolute;left:0;top:130px;width:870px;font:800 108px/.98 'Barlow Condensed',sans-serif;color:#fff;text-transform:none;text-shadow:0 10px 30px rgba(0,0,0,.7)}
+.big em{font-style:normal;color:var(--lamp)}
+.lab{position:absolute;left:0;top:345px;font:600 36px 'Barlow Condensed',sans-serif;color:#aab4cc;letter-spacing:3px}
+.rama{position:absolute;left:330px;bottom:330px;height:380px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.6))}
+</style></head><body>
+<div id="stage">
+  <div class="beam b1"></div><div class="beam b2"></div><div class="stand"></div>
+  <div class="board"><div class="dots"></div>
+    <div class="row"><span>JEONBUK</span><span>6</span></div>
+    <div class="row"><span>AREMA</span><span>0</span></div>
+    <div class="row s"><span>JEONJU · 10/05/11</span><span>90'</span></div>
+    <div class="sep"></div>
+    <div class="cnt">22</div><div class="cap">KEBOBOLAN DI FASE GRUP 2011</div>
+  </div>
+  <div id="safe">
+    <div class="hdr"><img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="handle"><span class="row2"><svg viewBox="0 0 64 64" fill="none" width="28" height="28"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row2"><svg viewBox="0 0 64 64" fill="none" width="26" height="26"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    <div class="big">Juara liga, <em>kebobolan 22</em></div>
+    <div class="lab">Arema · Liga Champions Asia 2011</div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-shocked.png" alt="">
+</div></body></html>

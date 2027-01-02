@@ -1,0 +1,85 @@
+{
+ "durasi": 94.11,
+ "jenis": "kisah",
+ "seed": "persib-2006",
+ "bpm": null,
+ "kunci": null,
+ "akhir": "fade",
+ "sumber_batas": "--bnd",
+ "bagian": [
+  {
+   "t0": 0.0,
+   "t1": 6.77,
+   "mood": "pembuka",
+   "intensitas": 0.5,
+   "teks": "Dua ribu enam, Persib nyaris turun kasta. Jarak mereka dari dasar klas"
+  },
+  {
+   "t0": 6.77,
+   "t1": 14.84,
+   "mood": "tumbuh",
+   "intensitas": 0.6,
+   "teks": "Liga Indonesia dua ribu enam dibagi dua wilayah, masing-masing empat b"
+  },
+  {
+   "t0": 14.84,
+   "t1": 25.95,
+   "mood": "tegang",
+   "intensitas": 0.65,
+   "teks": "Musimnya berat. Dari dua puluh enam laga, Persib cuma menang tujuh kal"
+  },
+  {
+   "t0": 25.95,
+   "t1": 44.49,
+   "mood": "tegang",
+   "intensitas": 0.8,
+   "teks": "Di klasemen akhir, Persib peringkat dua belas dari empat belas, dengan"
+  },
+  {
+   "t0": 44.49,
+   "t1": 52.46,
+   "mood": "duka",
+   "intensitas": 0.3,
+   "teks": "Dua puluh tujuh Mei dua ribu enam, gempa mengguncang Yogyakarta. Lebih"
+  },
+  {
+   "t0": 52.46,
+   "t1": 62.34,
+   "mood": "duka",
+   "intensitas": 0.32,
+   "teks": "Pe Es I Em dan Pe Es Es Sleman mundur dari kompetisi. Setelah itu, PSS"
+  },
+  {
+   "t0": 62.34,
+   "t1": 74.81,
+   "mood": "bangkit",
+   "intensitas": 0.85,
+   "teks": "Semusim kemudian, Persib bangkit. Di Liga Indonesia dua ribu tujuh dua"
+  },
+  {
+   "t0": 74.81,
+   "t1": 83.4,
+   "mood": "puncak",
+   "intensitas": 1.0,
+   "teks": "Sekarang, Persib juara liga tiga musim beruntun, terakhir musim dua ri"
+  },
+  {
+   "t0": 83.4,
+   "t1": 94.11,
+   "mood": "penutup",
+   "intensitas": 0.55,
+   "teks": "Menurutmu, musim terburuk Persib yang kamu ingat yang mana? Tulis di k"
+  }
+ ],
+ "momen": [
+  {
+   "t": 71.5,
+   "jenis": "fill"
+  },
+  {
+   "t": 75.93,
+   "jenis": "sorak",
+   "vol": 0.8
+  }
+ ]
+}

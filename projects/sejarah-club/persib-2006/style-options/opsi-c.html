@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Opsi C · Papan magnet</title>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Kalam:wght@700&family=Rubik:wght@600;800&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="_base.css">
+<style>
+/* Opsi C · S8 Papan taktik pelatih: papan hijau magnet, tangga klasemen, garis kapur "zona bawah", magnet Persib tergelincir. */
+#stage{background:#1a2a20}
+.board{position:absolute;left:-20px;right:-20px;top:430px;height:1240px;border:26px solid #b8bcc0;border-radius:10px;
+  background:radial-gradient(ellipse at 45% 40%,#2f5e45,#1f4231 60%,#14291f);box-shadow:0 40px 80px rgba(0,0,0,.6),inset 0 0 120px rgba(0,0,0,.45)}
+.board:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(170deg,rgba(255,255,255,.035) 0 2px,transparent 2px 60px),
+  radial-gradient(ellipse 40% 20% at 30% 70%,rgba(255,255,255,.07),transparent)}
+.wall{position:absolute;inset:0 0 auto 0;height:600px;background:linear-gradient(#0e1812,#1a2a20)}
+.rail{position:absolute;left:150px;top:150px;width:6px;height:900px;background:rgba(240,240,230,.75);border-radius:3px}
+.tick{position:absolute;left:120px;width:66px;height:4px;background:rgba(240,240,230,.7)}
+.num{position:absolute;left:40px;font:700 46px 'Kalam',cursive;color:rgba(245,245,235,.85)}
+.mag{position:absolute;left:220px;height:100px;border-radius:50px;display:flex;align-items:center;gap:18px;padding:0 36px 0 14px;
+  font:800 42px 'Rubik',sans-serif;color:#fff;box-shadow:0 14px 18px rgba(0,0,0,.45),inset 0 -6px 0 rgba(0,0,0,.25),inset 0 4px 0 rgba(255,255,255,.25)}
+.mag i{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bbb 60%,#777);font:800 34px/72px 'Rubik';font-style:normal;color:#222;text-align:center}
+.zone{position:absolute;left:100px;right:60px;top:830px;border-top:8px dashed rgba(255,110,90,.9)}
+.zl{position:absolute;right:70px;top:850px;font:700 44px 'Kalam',cursive;color:#ff8a78}
+.arrow{position:absolute;left:640px;top:520px;font:700 120px 'Kalam',cursive;color:#f2f2e6;transform:rotate(12deg)}
+.ttl{position:absolute;left:0;top:150px;width:870px}
+.ttl h1{font:400 80px/1.08 'Rubik Mono One',sans-serif;color:#fff;text-shadow:0 8px 24px rgba(0,0,0,.6)}
+.ttl h1 em{font-style:normal;color:#ffd24a}
+.ttl p{margin-top:18px;font:700 44px 'Kalam',cursive;color:#d8e8dc}
+</style></head><body>
+<div id="stage"><div class="wall"></div>
+  <div class="board">
+    <div class="rail"></div>
+    <div class="tick" style="top:260px"></div><div class="num" style="top:228px">11</div>
+    <div class="tick" style="top:470px"></div><div class="num" style="top:438px">12</div>
+    <div class="tick" style="top:680px"></div><div class="num" style="top:648px">13</div>
+    <div class="tick" style="top:960px"></div><div class="num" style="top:928px">14</div>
+    <div class="mag" style="top:210px;background:#2f8f4e"><i>30</i>Semen Padang</div>
+    <div class="mag" style="top:430px;background:#1e5bc6;transform:rotate(-4deg)"><i>29</i>PERSIB</div>
+    <div class="mag" style="top:630px;background:#c9831f"><i>29</i>PSDS</div>
+    <div class="mag" style="top:910px;background:#5a5f66"><i>26</i>PSIM</div>
+    <div class="arrow">↘</div>
+    <div class="zone"></div><div class="zl">dasar klasemen</div>
+  </div>
+  <div id="safe">
+    <div class="hdr">
+      <img id="rsr-logo" src="../../../_shared/brand/monogram/rsr-header.png" alt="RSR">
+      <div class="brand-r"><div class="handle"><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:28px;height:28px;display:block;flex:none"><rect x="5" y="13" width="54" height="38" rx="11" stroke="currentColor" stroke-width="5"/><path d="M27 23.5v17l14-8.5z" fill="currentColor"/></svg><b>ChillDev</b></span><span class="row"><svg viewBox="0 0 64 64" fill="none" style="width:26px;height:26px;display:block;flex:none"><rect x="6" y="6" width="52" height="52" rx="15" stroke="currentColor" stroke-width="5"/><circle cx="32" cy="32" r="12" stroke="currentColor" stroke-width="5"/><circle cx="46.5" cy="17.5" r="3.5" fill="currentColor"/></svg>@ramarvctr_</span></div></div>
+    </div>
+
+    <div class="ttl"><h1>Persib 2006: <em>3 poin</em> dari dasar</h1><p>cuma menang selisih gol dari PSDS</p></div>
+  </div>
+  <img class="rama" src="../../../_shared/rama/stiker/rama-facepalm.png" style="right:20px;bottom:90px;height:420px" alt="">
+</div>
+<script>window.OPENER = { ready: false }; document.fonts.ready.then(() => { window.OPENER.ready = true; });</script>
+</body></html>

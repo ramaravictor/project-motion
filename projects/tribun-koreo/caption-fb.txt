@@ -1,0 +1,15 @@
+Gue minta Claude bikin tribun suporter yang lagi koreo, langsung di Blender. Tujuh langkah, dari kotak abu-abu sampai flare dan asap kena lampu sorot.
+
+1. Geometri: cuma kotak abu-abu
+2. Warna
+3. Material: besi, beton, kain
+4. Lampu stadion
+5. Koreo dibentangin
+6. Flare + asap
+7. Kamera maju pelan
+
+Menurut lo, langkah mana yang paling ngubah? Share ke temen satu tribun lo, terus follow ChillDev buat seri berikutnya.
+
+Klub dan koreo di video ini fiktif.
+
+#Blender #Claude #AI #3D #koreo #suporter #tribun #sepakbolaindonesia
